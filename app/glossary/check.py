@@ -32,21 +32,25 @@ def game_sources(row):
     return [s for s in row["#source"].split() if s.split("/")[0] in ("item", "mob", "map")]
 
 
-def fetch(job):
-    """이름과 설명을 가져온다. API가 가끔 500을 돌려줘 몇 번 다시 시도한다."""
-    source, lang = job
-    region, version = CLIENTS[lang]
-    path = source if source.startswith("item/") else f"{source}/name"
+def get_json(region, version, path):
+    """API가 가끔 500을 돌려줘 몇 번 다시 시도한다."""
     request = urllib.request.Request(f"{API}/{region}/{version}/{path}", headers={"User-Agent": "Mozilla/5.0"})
     for attempt in range(6):
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
-                data = json.load(response)
-            text = data["description"] if source.startswith("item/") else data
-            return {"name": text["name"], "description": text.get("description") or ""}
+                return json.load(response)
         except (urllib.error.URLError, TimeoutError) as error:
             if attempt == 5:
-                raise RuntimeError(f"{source} {region}: {error}") from error
+                raise RuntimeError(f"{region} {path}: {error}") from error
+
+
+def fetch(job):
+    """이름과 설명을 가져온다."""
+    source, lang = job
+    is_item = source.startswith("item/")
+    data = get_json(*CLIENTS[lang], source if is_item else f"{source}/name")
+    text = data["description"] if is_item else data
+    return {"name": text["name"], "description": text.get("description") or ""}
 
 
 def excerpt(text, word):
