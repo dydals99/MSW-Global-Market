@@ -1,0 +1,174 @@
+@Logic
+script HttpSpikeLogic extends Logic
+
+	property string EchoUrl = "http://127.0.0.1:8787/echo"
+
+	property integer SampleCount = 10
+
+	property string SampleText = "안녕하세요 Hello こんにちは Grüße สวัสดี"
+
+	property boolean hasRun = false
+
+	property integer startTimerId = 0
+
+	property integer clientSentAt = 0
+
+	property integer clientFailCount = 0
+
+	property table clientSamples = {}
+
+	method void OnBeginPlay()
+		-- Maker에서 Play할 때만 검증을 시작한다. 공개 월드에서는 실행하지 않는다.
+		if not Environment:IsMakerPlay() then
+			return
+		end
+		if self:IsServer() then
+			self.hasRun = false
+			log("[VRF] http-spike server ready")
+			return
+		end
+		log("[VRF] http-spike client ready")
+		self.startTimerId = _TimerService:SetTimerOnce(function()
+			self.startTimerId = 0
+			self:RequestRun()
+		end, 2)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnEndPlay()
+		-- 시작 전에 Play가 끝나면 예약한 타이머를 지운다.
+		if self.startTimerId > 0 then
+			_TimerService:ClearTimer(self.startTimerId)
+			self.startTimerId = 0
+		end
+	end
+
+	method integer NowMs()
+		-- 프레임 시간이 아닌 실제 시각을 밀리초로 돌려준다.
+		return DateTime.UtcNow.Elapsed
+	end
+
+	@ExecSpace("ServerOnly")
+	method integer PostEcho(string source, integer seq)
+		-- echo 서버에 POST를 보내고 왕복 시간(ms)을 돌려준다. 실패하면 -1.
+		local body = _HttpService:JSONEncode({ source = source, seq = seq, text = self.SampleText })
+		local sentAt = self:NowMs()
+		local response = _HttpService:PostAndWait(self.EchoUrl, body)
+		local elapsed = self:NowMs() - sentAt
+
+		if _UtilLogic:IsNilorEmptyString(response) then
+			log_warning("[VRF] " .. source .. " seq=" .. tostring(seq) .. " empty response")
+			return -1
+		end
+		local decoded = _HttpService:JSONDecode(response)
+		if decoded == nil or decoded.echo == nil or decoded.echo.seq ~= seq or decoded.echo.text ~= self.SampleText then
+			log_warning("[VRF] " .. source .. " seq=" .. tostring(seq) .. " unexpected response: " .. response)
+			return -1
+		end
+		return elapsed
+	end
+
+	method void LogStats(string label, table samples, integer failCount)
+		-- 성공한 표본의 평균, 최소, 최대를 한 줄로 남긴다.
+		if #samples == 0 then
+			log_warning("[VRF] " .. label .. " RESULT ok=0 fail=" .. tostring(failCount))
+			return
+		end
+		local sum = 0
+		local minMs = samples[1]
+		local maxMs = samples[1]
+		for _, ms in ipairs(samples) do
+			sum = sum + ms
+			minMs = math.min(minMs, ms)
+			maxMs = math.max(maxMs, ms)
+		end
+		log(string.format("[VRF] %s RESULT ok=%d fail=%d avg=%.1fms min=%.0fms max=%.0fms",
+			label, #samples, failCount, sum / #samples, minMs, maxMs))
+	end
+
+	@ExecSpace("Server")
+	method void RequestRun()
+		-- 1단계: 서버에서 POST를 순서대로 보낸다. 끝나면 요청한 클라이언트가 2단계를 시작한다.
+		if not Environment:IsMakerPlay() or self.hasRun then
+			return
+		end
+		self.hasRun = true
+		local userId = senderUserId
+
+		log("[VRF] server-post start url=" .. self.EchoUrl)
+		if string.sub(self.EchoUrl, 1, 7) == "http://" then
+			_HttpService.httpEnabled = true
+		end
+
+		-- 첫 요청(seq 0)은 연결 비용이 섞이므로 통계에서 뺀다.
+		log("[VRF] server-post warmup " .. tostring(self:PostEcho("server-post", 0)) .. "ms")
+		local samples = {}
+		local failCount = 0
+		for seq = 1, self.SampleCount do
+			local elapsed = self:PostEcho("server-post", seq)
+			log("[VRF] server-post seq=" .. tostring(seq) .. " " .. tostring(elapsed) .. "ms")
+			if elapsed >= 0 then
+				table.insert(samples, elapsed)
+			else
+				failCount = failCount + 1
+			end
+		end
+		self:LogStats("server-post", samples, failCount)
+		self:StartClientTest(userId)
+	end
+
+	@ExecSpace("Client")
+	method void StartClientTest()
+		-- 2단계: 클라이언트 → 서버 → POST → 클라이언트 경로를 잰다. 실제 채팅과 같은 흐름이다.
+		log("[VRF] client-rpc start")
+		self.clientSamples = {}
+		self.clientFailCount = 0
+		self:SendClientEcho(1)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SendClientEcho(integer seq)
+		-- 보낸 시각을 기록하고 서버에 POST를 부탁한다.
+		self.clientSentAt = self:NowMs()
+		self:RequestEcho(seq)
+	end
+
+	@ExecSpace("Server")
+	method void RequestEcho(integer seq)
+		-- 클라이언트 대신 POST를 보내고 결과를 그 클라이언트에게만 돌려준다.
+		if not Environment:IsMakerPlay() then
+			return
+		end
+		local userId = senderUserId
+		local postMs = self:PostEcho("client-rpc", seq)
+		self:ReceiveEcho(seq, postMs, userId)
+	end
+
+	@ExecSpace("Client")
+	method void ReceiveEcho(integer seq, integer postMs)
+		-- 전체 시간을 기록하고 다음 요청을 보낸다. 모두 끝나면 3단계로 넘어간다.
+		local totalMs = self:NowMs() - self.clientSentAt
+		log("[VRF] client-rpc seq=" .. tostring(seq) .. " total=" .. tostring(totalMs) .. "ms post=" .. tostring(postMs) .. "ms")
+		if postMs >= 0 then
+			table.insert(self.clientSamples, totalMs)
+		else
+			self.clientFailCount = self.clientFailCount + 1
+		end
+
+		if seq < self.SampleCount then
+			self:SendClientEcho(seq + 1)
+			return
+		end
+		self:LogStats("client-rpc", self.clientSamples, self.clientFailCount)
+		self:TryDirectPost()
+	end
+
+	method void TryDirectPost()
+		-- 3단계: 클라이언트에서 직접 호출해 본다. 오류로 멈출 수 있어 마지막에 실행한다.
+		log("[VRF] client-direct start isClient=" .. tostring(self:IsClient()))
+		local body = _HttpService:JSONEncode({ source = "client-direct", seq = 1, text = self.SampleText })
+		local response = _HttpService:PostAndWait(self.EchoUrl, body)
+		log("[VRF] client-direct RESULT response=" .. tostring(response))
+	end
+
+end
