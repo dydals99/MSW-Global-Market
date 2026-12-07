@@ -661,6 +661,22 @@
         }
       }
     },
+    "system.critrate": {
+      "item/2003530": {
+        "ko": {
+          "name": "중급 집중의 비약",
+          "excerpt": "다. 사용하면 2시간 동안 크리티컬 확률이 3% 증가한다. 단, 비"
+        },
+        "zh": {
+          "name": "中級集中的秘藥",
+          "excerpt": "技術的神秘藥水。使用後2小時內爆擊機率增加3%。但秘藥一次只能使用1"
+        },
+        "en": {
+          "name": "Intermediate Concentration Potion",
+          "excerpt": "that increases Critical Rate by 3% for 2 ho"
+        }
+      }
+    },
     "system.critdamage": {
       "item/3700512": {
         "ko": {
@@ -690,6 +706,22 @@
         "en": {
           "name": "Star Force Portal Transformation Potion",
           "excerpt": "Transformation Potion. #cRight-click"
+        }
+      }
+    },
+    "slang.狩獵場": {
+      "item/2439141": {
+        "ko": {
+          "name": "염원의 불씨",
+          "excerpt": "나에게 받은 염원의 불씨. 사냥터에서 사용하면 설치되며 #c"
+        },
+        "zh": {
+          "name": "心願火種",
+          "excerpt": "向赫麗娜取得的心願火種。在狩獵場使用即可設置，可在#c10分鐘"
+        },
+        "en": {
+          "name": "Determination Ember",
+          "excerpt": "lace it in the Hunting Grounds and defeat Mo"
         }
       }
     }

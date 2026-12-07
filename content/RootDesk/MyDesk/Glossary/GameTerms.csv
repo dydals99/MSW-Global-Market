@@ -39,4 +39,5 @@ system.potential,system,잠재능력,潛能,Potential,item/5062009
 system.bonuspotential,system,에디셔널 잠재능력,附加潛在能力,Bonus Potential,item/5062500
 system.bonusstat,system,추가옵션,附加屬性,bonus stats,item/2048753
 system.attack,system,공격력,攻擊力,Attack Power,item/2022100
+system.critrate,system,크리티컬 확률,爆擊機率,Critical Rate,item/2003530
 system.critdamage,system,크리티컬 데미지,爆擊傷害,Critical Damage,item/3700512

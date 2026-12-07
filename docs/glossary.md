@@ -26,8 +26,8 @@
 
 | 파일 | 내용 |
 | --- | --- |
-| [GameTerms.csv](../content/RootDesk/MyDesk/Glossary/GameTerms.csv) | 공식 명칭 41개: 보스 5, 마을 5, 상점 아이템 15(무기·방어구·소비 각 5), 시스템 용어 16 |
-| [ChatSlang.csv](../content/RootDesk/MyDesk/Glossary/ChatSlang.csv) | 은어·거래 표현 48개: 한국어 16, 중국어 15, 영어 17 |
+| [GameTerms.csv](../content/RootDesk/MyDesk/Glossary/GameTerms.csv) | 공식 명칭 42개: 보스 5, 마을 5, 상점 아이템 15(무기·방어구·소비 각 5), 시스템 용어 17 |
+| [ChatSlang.csv](../content/RootDesk/MyDesk/Glossary/ChatSlang.csv) | 은어·유저 표현 51개: 한국어 17, 중국어 17, 영어 17 |
 | [evidence.json](../app/glossary/evidence.json) | 공식 명칭의 근거: 지역별 이름과 해당 설명 일부 |
 | [check.py](../app/glossary/check.py) | 사전과 근거를 대조하는 검사 |
 
@@ -57,13 +57,15 @@ CSV는 MSW 데이터셋 형식이고, 행마다 `#source` 열에 출처를 적�
 
 - 보스, 마을, 아이템은 같은 ID의 이름을 그대로 썼다.
 - "파티", "잠재능력" 같은 시스템 용어는 자체 ID가 없다. 그 말이 들어간 같은 아이템의 이름과 설명을 세 언어로 나란히 놓고 찾았다. 예: 아이템 2022161은 "파티 엘릭서 / 隊伍特殊藥水 / Party Elixir"다.
+- 크리티컬 확률(爆擊機率, 아이템 2003530)과 크리티컬 데미지(爆擊傷害, 아이템 3700512)는 서로 다른 스탯이라 따로 등록했다.
 
-### 은어의 뜻
+### 은어와 유저 표현의 뜻
 
 | 자료 | 확인한 말 |
 | --- | --- |
 | [巴哈姆特 新楓之谷 용어 정리 글](https://forum.gamer.com.tw/Co.php?bsn=7650&sn=4841180) (대만 커뮤니티, 2012) | W, E, ++, 龍王, 炎魔, 打王 |
 | [巴哈姆特 新楓之谷：經典版 토론 글](https://forum.gamer.com.tw/C.php?bsn=85994&snA=937) (2026) | 練功 |
+| [巴哈姆特 新楓之谷 "練功地點" 검색 결과](https://forum.gamer.com.tw/B.php?bsn=7650&qt=1&q=練功地點) | 練功地點 (유저들이 글 제목에 쓰는 말) |
 | [AyumiLove MapleStory Abbreviations](https://ayumilove.net/maplestory-abbreviations/) | brb, afk, omw, lol, gg, cc, pots, wts, wtb, S>, B> |
 | [Migaku](https://migaku.com/blog/korean/korean-texting-slang), [TheSmartLocal](https://thesmartlocal.com/korea/korean-texting-slang/) (한국어 채팅 줄임말 해설) | ㄱㄱ, ㅇㅈ, ㅇㅋ, ㄴㄴ, ㄱㅅ, ㅈㅅ, ㅊㅋ, ㅂㅂ, ㅋㅋ, ㅎㅎ, ㅅㄱ |
 | [Wiktionary](https://en.wiktionary.org/wiki/安安), [위키낱말사전](https://ko.wiktionary.org/wiki/만렙) | ㄱㄷ, ㅊㅊ, ㅠㅠ, 만렙, 3Q, 886, XD, 安安, thx, gz, lfg |
@@ -73,22 +75,24 @@ CSV는 MSW 데이터셋 형식이고, 행마다 `#source` 열에 출처를 적�
 ## 확인한 방법
 
 1. 초안은 Claude가 기억으로 썼다. 그대로 믿지 않고 게임 데이터와 하나씩 대조했다.
-2. 초안 용어 19개 중 16개가 맞았다. 1개는 틀려서 고쳤고, 2개는 근거를 찾지 못해 뺐다.
+2. 초안 용어 19개 중 18개가 맞았고 1개를 고쳤다. "파티"를 組隊(파티를 맺다)로 적었는데, 대만 클라이언트의 표기는 **隊伍**다.
+3. 자동 조회 결과는 사람이 다시 검토했다. 처음에는 아래 두 용어를 근거가 없다고 뺐지만, 검토에서 실제로 쓰이는 말이라는 지적이 나왔다. 조회 범위를 넓혀 근거를 찾고 다시 넣었다.
 
-   | 용어 | 초안 | 결과 |
+   | 용어 | 중국어 | 찾은 근거 |
    | --- | --- | --- |
-   | 파티 | 組隊 (파티를 맺다) | **隊伍**로 수정 |
-   | 사냥터 | 練功地點 | 근거가 없어 제외 |
-   | 크리티컬 확률 | 爆擊機率 | 근거가 없어 제외. 근거가 있는 크리티컬 데미지(爆擊傷害)를 넣음 |
+   | 크리티컬 확률 | 爆擊機率 | 아이템 2003530의 설명에 세 언어가 모두 나온다 |
+   | 사냥터 | 練功地點 | 대만 커뮤니티에서 쓰는 유저 표현. 게임 안 설명문은 狩獵場라고 쓴다(아이템 2439141) |
 
-3. 같은 대조를 `check.py`로 자동화했다. 이름이 근거와 다르거나, 중복되거나, 빈칸이면 실패한다. 일부러 이름 두 개를 틀리게 바꿔 둘 다 잡히는 것도 확인했다.
+   한국어 채팅의 "사냥터"는 유저에게 익숙한 練功地點로 옮기고, 중국어 채팅에서는 두 말을 모두 "사냥터"로 읽는다.
+
+4. 공식 명칭 대조는 `check.py`로 자동화했다. 이름이 근거와 다르거나, 중복되거나, 빈칸이면 실패한다. 일부러 이름 두 개를 틀리게 바꿔 둘 다 잡히는 것도 확인했다.
 
    ```
    python app/glossary/check.py            # 저장한 근거와 대조
    python app/glossary/check.py --fetch    # 게임 데이터를 다시 조회해 대조
    ```
 
-4. 은어를 풀어 쓴 표현은 MADLAD-400 3B에 몇 문장을 넣어 보고 골랐다. `X0X`는 나중에 용어로 되돌릴 기호다. 통과율을 잰 것은 아니다.
+5. 은어를 풀어 쓴 표현은 MADLAD-400 3B에 몇 문장을 넣어 보고 골랐다. `X0X`는 나중에 용어로 되돌릴 기호다. 통과율을 잰 것은 아니다.
 
    | 원문 | 그대로 번역 | 풀어 쓴 문장 | 번역 |
    | --- | --- | --- | --- |
