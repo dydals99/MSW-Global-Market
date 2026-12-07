@@ -1,0 +1,40 @@
+{
+  "dev": [
+    { "id": "d01", "lang": "ko", "text": "350만 메소에 팔아요." },
+    { "id": "d02", "lang": "ko", "text": "자쿰 같이 잡으실 분 두 명 구해요." },
+    { "id": "d03", "lang": "ko", "text": "주문서 실패해서 장비가 파괴됐어요." },
+    { "id": "d04", "lang": "ko", "text": "자쿰 ㄱㄱ" },
+    { "id": "d05", "lang": "ko", "text": "ㅇㅈ ㅋㅋㅋ" },
+    { "id": "d06", "lang": "ko", "text": "ㄱㄷ 물약 사고 감" },
+    { "id": "d07", "lang": "ko", "text": "조금만 깎아 주시면 바로 살게요." },
+    { "id": "d08", "lang": "en", "text": "brb, need to restock pots" },
+    { "id": "d09", "lang": "zh", "text": "這把劍賣多少楓幣？" },
+    { "id": "d10", "lang": "zh", "text": "徵兩個人一起打殘暴炎魔" }
+  ],
+  "test": [
+    { "id": "t01", "lang": "ko", "text": "이 모자 1억 2천만 메소에 살게요." },
+    { "id": "t02", "lang": "ko", "text": "혼테일 파티 한 자리 남았어요." },
+    { "id": "t03", "lang": "ko", "text": "헤네시스 시장 앞에서 만나요." },
+    { "id": "t04", "lang": "ko", "text": "스타포스 17성 장갑 팝니다." },
+    { "id": "t05", "lang": "ko", "text": "큐브 몇 개 쓰셨어요?" },
+    { "id": "t06", "lang": "ko", "text": "저희 길드에 들어오실래요?" },
+    { "id": "t07", "lang": "ko", "text": "물약 다 떨어졌어요 ㅠㅠ" },
+    { "id": "t08", "lang": "ko", "text": "ㅅㄱ ㅋㅋ" },
+    { "id": "t09", "lang": "ko", "text": "ㅊㅊ 드디어 만렙이네" },
+    { "id": "t10", "lang": "ko", "text": "지금은 바쁘니까 나중에 거래해요." },
+    { "id": "t11", "lang": "ko", "text": "이 사냥터 자리 있어요?" },
+    { "id": "t12", "lang": "ko", "text": "표창 가격이 너무 비싸요." },
+    { "id": "t13", "lang": "zh", "text": "這個卷軸可以便宜一點嗎？" },
+    { "id": "t14", "lang": "zh", "text": "我在弓箭手村等你" },
+    { "id": "t15", "lang": "zh", "text": "收飛鏢，500萬楓幣" },
+    { "id": "t16", "lang": "zh", "text": "謝謝你幫我打王" },
+    { "id": "t17", "lang": "zh", "text": "3Q 886" },
+    { "id": "t18", "lang": "zh", "text": "公會還有缺人嗎？" },
+    { "id": "t19", "lang": "en", "text": "wts Zakum helmet, 30m mesos" },
+    { "id": "t20", "lang": "en", "text": "Is there room in your party?" },
+    { "id": "t21", "lang": "en", "text": "Meet me in Ellinia in five minutes." },
+    { "id": "t22", "lang": "en", "text": "gz lol" },
+    { "id": "t23", "lang": "en", "text": "I can't beat Horntail alone." },
+    { "id": "t24", "lang": "en", "text": "Please lower the price a little." }
+  ]
+}

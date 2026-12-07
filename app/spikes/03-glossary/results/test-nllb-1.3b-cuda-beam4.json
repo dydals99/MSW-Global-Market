@@ -1,0 +1,1271 @@
+{
+  "model": "nllb-1.3b",
+  "device": "cuda",
+  "beam": 4,
+  "modes": {
+    "raw": {
+      "p50Ms": 157.1,
+      "p95Ms": 241.1,
+      "messagesPerSecond": 86.3,
+      "routes": {
+        "model": 48
+      },
+      "rows": [
+        {
+          "id": "t01",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "이 모자 1억 2천만 메소에 살게요.",
+          "output": "這頂帽子價值1億2千萬美語."
+        },
+        {
+          "id": "t01",
+          "src": "ko",
+          "tgt": "en",
+          "text": "이 모자 1억 2천만 메소에 살게요.",
+          "output": "I'm going to buy this hat for 120 million messages."
+        },
+        {
+          "id": "t02",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "혼테일 파티 한 자리 남았어요.",
+          "output": "還有一個席位."
+        },
+        {
+          "id": "t02",
+          "src": "ko",
+          "tgt": "en",
+          "text": "혼테일 파티 한 자리 남았어요.",
+          "output": "There's only one seat left at the Honteel party."
+        },
+        {
+          "id": "t03",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "헤네시스 시장 앞에서 만나요.",
+          "output": "我們會在海尼西斯市場前面見面."
+        },
+        {
+          "id": "t03",
+          "src": "ko",
+          "tgt": "en",
+          "text": "헤네시스 시장 앞에서 만나요.",
+          "output": "I'll see you in front of Hennessy Market."
+        },
+        {
+          "id": "t04",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "스타포스 17성 장갑 팝니다.",
+          "output": "這裡是我們最受歡迎的地方."
+        },
+        {
+          "id": "t04",
+          "src": "ko",
+          "tgt": "en",
+          "text": "스타포스 17성 장갑 팝니다.",
+          "output": "I sell Starforce 17 star gloves."
+        },
+        {
+          "id": "t05",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "큐브 몇 개 쓰셨어요?",
+          "output": "這裡有多少個立方體?"
+        },
+        {
+          "id": "t05",
+          "src": "ko",
+          "tgt": "en",
+          "text": "큐브 몇 개 쓰셨어요?",
+          "output": "How many cubes did you use?"
+        },
+        {
+          "id": "t06",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "저희 길드에 들어오실래요?",
+          "output": "願意加入我們的協會?"
+        },
+        {
+          "id": "t06",
+          "src": "ko",
+          "tgt": "en",
+          "text": "저희 길드에 들어오실래요?",
+          "output": "Would you like to join our guild?"
+        },
+        {
+          "id": "t07",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "물약 다 떨어졌어요 ㅠㅠ",
+          "output": "我沒有任何藥物."
+        },
+        {
+          "id": "t07",
+          "src": "ko",
+          "tgt": "en",
+          "text": "물약 다 떨어졌어요 ㅠㅠ",
+          "output": "It's all gone."
+        },
+        {
+          "id": "t08",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "ㅅㄱ ㅋㅋ",
+          "output": "沒有人知道."
+        },
+        {
+          "id": "t08",
+          "src": "ko",
+          "tgt": "en",
+          "text": "ㅅㄱ ㅋㅋ",
+          "output": "Oh, my God."
+        },
+        {
+          "id": "t09",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "ㅊㅊ 드디어 만렙이네",
+          "output": "終於成為了曼雷夫."
+        },
+        {
+          "id": "t09",
+          "src": "ko",
+          "tgt": "en",
+          "text": "ㅊㅊ 드디어 만렙이네",
+          "output": "It's finally Manlev."
+        },
+        {
+          "id": "t10",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "지금은 바쁘니까 나중에 거래해요.",
+          "output": "我現在很忙,"
+        },
+        {
+          "id": "t10",
+          "src": "ko",
+          "tgt": "en",
+          "text": "지금은 바쁘니까 나중에 거래해요.",
+          "output": "I'm busy right now. I'll deal with you later."
+        },
+        {
+          "id": "t11",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "이 사냥터 자리 있어요?",
+          "output": "這裡有狩獵場嗎?"
+        },
+        {
+          "id": "t11",
+          "src": "ko",
+          "tgt": "en",
+          "text": "이 사냥터 자리 있어요?",
+          "output": "Is there a hunting ground?"
+        },
+        {
+          "id": "t12",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "표창 가격이 너무 비싸요.",
+          "output": "這裡的價格太貴了."
+        },
+        {
+          "id": "t12",
+          "src": "ko",
+          "tgt": "en",
+          "text": "표창 가격이 너무 비싸요.",
+          "output": "It's too expensive."
+        },
+        {
+          "id": "t13",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "這個卷軸可以便宜一點嗎？",
+          "output": "이 롤축은 조금 더 저렴할 수 있을까요?"
+        },
+        {
+          "id": "t13",
+          "src": "zh",
+          "tgt": "en",
+          "text": "這個卷軸可以便宜一點嗎？",
+          "output": "Is there a way to get the roll axis a little cheaper?"
+        },
+        {
+          "id": "t14",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "我在弓箭手村等你",
+          "output": "저는 궁수 마을에서 당신을 기다리고 있습니다."
+        },
+        {
+          "id": "t14",
+          "src": "zh",
+          "tgt": "en",
+          "text": "我在弓箭手村等你",
+          "output": "I waited for you in the village of archers."
+        },
+        {
+          "id": "t15",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "收飛鏢，500萬楓幣",
+          "output": "5백만 톤에 달하는 항공기"
+        },
+        {
+          "id": "t15",
+          "src": "zh",
+          "tgt": "en",
+          "text": "收飛鏢，500萬楓幣",
+          "output": "It's a lot of money, but it's worth it."
+        },
+        {
+          "id": "t16",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "謝謝你幫我打王",
+          "output": "내 왕을 도와줘서 감사합니다."
+        },
+        {
+          "id": "t16",
+          "src": "zh",
+          "tgt": "en",
+          "text": "謝謝你幫我打王",
+          "output": "Thank you for helping me win."
+        },
+        {
+          "id": "t17",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "3Q 886",
+          "output": "3Q 886"
+        },
+        {
+          "id": "t17",
+          "src": "zh",
+          "tgt": "en",
+          "text": "3Q 886",
+          "output": "3Q 886"
+        },
+        {
+          "id": "t18",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "公會還有缺人嗎？",
+          "output": "이 자리에서 다른 사람이 없을까요?"
+        },
+        {
+          "id": "t18",
+          "src": "zh",
+          "tgt": "en",
+          "text": "公會還有缺人嗎？",
+          "output": "Is there still a vacancy in the parliament?"
+        },
+        {
+          "id": "t19",
+          "src": "en",
+          "tgt": "ko",
+          "text": "wts Zakum helmet, 30m mesos",
+          "output": "헬멧, 30m 메소"
+        },
+        {
+          "id": "t19",
+          "src": "en",
+          "tgt": "zh",
+          "text": "wts Zakum helmet, 30m mesos",
+          "output": "戴著Zakum頭盔,距離30米."
+        },
+        {
+          "id": "t20",
+          "src": "en",
+          "tgt": "ko",
+          "text": "Is there room in your party?",
+          "output": "파티에 자리가 있나요?"
+        },
+        {
+          "id": "t20",
+          "src": "en",
+          "tgt": "zh",
+          "text": "Is there room in your party?",
+          "output": "在你的聚會裡有空位嗎?"
+        },
+        {
+          "id": "t21",
+          "src": "en",
+          "tgt": "ko",
+          "text": "Meet me in Ellinia in five minutes.",
+          "output": "5분 후에 엘리니아에서 만나자"
+        },
+        {
+          "id": "t21",
+          "src": "en",
+          "tgt": "zh",
+          "text": "Meet me in Ellinia in five minutes.",
+          "output": "五分鐘後我們會在埃利尼亞見面."
+        },
+        {
+          "id": "t22",
+          "src": "en",
+          "tgt": "ko",
+          "text": "gz lol",
+          "output": "gz lol"
+        },
+        {
+          "id": "t22",
+          "src": "en",
+          "tgt": "zh",
+          "text": "gz lol",
+          "output": "這樣的情況,"
+        },
+        {
+          "id": "t23",
+          "src": "en",
+          "tgt": "ko",
+          "text": "I can't beat Horntail alone.",
+          "output": "단독으로 호른테일을 이길 수 없어"
+        },
+        {
+          "id": "t23",
+          "src": "en",
+          "tgt": "zh",
+          "text": "I can't beat Horntail alone.",
+          "output": "我無法獨自打敗霍恩尾."
+        },
+        {
+          "id": "t24",
+          "src": "en",
+          "tgt": "ko",
+          "text": "Please lower the price a little.",
+          "output": "가격을 조금 낮춰주세요."
+        },
+        {
+          "id": "t24",
+          "src": "en",
+          "tgt": "zh",
+          "text": "Please lower the price a little.",
+          "output": "請稍微降低價格."
+        }
+      ]
+    },
+    "glossary": {
+      "p50Ms": 163.9,
+      "p95Ms": 340.0,
+      "messagesPerSecond": 61.0,
+      "routes": {
+        "model": 38,
+        "original": 4,
+        "dictionary": 6
+      },
+      "rows": [
+        {
+          "id": "t01",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "이 모자 1억 2천만 메소에 살게요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "我會買這個1億2000萬楓幣帽.",
+              "input": "이 모자 X0X에 살게요.",
+              "values": [
+                "1億2000萬楓幣"
+              ],
+              "sentence": "이 모자 1억 2천만 메소에 살게요.",
+              "raw": "我會買這個X0X帽."
+            }
+          ],
+          "output": "我會買這個1億2000萬楓幣帽."
+        },
+        {
+          "id": "t01",
+          "src": "ko",
+          "tgt": "en",
+          "text": "이 모자 1억 2천만 메소에 살게요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "I'm going to buy this hat 120,000,000 mesos.",
+              "input": "이 모자 X0X에 살게요.",
+              "values": [
+                "120,000,000 mesos"
+              ],
+              "sentence": "이 모자 1억 2천만 메소에 살게요.",
+              "raw": "I'm going to buy this hat X0X."
+            }
+          ],
+          "output": "I'm going to buy this hat 120,000,000 mesos."
+        },
+        {
+          "id": "t02",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "혼테일 파티 한 자리 남았어요.",
+          "route": "original",
+          "parts": [
+            {
+              "output": null,
+              "input": "X0X X1X 한 자리 남았어요.",
+              "values": [
+                "闇黑龍王",
+                "組隊"
+              ],
+              "sentence": "혼테일 파티 한 자리 남았어요.",
+              "raw": "我們只剩下一個.",
+              "retryInput": "闇黑龍王 組隊 한 자리 남았어요.",
+              "retryRaw": "黑龍王團隊只剩下一個席位."
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "t02",
+          "src": "ko",
+          "tgt": "en",
+          "text": "혼테일 파티 한 자리 남았어요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "Horntail party is one place left.",
+              "input": "X0X X1X 한 자리 남았어요.",
+              "values": [
+                "Horntail",
+                "party"
+              ],
+              "sentence": "혼테일 파티 한 자리 남았어요.",
+              "raw": "X0X X1X is one place left."
+            }
+          ],
+          "output": "Horntail party is one place left."
+        },
+        {
+          "id": "t03",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "헤네시스 시장 앞에서 만나요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "在弓箭手村市場前面見面.",
+              "input": "X0X 시장 앞에서 만나요.",
+              "values": [
+                "弓箭手村"
+              ],
+              "sentence": "헤네시스 시장 앞에서 만나요.",
+              "raw": "在X0X市場前面見面."
+            }
+          ],
+          "output": "在弓箭手村市場前面見面."
+        },
+        {
+          "id": "t03",
+          "src": "ko",
+          "tgt": "en",
+          "text": "헤네시스 시장 앞에서 만나요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "I'll see you in front of Henesys Market.",
+              "input": "X0X 시장 앞에서 만나요.",
+              "values": [
+                "Henesys"
+              ],
+              "sentence": "헤네시스 시장 앞에서 만나요.",
+              "raw": "I'll see you in front of X0X Market."
+            }
+          ],
+          "output": "I'll see you in front of Henesys Market."
+        },
+        {
+          "id": "t04",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "스타포스 17성 장갑 팝니다.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "這裡賣的是星力17星手套.",
+              "input": "X0X 17성 장갑 팝니다.",
+              "values": [
+                "星力"
+              ],
+              "sentence": "스타포스 17성 장갑 팝니다.",
+              "raw": "這裡賣的是X0X17星手套."
+            }
+          ],
+          "output": "這裡賣的是星力17星手套."
+        },
+        {
+          "id": "t04",
+          "src": "ko",
+          "tgt": "en",
+          "text": "스타포스 17성 장갑 팝니다.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "I sell Star Force 17 star gloves.",
+              "input": "X0X 17성 장갑 팝니다.",
+              "values": [
+                "Star Force"
+              ],
+              "sentence": "스타포스 17성 장갑 팝니다.",
+              "raw": "I sell X0X 17 star gloves."
+            }
+          ],
+          "output": "I sell Star Force 17 star gloves."
+        },
+        {
+          "id": "t05",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "큐브 몇 개 쓰셨어요?",
+          "route": "model",
+          "parts": [
+            {
+              "output": "這裡有多少方塊?",
+              "input": "X0X 몇 개 쓰셨어요?",
+              "values": [
+                "方塊"
+              ],
+              "sentence": "큐브 몇 개 쓰셨어요?",
+              "raw": "這裡有多少X0X?"
+            }
+          ],
+          "output": "這裡有多少方塊?"
+        },
+        {
+          "id": "t05",
+          "src": "ko",
+          "tgt": "en",
+          "text": "큐브 몇 개 쓰셨어요?",
+          "route": "model",
+          "parts": [
+            {
+              "output": "How many cube did you use?",
+              "input": "X0X 몇 개 쓰셨어요?",
+              "values": [
+                "cube"
+              ],
+              "sentence": "큐브 몇 개 쓰셨어요?",
+              "raw": "How many X0X did you use?"
+            }
+          ],
+          "output": "How many cube did you use?"
+        },
+        {
+          "id": "t06",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "저희 길드에 들어오실래요?",
+          "route": "model",
+          "parts": [
+            {
+              "output": "請加入我們的公會.",
+              "input": "저희 X0X에 들어오실래요?",
+              "values": [
+                "公會"
+              ],
+              "sentence": "저희 길드에 들어오실래요?",
+              "raw": "請加入我們的X0X."
+            }
+          ],
+          "output": "請加入我們的公會."
+        },
+        {
+          "id": "t06",
+          "src": "ko",
+          "tgt": "en",
+          "text": "저희 길드에 들어오실래요?",
+          "route": "model",
+          "parts": [
+            {
+              "output": "Would you like to join our guild?",
+              "input": "저희 X0X에 들어오실래요?",
+              "values": [
+                "guild"
+              ],
+              "sentence": "저희 길드에 들어오실래요?",
+              "raw": "Would you like to join our X0X?"
+            }
+          ],
+          "output": "Would you like to join our guild?"
+        },
+        {
+          "id": "t07",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "물약 다 떨어졌어요 ㅠㅠ",
+          "route": "original",
+          "parts": [
+            {
+              "output": null,
+              "input": "X0X 다 떨어졌어요",
+              "values": [
+                "藥水"
+              ],
+              "sentence": "물약 다 떨어졌어요",
+              "raw": "這樣我們就知道,",
+              "retryInput": "藥水 다 떨어졌어요",
+              "retryRaw": "我們沒有藥液,"
+            },
+            {
+              "output": "嗚嗚"
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "t07",
+          "src": "ko",
+          "tgt": "en",
+          "text": "물약 다 떨어졌어요 ㅠㅠ",
+          "route": "model",
+          "parts": [
+            {
+              "output": "All the potion's are down.",
+              "input": "X0X 다 떨어졌어요",
+              "values": [
+                "potion"
+              ],
+              "sentence": "물약 다 떨어졌어요",
+              "raw": "All the X0X's are down."
+            },
+            {
+              "output": "T_T"
+            }
+          ],
+          "output": "All the potion's are down. T_T"
+        },
+        {
+          "id": "t08",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "ㅅㄱ ㅋㅋ",
+          "route": "dictionary",
+          "parts": [
+            {
+              "output": "辛苦了"
+            },
+            {
+              "output": "哈哈"
+            }
+          ],
+          "output": "辛苦了 哈哈"
+        },
+        {
+          "id": "t08",
+          "src": "ko",
+          "tgt": "en",
+          "text": "ㅅㄱ ㅋㅋ",
+          "route": "dictionary",
+          "parts": [
+            {
+              "output": "good work"
+            },
+            {
+              "output": "haha"
+            }
+          ],
+          "output": "good work haha"
+        },
+        {
+          "id": "t09",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "ㅊㅊ 드디어 만렙이네",
+          "route": "model",
+          "parts": [
+            {
+              "output": "恭喜"
+            },
+            {
+              "output": "終於是曼雷夫了.",
+              "input": "드디어 만렙이네",
+              "values": [],
+              "sentence": "드디어 만렙이네",
+              "raw": "終於是曼雷夫了."
+            }
+          ],
+          "output": "恭喜 終於是曼雷夫了."
+        },
+        {
+          "id": "t09",
+          "src": "ko",
+          "tgt": "en",
+          "text": "ㅊㅊ 드디어 만렙이네",
+          "route": "model",
+          "parts": [
+            {
+              "output": "congrats"
+            },
+            {
+              "output": "It's finally Manlev.",
+              "input": "드디어 만렙이네",
+              "values": [],
+              "sentence": "드디어 만렙이네",
+              "raw": "It's finally Manlev."
+            }
+          ],
+          "output": "congrats It's finally Manlev."
+        },
+        {
+          "id": "t10",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "지금은 바쁘니까 나중에 거래해요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "我現在很忙,",
+              "input": "지금은 바쁘니까 나중에 거래해요.",
+              "values": [],
+              "sentence": "지금은 바쁘니까 나중에 거래해요.",
+              "raw": "我現在很忙,"
+            }
+          ],
+          "output": "我現在很忙,"
+        },
+        {
+          "id": "t10",
+          "src": "ko",
+          "tgt": "en",
+          "text": "지금은 바쁘니까 나중에 거래해요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "I'm busy right now. I'll deal with you later.",
+              "input": "지금은 바쁘니까 나중에 거래해요.",
+              "values": [],
+              "sentence": "지금은 바쁘니까 나중에 거래해요.",
+              "raw": "I'm busy right now. I'll deal with you later."
+            }
+          ],
+          "output": "I'm busy right now. I'll deal with you later."
+        },
+        {
+          "id": "t11",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "이 사냥터 자리 있어요?",
+          "route": "model",
+          "parts": [
+            {
+              "output": "這裡有練功地點?",
+              "input": "이 X0X 자리 있어요?",
+              "values": [
+                "練功地點"
+              ],
+              "sentence": "이 사냥터 자리 있어요?",
+              "raw": "這裡有 X0X?"
+            }
+          ],
+          "output": "這裡有練功地點?"
+        },
+        {
+          "id": "t11",
+          "src": "ko",
+          "tgt": "en",
+          "text": "이 사냥터 자리 있어요?",
+          "route": "model",
+          "parts": [
+            {
+              "output": "Do we have this training map place?",
+              "input": "이 X0X 자리 있어요?",
+              "values": [
+                "training map"
+              ],
+              "sentence": "이 사냥터 자리 있어요?",
+              "raw": "Do we have this X0X place?"
+            }
+          ],
+          "output": "Do we have this training map place?"
+        },
+        {
+          "id": "t12",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "표창 가격이 너무 비싸요.",
+          "route": "original",
+          "parts": [
+            {
+              "output": null,
+              "input": "X0X 가격이 너무 비싸요.",
+              "values": [
+                "飛鏢"
+              ],
+              "sentence": "표창 가격이 너무 비싸요.",
+              "raw": "這裡的價格太貴了.",
+              "retryInput": "飛鏢 가격이 너무 비싸요.",
+              "retryRaw": "飛機價格太貴了,"
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "t12",
+          "src": "ko",
+          "tgt": "en",
+          "text": "표창 가격이 너무 비싸요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "Throwing star is too expensive.",
+              "input": "X0X 가격이 너무 비싸요.",
+              "values": [
+                "throwing star"
+              ],
+              "sentence": "표창 가격이 너무 비싸요.",
+              "raw": "X0X is too expensive."
+            }
+          ],
+          "output": "Throwing star is too expensive."
+        },
+        {
+          "id": "t13",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "這個卷軸可以便宜一點嗎？",
+          "route": "model",
+          "parts": [
+            {
+              "output": "이 주문서가 조금 더 저렴할 수 있을까요?",
+              "input": "這個X0X可以便宜一點嗎？",
+              "values": [
+                "주문서"
+              ],
+              "sentence": "這個卷軸可以便宜一點嗎？",
+              "raw": "이 X0X가 조금 더 저렴할 수 있을까요?"
+            }
+          ],
+          "output": "이 주문서가 조금 더 저렴할 수 있을까요?"
+        },
+        {
+          "id": "t13",
+          "src": "zh",
+          "tgt": "en",
+          "text": "這個卷軸可以便宜一點嗎？",
+          "route": "model",
+          "parts": [
+            {
+              "output": "Can scroll be a little cheaper?",
+              "input": "這個X0X可以便宜一點嗎？",
+              "values": [
+                "scroll"
+              ],
+              "sentence": "這個卷軸可以便宜一點嗎？",
+              "raw": "Can X0X be a little cheaper?"
+            }
+          ],
+          "output": "Can scroll be a little cheaper?"
+        },
+        {
+          "id": "t14",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "我在弓箭手村等你",
+          "route": "model",
+          "parts": [
+            {
+              "output": "저는 헤네시스에서 당신을 기다리고 있습니다.",
+              "input": "我在X0X等你",
+              "values": [
+                "헤네시스"
+              ],
+              "sentence": "我在弓箭手村等你",
+              "raw": "저는 X0X에서 당신을 기다리고 있습니다."
+            }
+          ],
+          "output": "저는 헤네시스에서 당신을 기다리고 있습니다."
+        },
+        {
+          "id": "t14",
+          "src": "zh",
+          "tgt": "en",
+          "text": "我在弓箭手村等你",
+          "route": "model",
+          "parts": [
+            {
+              "output": "I'm waiting for you at Henesys.",
+              "input": "我在X0X等你",
+              "values": [
+                "Henesys"
+              ],
+              "sentence": "我在弓箭手村等你",
+              "raw": "I'm waiting for you at X0X."
+            }
+          ],
+          "output": "I'm waiting for you at Henesys."
+        },
+        {
+          "id": "t15",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "收飛鏢，500萬楓幣",
+          "route": "model",
+          "parts": [
+            {
+              "output": "표창, 500만 메소를 수집합니다.",
+              "input": "收X0X，X1X",
+              "values": [
+                "표창",
+                "500만 메소"
+              ],
+              "sentence": "收飛鏢，500萬楓幣",
+              "raw": "X0X, X1X를 수집합니다."
+            }
+          ],
+          "output": "표창, 500만 메소를 수집합니다."
+        },
+        {
+          "id": "t15",
+          "src": "zh",
+          "tgt": "en",
+          "text": "收飛鏢，500萬楓幣",
+          "route": "model",
+          "parts": [
+            {
+              "output": "It's the first time I've seen throwing star, 5,000,000 mesos",
+              "input": "收X0X，X1X",
+              "values": [
+                "throwing star",
+                "5,000,000 mesos"
+              ],
+              "sentence": "收飛鏢，500萬楓幣",
+              "raw": "It's the first time I've seen X0X, X1X"
+            }
+          ],
+          "output": "It's the first time I've seen throwing star, 5,000,000 mesos"
+        },
+        {
+          "id": "t16",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "謝謝你幫我打王",
+          "route": "model",
+          "parts": [
+            {
+              "output": "내 왕을 도와줘서 감사합니다.",
+              "input": "謝謝你幫我打王",
+              "values": [],
+              "sentence": "謝謝你幫我打王",
+              "raw": "내 왕을 도와줘서 감사합니다."
+            }
+          ],
+          "output": "내 왕을 도와줘서 감사합니다."
+        },
+        {
+          "id": "t16",
+          "src": "zh",
+          "tgt": "en",
+          "text": "謝謝你幫我打王",
+          "route": "model",
+          "parts": [
+            {
+              "output": "Thank you for helping me win.",
+              "input": "謝謝你幫我打王",
+              "values": [],
+              "sentence": "謝謝你幫我打王",
+              "raw": "Thank you for helping me win."
+            }
+          ],
+          "output": "Thank you for helping me win."
+        },
+        {
+          "id": "t17",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "3Q 886",
+          "route": "dictionary",
+          "parts": [
+            {
+              "output": "고마워요"
+            },
+            {
+              "output": "안녕히 가세요"
+            }
+          ],
+          "output": "고마워요 안녕히 가세요"
+        },
+        {
+          "id": "t17",
+          "src": "zh",
+          "tgt": "en",
+          "text": "3Q 886",
+          "route": "dictionary",
+          "parts": [
+            {
+              "output": "thanks"
+            },
+            {
+              "output": "bye"
+            }
+          ],
+          "output": "thanks bye"
+        },
+        {
+          "id": "t18",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "公會還有缺人嗎？",
+          "route": "model",
+          "parts": [
+            {
+              "output": "길드에 더 부족한 사람이 있나요?",
+              "input": "X0X還有缺人嗎？",
+              "values": [
+                "길드"
+              ],
+              "sentence": "公會還有缺人嗎？",
+              "raw": "X0X에 더 부족한 사람이 있나요?"
+            }
+          ],
+          "output": "길드에 더 부족한 사람이 있나요?"
+        },
+        {
+          "id": "t18",
+          "src": "zh",
+          "tgt": "en",
+          "text": "公會還有缺人嗎？",
+          "route": "model",
+          "parts": [
+            {
+              "output": "Is there anyone missing from guild?",
+              "input": "X0X還有缺人嗎？",
+              "values": [
+                "guild"
+              ],
+              "sentence": "公會還有缺人嗎？",
+              "raw": "Is there anyone missing from X0X?"
+            }
+          ],
+          "output": "Is there anyone missing from guild?"
+        },
+        {
+          "id": "t19",
+          "src": "en",
+          "tgt": "ko",
+          "text": "wts Zakum helmet, 30m mesos",
+          "route": "model",
+          "parts": [
+            {
+              "output": "저는 자쿰 헬멧, 3000만 메소를 판매합니다.",
+              "input": "I am selling X0X helmet, X1X",
+              "values": [
+                "자쿰",
+                "3000만 메소"
+              ],
+              "sentence": "wts Zakum helmet, 30m mesos",
+              "raw": "저는 X0X 헬멧, X1X를 판매합니다."
+            }
+          ],
+          "output": "저는 자쿰 헬멧, 3000만 메소를 판매합니다."
+        },
+        {
+          "id": "t19",
+          "src": "en",
+          "tgt": "zh",
+          "text": "wts Zakum helmet, 30m mesos",
+          "route": "original",
+          "parts": [
+            {
+              "output": null,
+              "input": "I am selling X0X helmet, X1X",
+              "values": [
+                "殘暴炎魔",
+                "3000萬楓幣"
+              ],
+              "sentence": "wts Zakum helmet, 30m mesos",
+              "raw": "我正在賣X0X頭盔,",
+              "retryInput": "I am selling 殘暴炎魔 helmet, 3000萬楓幣",
+              "retryRaw": "我賣的是殘暴炎魔的頭盔,"
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "t20",
+          "src": "en",
+          "tgt": "ko",
+          "text": "Is there room in your party?",
+          "route": "model",
+          "parts": [
+            {
+              "output": "파티에 공간이 있나요?",
+              "input": "Is there room in your X0X?",
+              "values": [
+                "파티"
+              ],
+              "sentence": "Is there room in your party?",
+              "raw": "X0X에 공간이 있나요?"
+            }
+          ],
+          "output": "파티에 공간이 있나요?"
+        },
+        {
+          "id": "t20",
+          "src": "en",
+          "tgt": "zh",
+          "text": "Is there room in your party?",
+          "route": "model",
+          "parts": [
+            {
+              "output": "你的組隊有沒有空間?",
+              "input": "Is there room in your X0X?",
+              "values": [
+                "組隊"
+              ],
+              "sentence": "Is there room in your party?",
+              "raw": "你的X0X有沒有空間?"
+            }
+          ],
+          "output": "你的組隊有沒有空間?"
+        },
+        {
+          "id": "t21",
+          "src": "en",
+          "tgt": "ko",
+          "text": "Meet me in Ellinia in five minutes.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "5분 후에 엘리니아에서 만나자",
+              "input": "Meet me in X0X in five minutes.",
+              "values": [
+                "엘리니아"
+              ],
+              "sentence": "Meet me in Ellinia in five minutes.",
+              "raw": "5분 후에 X0X에서 만나자"
+            }
+          ],
+          "output": "5분 후에 엘리니아에서 만나자"
+        },
+        {
+          "id": "t21",
+          "src": "en",
+          "tgt": "zh",
+          "text": "Meet me in Ellinia in five minutes.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "五分鐘後我們會在魔法森林見面.",
+              "input": "Meet me in X0X in five minutes.",
+              "values": [
+                "魔法森林"
+              ],
+              "sentence": "Meet me in Ellinia in five minutes.",
+              "raw": "五分鐘後我們會在X0X見面."
+            }
+          ],
+          "output": "五分鐘後我們會在魔法森林見面."
+        },
+        {
+          "id": "t22",
+          "src": "en",
+          "tgt": "ko",
+          "text": "gz lol",
+          "route": "dictionary",
+          "parts": [
+            {
+              "output": "축하해요"
+            },
+            {
+              "output": "ㅋㅋ"
+            }
+          ],
+          "output": "축하해요 ㅋㅋ"
+        },
+        {
+          "id": "t22",
+          "src": "en",
+          "tgt": "zh",
+          "text": "gz lol",
+          "route": "dictionary",
+          "parts": [
+            {
+              "output": "恭喜"
+            },
+            {
+              "output": "哈哈"
+            }
+          ],
+          "output": "恭喜 哈哈"
+        },
+        {
+          "id": "t23",
+          "src": "en",
+          "tgt": "ko",
+          "text": "I can't beat Horntail alone.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "난 혼자 혼테일을 이길 수 없어",
+              "input": "I can't beat X0X alone.",
+              "values": [
+                "혼테일"
+              ],
+              "sentence": "I can't beat Horntail alone.",
+              "raw": "난 혼자 X0X를 이길 수 없어"
+            }
+          ],
+          "output": "난 혼자 혼테일을 이길 수 없어"
+        },
+        {
+          "id": "t23",
+          "src": "en",
+          "tgt": "zh",
+          "text": "I can't beat Horntail alone.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "我無法獨自打敗闇黑龍王.",
+              "input": "I can't beat X0X alone.",
+              "values": [
+                "闇黑龍王"
+              ],
+              "sentence": "I can't beat Horntail alone.",
+              "raw": "我無法獨自打敗X0X."
+            }
+          ],
+          "output": "我無法獨自打敗闇黑龍王."
+        },
+        {
+          "id": "t24",
+          "src": "en",
+          "tgt": "ko",
+          "text": "Please lower the price a little.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "가격을 조금 낮춰주세요.",
+              "input": "Please lower the price a little.",
+              "values": [],
+              "sentence": "Please lower the price a little.",
+              "raw": "가격을 조금 낮춰주세요."
+            }
+          ],
+          "output": "가격을 조금 낮춰주세요."
+        },
+        {
+          "id": "t24",
+          "src": "en",
+          "tgt": "zh",
+          "text": "Please lower the price a little.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "請稍微降低價格.",
+              "input": "Please lower the price a little.",
+              "values": [],
+              "sentence": "Please lower the price a little.",
+              "raw": "請稍微降低價格."
+            }
+          ],
+          "output": "請稍微降低價格."
+        }
+      ]
+    }
+  },
+  "gpuMemoryMb": 2108,
+  "glossaryMsPerMessage": 0.008
+}

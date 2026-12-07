@@ -1,0 +1,55 @@
+{
+  "terms": [
+    { "ko": "메소", "zh": "楓幣", "en": "mesos", "currency": true },
+    { "ko": "자쿰", "zh": "殘暴炎魔", "en": "Zakum" },
+    { "ko": "혼테일", "zh": "闇黑龍王", "en": "Horntail" },
+    { "ko": "핑크빈", "zh": "皮卡啾", "en": "Pink Bean" },
+    { "ko": "헤네시스", "zh": "弓箭手村", "en": "Henesys" },
+    { "ko": "엘리니아", "zh": "魔法森林", "en": "Ellinia" },
+    { "ko": "페리온", "zh": "勇士之村", "en": "Perion" },
+    { "ko": "커닝시티", "zh": "墮落城市", "en": "Kerning City" },
+    { "ko": "주문서", "zh": "卷軸", "en": "scroll" },
+    { "ko": "물약", "zh": "藥水", "en": "potion" },
+    { "ko": "표창", "zh": "飛鏢", "en": "throwing star" },
+    { "ko": "스타포스", "zh": "星力", "en": "Star Force" },
+    { "ko": "잠재능력", "zh": "潛能", "en": "Potential" },
+    { "ko": "큐브", "zh": "方塊", "en": "cube" },
+    { "ko": "길드", "zh": "公會", "en": "guild" },
+    { "ko": "파티", "zh": "組隊", "en": "party" },
+    { "ko": "사냥터", "zh": "練功地點", "en": "training map" },
+    { "ko": "크리티컬 확률", "zh": "爆擊機率", "en": "critical rate" },
+    { "ko": "공격력", "zh": "攻擊力", "en": "attack power" }
+  ],
+  "slang": {
+    "ko": {
+      "ㄱㄱ": { "zh": "走吧", "en": "let's go" },
+      "ㄱㄷ": { "zh": "等一下", "en": "wait a moment" },
+      "ㅇㅈ": { "zh": "同意", "en": "agreed" },
+      "ㅇㅋ": { "zh": "OK", "en": "OK" },
+      "ㄴㄴ": { "zh": "不要", "en": "no" },
+      "ㅅㄱ": { "zh": "辛苦了", "en": "good work" },
+      "ㄱㅅ": { "zh": "謝謝", "en": "thanks" },
+      "ㅈㅅ": { "zh": "抱歉", "en": "sorry" },
+      "ㅊㅊ": { "zh": "恭喜", "en": "congrats" },
+      "ㅎㅇ": { "zh": "你好", "en": "hi" },
+      "ㅋㅋ": { "zh": "哈哈", "en": "haha" },
+      "ㅎㅎ": { "zh": "呵呵", "en": "hehe" },
+      "ㅠㅠ": { "zh": "嗚嗚", "en": "T_T" }
+    },
+    "zh": {
+      "3Q": { "ko": "고마워요", "en": "thanks" },
+      "886": { "ko": "안녕히 가세요", "en": "bye" },
+      "XD": { "ko": "ㅋㅋ", "en": "haha" },
+      "安安": { "ko": "안녕하세요", "en": "hi" }
+    },
+    "en": {
+      "brb": { "ko": "금방 올게요", "zh": "馬上回來" },
+      "wts": { "plain": "I am selling", "ko": "팝니다", "zh": "賣" },
+      "wtb": { "plain": "I want to buy", "ko": "삽니다", "zh": "收" },
+      "thx": { "ko": "고마워요", "zh": "謝謝" },
+      "gz": { "ko": "축하해요", "zh": "恭喜" },
+      "lol": { "ko": "ㅋㅋ", "zh": "哈哈" },
+      "pots": { "plain": "potion", "ko": "물약", "zh": "藥水" }
+    }
+  }
+}

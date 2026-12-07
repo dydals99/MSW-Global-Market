@@ -1,0 +1,552 @@
+{
+  "model": "madlad400-3b",
+  "device": "cuda",
+  "beam": 4,
+  "modes": {
+    "raw": {
+      "p50Ms": 216.0,
+      "p95Ms": 339.5,
+      "messagesPerSecond": 53.1,
+      "routes": {
+        "model": 20
+      },
+      "rows": [
+        {
+          "id": "d01",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "350만 메소에 팔아요.",
+          "output": "350萬墨西哥比索"
+        },
+        {
+          "id": "d01",
+          "src": "ko",
+          "tgt": "en",
+          "text": "350만 메소에 팔아요.",
+          "output": "It's 3.5 million pesos."
+        },
+        {
+          "id": "d02",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "자쿰 같이 잡으실 분 두 명 구해요.",
+          "output": "我需要兩個人來幫我抓他"
+        },
+        {
+          "id": "d02",
+          "src": "ko",
+          "tgt": "en",
+          "text": "자쿰 같이 잡으실 분 두 명 구해요.",
+          "output": "I need two people to catch him with me."
+        },
+        {
+          "id": "d03",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "주문서 실패해서 장비가 파괴됐어요.",
+          "output": "訂單失敗了 ， 設備被毀了"
+        },
+        {
+          "id": "d03",
+          "src": "ko",
+          "tgt": "en",
+          "text": "주문서 실패해서 장비가 파괴됐어요.",
+          "output": "The order failed and the equipment was destroyed."
+        },
+        {
+          "id": "d04",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "자쿰 ㄱㄱ",
+          "output": "哇 ， 哇 。"
+        },
+        {
+          "id": "d04",
+          "src": "ko",
+          "tgt": "en",
+          "text": "자쿰 ㄱㄱ",
+          "output": "Yeah, yeah, yeah."
+        },
+        {
+          "id": "d05",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "ㅇㅈ ㅋㅋㅋ",
+          "output": "( 笑 )"
+        },
+        {
+          "id": "d05",
+          "src": "ko",
+          "tgt": "en",
+          "text": "ㅇㅈ ㅋㅋㅋ",
+          "output": "I don't know."
+        },
+        {
+          "id": "d06",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "ㄱㄷ 물약 사고 감",
+          "output": "水藥事故"
+        },
+        {
+          "id": "d06",
+          "src": "ko",
+          "tgt": "en",
+          "text": "ㄱㄷ 물약 사고 감",
+          "output": "I'm afraid of a drug accident."
+        },
+        {
+          "id": "d07",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "조금만 깎아 주시면 바로 살게요.",
+          "output": "只要你把價格降低一點 ， 我就會買 。"
+        },
+        {
+          "id": "d07",
+          "src": "ko",
+          "tgt": "en",
+          "text": "조금만 깎아 주시면 바로 살게요.",
+          "output": "If you cut a little, I'll buy it right away."
+        },
+        {
+          "id": "d08",
+          "src": "en",
+          "tgt": "ko",
+          "text": "brb, need to restock pots",
+          "output": "brb, 냄비를 재고해야합니다"
+        },
+        {
+          "id": "d08",
+          "src": "en",
+          "tgt": "zh",
+          "text": "brb, need to restock pots",
+          "output": "brb ， 需要補充罐子"
+        },
+        {
+          "id": "d09",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "這把劍賣多少楓幣？",
+          "output": "이 검은 얼마나 싸요?"
+        },
+        {
+          "id": "d09",
+          "src": "zh",
+          "tgt": "en",
+          "text": "這把劍賣多少楓幣？",
+          "output": "How much does this sword cost?"
+        },
+        {
+          "id": "d10",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "徵兩個人一起打殘暴炎魔",
+          "output": "두 명이 함께 폭력적인 화염을 막아야 합니다 ."
+        },
+        {
+          "id": "d10",
+          "src": "zh",
+          "tgt": "en",
+          "text": "徵兩個人一起打殘暴炎魔",
+          "output": "Recruit Two to Fight the Cruel Flame"
+        }
+      ]
+    },
+    "glossary": {
+      "p50Ms": 208.1,
+      "p95Ms": 463.1,
+      "messagesPerSecond": 43.8,
+      "routes": {
+        "model": 14,
+        "dictionary": 4,
+        "original": 1,
+        "retry": 1
+      },
+      "rows": [
+        {
+          "id": "d01",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "350만 메소에 팔아요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "價格是350萬楓幣。",
+              "input": "X0X에 팔아요.",
+              "values": [
+                "350萬楓幣"
+              ],
+              "sentence": "350만 메소에 팔아요.",
+              "raw": "價格是X0X 。"
+            }
+          ],
+          "output": "價格是350萬楓幣。"
+        },
+        {
+          "id": "d01",
+          "src": "ko",
+          "tgt": "en",
+          "text": "350만 메소에 팔아요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "I'm selling it for 3,500,000 mesos.",
+              "input": "X0X에 팔아요.",
+              "values": [
+                "3,500,000 mesos"
+              ],
+              "sentence": "350만 메소에 팔아요.",
+              "raw": "I'm selling it for X0X."
+            }
+          ],
+          "output": "I'm selling it for 3,500,000 mesos."
+        },
+        {
+          "id": "d02",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "자쿰 같이 잡으실 분 두 명 구해요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "我需要兩個人來幫我抓殘暴炎魔",
+              "input": "X0X 같이 잡으실 분 두 명 구해요.",
+              "values": [
+                "殘暴炎魔"
+              ],
+              "sentence": "자쿰 같이 잡으실 분 두 명 구해요.",
+              "raw": "我需要兩個人來幫我抓X0X"
+            }
+          ],
+          "output": "我需要兩個人來幫我抓殘暴炎魔"
+        },
+        {
+          "id": "d02",
+          "src": "ko",
+          "tgt": "en",
+          "text": "자쿰 같이 잡으실 분 두 명 구해요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "Zakum, I need two people to catch me.",
+              "input": "X0X 같이 잡으실 분 두 명 구해요.",
+              "values": [
+                "Zakum"
+              ],
+              "sentence": "자쿰 같이 잡으실 분 두 명 구해요.",
+              "raw": "X0X, I need two people to catch me."
+            }
+          ],
+          "output": "Zakum, I need two people to catch me."
+        },
+        {
+          "id": "d03",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "주문서 실패해서 장비가 파괴됐어요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "卷軸失敗了裝備被毀了",
+              "input": "X0X 실패해서 장비가 파괴됐어요.",
+              "values": [
+                "卷軸"
+              ],
+              "sentence": "주문서 실패해서 장비가 파괴됐어요.",
+              "raw": "X0X失敗了 裝備被毀了"
+            }
+          ],
+          "output": "卷軸失敗了裝備被毀了"
+        },
+        {
+          "id": "d03",
+          "src": "ko",
+          "tgt": "en",
+          "text": "주문서 실패해서 장비가 파괴됐어요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "Scroll failed and the equipment was destroyed.",
+              "input": "X0X 실패해서 장비가 파괴됐어요.",
+              "values": [
+                "scroll"
+              ],
+              "sentence": "주문서 실패해서 장비가 파괴됐어요.",
+              "raw": "X0X failed and the equipment was destroyed."
+            }
+          ],
+          "output": "Scroll failed and the equipment was destroyed."
+        },
+        {
+          "id": "d04",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "자쿰 ㄱㄱ",
+          "route": "dictionary",
+          "parts": [
+            {
+              "output": "殘暴炎魔"
+            },
+            {
+              "output": "走吧"
+            }
+          ],
+          "output": "殘暴炎魔 走吧"
+        },
+        {
+          "id": "d04",
+          "src": "ko",
+          "tgt": "en",
+          "text": "자쿰 ㄱㄱ",
+          "route": "dictionary",
+          "parts": [
+            {
+              "output": "Zakum"
+            },
+            {
+              "output": "let's go"
+            }
+          ],
+          "output": "Zakum let's go"
+        },
+        {
+          "id": "d05",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "ㅇㅈ ㅋㅋㅋ",
+          "route": "dictionary",
+          "parts": [
+            {
+              "output": "同意"
+            },
+            {
+              "output": "哈哈"
+            }
+          ],
+          "output": "同意 哈哈"
+        },
+        {
+          "id": "d05",
+          "src": "ko",
+          "tgt": "en",
+          "text": "ㅇㅈ ㅋㅋㅋ",
+          "route": "dictionary",
+          "parts": [
+            {
+              "output": "agreed"
+            },
+            {
+              "output": "haha"
+            }
+          ],
+          "output": "agreed haha"
+        },
+        {
+          "id": "d06",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "ㄱㄷ 물약 사고 감",
+          "route": "model",
+          "parts": [
+            {
+              "output": "等一下"
+            },
+            {
+              "output": "藥水意外",
+              "input": "X0X 사고 감",
+              "values": [
+                "藥水"
+              ],
+              "sentence": "물약 사고 감",
+              "raw": "X0X 意外"
+            }
+          ],
+          "output": "等一下 藥水意外"
+        },
+        {
+          "id": "d06",
+          "src": "ko",
+          "tgt": "en",
+          "text": "ㄱㄷ 물약 사고 감",
+          "route": "model",
+          "parts": [
+            {
+              "output": "wait a moment"
+            },
+            {
+              "output": "Potion accident.",
+              "input": "X0X 사고 감",
+              "values": [
+                "potion"
+              ],
+              "sentence": "물약 사고 감",
+              "raw": "X0X accident."
+            }
+          ],
+          "output": "wait a moment Potion accident."
+        },
+        {
+          "id": "d07",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "조금만 깎아 주시면 바로 살게요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "只要你把價格降低一點，我就會買。",
+              "input": "조금만 깎아 주시면 바로 살게요.",
+              "values": [],
+              "sentence": "조금만 깎아 주시면 바로 살게요.",
+              "raw": "只要你把價格降低一點 ， 我就會買 。"
+            }
+          ],
+          "output": "只要你把價格降低一點，我就會買。"
+        },
+        {
+          "id": "d07",
+          "src": "ko",
+          "tgt": "en",
+          "text": "조금만 깎아 주시면 바로 살게요.",
+          "route": "model",
+          "parts": [
+            {
+              "output": "If you cut a little, I'll buy it right away.",
+              "input": "조금만 깎아 주시면 바로 살게요.",
+              "values": [],
+              "sentence": "조금만 깎아 주시면 바로 살게요.",
+              "raw": "If you cut a little, I'll buy it right away."
+            }
+          ],
+          "output": "If you cut a little, I'll buy it right away."
+        },
+        {
+          "id": "d08",
+          "src": "en",
+          "tgt": "ko",
+          "text": "brb, need to restock pots",
+          "route": "model",
+          "parts": [
+            {
+              "output": "금방 올게요"
+            },
+            {
+              "output": "재고 물약을 재고해야합니다",
+              "input": "need to restock X0X",
+              "values": [
+                "물약"
+              ],
+              "sentence": "need to restock pots",
+              "raw": "재고 X0X를 재고해야합니다"
+            }
+          ],
+          "output": "금방 올게요 재고 물약을 재고해야합니다"
+        },
+        {
+          "id": "d08",
+          "src": "en",
+          "tgt": "zh",
+          "text": "brb, need to restock pots",
+          "route": "model",
+          "parts": [
+            {
+              "output": "馬上回來"
+            },
+            {
+              "output": "需要補充藥水",
+              "input": "need to restock X0X",
+              "values": [
+                "藥水"
+              ],
+              "sentence": "need to restock pots",
+              "raw": "需要補充X0X"
+            }
+          ],
+          "output": "馬上回來 需要補充藥水"
+        },
+        {
+          "id": "d09",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "這把劍賣多少楓幣？",
+          "route": "original",
+          "parts": [
+            {
+              "output": null,
+              "input": "這把劍賣多少X0X？",
+              "values": [
+                "메소"
+              ],
+              "sentence": "這把劍賣多少楓幣？",
+              "raw": "이 검은 얼마에요?",
+              "retryInput": "這把劍賣多少메소？",
+              "retryRaw": "이 검은 얼마나 싸요?"
+            }
+          ],
+          "output": null
+        },
+        {
+          "id": "d09",
+          "src": "zh",
+          "tgt": "en",
+          "text": "這把劍賣多少楓幣？",
+          "route": "retry",
+          "parts": [
+            {
+              "output": "How many mesos is this sword worth?",
+              "input": "這把劍賣多少X0X？",
+              "values": [
+                "mesos"
+              ],
+              "sentence": "這把劍賣多少楓幣？",
+              "raw": "How much does this sword cost?",
+              "retryInput": "這把劍賣多少mesos？",
+              "retryRaw": "How many mesos is this sword worth?"
+            }
+          ],
+          "output": "How many mesos is this sword worth?"
+        },
+        {
+          "id": "d10",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "徵兩個人一起打殘暴炎魔",
+          "route": "model",
+          "parts": [
+            {
+              "output": "두 사람이 함께 자쿰을 플레이합니다 .",
+              "input": "徵兩個人一起打X0X",
+              "values": [
+                "자쿰"
+              ],
+              "sentence": "徵兩個人一起打殘暴炎魔",
+              "raw": "두 사람이 함께 X0X를 플레이합니다 ."
+            }
+          ],
+          "output": "두 사람이 함께 자쿰을 플레이합니다 ."
+        },
+        {
+          "id": "d10",
+          "src": "zh",
+          "tgt": "en",
+          "text": "徵兩個人一起打殘暴炎魔",
+          "route": "model",
+          "parts": [
+            {
+              "output": "Recruiting two people to play Zakum",
+              "input": "徵兩個人一起打X0X",
+              "values": [
+                "Zakum"
+              ],
+              "sentence": "徵兩個人一起打殘暴炎魔",
+              "raw": "Recruiting two people to play X0X"
+            }
+          ],
+          "output": "Recruiting two people to play Zakum"
+        }
+      ]
+    }
+  },
+  "gpuMemoryMb": 3567,
+  "glossaryMsPerMessage": 0.008
+}
