@@ -6,3 +6,8 @@ docs/plan.md
 
 # MSW MCP 설정 (인증 토큰 포함)
 content/.mcp.json
+
+# 내려받은 모델, Python 환경
+app/models/
+.venv/
+__pycache__/

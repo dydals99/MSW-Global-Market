@@ -1,0 +1,31 @@
+{
+  "messages": [
+    { "id": "greet", "kind": "일상", "lang": "ko", "text": "안녕하세요, 처음 왔는데 잘 부탁드려요." },
+    { "id": "thanks", "kind": "일상", "lang": "ko", "text": "도와주셔서 감사합니다. 내일 또 봐요!" },
+    { "id": "where", "kind": "일상", "lang": "ko", "text": "지금 어디에 계세요?" },
+    { "id": "buy", "kind": "거래", "lang": "ko", "text": "이 검 얼마에 파세요?" },
+    { "id": "nego", "kind": "거래", "lang": "ko", "text": "조금만 깎아 주시면 바로 살게요." },
+    { "id": "price", "kind": "거래", "lang": "ko", "text": "350만 메소에 팔아요." },
+    { "id": "boss", "kind": "게임 용어", "lang": "ko", "text": "자쿰 같이 잡으실 분 두 명 구해요." },
+    { "id": "scroll", "kind": "게임 용어", "lang": "ko", "text": "주문서 실패해서 장비가 파괴됐어요." },
+    { "id": "stat", "kind": "게임 용어", "lang": "ko", "text": "공격력보다 크리티컬 확률을 먼저 올리세요." },
+    { "id": "gogo", "kind": "은어", "lang": "ko", "text": "자쿰 ㄱㄱ" },
+    { "id": "agree", "kind": "은어", "lang": "ko", "text": "ㅇㅈ ㅋㅋㅋ" },
+    { "id": "wait", "kind": "은어", "lang": "ko", "text": "ㄱㄷ 물약 사고 감" },
+    { "id": "long", "kind": "긴 문장", "lang": "ko", "text": "어제 보스를 잡다가 마지막에 연결이 끊겨서 보상을 못 받았는데, 혹시 같은 일을 겪으신 분이 있으면 어떻게 해결하셨는지 알려 주세요." },
+    { "id": "emoji", "kind": "이모지", "lang": "ko", "text": "드디어 레벨 200 달성했어요 🎉🎉" },
+    { "id": "en-party", "kind": "한국어로", "lang": "en", "text": "Can anyone help me with this boss? I keep dying." },
+    { "id": "en-slang", "kind": "한국어로", "lang": "en", "text": "brb, need to restock pots" },
+    { "id": "ja-buy", "kind": "한국어로", "lang": "ja", "text": "この盾はまだ売っていますか？" },
+    { "id": "ja-thanks", "kind": "한국어로", "lang": "ja", "text": "手伝ってくれてありがとう！" },
+    { "id": "de-trade", "kind": "한국어로", "lang": "de", "text": "Ich suche einen Helm für Krieger, hat jemand einen übrig?" },
+    { "id": "th-price", "kind": "한국어로", "lang": "th", "text": "ดาบเล่มนี้ราคาเท่าไหร่" }
+  ],
+  "terms": [
+    { "id": "term-meso", "text": "{0} 350만에 팔아요.", "terms": ["메소"] },
+    { "id": "term-boss", "text": "{0} 같이 잡으실 분 두 명 구해요.", "terms": ["자쿰"] },
+    { "id": "term-two", "text": "{0} 잡고 {1} 나눠 가져요.", "terms": ["자쿰", "메소"] },
+    { "id": "term-item", "text": "{0} 얼마에 파세요?", "terms": ["파프니르 미스틸테인"] },
+    { "id": "term-end", "text": "오늘 저녁에 같이 갈 곳은 {0}", "terms": ["헤네시스"] }
+  ]
+}

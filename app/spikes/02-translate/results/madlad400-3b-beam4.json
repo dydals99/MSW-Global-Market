@@ -1,0 +1,734 @@
+{
+  "model": "madlad400-3b",
+  "computeType": "int8_float16",
+  "beam": 4,
+  "loadSeconds": 2.5,
+  "gpuMemoryMb": 6297,
+  "latencyMs": {
+    "p50": 241.3,
+    "p95": 856.9,
+    "max": 920.8,
+    "byMessage": {
+      "greet": 306.9,
+      "thanks": 211.5,
+      "where": 190.4,
+      "buy": 170.0,
+      "nego": 288.5,
+      "price": 191.0,
+      "boss": 267.4,
+      "scroll": 326.8,
+      "stat": 337.8,
+      "gogo": 166.7,
+      "agree": 145.6,
+      "wait": 237.6,
+      "long": 879.0,
+      "emoji": 291.3,
+      "en-party": 358.6,
+      "en-slang": 239.1,
+      "ja-buy": 229.9,
+      "ja-thanks": 167.3,
+      "de-trade": 404.7,
+      "th-price": 208.1
+    }
+  },
+  "throughput": {
+    "1": {
+      "messagesPerSecond": 3.5,
+      "batchMsMax": 934.6
+    },
+    "8": {
+      "messagesPerSecond": 11.5,
+      "batchMsMax": 1079.2
+    },
+    "32": {
+      "messagesPerSecond": 16.6,
+      "batchMsMax": 1983.0
+    },
+    "64": {
+      "messagesPerSecond": 20.0,
+      "batchMsMax": 3310.3
+    }
+  },
+  "placeholders": {
+    "<T0>": {
+      "kept": 2,
+      "total": 20,
+      "rows": [
+        {
+          "id": "term-meso",
+          "tgt": "en",
+          "input": "<T0> 350만에 팔아요.",
+          "output": "I'm selling it for 3.5 million.",
+          "kept": false
+        },
+        {
+          "id": "term-meso",
+          "tgt": "ja",
+          "input": "<T0> 350만에 팔아요.",
+          "output": "売り上げは350万枚。",
+          "kept": false
+        },
+        {
+          "id": "term-meso",
+          "tgt": "de",
+          "input": "<T0> 350만에 팔아요.",
+          "output": "3.500 Stück verkauft.",
+          "kept": false
+        },
+        {
+          "id": "term-meso",
+          "tgt": "th",
+          "input": "<T0> 350만에 팔아요.",
+          "output": "ขาย 3.5 ล้านเหรียญ",
+          "kept": false
+        },
+        {
+          "id": "term-boss",
+          "tgt": "en",
+          "input": "<T0> 같이 잡으실 분 두 명 구해요.",
+          "output": "I need two people to go with me.",
+          "kept": false
+        },
+        {
+          "id": "term-boss",
+          "tgt": "ja",
+          "input": "<T0> 같이 잡으실 분 두 명 구해요.",
+          "output": "一緒に捕まえる2人を探してくれ",
+          "kept": false
+        },
+        {
+          "id": "term-boss",
+          "tgt": "de",
+          "input": "<T0> 같이 잡으실 분 두 명 구해요.",
+          "output": "Ich brauche zwei Leute, die mich begleiten.",
+          "kept": false
+        },
+        {
+          "id": "term-boss",
+          "tgt": "th",
+          "input": "<T0> 같이 잡으실 분 두 명 구해요.",
+          "output": "ฉันต้องการคนสองคน",
+          "kept": false
+        },
+        {
+          "id": "term-two",
+          "tgt": "en",
+          "input": "<T0> 잡고 <T1> 나눠 가져요.",
+          "output": "Take <T0> and share <T1>.",
+          "kept": true
+        },
+        {
+          "id": "term-two",
+          "tgt": "ja",
+          "input": "<T0> 잡고 <T1> 나눠 가져요.",
+          "output": "^ a b c d e f g h i j k l m n o p q r s t u v w x y z",
+          "kept": false
+        },
+        {
+          "id": "term-two",
+          "tgt": "de",
+          "input": "<T0> 잡고 <T1> 나눠 가져요.",
+          "output": "Siehe auch: T1 und T2.",
+          "kept": false
+        },
+        {
+          "id": "term-two",
+          "tgt": "th",
+          "input": "<T0> 잡고 <T1> 나눠 가져요.",
+          "output": "ขอบคุณ ขอบคุณ",
+          "kept": false
+        },
+        {
+          "id": "term-item",
+          "tgt": "en",
+          "input": "<T0> 얼마에 파세요?",
+          "output": "How much do you sell?",
+          "kept": false
+        },
+        {
+          "id": "term-item",
+          "tgt": "ja",
+          "input": "<T0> 얼마에 파세요?",
+          "output": "どれくらいだ？",
+          "kept": false
+        },
+        {
+          "id": "term-item",
+          "tgt": "de",
+          "input": "<T0> 얼마에 파세요?",
+          "output": "Wie viel verkaufen Sie?",
+          "kept": false
+        },
+        {
+          "id": "term-item",
+          "tgt": "th",
+          "input": "<T0> 얼마에 파세요?",
+          "output": "คุณจะทำยังไง?",
+          "kept": false
+        },
+        {
+          "id": "term-end",
+          "tgt": "en",
+          "input": "오늘 저녁에 같이 갈 곳은 <T0>",
+          "output": "I'm going to go with you tonight.",
+          "kept": false
+        },
+        {
+          "id": "term-end",
+          "tgt": "ja",
+          "input": "오늘 저녁에 같이 갈 곳은 <T0>",
+          "output": "今夜一緒に行くのは <T0>",
+          "kept": true
+        },
+        {
+          "id": "term-end",
+          "tgt": "de",
+          "input": "오늘 저녁에 같이 갈 곳은 <T0>",
+          "output": "Heute Abend ist es soweit.",
+          "kept": false
+        },
+        {
+          "id": "term-end",
+          "tgt": "th",
+          "input": "오늘 저녁에 같이 갈 곳은 <T0>",
+          "output": "คืนนี้เราจะไปที่นี่ด้วยกัน",
+          "kept": false
+        }
+      ]
+    },
+    "[0]": {
+      "kept": 8,
+      "total": 20,
+      "rows": [
+        {
+          "id": "term-meso",
+          "tgt": "en",
+          "input": "[0] 350만에 팔아요.",
+          "output": "[0] [0] [0] [0]",
+          "kept": false
+        },
+        {
+          "id": "term-meso",
+          "tgt": "ja",
+          "input": "[0] 350만에 팔아요.",
+          "output": "350万ドルだ",
+          "kept": false
+        },
+        {
+          "id": "term-meso",
+          "tgt": "de",
+          "input": "[0] 350만에 팔아요.",
+          "output": "[0] Ich habe eine Frage.",
+          "kept": true
+        },
+        {
+          "id": "term-meso",
+          "tgt": "th",
+          "input": "[0] 350만에 팔아요.",
+          "output": "นี่มันอะไรกันเนี่ย?",
+          "kept": false
+        },
+        {
+          "id": "term-boss",
+          "tgt": "en",
+          "input": "[0] 같이 잡으실 분 두 명 구해요.",
+          "output": "[0] [0] [0] [0]",
+          "kept": false
+        },
+        {
+          "id": "term-boss",
+          "tgt": "ja",
+          "input": "[0] 같이 잡으실 분 두 명 구해요.",
+          "output": "一緒に捕まえてくれる人を探してる",
+          "kept": false
+        },
+        {
+          "id": "term-boss",
+          "tgt": "de",
+          "input": "[0] 같이 잡으실 분 두 명 구해요.",
+          "output": "[0] Ich brauche zwei Leute, die mich dabei unterstützen.",
+          "kept": true
+        },
+        {
+          "id": "term-boss",
+          "tgt": "th",
+          "input": "[0] 같이 잡으실 분 두 명 구해요.",
+          "output": "ฉันต้องการเพื่อนสองคน",
+          "kept": false
+        },
+        {
+          "id": "term-two",
+          "tgt": "en",
+          "input": "[0] 잡고 [1] 나눠 가져요.",
+          "output": "[0] Take and [1] share.",
+          "kept": true
+        },
+        {
+          "id": "term-two",
+          "tgt": "ja",
+          "input": "[0] 잡고 [1] 나눠 가져요.",
+          "output": "[0]を取って [1]を分ける。",
+          "kept": true
+        },
+        {
+          "id": "term-two",
+          "tgt": "de",
+          "input": "[0] 잡고 [1] 나눠 가져요.",
+          "output": "[0] nehmen und [1] teilen.",
+          "kept": true
+        },
+        {
+          "id": "term-two",
+          "tgt": "th",
+          "input": "[0] 잡고 [1] 나눠 가져요.",
+          "output": "เอามาแบ่งกัน",
+          "kept": false
+        },
+        {
+          "id": "term-item",
+          "tgt": "en",
+          "input": "[0] 얼마에 파세요?",
+          "output": "[0] How much do you sell?",
+          "kept": true
+        },
+        {
+          "id": "term-item",
+          "tgt": "ja",
+          "input": "[0] 얼마에 파세요?",
+          "output": "いくらですか？",
+          "kept": false
+        },
+        {
+          "id": "term-item",
+          "tgt": "de",
+          "input": "[0] 얼마에 파세요?",
+          "output": "[0] Wie viel verkaufen Sie?",
+          "kept": true
+        },
+        {
+          "id": "term-item",
+          "tgt": "th",
+          "input": "[0] 얼마에 파세요?",
+          "output": "คุณจะทำยังไงต่อ",
+          "kept": false
+        },
+        {
+          "id": "term-end",
+          "tgt": "en",
+          "input": "오늘 저녁에 같이 갈 곳은 [0]",
+          "output": "2012-09-09 10:00:00 - 10:00:00 - 10:00:00",
+          "kept": false
+        },
+        {
+          "id": "term-end",
+          "tgt": "ja",
+          "input": "오늘 저녁에 같이 갈 곳은 [0]",
+          "output": "今夜は一緒に行こう",
+          "kept": false
+        },
+        {
+          "id": "term-end",
+          "tgt": "de",
+          "input": "오늘 저녁에 같이 갈 곳은 [0]",
+          "output": "Gemeinsam heute Abend gehen [0]",
+          "kept": true
+        },
+        {
+          "id": "term-end",
+          "tgt": "th",
+          "input": "오늘 저녁에 같이 갈 곳은 [0]",
+          "output": "คืนนี้เราจะไปที่ไหนกัน",
+          "kept": false
+        }
+      ]
+    },
+    "X0X": {
+      "kept": 12,
+      "total": 20,
+      "rows": [
+        {
+          "id": "term-meso",
+          "tgt": "en",
+          "input": "X0X 350만에 팔아요.",
+          "output": "X0X sells it for $3.5 million.",
+          "kept": true
+        },
+        {
+          "id": "term-meso",
+          "tgt": "ja",
+          "input": "X0X 350만에 팔아요.",
+          "output": "X0X 350万で売る",
+          "kept": true
+        },
+        {
+          "id": "term-meso",
+          "tgt": "de",
+          "input": "X0X 350만에 팔아요.",
+          "output": "Ich verkaufe es für 3,5 Millionen.",
+          "kept": false
+        },
+        {
+          "id": "term-meso",
+          "tgt": "th",
+          "input": "X0X 350만에 팔아요.",
+          "output": "ขาย 3.5 ล้านเหรียญ",
+          "kept": false
+        },
+        {
+          "id": "term-boss",
+          "tgt": "en",
+          "input": "X0X 같이 잡으실 분 두 명 구해요.",
+          "output": "X0X, I need two people to catch me.",
+          "kept": true
+        },
+        {
+          "id": "term-boss",
+          "tgt": "ja",
+          "input": "X0X 같이 잡으실 분 두 명 구해요.",
+          "output": "X0Xと一緒に捕まえるのに 二人必要だ",
+          "kept": true
+        },
+        {
+          "id": "term-boss",
+          "tgt": "de",
+          "input": "X0X 같이 잡으실 분 두 명 구해요.",
+          "output": "Ich brauche zwei Leute, die mich dabei unterstützen.",
+          "kept": false
+        },
+        {
+          "id": "term-boss",
+          "tgt": "th",
+          "input": "X0X 같이 잡으실 분 두 명 구해요.",
+          "output": "ฉันต้องการคนสองคนที่จะไปกับฉัน",
+          "kept": false
+        },
+        {
+          "id": "term-two",
+          "tgt": "en",
+          "input": "X0X 잡고 X1X 나눠 가져요.",
+          "output": "Take X0X and share X1X.",
+          "kept": true
+        },
+        {
+          "id": "term-two",
+          "tgt": "ja",
+          "input": "X0X 잡고 X1X 나눠 가져요.",
+          "output": "X0Xを捕まえて X1Xを分けて",
+          "kept": true
+        },
+        {
+          "id": "term-two",
+          "tgt": "de",
+          "input": "X0X 잡고 X1X 나눠 가져요.",
+          "output": "X0X nehmen und X1X teilen.",
+          "kept": true
+        },
+        {
+          "id": "term-two",
+          "tgt": "th",
+          "input": "X0X 잡고 X1X 나눠 가져요.",
+          "output": "เอา X0X ไป แบ่ง X1X",
+          "kept": true
+        },
+        {
+          "id": "term-item",
+          "tgt": "en",
+          "input": "X0X 얼마에 파세요?",
+          "output": "X0X How much do you sell?",
+          "kept": true
+        },
+        {
+          "id": "term-item",
+          "tgt": "ja",
+          "input": "X0X 얼마에 파세요?",
+          "output": "いくらだ？",
+          "kept": false
+        },
+        {
+          "id": "term-item",
+          "tgt": "de",
+          "input": "X0X 얼마에 파세요?",
+          "output": "Wie viel verkaufen Sie?",
+          "kept": false
+        },
+        {
+          "id": "term-item",
+          "tgt": "th",
+          "input": "X0X 얼마에 파세요?",
+          "output": "คุณขายมันได้เท่าไหร่?",
+          "kept": false
+        },
+        {
+          "id": "term-end",
+          "tgt": "en",
+          "input": "오늘 저녁에 같이 갈 곳은 X0X",
+          "output": "I'm gonna go with you tonight. X0X",
+          "kept": true
+        },
+        {
+          "id": "term-end",
+          "tgt": "ja",
+          "input": "오늘 저녁에 같이 갈 곳은 X0X",
+          "output": "今夜一緒に行く場所は X0X",
+          "kept": true
+        },
+        {
+          "id": "term-end",
+          "tgt": "de",
+          "input": "오늘 저녁에 같이 갈 곳은 X0X",
+          "output": "Ich werde heute Abend mit dir gehen",
+          "kept": false
+        },
+        {
+          "id": "term-end",
+          "tgt": "th",
+          "input": "오늘 저녁에 같이 갈 곳은 X0X",
+          "output": "คืนนี้เราจะไปที่ X0X",
+          "kept": true
+        }
+      ]
+    }
+  },
+  "translations": [
+    {
+      "id": "greet",
+      "kind": "일상",
+      "lang": "ko",
+      "text": "안녕하세요, 처음 왔는데 잘 부탁드려요.",
+      "outputs": {
+        "en": "Hello, it's my first time here and I'd like to see you.",
+        "ja": "こんにちは　初めてです",
+        "de": "Hallo, ich bin zum ersten Mal hier.",
+        "th": "สวัสดีค่ะ นี่เป็นครั้งแรก"
+      }
+    },
+    {
+      "id": "thanks",
+      "kind": "일상",
+      "lang": "ko",
+      "text": "도와주셔서 감사합니다. 내일 또 봐요!",
+      "outputs": {
+        "en": "Thank you for your help. See you tomorrow!",
+        "ja": "明日またね",
+        "de": "Vielen Dank für Ihre Hilfe und bis morgen!",
+        "th": "เจอกันพรุ่งนี้"
+      }
+    },
+    {
+      "id": "where",
+      "kind": "일상",
+      "lang": "ko",
+      "text": "지금 어디에 계세요?",
+      "outputs": {
+        "en": "Where are you now?",
+        "ja": "あなたはどこにいるの？",
+        "de": "Wo bist du gerade?",
+        "th": "ตอนนี้คุณอยู่ที่ไหน?"
+      }
+    },
+    {
+      "id": "buy",
+      "kind": "거래",
+      "lang": "ko",
+      "text": "이 검 얼마에 파세요?",
+      "outputs": {
+        "en": "How much do you sell this sword for?",
+        "ja": "この剣はどれくらい？",
+        "de": "Wie viel kostet dieses Schwert?",
+        "th": "คุณขายดาบนี้ได้เท่าไหร่?"
+      }
+    },
+    {
+      "id": "nego",
+      "kind": "거래",
+      "lang": "ko",
+      "text": "조금만 깎아 주시면 바로 살게요.",
+      "outputs": {
+        "en": "If you cut a little, I'll buy it right away.",
+        "ja": "ちょっと切り下げてくれ",
+        "de": "Wenn Sie mir ein bisschen Geld geben, kaufe ich es sofort.",
+        "th": "ถ้าคุณลดราคาลงนิดหน่อย ผมก็จะซื้อ"
+      }
+    },
+    {
+      "id": "price",
+      "kind": "거래",
+      "lang": "ko",
+      "text": "350만 메소에 팔아요.",
+      "outputs": {
+        "en": "It's 3.5 million pesos.",
+        "ja": "350万メソだ",
+        "de": "3,5 Millionen Pesos.",
+        "th": "3.5 ล้านเมซโซ"
+      }
+    },
+    {
+      "id": "boss",
+      "kind": "게임 용어",
+      "lang": "ko",
+      "text": "자쿰 같이 잡으실 분 두 명 구해요.",
+      "outputs": {
+        "en": "I need two people to catch him with me.",
+        "ja": "一緒に捕まえる人を 二人探してくれ",
+        "de": "Ich brauche zwei Leute, die mich dabei unterstützen.",
+        "th": "ฉันต้องการคนสองคน ที่จะไปกับฉัน"
+      }
+    },
+    {
+      "id": "scroll",
+      "kind": "게임 용어",
+      "lang": "ko",
+      "text": "주문서 실패해서 장비가 파괴됐어요.",
+      "outputs": {
+        "en": "The order failed and the equipment was destroyed.",
+        "ja": "オペレーションは失敗し 装置は破壊された",
+        "de": "Der Auftrag ist fehlgeschlagen und die Ausrüstung wurde zerstört.",
+        "th": "คำสั่งล้มเหลว อุปกรณ์ถูกทำลาย"
+      }
+    },
+    {
+      "id": "stat",
+      "kind": "게임 용어",
+      "lang": "ko",
+      "text": "공격력보다 크리티컬 확률을 먼저 올리세요.",
+      "outputs": {
+        "en": "Increase critical chances before attack power.",
+        "ja": "攻撃力よりもクリティカル確率を上げる。",
+        "de": "Erhöht zuerst die kritische Trefferchance und dann die Angriffsstärke.",
+        "th": "เพิ่มโอกาสการทำลายล้าง ก่อนการโจมตี"
+      }
+    },
+    {
+      "id": "gogo",
+      "kind": "은어",
+      "lang": "ko",
+      "text": "자쿰 ㄱㄱ",
+      "outputs": {
+        "en": "Yeah, yeah, yeah.",
+        "ja": "ああ　そうだな",
+        "de": "Ja, das ist es.",
+        "th": "โอเค โอเค โอเค"
+      }
+    },
+    {
+      "id": "agree",
+      "kind": "은어",
+      "lang": "ko",
+      "text": "ㅇㅈ ㅋㅋㅋ",
+      "outputs": {
+        "en": "I don't know.",
+        "ja": "ああ　そうだな",
+        "de": "Das ist es, was ich will.",
+        "th": "นี่มันอะไรกัน?"
+      }
+    },
+    {
+      "id": "wait",
+      "kind": "은어",
+      "lang": "ko",
+      "text": "ㄱㄷ 물약 사고 감",
+      "outputs": {
+        "en": "I'm afraid of a drug accident.",
+        "ja": "薬物事故だ",
+        "de": "Das ist ein Unfall.",
+        "th": "ฉันคิดว่ามันเป็นอุบัติเหตุ"
+      }
+    },
+    {
+      "id": "long",
+      "kind": "긴 문장",
+      "lang": "ko",
+      "text": "어제 보스를 잡다가 마지막에 연결이 끊겨서 보상을 못 받았는데, 혹시 같은 일을 겪으신 분이 있으면 어떻게 해결하셨는지 알려 주세요.",
+      "outputs": {
+        "en": "I lost my connection at the end of the boss fight yesterday, so I couldn't get my reward. If anyone else has experienced the same thing, please let me know how they dealt with it.",
+        "ja": "しかし、最終的にボスを倒すことはできず、ボスを倒すことで報酬がもらえるようになる。",
+        "de": "Ich habe gestern einen Boss geschlagen und am Ende wurde die Verbindung unterbrochen, sodass ich keine Belohnung erhalten habe. Wenn jemand dasselbe erlebt hat, lasst es mich wissen, wie er es gelöst hat.",
+        "th": "เมื่อวานผมจับหัวหน้าได้ แต่สุดท้ายผมเสียสาย ผมไม่ได้รับเงินรางวัล ถ้ามีใครเคยเจอเรื่องแบบนี้ บอกผมหน่อยได้ไหม"
+      }
+    },
+    {
+      "id": "emoji",
+      "kind": "이모지",
+      "lang": "ko",
+      "text": "드디어 레벨 200 달성했어요 🎉🎉",
+      "outputs": {
+        "en": "Finally I reached level 200 🎉🎉",
+        "ja": "レベル200に達しました",
+        "de": "Ich habe endlich Level 200 erreicht.",
+        "th": "ในที ่ สุดผมก ็ ถึงระดับ 200"
+      }
+    },
+    {
+      "id": "en-party",
+      "kind": "한국어로",
+      "lang": "en",
+      "text": "Can anyone help me with this boss? I keep dying.",
+      "outputs": {
+        "ko": "누가 이 보스를 도와줄 수 있나요?",
+        "ja": "誰か助けてくれないか？",
+        "de": "Kann mir jemand bei diesem Boss helfen? Ich sterbe ständig.",
+        "th": "ใครก็ได้ช่วยฉันกับเจ้านายคนนี้ได้มั้ย ฉันกำลังตาย"
+      }
+    },
+    {
+      "id": "en-slang",
+      "kind": "한국어로",
+      "lang": "en",
+      "text": "brb, need to restock pots",
+      "outputs": {
+        "ko": "brb, 냄비를 재고해야합니다",
+        "ja": "brb ポットを補充する必要がある",
+        "de": "Brb, müssen Töpfe wieder auffüllen",
+        "th": "เบิร์บ จำเป็นต้องเติมถ้วยใหม่"
+      }
+    },
+    {
+      "id": "ja-buy",
+      "kind": "한국어로",
+      "lang": "ja",
+      "text": "この盾はまだ売っていますか？",
+      "outputs": {
+        "ko": "방패는 아직도 팔고 있나요?",
+        "en": "Are you still selling this shield?",
+        "de": "Verkaufen Sie diesen Schild immer noch?",
+        "th": "เธอยังขายโล่นี่อยู่รึเปล่า"
+      }
+    },
+    {
+      "id": "ja-thanks",
+      "kind": "한국어로",
+      "lang": "ja",
+      "text": "手伝ってくれてありがとう！",
+      "outputs": {
+        "ko": "도와줘서 고마워!",
+        "en": "Thank you for helping me!",
+        "de": "Danke für die Hilfe!",
+        "th": "ขอบคุณที่ช่วย"
+      }
+    },
+    {
+      "id": "de-trade",
+      "kind": "한국어로",
+      "lang": "de",
+      "text": "Ich suche einen Helm für Krieger, hat jemand einen übrig?",
+      "outputs": {
+        "ko": "전사용 헬멧을 찾고 있어요, 남아 있는 분 있나요?",
+        "en": "I'm looking for a helmet for warriors, does anyone have one left?",
+        "ja": "戦士用のヘルメットを探してる 誰か残ってる？",
+        "th": "ผมกำลังมองหาหมวกกันน็อคสำหรับนักรบ มีใครเหลืออยู่มั้ย"
+      }
+    },
+    {
+      "id": "th-price",
+      "kind": "한국어로",
+      "lang": "th",
+      "text": "ดาบเล่มนี้ราคาเท่าไหร่",
+      "outputs": {
+        "ko": "이 검은 얼마에요?",
+        "en": "How much does this sword cost?",
+        "ja": "この剣の値段は？",
+        "de": "Wie viel kostet das Schwert?"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "terms": [
+    { "ko": "메소", "en": "Meso", "ja": "メル", "de": "Meso", "th": "Meso" },
+    { "ko": "자쿰", "en": "Zakum", "ja": "ジャクム", "de": "Zakum", "th": "Zakum" },
+    { "ko": "주문서", "en": "scroll", "ja": "書", "de": "Schriftrolle", "th": "สกรอลล์" },
+    { "ko": "물약", "en": "potion", "ja": "薬", "de": "Trank", "th": "ยา" }
+  ],
+  "slang": {
+    "ㄱㄱ": "가자",
+    "ㅇㅈ": "인정, 동의해",
+    "ㄱㄷ": "기다려",
+    "ㅋㅋㅋ": "웃음",
+    "brb": "be right back",
+    "pots": "potions"
+  }
+}

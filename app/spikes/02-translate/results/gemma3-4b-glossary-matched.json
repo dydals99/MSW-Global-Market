@@ -1,0 +1,416 @@
+{
+  "model": "gemma3:4b",
+  "glossary": "matched",
+  "gpuMemoryMb": 5246,
+  "failedTranslations": 0,
+  "requests": 200,
+  "latencyMs": {
+    "p50": 711.1,
+    "p95": 1498.7,
+    "max": 1570.9,
+    "byMessage": {
+      "greet": 791.4,
+      "thanks": 697.5,
+      "where": 541.5,
+      "buy": 594.5,
+      "nego": 841.1,
+      "price": 668.5,
+      "boss": 752.2,
+      "scroll": 750.3,
+      "stat": 773.1,
+      "gogo": 576.7,
+      "agree": 534.8,
+      "wait": 556.1,
+      "long": 1536.9,
+      "emoji": 720.0,
+      "en-party": 831.9,
+      "en-slang": 850.6,
+      "ja-buy": 679.8,
+      "ja-thanks": 541.8,
+      "de-trade": 928.6,
+      "th-price": 558.5
+    }
+  },
+  "throughput": {
+    "1": {
+      "messagesPerSecond": 1.4,
+      "p95Ms": 930.6
+    },
+    "4": {
+      "messagesPerSecond": 3.0,
+      "p95Ms": 1786.9
+    },
+    "8": {
+      "messagesPerSecond": 3.6,
+      "p95Ms": 2907.8
+    }
+  },
+  "terms": {
+    "kept": 16,
+    "total": 20,
+    "rows": [
+      {
+        "id": "price",
+        "lang": "en",
+        "term": "Meso",
+        "kept": true
+      },
+      {
+        "id": "price",
+        "lang": "ja",
+        "term": "メル",
+        "kept": true
+      },
+      {
+        "id": "price",
+        "lang": "de",
+        "term": "Meso",
+        "kept": true
+      },
+      {
+        "id": "price",
+        "lang": "th",
+        "term": "Meso",
+        "kept": false
+      },
+      {
+        "id": "boss",
+        "lang": "en",
+        "term": "Zakum",
+        "kept": true
+      },
+      {
+        "id": "boss",
+        "lang": "ja",
+        "term": "ジャクム",
+        "kept": false
+      },
+      {
+        "id": "boss",
+        "lang": "de",
+        "term": "Zakum",
+        "kept": true
+      },
+      {
+        "id": "boss",
+        "lang": "th",
+        "term": "Zakum",
+        "kept": true
+      },
+      {
+        "id": "scroll",
+        "lang": "en",
+        "term": "scroll",
+        "kept": true
+      },
+      {
+        "id": "scroll",
+        "lang": "ja",
+        "term": "書",
+        "kept": false
+      },
+      {
+        "id": "scroll",
+        "lang": "de",
+        "term": "Schriftrolle",
+        "kept": true
+      },
+      {
+        "id": "scroll",
+        "lang": "th",
+        "term": "สกรอลล์",
+        "kept": true
+      },
+      {
+        "id": "gogo",
+        "lang": "en",
+        "term": "Zakum",
+        "kept": true
+      },
+      {
+        "id": "gogo",
+        "lang": "ja",
+        "term": "ジャクム",
+        "kept": true
+      },
+      {
+        "id": "gogo",
+        "lang": "de",
+        "term": "Zakum",
+        "kept": true
+      },
+      {
+        "id": "gogo",
+        "lang": "th",
+        "term": "Zakum",
+        "kept": true
+      },
+      {
+        "id": "wait",
+        "lang": "en",
+        "term": "potion",
+        "kept": true
+      },
+      {
+        "id": "wait",
+        "lang": "ja",
+        "term": "薬",
+        "kept": false
+      },
+      {
+        "id": "wait",
+        "lang": "de",
+        "term": "Trank",
+        "kept": true
+      },
+      {
+        "id": "wait",
+        "lang": "th",
+        "term": "ยา",
+        "kept": true
+      }
+    ]
+  },
+  "translations": [
+    {
+      "id": "greet",
+      "kind": "일상",
+      "lang": "ko",
+      "text": "안녕하세요, 처음 왔는데 잘 부탁드려요.",
+      "outputs": {
+        "en": "Hello, new here. Nice to meet you!",
+        "ja": "初めまして、よろしくお願いします。",
+        "de": "Hallo, ich bin neu hier. Freut mich, dich kennenzulernen.",
+        "th": "สวัสดีครับ/ค่ะ, ฉัน/ผม เพิ่งมาใหม่ ขอฝากตัวด้วยนะครับ/คะ"
+      }
+    },
+    {
+      "id": "thanks",
+      "kind": "일상",
+      "lang": "ko",
+      "text": "도와주셔서 감사합니다. 내일 또 봐요!",
+      "outputs": {
+        "en": "Thank you for your help! See you tomorrow!",
+        "ja": "助けてくれてありがとうございます。また明日ね！",
+        "de": "Vielen Dank für Ihre Hilfe! Bis morgen!",
+        "th": "ขอบคุณสำหรับความช่วยเหลือครับ/ค่ะ! เจอกันใหม่นะ!"
+      }
+    },
+    {
+      "id": "where",
+      "kind": "일상",
+      "lang": "ko",
+      "text": "지금 어디에 계세요?",
+      "outputs": {
+        "en": "Where are you now?",
+        "ja": "今、どこにいますか？",
+        "de": "Wo befindest du dich gerade?",
+        "th": "ตอนนี้คุณอยู่ที่ไหน?"
+      }
+    },
+    {
+      "id": "buy",
+      "kind": "거래",
+      "lang": "ko",
+      "text": "이 검 얼마에 파세요?",
+      "outputs": {
+        "en": "How much for this sword?",
+        "ja": "この剣いくらで売りますか？",
+        "de": "Wie viel kostet dieses Schwert?",
+        "th": "ดาบอันนี้ราคาเท่าไหร่?"
+      }
+    },
+    {
+      "id": "nego",
+      "kind": "거래",
+      "lang": "ko",
+      "text": "조금만 깎아 주시면 바로 살게요.",
+      "outputs": {
+        "en": "Please reduce the price a little, I’ll buy it right away.",
+        "ja": "少しだけ値下げしていただけると、すぐに買います。",
+        "de": "Wenn Sie den Preis bitte etwas senken, kaufe ich sofort.",
+        "th": "ช่วยลดราคาลงหน่อยได้ไหมครับ/ค่ะ ผม/ดิฉันจะซื้อเลยครับ/ค่ะ"
+      }
+    },
+    {
+      "id": "price",
+      "kind": "거래",
+      "lang": "ko",
+      "text": "350만 메소에 팔아요.",
+      "outputs": {
+        "en": "Selling for 3.5 million Meso.",
+        "ja": "350万メルで売ります。",
+        "de": "Ich verkaufe es für 3,5 Millionen Meso.",
+        "th": "ขาย 3.5 ล้าน เมโซ"
+      }
+    },
+    {
+      "id": "boss",
+      "kind": "게임 용어",
+      "lang": "ko",
+      "text": "자쿰 같이 잡으실 분 두 명 구해요.",
+      "outputs": {
+        "en": "Looking for 2 players to take on Zakum!",
+        "ja": "ザクムを狩るプレイヤーを2人募集しています。",
+        "de": "Ich suche 2 Spieler, um Zakum zu jagen!",
+        "th": "ต้องการผู้เล่น 2 คนเพื่อล่า Zakum ครับ/ค่ะ"
+      }
+    },
+    {
+      "id": "scroll",
+      "kind": "게임 용어",
+      "lang": "ko",
+      "text": "주문서 실패해서 장비가 파괴됐어요.",
+      "outputs": {
+        "en": "Scroll failed, destroying the equipment.",
+        "ja": "スクロールが失敗し、装備が破壊されました。",
+        "de": "Die Schriftrolle ist fehlgeschlagen und die Ausrüstung wurde zerstört.",
+        "th": "สกรอลล์ล้มเหลว ทำลายอุปกรณ์"
+      }
+    },
+    {
+      "id": "stat",
+      "kind": "게임 용어",
+      "lang": "ko",
+      "text": "공격력보다 크리티컬 확률을 먼저 올리세요.",
+      "outputs": {
+        "en": "Prioritize critical chance over attack power.",
+        "ja": "攻撃力よりもクリティカル確率を優先してください。",
+        "de": "Priorisieren Sie die kritische Wahrscheinlichkeit gegenüber der Angriffskraft.",
+        "th": "ให้เน้นที่โอกาสคริติคัลมากกว่าพลังโจมตีครับ/ค่ะ"
+      }
+    },
+    {
+      "id": "gogo",
+      "kind": "은어",
+      "lang": "ko",
+      "text": "자쿰 ㄱㄱ",
+      "outputs": {
+        "en": "Let's go to Zakum!",
+        "ja": "ジャクムに行こう",
+        "de": "Lasst uns zu Zakum gehen!",
+        "th": "ไปหา Zakum กัน"
+      }
+    },
+    {
+      "id": "agree",
+      "kind": "은어",
+      "lang": "ko",
+      "text": "ㅇㅈ ㅋㅋㅋ",
+      "outputs": {
+        "en": "Iyyy, haha",
+        "ja": "Shinpai, haha",
+        "de": "Okay, haha",
+        "th": "Aye, haha"
+      }
+    },
+    {
+      "id": "wait",
+      "kind": "은어",
+      "lang": "ko",
+      "text": "ㄱㄷ 물약 사고 감",
+      "outputs": {
+        "en": "Wait, buy potion",
+        "ja": "待て、ポーションを買う",
+        "de": "Warte, Trank kaufen",
+        "th": "รอ, ซื้อ ยา"
+      }
+    },
+    {
+      "id": "long",
+      "kind": "긴 문장",
+      "lang": "ko",
+      "text": "어제 보스를 잡다가 마지막에 연결이 끊겨서 보상을 못 받았는데, 혹시 같은 일을 겪으신 분이 있으면 어떻게 해결하셨는지 알려 주세요.",
+      "outputs": {
+        "en": "I lost connection at the end of boss fights yesterday and couldn't receive rewards. If anyone else has experienced this, please let me know how you fixed it.",
+        "ja": "ボスを倒そうとしたら、最後に接続が切れて報酬を受け取れなかったのですが、同じような経験をされた方がいれば、どのように解決されたか教えてください。",
+        "de": "Ich habe gestern beim Kampf gegen den Boss die Verbindung am Ende verloren und konnte keine Belohnungen abholen. Wenn jemand anderes dies erlebt hat, bitte sagt mir, wie ihr es gelöst habt.",
+        "th": "เมื่อวานตอนด่านบอสตัดขาดการเชื่อมต่อตอนท้าย ทำให้ไม่ได้รับรางวัล ใครเคยเจอปัญหาแบบนี้บ้าง ช่วยบอกวิธีแก้ไขหน่อย"
+      }
+    },
+    {
+      "id": "emoji",
+      "kind": "이모지",
+      "lang": "ko",
+      "text": "드디어 레벨 200 달성했어요 🎉🎉",
+      "outputs": {
+        "en": "Finally reached level 200! 🎉🎉",
+        "ja": "ついにレベル200到達！🎉🎉",
+        "de": "Endlich Level 200 erreicht! 🎉🎉",
+        "th": "ทำสำเร็จ! เลเวล 200 🎉🎉"
+      }
+    },
+    {
+      "id": "en-party",
+      "kind": "한국어로",
+      "lang": "en",
+      "text": "Can anyone help me with this boss? I keep dying.",
+      "outputs": {
+        "ko": "누가 이 보스에 대해 도와줄 수 있나요?",
+        "ja": "このボスで誰か助けてくれる人いますか？",
+        "de": "Kann mir jemand bei diesem Boss helfen? Ich sterbe immer.",
+        "th": "มีใครช่วยฉันกับบอสคนนี้ได้ไหม? ฉันตายอยู่เรื่อยเลย"
+      }
+    },
+    {
+      "id": "en-slang",
+      "kind": "한국어로",
+      "lang": "en",
+      "text": "brb, need to restock pots",
+      "outputs": {
+        "ko": "잠시만, 포션 재고 정리할게.",
+        "ja": "少しで待って、ポーションを補充します。",
+        "de": "Bin kurz weg, muss die Vorräte an Potions auffüllen.",
+        "th": "แป๊บเดียวจ้า, ต้องสต็อกโพชั่นนะ."
+      }
+    },
+    {
+      "id": "ja-buy",
+      "kind": "한국어로",
+      "lang": "ja",
+      "text": "この盾はまだ売っていますか？",
+      "outputs": {
+        "ko": "이 방패는 아직 팔고 있나요?",
+        "en": "Are you still selling this shield?",
+        "de": "Verkaufen Sie diese Rüstung noch?",
+        "th": "คุณยังขายเกราะนี้อยู่ไหม"
+      }
+    },
+    {
+      "id": "ja-thanks",
+      "kind": "한국어로",
+      "lang": "ja",
+      "text": "手伝ってくれてありがとう！",
+      "outputs": {
+        "ko": "도와줘서 고마워!",
+        "en": "Thank you for helping!",
+        "de": "Danke, dass du hilfst!",
+        "th": "ขอบคุณที่ช่วยนะ!"
+      }
+    },
+    {
+      "id": "de-trade",
+      "kind": "한국어로",
+      "lang": "de",
+      "text": "Ich suche einen Helm für Krieger, hat jemand einen übrig?",
+      "outputs": {
+        "ko": "전사용 헬멧 찾고 있어요, 혹시 남는 거 있나요?",
+        "en": "Looking for a helmet for a warrior, does anyone have one spare?",
+        "ja": "戦士用のヘルメットを探しています、もし余っているものがあれば？",
+        "th": "หาหมวกกันน็อคสำหรับนักรบไหม มีใครมีเหลือบ้าง"
+      }
+    },
+    {
+      "id": "th-price",
+      "kind": "한국어로",
+      "lang": "th",
+      "text": "ดาบเล่มนี้ราคาเท่าไหร่",
+      "outputs": {
+        "ko": "이 검 얼마에요?",
+        "en": "How much is this sword?",
+        "ja": "この剣いくらですか？",
+        "de": "Wie viel kostet dieser Schwert?"
+      }
+    }
+  ]
+}
