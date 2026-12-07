@@ -1,0 +1,697 @@
+{
+  "api": "https://maplestory.io/api",
+  "fetchedOn": "2026-12-07",
+  "clients": {
+    "ko": "KMS 389",
+    "zh": "TWMS 256",
+    "en": "GMS 270"
+  },
+  "entries": {
+    "boss.zakum": {
+      "mob/8800002": {
+        "ko": {
+          "name": "자쿰",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "殘暴炎魔",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Zakum",
+          "excerpt": ""
+        }
+      }
+    },
+    "boss.horntail": {
+      "mob/8810018": {
+        "ko": {
+          "name": "혼테일",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "闇黑龍王",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Horntail",
+          "excerpt": ""
+        }
+      }
+    },
+    "boss.pinkbean": {
+      "mob/8820001": {
+        "ko": {
+          "name": "핑크빈",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "皮卡啾",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Pink Bean",
+          "excerpt": ""
+        }
+      }
+    },
+    "boss.papulatus": {
+      "mob/8500002": {
+        "ko": {
+          "name": "파풀라투스",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "拉圖斯",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Papulatus",
+          "excerpt": ""
+        }
+      }
+    },
+    "boss.magnus": {
+      "mob/8880000": {
+        "ko": {
+          "name": "매그너스",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "梅格耐斯",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Magnus",
+          "excerpt": ""
+        }
+      }
+    },
+    "town.henesys": {
+      "map/100000000": {
+        "ko": {
+          "name": "헤네시스",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "弓箭手村",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Henesys",
+          "excerpt": ""
+        }
+      }
+    },
+    "town.ellinia": {
+      "map/101000000": {
+        "ko": {
+          "name": "엘리니아",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "魔法森林",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Ellinia",
+          "excerpt": ""
+        }
+      }
+    },
+    "town.perion": {
+      "map/102000000": {
+        "ko": {
+          "name": "페리온",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "勇士之村",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Perion",
+          "excerpt": ""
+        }
+      }
+    },
+    "town.kerning": {
+      "map/103000000": {
+        "ko": {
+          "name": "커닝시티",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "墮落城市",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Kerning City",
+          "excerpt": ""
+        }
+      }
+    },
+    "town.lith": {
+      "map/104000000": {
+        "ko": {
+          "name": "리스항구",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "維多利亞港",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Lith Harbor",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1302275": {
+      "item/1302275": {
+        "ko": {
+          "name": "파프니르 미스틸테인",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "夫尼爾長青劍",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Fafnir Mistilteinn",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1452205": {
+      "item/1452205": {
+        "ko": {
+          "name": "파프니르 윈드체이서",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "夫尼爾風之長弓",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Fafnir Wind Chaser",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1302030": {
+      "item/1302030": {
+        "ko": {
+          "name": "메이플 켈트 소드",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "楓葉戰劍",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Maple Soul Singer",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1472030": {
+      "item/1472030": {
+        "ko": {
+          "name": "메이플 스론즈",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "楓葉指套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Maple Claw",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1382009": {
+      "item/1382009": {
+        "ko": {
+          "name": "메이플 스태프",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "楓葉之杖",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Maple Staff",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002357": {
+      "item/1002357": {
+        "ko": {
+          "name": "자쿰의 투구",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "殘暴炎魔頭盔",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Zakum Helmet",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1122000": {
+      "item/1122000": {
+        "ko": {
+          "name": "혼테일의 목걸이",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "闇黑龍王項鍊",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Horntail Necklace",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1003797": {
+      "item/1003797": {
+        "ko": {
+          "name": "하이네스 워리어헬름",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "高貴的戰士頭盔",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Royal Warrior Helm",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1102041": {
+      "item/1102041": {
+        "ko": {
+          "name": "분홍색 모험가의 망토",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "粉紅冒險家披風",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Pink Adventurer Cape",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082002": {
+      "item/1082002": {
+        "ko": {
+          "name": "노가다 목장갑",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "工地手套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Work Gloves",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.2000000": {
+      "item/2000000": {
+        "ko": {
+          "name": "빨간 포션",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "紅色藥水",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Potion",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.2000005": {
+      "item/2000005": {
+        "ko": {
+          "name": "파워 엘릭서",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "超級藥水",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Power Elixir",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.2070000": {
+      "item/2070000": {
+        "ko": {
+          "name": "수비 표창",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "海星鏢",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Subi Throwing-Stars",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.2040804": {
+      "item/2040804": {
+        "ko": {
+          "name": "장갑 공격력 주문서 60%",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "手套攻擊卷軸60%",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Scroll for Gloves for ATT 60%",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.2030000": {
+      "item/2030000": {
+        "ko": {
+          "name": "마을 귀환 주문서",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "回家卷軸",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Return Scroll - Nearest Town",
+          "excerpt": ""
+        }
+      }
+    },
+    "system.meso": {
+      "item/4036313": {
+        "ko": {
+          "name": "메소",
+          "excerpt": "이벤트를 통해 메소를 획득 할 수 있습니다."
+        },
+        "zh": {
+          "name": "楓幣",
+          "excerpt": "透過活動可獲得楓幣。"
+        },
+        "en": {
+          "name": "Mesos",
+          "excerpt": "Mesos earned during "
+        }
+      }
+    },
+    "system.exp": {
+      "item/4036314": {
+        "ko": {
+          "name": "경험치",
+          "excerpt": "이벤트를 통해 경험치를 획득할 수 있습니다."
+        },
+        "zh": {
+          "name": "經驗值",
+          "excerpt": "可透過活動獲得經驗值。"
+        },
+        "en": {
+          "name": "EXP",
+          "excerpt": "EXP earned during "
+        }
+      }
+    },
+    "system.guild": {
+      "item/2023300": {
+        "ko": {
+          "name": "길드의 축복",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "公會的祝福",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blessing of the Guild",
+          "excerpt": ""
+        }
+      }
+    },
+    "system.party": {
+      "item/2022161": {
+        "ko": {
+          "name": "파티 엘릭서",
+          "excerpt": "파티원 전체에게 엘릭서를 사용한"
+        },
+        "zh": {
+          "name": "隊伍特殊藥水",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Party Elixir",
+          "excerpt": "embers of your party."
+        }
+      }
+    },
+    "system.boss": {
+      "item/3700512": {
+        "ko": {
+          "name": "연합의 영웅",
+          "excerpt": "터 공격 시 데미지 +30%보스 몬스터 공격 시 데미지 +"
+        },
+        "zh": {
+          "name": "聯盟的英雄",
+          "excerpt": "一般怪物時傷害 +30%攻擊 Boss 怪物時傷害 +15%爆擊傷害"
+        },
+        "en": {
+          "name": "Hero of the Alliance",
+          "excerpt": "y Damage +30% Boss Damage +15% C"
+        }
+      }
+    },
+    "system.channel": {
+      "item/5071000": {
+        "ko": {
+          "name": "확성기",
+          "excerpt": "캐릭터가 하는 말이 소속 채널 전체에 다 들린다."
+        },
+        "zh": {
+          "name": "紅喇叭",
+          "excerpt": "使用後，該「頻道」上的所有人都可以看到發言的內"
+        },
+        "en": {
+          "name": "Megaphone",
+          "excerpt": ""
+        }
+      },
+      "item/2320000": {
+        "ko": {
+          "name": "순간이동의 돌",
+          "excerpt": "는 돌이다. 같은 월드 및 채널에 있는 #c특정 캐릭터가 "
+        },
+        "zh": {
+          "name": "瞬移之石",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Teleport Rock",
+          "excerpt": "is in the same channel at the same wo"
+        }
+      }
+    },
+    "system.scroll": {
+      "item/2049100": {
+        "ko": {
+          "name": "혼돈의 주문서 60%",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "混沌卷軸60%",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Chaos Scroll 60%",
+          "excerpt": ""
+        }
+      }
+    },
+    "system.potion": {
+      "item/2000000": {
+        "ko": {
+          "name": "빨간 포션",
+          "excerpt": ""
+        },
+        "zh": {
+          "name": "紅色藥水",
+          "excerpt": "紅色藥草研磨作成的藥水，恢復HP約50"
+        },
+        "en": {
+          "name": "Red Potion",
+          "excerpt": "A potion made out of re"
+        }
+      }
+    },
+    "system.star": {
+      "item/2070000": {
+        "ko": {
+          "name": "수비 표창",
+          "excerpt": "강철로 만든 표창이다. 여러 개가 들어있으며"
+        },
+        "zh": {
+          "name": "海星鏢",
+          "excerpt": "用鋼鐵製作的飛鏢，全部使用完畢後需要補充。 "
+        },
+        "en": {
+          "name": "Subi Throwing-Stars",
+          "excerpt": "Throwing stars made of steel"
+        }
+      }
+    },
+    "system.cube": {
+      "item/5062009": {
+        "ko": {
+          "name": "레드 큐브",
+          "excerpt": "새롭게 설정시켜주는 신비한 큐브이다.  #c레어 등급 이"
+        },
+        "zh": {
+          "name": "紅色方塊",
+          "excerpt": "可以重新設定裝備道具潛能的神秘方塊 擁有比奇幻方塊還高的性能\\"
+        },
+        "en": {
+          "name": "Red Cube",
+          "excerpt": "ifully crafted cube that  randoml"
+        }
+      }
+    },
+    "system.starforce": {
+      "item/2023947": {
+        "ko": {
+          "name": "신선의 영약 : 스타포스",
+          "excerpt": " 영약이다. #c - 스타포스 + 20  - 지속시"
+        },
+        "zh": {
+          "name": "神仙秘藥：星力",
+          "excerpt": "製作的神仙秘藥。 #c-星力+20 -持續時間60分"
+        },
+        "en": {
+          "name": "Sage Pill: Star Force",
+          "excerpt": "r. Do. #c - Star Force + 20  - Dur"
+        }
+      }
+    },
+    "system.potential": {
+      "item/5062009": {
+        "ko": {
+          "name": "레드 큐브",
+          "excerpt": "장비 아이템의 잠재능력을 새롭게 설정시켜주는 신비"
+        },
+        "zh": {
+          "name": "紅色方塊",
+          "excerpt": "可以重新設定裝備道具潛能的神秘方塊 擁有比奇幻方塊還"
+        },
+        "en": {
+          "name": "Red Cube",
+          "excerpt": "onfigures the Potential on a piece of "
+        }
+      }
+    },
+    "system.bonuspotential": {
+      "item/5062500": {
+        "ko": {
+          "name": "에디셔널 큐브",
+          "excerpt": "장비 아이템의 에디셔널 잠재능력을 새롭게 설정시켜 준다는 "
+        },
+        "zh": {
+          "name": "附加方塊",
+          "excerpt": "重新設定裝備道具的附加潛在能力的神秘方塊。不會影響既有的潛在"
+        },
+        "en": {
+          "name": "Bonus Potential Cube",
+          "excerpt": "of equipment's Bonus Potential. Does not affe"
+        }
+      }
+    },
+    "system.bonusstat": {
+      "item/2048753": {
+        "ko": {
+          "name": "검은 환생의 불꽃",
+          "excerpt": "이미 추가옵션을 획득한 장비 아이템에 사"
+        },
+        "zh": {
+          "name": "暗黑輪迴星火",
+          "excerpt": "若使用於已有附加屬性的裝備道具，會按照機率重設該道"
+        },
+        "en": {
+          "name": "Black Rebirth Flame",
+          "excerpt": "at already has bonus stats to reroll the "
+        }
+      }
+    },
+    "system.attack": {
+      "item/2022100": {
+        "ko": {
+          "name": "송편",
+          "excerpt": "공격력 30, 마력 30을 15분"
+        },
+        "zh": {
+          "name": "松糕",
+          "excerpt": "15分鐘內使攻擊力上升30、魔力上升30。"
+        },
+        "en": {
+          "name": "Song Pyun",
+          "excerpt": "Attack Power and Magic ATT "
+        }
+      }
+    },
+    "system.critdamage": {
+      "item/3700512": {
+        "ko": {
+          "name": "연합의 영웅",
+          "excerpt": "터 공격 시 데미지 +15%크리티컬 데미지 +3%  클릭으로 "
+        },
+        "zh": {
+          "name": "聯盟的英雄",
+          "excerpt": "Boss 怪物時傷害 +15%爆擊傷害 +3%  可透過點擊"
+        },
+        "en": {
+          "name": "Hero of the Alliance",
+          "excerpt": "s Damage +15% Critical Damage +3%#"
+        }
+      }
+    },
+    "slang.물약": {
+      "item/2210184": {
+        "ko": {
+          "name": "스타포스 포탈 변신물약",
+          "excerpt": "포탈 랜덤 변신물약의 힘으로 스타포스 포탈로 "
+        },
+        "zh": {
+          "name": "星之力傳送點變身藥水",
+          "excerpt": "使用傳送點隨機變身藥水而變成了星之力傳送點。#c右擊"
+        },
+        "en": {
+          "name": "Star Force Portal Transformation Potion",
+          "excerpt": "Transformation Potion. #cRight-click"
+        }
+      }
+    }
+  }
+}

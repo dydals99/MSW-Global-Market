@@ -1,0 +1,129 @@
+"""용어 사전의 이름이 한국·대만·글로벌 클라이언트 데이터와 같은지 대조한다.
+
+python check.py            저장해 둔 근거(evidence.json)와 대조. 인터넷이 필요 없다
+python check.py --fetch    게임 데이터를 다시 조회해 근거를 새로 만든 뒤 대조
+"""
+
+import argparse
+import csv
+import datetime
+import json
+import sys
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DATA = HERE.parents[1] / "content" / "RootDesk" / "MyDesk" / "Glossary"
+EVIDENCE = HERE / "evidence.json"
+API = "https://maplestory.io/api"
+CLIENTS = {"ko": ("KMS", "389"), "zh": ("TWMS", "256"), "en": ("GMS", "270")}
+LANGS = list(CLIENTS)
+KINDS = {"chat", "term", "phrase", "pattern", "unit"}
+
+
+def read_csv(name):
+    with open(DATA / f"{name}.csv", encoding="utf-8", newline="") as file:
+        return list(csv.DictReader(file))
+
+
+def game_sources(row):
+    return [s for s in row["#source"].split() if s.split("/")[0] in ("item", "mob", "map")]
+
+
+def fetch(job):
+    """이름과 설명을 가져온다. API가 가끔 500을 돌려줘 몇 번 다시 시도한다."""
+    source, lang = job
+    region, version = CLIENTS[lang]
+    path = source if source.startswith("item/") else f"{source}/name"
+    request = urllib.request.Request(f"{API}/{region}/{version}/{path}", headers={"User-Agent": "Mozilla/5.0"})
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                data = json.load(response)
+            text = data["description"] if source.startswith("item/") else data
+            return {"name": text["name"], "description": text.get("description") or ""}
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt == 5:
+                raise RuntimeError(f"{source} {region}: {error}") from error
+
+
+def excerpt(text, word):
+    """설명문은 단어 앞뒤만 남긴다."""
+    at = text.lower().find(word.lower())
+    return text[max(0, at - 15) : at + len(word) + 15].replace("\r", "").replace("\\r", "").replace("\\n", " ") if at >= 0 else ""
+
+
+def build_evidence(rows):
+    jobs = sorted({(source, lang) for row in rows for source in game_sources(row) for lang in LANGS})
+    with ThreadPoolExecutor(4) as pool:
+        found = dict(zip(jobs, pool.map(fetch, jobs)))
+    entries = {}
+    for row in rows:
+        for source in game_sources(row):
+            for lang in LANGS:
+                text = found[source, lang]
+                entries.setdefault(row["id"], {}).setdefault(source, {})[lang] = {
+                    "name": text["name"], "excerpt": excerpt(text["description"], row[lang])}
+    clients = {lang: " ".join(client) for lang, client in CLIENTS.items()}
+    return {"api": API, "fetchedOn": datetime.date.today().isoformat(), "clients": clients, "entries": entries}
+
+
+def check_terms(rows, evidence):
+    errors = []
+    for field in ("id", *LANGS):
+        values = [row[field].lower() for row in rows]
+        errors += [f"GameTerms {field} 중복: {v}" for v in sorted({v for v in values if values.count(v) > 1})]
+    for row in rows:
+        for lang in LANGS:
+            found = [texts[lang] for texts in evidence.get(row["id"], {}).values()]
+            word = row[lang].lower()
+            if row["category"] == "system":
+                ok = any(word in (t["name"] + " " + t["excerpt"]).lower() for t in found)
+            else:
+                ok = any(row[lang] == t["name"] for t in found)
+            if not word or not ok:
+                errors.append(f"{row['id']} {lang}: '{row[lang]}'의 근거가 없음 {[t['name'] for t in found]}")
+    return errors
+
+
+def check_slang(rows):
+    errors, seen = [], set()
+    for row in rows:
+        key = (row["lang"], row["text"].lower())
+        if key in seen:
+            errors.append(f"ChatSlang 중복: {key}")
+        seen.add(key)
+        if row["lang"] not in LANGS or row["kind"] not in KINDS:
+            errors.append(f"ChatSlang 잘못된 값: {key}")
+        elif row["kind"] in ("chat", "term"):
+            errors += [f"ChatSlang {key}: {lang} 번역 없음" for lang in LANGS if lang != row["lang"] and not row[lang]]
+        elif not row["plain"]:
+            errors.append(f"ChatSlang {key}: plain 없음")
+    return errors
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--fetch", action="store_true")
+    args = parser.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
+
+    terms, slang = read_csv("GameTerms"), read_csv("ChatSlang")
+    # 은어 중 게임 데이터에 근거가 있는 행도 함께 대조한다.
+    slang_terms = [{**row, "id": f"slang.{row['text']}", "category": "system", row["lang"]: row["text"]}
+                   for row in slang if game_sources(row)]
+    if args.fetch:
+        evidence = build_evidence(terms + slang_terms)
+        EVIDENCE.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    entries = json.loads(EVIDENCE.read_text(encoding="utf-8"))["entries"]
+
+    errors = check_terms(terms, entries) + check_terms(slang_terms, entries) + check_slang(slang)
+    print("\n".join(errors) or "문제 없음")
+    print(f"용어 {len(terms)}개, 은어 {len(slang)}개(출처 없음 {sum(not r['#source'] for r in slang)}개), 오류 {len(errors)}개")
+    sys.exit(bool(errors))
+
+
+if __name__ == "__main__":
+    main()
