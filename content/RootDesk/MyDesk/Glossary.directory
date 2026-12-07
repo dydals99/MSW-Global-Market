@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "directory://a029e52b2ff6481282bcfa20e454e3f3",
+  "ContentType": "x-mod/directory",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "26.11.0.0",
+  "StudioVersion": "",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "entry_id": "directory://a029e52b2ff6481282bcfa20e454e3f3",
+      "name": "Glossary",
+      "lock": false,
+      "folding": false,
+      "nameEditable": true
+    }
+  }
+}
