@@ -1,0 +1,8 @@
+# API 키
+app/.env
+
+# 개인 계획 문서
+docs/plan.md
+
+# MSW MCP 설정 (인증 토큰 포함)
+content/.mcp.json
