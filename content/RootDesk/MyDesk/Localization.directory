@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "directory://1e2a44a26fd540f0a1d47dce4420f429",
+  "ContentType": "x-mod/directory",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "26.11.0.0",
+  "StudioVersion": "",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "entry_id": "directory://1e2a44a26fd540f0a1d47dce4420f429",
+      "name": "Localization",
+      "lock": false,
+      "folding": false,
+      "nameEditable": true
+    }
+  }
+}

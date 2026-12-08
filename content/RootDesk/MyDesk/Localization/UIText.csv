@@ -1,0 +1,53 @@
+﻿Key,Source,Note,ko,en,zh-tw,zh-cn,ja,es
+common_confirm,확인,버튼,확인,OK,確認,确认,確認,Aceptar
+common_cancel,취소,버튼,취소,Cancel,取消,取消,キャンセル,Cancelar
+common_close,닫기,버튼,닫기,Close,關閉,关闭,閉じる,Cerrar
+common_language,언어,설정 이름,언어,Language,語言,语言,言語,Idioma
+common_meso,메소,화폐 이름. 용어 system.meso,메소,mesos,楓幣,金币,メル,mesos
+common_priceFormat,{0} 메소,{0}은 쉼표를 넣은 금액,{0} 메소,{0} mesos,{0} 楓幣,{0} 金币,{0} メル,{0} mesos
+shop_title,상점,창 제목. 근거 item/4310301,상점,Shop,商店,商店,商店,Tienda
+shop_buy,구매,좁은 버튼. 짧게,구매,Buy,購買,购买,購入,Comprar
+shop_price,가격,항목 이름,가격,Price,價格,价格,価格,Precio
+shop_empty,표시할 아이템이 없습니다.,빈 목록 안내,표시할 아이템이 없습니다.,No items to display.,沒有可顯示的道具。,没有可显示的道具。,表示するアイテムがありません。,No hay objetos para mostrar.
+shop_buyConfirm,{0}을(를) {1} 메소에 구매하시겠습니까?,"{0}은 아이템 이름, {1}은 금액. 언어마다 순서가 다르다",{0}을(를) {1} 메소에 구매하시겠습니까?,Buy {0} for {1} mesos?,要以{1}楓幣購買{0}嗎？,要以{1}金币购买{0}吗？,{0}を{1}メルで購入しますか？,¿Quieres comprar {0} por {1} mesos?
+shop_buySuccess,{0}을(를) 구매했습니다.,{0}은 아이템 이름,{0}을(를) 구매했습니다.,Purchased {0}.,已購買{0}。,已购买{0}。,{0}を購入しました。,Has comprado {0}.
+shop_buyFailed,구매하지 못했습니다. 다시 시도해 주세요.,오류 안내,구매하지 못했습니다. 다시 시도해 주세요.,Purchase failed. Please try again.,購買失敗，請再試一次。,购买失败，请重试。,購入できませんでした。もう一度お試しください。,No se pudo completar la compra. Inténtalo de nuevo.
+shop_notEnoughMeso,메소가 부족합니다.,오류 안내,메소가 부족합니다.,Not enough mesos.,楓幣不足。,金币不足。,メルが足りません。,No tienes suficientes mesos.
+tab_weapon,무기,탭. ShopItems의 tab 값. 근거 item/2435032,무기,Weapon,武器,武器,武器,Armas
+tab_armor,방어구,탭. ShopItems의 tab 값. 근거 item/2435032,방어구,Armor,防具,防具,防具,Armaduras
+tab_consume,소비,탭. ShopItems의 tab 값. 근거 item/5530627 item/3800283,소비,Use,消耗,消耗,消費,Consumibles
+item_reqLevel,착용 레벨 {0},{0}은 숫자,착용 레벨 {0},Required Level {0},裝備等級 {0},装备等级 {0},装備レベル {0},Nivel requerido: {0}
+item_baseOptions,기본 옵션,상세 창 소제목,기본 옵션,Base Stats,基本屬性,基本属性,基本オプション,Atributos base
+item_bonusOptions,추가옵션,상세 창 소제목. 용어 system.bonusstat,추가옵션,Bonus Stats,附加屬性,额外属性,追加オプション,Atributos adicionales
+grade_normal,일반,등급. 근거 item/2049414,일반,Normal,一般,普通,一般,Normal
+grade_rare,레어,등급. 근거 item/3603300 item/2436513,레어,Rare,特殊,B级,レア,Raro
+grade_epic,에픽,등급. 근거 item/2437279,에픽,Epic,稀有,A级,エピック,Épico
+grade_unique,유니크,등급. 근거 item/2630654,유니크,Unique,罕見,S级,ユニーク,Único
+grade_legendary,레전드리,등급. 근거 item/2702006 item/5062009,레전드리,Legendary,傳說,SS级,レジェンダリー,Legendario
+stat_str,STR,능력치. 근거 item/2040418,STR,STR,力量,力量,STR,STR
+stat_dex,DEX,능력치. 근거 item/4251100,DEX,DEX,敏捷,敏捷,DEX,DEX
+stat_int,INT,능력치. 근거 item/2040025,INT,INT,智力,智力,INT,INT
+stat_luk,LUK,능력치. 근거 item/4251000,LUK,LUK,幸運,运气,LUK,LUK
+stat_allStat,올스탯,능력치. 근거 item/2024123 item/3700031,올스탯,All Stats,全屬性,全属性,全ステータス,Todos los atributos
+stat_maxHp,최대 HP,능력치. 근거 item/3700031,최대 HP,Max HP,最大HP,最大血量,最大HP,HP máx.
+stat_maxMp,최대 MP,능력치. 근거 item/3700031,최대 MP,Max MP,最大MP,最大魔量,最大MP,MP máx.
+stat_attack,공격력,능력치. 용어 system.attack,공격력,Attack Power,攻擊力,攻击力,攻撃力,Poder de ataque
+stat_magicAttack,마력,능력치. 근거 item/2023350,마력,Magic ATT,魔力,魔力,魔力,Ataque mágico
+stat_defense,방어력,능력치. 근거 item/2022860,방어력,DEF,防禦力,防御力,防御力,Defensa
+stat_damage,데미지,능력치. 근거 item/2800000,데미지,Damage,傷害,伤害,ダメージ,Daño
+stat_bossDamage,보스 몬스터 공격 시 데미지,능력치. 언어별 길이 차이가 크다. 근거 item/2024123 item/3700282,보스 몬스터 공격 시 데미지,Boss Damage,攻擊BOSS怪物時傷害,攻击首领怪时伤害,ボスモンスター攻撃時のダメージ,Daño contra jefes
+stat_ignoreDefense,몬스터 방어율 무시,능력치. 근거 item/2024123,몬스터 방어율 무시,Ignore Defense,無視怪物防禦率,无视怪物防御率,モンスター防御率無視,Ignorar defensa
+stat_critRate,크리티컬 확률,능력치. 용어 system.critrate,크리티컬 확률,Critical Rate,爆擊機率,暴击率,クリティカル率,Prob. de crítico
+stat_critDamage,크리티컬 데미지,능력치. 용어 system.critdamage,크리티컬 데미지,Critical Damage,爆擊傷害,暴击伤害,クリティカルダメージ,Daño crítico
+stat_successRate,성공률,능력치. 근거 item/2040001,성공률,Success Rate,成功率,成功率,成功率,Prob. de éxito
+stat_hpRecover,HP 회복,능력치. 값은 숫자,HP 회복,HP Recovery,HP恢復,血量恢复,HP回復,Recuperación de HP
+stat_hpRecoverRate,HP 회복,능력치. 값은 %,HP 회복,HP Recovery,HP恢復,血量恢复,HP回復,Recuperación de HP
+stat_mpRecoverRate,MP 회복,능력치. 값은 %,MP 회복,MP Recovery,MP恢復,魔量恢复,MP回復,Recuperación de MP
+chat_placeholder,메시지를 입력하세요.,입력창 안내,메시지를 입력하세요.,Type a message.,請輸入訊息。,请输入消息。,メッセージを入力してください。,Escribe un mensaje.
+chat_send,전송,좁은 버튼. 짧게,전송,Send,傳送,发送,送信,Enviar
+chat_translateOn,번역 켜짐,전환 버튼,번역 켜짐,Translation On,翻譯開啟,翻译已开启,翻訳オン,Traducción activada
+chat_translateOff,번역 꺼짐,전환 버튼,번역 꺼짐,Translation Off,翻譯關閉,翻译已关闭,翻訳オフ,Traducción desactivada
+chat_showOriginal,원문 보기,작은 버튼,원문 보기,Show Original,查看原文,查看原文,原文を表示,Ver original
+chat_showTranslation,번역 보기,작은 버튼,번역 보기,Show Translation,查看翻譯,查看翻译,翻訳を表示,Ver traducción
+chat_translating,번역 중…,상태 표시,번역 중…,Translating…,翻譯中…,翻译中…,翻訳中…,Traduciendo…
+chat_translateFailed,번역하지 못해 원문을 표시합니다.,오류 안내,번역하지 못해 원문을 표시합니다.,Translation failed. Showing the original.,翻譯失敗，顯示原文。,翻译失败，显示原文。,翻訳できなかったため、原文を表示します。,No se pudo traducir. Se muestra el original.

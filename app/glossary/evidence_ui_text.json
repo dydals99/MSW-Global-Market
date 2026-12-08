@@ -1,0 +1,651 @@
+{
+  "api": "https://maplestory.io/api",
+  "fetchedOn": "2026-12-08",
+  "clients": {
+    "ko": "KMS 389",
+    "zhTw": "TWMS 256",
+    "zhCn": "CMS 202",
+    "en": "GMS 270",
+    "ja": "JMS 444"
+  },
+  "entries": {
+    "shop_title": {
+      "item/4310301": {
+        "ko": {
+          "name": "달사탕",
+          "excerpt": "문 파티#의 #c달빛 강화 상점#에서 사용할 수 있다."
+        },
+        "zhTw": {
+          "name": "月亮糖果",
+          "excerpt": "在#c滿月派對#的#c月光強化商店#使用。"
+        },
+        "zhCn": {
+          "name": "月亮糖",
+          "excerpt": "在#c满月派对#的#c月光强化商店#中使用。"
+        },
+        "en": {
+          "name": "Moon Candy",
+          "excerpt": "ht Enhancement Shop# at the #cFull"
+        },
+        "ja": {
+          "name": "月の飴",
+          "excerpt": "ーンパーティー#の#c月色強化商店#で使用できる。"
+        }
+      }
+    },
+    "tab_weapon": {
+      "item/2435032": {
+        "ko": {
+          "name": "블래스터 20레벨 장비상자",
+          "excerpt": "20레벨# 블래스터를 위한 무기와 방어구가 들어있는 상자다"
+        },
+        "zhTw": {
+          "name": "爆拳槍神 20級裝備箱",
+          "excerpt": "裝有#c20級#爆拳槍神武器和防具的箱子。"
+        },
+        "zhCn": {
+          "name": "爆破手20级装备箱",
+          "excerpt": "装有#c20级#爆破手所需的武器和防具的箱子。"
+        },
+        "en": {
+          "name": "Lv. 20 Blaster Equipment Box",
+          "excerpt": "s box contains weapons and armors fo"
+        },
+        "ja": {
+          "name": "ブラスター20レベル装備ボックス",
+          "excerpt": "20レベル#ブラスターのための武器/防具が入ったボックス。"
+        }
+      }
+    },
+    "tab_armor": {
+      "item/2435032": {
+        "ko": {
+          "name": "블래스터 20레벨 장비상자",
+          "excerpt": "# 블래스터를 위한 무기와 방어구가 들어있는 상자다."
+        },
+        "zhTw": {
+          "name": "爆拳槍神 20級裝備箱",
+          "excerpt": "裝有#c20級#爆拳槍神武器和防具的箱子。"
+        },
+        "zhCn": {
+          "name": "爆破手20级装备箱",
+          "excerpt": "#c20级#爆破手所需的武器和防具的箱子。"
+        },
+        "en": {
+          "name": "Lv. 20 Blaster Equipment Box",
+          "excerpt": "ns weapons and armors for a #cLv. 2"
+        },
+        "ja": {
+          "name": "ブラスター20レベル装備ボックス",
+          "excerpt": "ベル#ブラスターのための武器/防具が入ったボックス。"
+        }
+      }
+    },
+    "tab_consume": {
+      "item/5530627": {
+        "ko": {
+          "name": "파워 엘릭서 15개 교환권",
+          "excerpt": "하면 파워 엘릭서 15개가 소비창에 획득됩니다."
+        },
+        "zhTw": {
+          "name": "超級藥水(15個)交換券",
+          "excerpt": "#c雙擊#使用時，可於消耗欄獲得超級藥水15個。"
+        },
+        "zhCn": {
+          "name": "超级药水交换券（15个）",
+          "excerpt": "#c双击#使用后消耗栏将获得15个超级药水。"
+        },
+        "en": {
+          "name": "Power Elixir x15 Coupon",
+          "excerpt": "lixirs in your Use tab."
+        },
+        "ja": {
+          "name": "パワーエリクサー15個交換券",
+          "excerpt": ""
+        }
+      },
+      "item/3800283": {
+        "ko": {
+          "name": "강력한 성향 소비아이템",
+          "excerpt": "공하는 6종의 강력한 성향 소비아이템  하나를 랜덤으로 받"
+        },
+        "zhTw": {
+          "name": "功能強大的消耗道具",
+          "excerpt": "遺物大會中提供的6種功能強大的消耗道具中的一種。"
+        },
+        "zhCn": {
+          "name": "强大的倾向消耗道具",
+          "excerpt": "遗物大会所提供的6种强大的倾向消耗道具中，随机获得1种。"
+        },
+        "en": {
+          "name": "Powerful Growth Consumable",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "強力な性向消費アイテム",
+          "excerpt": "強力な性向消費アイテム"
+        }
+      }
+    },
+    "grade_normal": {
+      "item/2049414": {
+        "ko": {
+          "name": "퍼플 소울링 전용 잠재능력 부여 주문서",
+          "excerpt": "성공률 100%# #c일반 등급 장비 아이템에 잠재능"
+        },
+        "zhTw": {
+          "name": "紫色靈魂戒指專用潛在能力賦予卷軸",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "紫色手镯戒指专用潜能附加卷轴",
+          "excerpt": "成功率100%# #c在普通等级装备道具上附加潜能#"
+        },
+        "en": {
+          "name": "Potential Scroll for Purple Soul Rings",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ソウルリング(紫)専用潜在能力覚醒の書",
+          "excerpt": "n成功率100%# #c一般等級の装備アイテムに潜在能力付"
+        }
+      }
+    },
+    "grade_rare": {
+      "item/3603300": {
+        "ko": {
+          "name": "레어 장비 드롭",
+          "excerpt": "롭하는 모든 장비 아이템이 레어 등급 이상으로 드롭된다."
+        },
+        "zhTw": {
+          "name": "特殊裝備掉落",
+          "excerpt": "怪物掉落的所有裝備道具以特殊等級以上掉落。"
+        },
+        "zhCn": {
+          "name": "掉落B级装备",
+          "excerpt": "怪物掉落的所有装备道具都在B级以上。"
+        },
+        "en": {
+          "name": "Rare Equipment Drop",
+          "excerpt": "p equipment of Rare rank or higher"
+        },
+        "ja": {
+          "name": "レア装備ドロップ",
+          "excerpt": "ロップする全ての装備アイテムがレア等級以上になる。"
+        }
+      },
+      "item/2436513": {
+        "ko": {
+          "name": "결속의 반지 교환권",
+          "excerpt": "벨 이상# 착용 가능한 #c레어 등급# 잠재능력이 부여된 "
+        },
+        "zhTw": {
+          "name": "聯盟誓約之戒交換券",
+          "excerpt": "120級以上#可裝備之賦予#c特殊等級#潛在能力的#c聯盟誓約之"
+        },
+        "zhCn": {
+          "name": "集合之戒交换券",
+          "excerpt": "0级以上#才能装备的附有 #cB级#潜能的#c集合之戒#。\\"
+        },
+        "en": {
+          "name": "Synergy Ring Coupon",
+          "excerpt": "Ring# with a #cRare Rank# Potentia"
+        },
+        "ja": {
+          "name": "結束の指輪交換券",
+          "excerpt": "0レベル以上#で着用できる#cレア等級#の潜在能力が付与された#"
+        }
+      }
+    },
+    "grade_epic": {
+      "item/2437279": {
+        "ko": {
+          "name": "에픽 잠재능력 부여 주문서 100% 교환권",
+          "excerpt": "#c더블 클릭#하면 #c에픽 잠재능력 부여 주문서 10"
+        },
+        "zhTw": {
+          "name": "稀有潛在能力賦予卷軸100%交換券",
+          "excerpt": "#c雙擊#可獲得#c稀有潛在能力賦予卷軸100%#。"
+        },
+        "zhCn": {
+          "name": "A级潜能附加卷轴100%交换券",
+          "excerpt": "#c双击#后，可获得#cA级潜能附加卷轴100%#。"
+        },
+        "en": {
+          "name": "Epic Potential Scroll 100% Coupon",
+          "excerpt": "to obtain an #cEpic Potential Scro"
+        },
+        "ja": {
+          "name": "潜在能力覚醒の書(エピック)100%交換券",
+          "excerpt": "#すると#c潜在能力覚醒の書(エピック)100%#を獲得できる。"
+        }
+      }
+    },
+    "grade_unique": {
+      "item/2630654": {
+        "ko": {
+          "name": "유니크 엠블렘 상자",
+          "excerpt": "릭#하면 직업군에 맞는 #c유니크 등급의 잠재능력을 가진 엠"
+        },
+        "zhTw": {
+          "name": "罕見徽章箱子",
+          "excerpt": "擊#後可獲得與職業相符#c具有罕見等級潛在能力的能源#。"
+        },
+        "zhCn": {
+          "name": "S级潜力箱",
+          "excerpt": "后，可获得职业群相符的#c具有S级潜能的徽章#。"
+        },
+        "en": {
+          "name": "Unique Emblem Box",
+          "excerpt": " #cEmblem with Unique Grade potentia"
+        },
+        "ja": {
+          "name": "ユニークエンブレムボックス",
+          "excerpt": "ク#すると職業群に相応しい#cユニーク等級の潜在能力を持つエンブレム"
+        }
+      }
+    },
+    "grade_legendary": {
+      "item/2702006": {
+        "ko": {
+          "name": "레전드리 서큘레이터",
+          "excerpt": "어빌리티를 재설정 하며 #c레전드리 등급#으로 설정되는 아이템"
+        },
+        "zhTw": {
+          "name": "傳說傳播者",
+          "excerpt": "重新設定將角色的能力設定成#c傳說等級#的道具。 #c不可用於"
+        },
+        "zhCn": {
+          "name": "SS级还原器",
+          "excerpt": "内在能力进行重置，并设置为#cSS级#的道具。 #c无法用于SS"
+        },
+        "en": {
+          "name": "Legendary Circulator",
+          "excerpt": "Ability to #Legendary#. #cDoes not "
+        },
+        "ja": {
+          "name": "レジェンダリーサーキュレーター",
+          "excerpt": "ーのアビリティを再設定し、#cレジェンダリー等級#に設定されるアイテム。\\"
+        }
+      },
+      "item/5062009": {
+        "ko": {
+          "name": "레드 큐브",
+          "excerpt": " #c레어 등급 이상부터 레전드리 등급까지의 아이템에 사용 "
+        },
+        "zhTw": {
+          "name": "紅色方塊",
+          "excerpt": "  #c可對特殊等級以上至傳說等級的道具上使用 成果最高等"
+        },
+        "zhCn": {
+          "name": "超级神奇魔方",
+          "excerpt": "奇魔方。 #c只能用于B级到SS级装备#  #c结果物最高等级"
+        },
+        "en": {
+          "name": "Red Cube",
+          "excerpt": "s from Rare to Legendary.#  #cMax Resu"
+        },
+        "ja": {
+          "name": "レッドキューブ",
+          "excerpt": "きます。 #c※レア等級からレジェンダリー等級のアイテムに使用可。 ※"
+        }
+      }
+    },
+    "stat_str": {
+      "item/2040418": {
+        "ko": {
+          "name": "상의 힘 주문서 60%",
+          "excerpt": " #c성공률 60% STR +2 #"
+        },
+        "zhTw": {
+          "name": "上衣力量卷軸60%",
+          "excerpt": "在上衣中附加力量屬性。  #c成功率60"
+        },
+        "zhCn": {
+          "name": "上衣力量卷轴60%",
+          "excerpt": "上衣中增加力量上升选项。 #c成功率 "
+        },
+        "en": {
+          "name": "Scroll for Topwear for STR 60%",
+          "excerpt": "Improves Strength on upper "
+        },
+        "ja": {
+          "name": "力の書(鎧・上)60%",
+          "excerpt": " #c成功率 60% STR +2 #"
+        }
+      }
+    },
+    "stat_dex": {
+      "item/4251100": {
+        "ko": {
+          "name": "하급 민첩성의 크리스탈",
+          "excerpt": "작에 사용되는 보석이다. DEX+2"
+        },
+        "zhTw": {
+          "name": "下級敏捷水晶",
+          "excerpt": "化合成裝備時所使用的寶石。 敏捷+2"
+        },
+        "zhCn": {
+          "name": "下等敏捷水晶",
+          "excerpt": "用于制作装备的宝石。 敏捷+2"
+        },
+        "en": {
+          "name": "Basic DEX Crystal",
+          "excerpt": "m-production. DEX+2"
+        },
+        "ja": {
+          "name": "下級クリスタル（敏捷）",
+          "excerpt": "製作に使われる宝石である。 DEX+2"
+        }
+      }
+    },
+    "stat_int": {
+      "item/2040025": {
+        "ko": {
+          "name": "투구 지력 주문서 60%",
+          "excerpt": " #c성공률 60% INT +2 #"
+        },
+        "zhTw": {
+          "name": "頭盔智力卷軸60%",
+          "excerpt": "在頭盔中附加智力屬性。。  #c成功率6"
+        },
+        "zhCn": {
+          "name": "头盔智力卷轴",
+          "excerpt": "头盔中增加智力上升选项。 #c成功率 "
+        },
+        "en": {
+          "name": "Scroll for Helmet for INT 60%",
+          "excerpt": "Improves Intelligence on he"
+        },
+        "ja": {
+          "name": "知力の書（兜）60%",
+          "excerpt": " #c成功率 60% INT +2 #"
+        }
+      }
+    },
+    "stat_luk": {
+      "item/4251000": {
+        "ko": {
+          "name": "하급 행운의 크리스탈",
+          "excerpt": "작에 사용되는 보석이다. LUK+2"
+        },
+        "zhTw": {
+          "name": "下級幸運水晶",
+          "excerpt": "化合成裝備時所使用的寶石。 幸運+2"
+        },
+        "zhCn": {
+          "name": "下等幸运水晶",
+          "excerpt": "用于制作装备的宝石。 运气+2"
+        },
+        "en": {
+          "name": "Basic LUK Crystal",
+          "excerpt": "m-production. LUK+2"
+        },
+        "ja": {
+          "name": "下級クリスタル（幸運）",
+          "excerpt": "製作に使われる宝石である。 LUK+2"
+        }
+      }
+    },
+    "stat_allStat": {
+      "item/2024123": {
+        "ko": {
+          "name": "웰빙 햄버거 (능력치)",
+          "excerpt": "치가 강화#된다.  #c올스탯+15 최대 HP/MP+1"
+        },
+        "zhTw": {
+          "name": "健康漢堡 (能力值)",
+          "excerpt": "##c60分鐘#。  #c全屬性+15 最大HP/MP+15"
+        },
+        "zhCn": {
+          "name": "低卡汉堡（能力值）",
+          "excerpt": "能力值得到强化#。  #c全属性+15 最大血量/魔量+15"
+        },
+        "en": {
+          "name": "Healthy Hamburger (Stats)",
+          "excerpt": "minutes#.  #cAll Stats +15 Max HP/MP"
+        },
+        "ja": {
+          "name": "ヘルシーバーガー(能力値)",
+          "excerpt": "値が強化#される。  #c全ステータス+15 最大HP/MP+1,"
+        }
+      },
+      "item/3700031": {
+        "ko": {
+          "name": "견습 헌터 자격증",
+          "excerpt": "니다.# #c착용 시 올스탯 +1, 최대 HP +100"
+        },
+        "zhTw": {
+          "name": "見習獵人資格證",
+          "excerpt": "/OFF。# #c使用時全屬性+1、最大HP +100、最大"
+        },
+        "zhCn": {
+          "name": "见习猎人资格证",
+          "excerpt": "启/关闭。# #c装备时全属性+1、最大血量+100、最大魔"
+        },
+        "en": {
+          "name": "Apprentice Hunter",
+          "excerpt": "When equipped, All Stats +1, Max HP +10"
+        },
+        "ja": {
+          "name": "見習いハンター資格証",
+          "excerpt": "る称号。 #c着用すると全ステータス+1、最大HP+100、最大M"
+        }
+      }
+    },
+    "stat_maxHp": {
+      "item/3700031": {
+        "ko": {
+          "name": "견습 헌터 자격증",
+          "excerpt": "#c착용 시 올스탯 +1, 최대 HP +100, 최대 MP +1"
+        },
+        "zhTw": {
+          "name": "見習獵人資格證",
+          "excerpt": " #c使用時全屬性+1、最大HP +100、最大MP +100"
+        },
+        "zhCn": {
+          "name": "见习猎人资格证",
+          "excerpt": " #c装备时全属性+1、最大血量+100、最大魔量+100#"
+        },
+        "en": {
+          "name": "Apprentice Hunter",
+          "excerpt": " All Stats +1, Max HP +100, Max MP +"
+        },
+        "ja": {
+          "name": "見習いハンター資格証",
+          "excerpt": "c着用すると全ステータス+1、最大HP+100、最大MP+100#"
+        }
+      }
+    },
+    "stat_maxMp": {
+      "item/3700031": {
+        "ko": {
+          "name": "견습 헌터 자격증",
+          "excerpt": "1, 최대 HP +100, 최대 MP +100#"
+        },
+        "zhTw": {
+          "name": "見習獵人資格證",
+          "excerpt": "屬性+1、最大HP +100、最大MP +100#"
+        },
+        "zhCn": {
+          "name": "见习猎人资格证",
+          "excerpt": "全属性+1、最大血量+100、最大魔量+100#"
+        },
+        "en": {
+          "name": "Apprentice Hunter",
+          "excerpt": ", Max HP +100, Max MP +100#"
+        },
+        "ja": {
+          "name": "見習いハンター資格証",
+          "excerpt": "ータス+1、最大HP+100、最大MP+100#"
+        }
+      }
+    },
+    "stat_magicAttack": {
+      "item/2023350": {
+        "ko": {
+          "name": "행복한 꿀꿀나비의 버프",
+          "excerpt": "0분 공격력 +20# #마력 +20#"
+        },
+        "zhTw": {
+          "name": "幸福的蜂蜜蝴蝶加持",
+          "excerpt": "0分鐘 攻擊力+20# #魔力+20#"
+        },
+        "zhCn": {
+          "name": "幸福蜜蝴蝶增益",
+          "excerpt": "0分钟 攻击力+20# #魔力+20#"
+        },
+        "en": {
+          "name": "Happy Honey Butterfly Buff",
+          "excerpt": "k Power +20# #Magic ATT +20#"
+        },
+        "ja": {
+          "name": "幸せなハニー蝶々のバフ",
+          "excerpt": "0分 攻撃力 +20# #魔力 +20#"
+        }
+      }
+    },
+    "stat_defense": {
+      "item/2022860": {
+        "ko": {
+          "name": "방어력 + 2500 (지속시간 : 10분)",
+          "excerpt": "10분간 방어력이 2500 증가한다."
+        },
+        "zhTw": {
+          "name": "防禦力+2500 (持續時間：10分鐘)",
+          "excerpt": "10分鐘內防禦力增加2500。"
+        },
+        "zhCn": {
+          "name": "防御力+2500（持续时间：10分钟）",
+          "excerpt": "10分钟内防御力增加2500。"
+        },
+        "en": {
+          "name": "DEF +2500 (Duration: 10 Minutes)",
+          "excerpt": "DEF +2500 for 10 m"
+        },
+        "ja": {
+          "name": "防御力 +2500(持続時間 : 10分)",
+          "excerpt": "10分間防御力が2500増加する。"
+        }
+      }
+    },
+    "stat_damage": {
+      "item/2800000": {
+        "ko": {
+          "name": "바스트의 눈",
+          "excerpt": "데미지 + 10%"
+        },
+        "zhTw": {
+          "name": "巴斯特之眼",
+          "excerpt": "傷害+10%"
+        },
+        "zhCn": {
+          "name": "贝斯特之眼",
+          "excerpt": "伤害+10%"
+        },
+        "en": {
+          "name": "Bast's Eye",
+          "excerpt": "Damage +10%"
+        },
+        "ja": {
+          "name": "バストの目",
+          "excerpt": "ダメージ + 10%"
+        }
+      }
+    },
+    "stat_bossDamage": {
+      "item/2024123": {
+        "ko": {
+          "name": "웰빙 햄버거 (능력치)",
+          "excerpt": "스터 방어율 무시+15% 보스 몬스터 공격 시 데미지+15%#  #c다른 강"
+        },
+        "zhTw": {
+          "name": "健康漢堡 (能力值)",
+          "excerpt": " 無視怪物防禦率+15% 攻擊BOSS怪物時傷害+15%#  #c可與其他"
+        },
+        "zhCn": {
+          "name": "低卡汉堡（能力值）",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Healthy Hamburger (Stats)",
+          "excerpt": " Defense +15% Boss Damage +15%#  #cSta"
+        },
+        "ja": {
+          "name": "ヘルシーバーガー(能力値)",
+          "excerpt": "ンスター防御率無視+15% ボスモンスター攻撃時のダメージ+15%#  #c他の強化"
+        }
+      },
+      "item/3700282": {
+        "ko": {
+          "name": "용잡이 핑크빈",
+          "excerpt": "가용에 불과했다. #c보스 몬스터 공격 시 데미지+20% 옵션 적용 기간:"
+        },
+        "zhTw": {
+          "name": "弒龍者皮卡啾",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "降龙者品克缤",
+          "excerpt": "是可爱的宝宝而已。 #c攻击首领怪时伤害+20% 属性应用时间：14"
+        },
+        "en": {
+          "name": "Pink Bean the Dragon Slayer",
+          "excerpt": "at's all! #cBoss Damage +20% Stat Dur"
+        },
+        "ja": {
+          "name": "龍の狩人、ピンクビーン",
+          "excerpt": "んの龍にすぎない。 #cボスモンスター攻撃時のダメージ+20% オプション適用期間"
+        }
+      }
+    },
+    "stat_ignoreDefense": {
+      "item/2024123": {
+        "ko": {
+          "name": "웰빙 햄버거 (능력치)",
+          "excerpt": "00 공격력/마력+15 몬스터 방어율 무시+15% 보스 몬스터 공격"
+        },
+        "zhTw": {
+          "name": "健康漢堡 (能力值)",
+          "excerpt": "00 攻擊力/魔力+15 無視怪物防禦率+15% 攻擊BOSS怪物時"
+        },
+        "zhCn": {
+          "name": "低卡汉堡（能力值）",
+          "excerpt": "00 攻击力/魔力+15 无视怪物防御率+15% 攻击首领怪时的伤害"
+        },
+        "en": {
+          "name": "Healthy Hamburger (Stats)",
+          "excerpt": "Magic ATT +15 Ignore Defense +15% Boss Dam"
+        },
+        "ja": {
+          "name": "ヘルシーバーガー(能力値)",
+          "excerpt": "00 攻撃力/魔力+15 モンスター防御率無視+15% ボスモンスター攻撃"
+        }
+      }
+    },
+    "stat_successRate": {
+      "item/2040001": {
+        "ko": {
+          "name": "투구 방어력 주문서 60%",
+          "excerpt": "옵션을 추가한다. #c성공률 60% 방어력 +15"
+        },
+        "zhTw": {
+          "name": "頭盔防禦卷軸60%",
+          "excerpt": "增防禦力提升屬性。 #c成功率60% 防禦力+15"
+        },
+        "zhCn": {
+          "name": "头盔防御卷轴60%",
+          "excerpt": "加防御力提升属性。 #c成功率60% 防御力+15"
+        },
+        "en": {
+          "name": "Scroll for Helmet for DEF 60%",
+          "excerpt": " helmets. #cSuccess Rate: 60% DEF + "
+        },
+        "ja": {
+          "name": "防御の書(兜)60%",
+          "excerpt": "ションを追加する。 #c成功率 60% 防御力 +15"
+        }
+      }
+    }
+  }
+}

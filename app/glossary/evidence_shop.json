@@ -5,7 +5,8 @@
     "ko": "KMS 389",
     "zhTw": "TWMS 256",
     "zhCn": "CMS 202",
-    "en": "GMS 270"
+    "en": "GMS 270",
+    "ja": "JMS 444"
   },
   "items": {
     "item.1302275": {
@@ -21,7 +22,8 @@
         "ko": "",
         "zhTw": "",
         "zhCn": "",
-        "en": ""
+        "en": "",
+        "ja": ""
       }
     },
     "item.1452205": {
@@ -37,7 +39,8 @@
         "ko": "",
         "zhTw": "",
         "zhCn": "",
-        "en": ""
+        "en": "",
+        "ja": ""
       }
     },
     "item.1302030": {
@@ -49,7 +52,8 @@
         "ko": "",
         "zhTw": "",
         "zhCn": "",
-        "en": ""
+        "en": "",
+        "ja": ""
       }
     },
     "item.1472030": {
@@ -61,7 +65,8 @@
         "ko": "",
         "zhTw": "",
         "zhCn": "",
-        "en": ""
+        "en": "",
+        "ja": ""
       }
     },
     "item.1382009": {
@@ -75,7 +80,8 @@
         "ko": "",
         "zhTw": "",
         "zhCn": "",
-        "en": ""
+        "en": "",
+        "ja": ""
       }
     },
     "item.1002357": {
@@ -91,7 +97,8 @@
         "ko": "",
         "zhTw": "",
         "zhCn": "",
-        "en": ""
+        "en": "",
+        "ja": ""
       }
     },
     "item.1122000": {
@@ -107,7 +114,8 @@
         "ko": "",
         "zhTw": "",
         "zhCn": "",
-        "en": ""
+        "en": "",
+        "ja": ""
       }
     },
     "item.1003797": {
@@ -125,7 +133,8 @@
         "ko": "",
         "zhTw": "",
         "zhCn": "",
-        "en": ""
+        "en": "",
+        "ja": ""
       }
     },
     "item.1102041": {
@@ -138,7 +147,8 @@
         "ko": "모험가임을 상징하는 분홍색 모험가 망토이다.",
         "zhTw": "象徵冒險家的粉紅色披風。",
         "zhCn": "表示浪人的粉红披风",
-        "en": "A pink cape for the prototypical adventurer."
+        "en": "A pink cape for the prototypical adventurer.",
+        "ja": ""
       }
     },
     "item.1082002": {
@@ -150,7 +160,8 @@
         "ko": "",
         "zhTw": "",
         "zhCn": "",
-        "en": ""
+        "en": "",
+        "ja": ""
       }
     },
     "item.2000000": {
@@ -162,7 +173,8 @@
         "ko": "붉은 약초로 만든 물약이다. HP를 약 50 회복시킨다.",
         "zhTw": "紅色藥草研磨作成的藥水，恢復HP約50",
         "zhCn": "红色药草研磨作成的药水. 恢复血量约50.",
-        "en": "A potion made out of red herbs. Recovers 50 HP."
+        "en": "A potion made out of red herbs. Recovers 50 HP.",
+        "ja": "赤い薬草で作った薬。 HPを50回復させる"
       }
     },
     "item.2000005": {
@@ -175,7 +187,8 @@
         "ko": "전설의 비약이다. HP, MP를 모두 회복시킨다. 단, 최대 HP, MP가 999,999를 초과할 경우는 HP, MP를 999,999 회복한다.",
         "zhTw": "傳說中的秘藥。 可恢復所有HP與MP。但是，當最大HP與MP超過999,999時，只能恢復HP與MP 999,999。",
         "zhCn": "传说中的秘药. 使血量、魔量全部恢复.但最大血量、魔量超过999,999时，血量、魔量恢复999,999.",
-        "en": "This potion is truly legendary. Recovers all Max HP and MP, with a limit of 999,999 HP and MP if your Max HP and MP is over 999,999."
+        "en": "This potion is truly legendary. Recovers all Max HP and MP, with a limit of 999,999 HP and MP if your Max HP and MP is over 999,999.",
+        "ja": "伝説の秘薬。 HP、MPをすべて回復させる。ただし、最大HP、MPが999,999を超過した場合はHP、MPを999,999回復させる。"
       }
     },
     "item.2070000": {
@@ -187,7 +200,8 @@
         "ko": "강철로 만든 표창이다. 여러 개가 들어있으며 모두 사용했다면 다시 충전해야 한다. 공격력 + 15",
         "zhTw": "用鋼鐵製作的飛鏢，全部使用完畢後需要補充。 攻擊力 + 15",
         "zhCn": "用钢铁制作而成的飞镖。装有很多个，全部用完后必须重新补充。 攻击力+ 15",
-        "en": "Throwing stars made of steel. Once they run out, they need to be recharged. Attack +15"
+        "en": "Throwing stars made of steel. Once they run out, they need to be recharged. Attack +15",
+        "ja": "鋼鉄で作った手裏剣。 攻撃力 + 15"
       }
     },
     "item.2040804": {
@@ -200,7 +214,8 @@
         "ko": "장갑에 공격력 향상 옵션을 추가한다. 성공률 60% 공격력 +2",
         "zhTw": "手套攻擊性選項增加 使用商城道具-卷軸成功提升卡(60%卷軸專用)，可以提升卷軸成功機率。 成功率60% 攻擊力+2",
         "zhCn": "为手套增加物理攻击力属性。 成功率60% 攻击力+2",
-        "en": "Improves Attack on gloves. Success Rate: 60% Attack Power +2"
+        "en": "Improves Attack on gloves. Success Rate: 60% Attack Power +2",
+        "ja": "手袋に攻撃力向上オプションを追加する。 成功率 60% 攻撃力 +2"
       }
     },
     "item.2030000": {
@@ -210,7 +225,8 @@
         "ko": "현재 위치에서 가장 가까운 마을로 귀환할 수 있는 주문서이다. 한 번 사용하면 사라진다. 모든 마을 잡화상점에서 구입할 수 있다.",
         "zhTw": "使用此卷軸時可返回離當前位置最近的村莊。使用一次就會消失。可於所有村莊雜貨商店內購得。",
         "zhCn": "可以从当前位置返回最近村庄的卷轴。使用一次后消失。可在所有村庄杂货店中购买。",
-        "en": "A scroll that returns you to the town set as the return point of the current map. It will disappear once used."
+        "en": "A scroll that returns you to the town set as the return point of the current map. It will disappear once used.",
+        "ja": "一番近い町に移動できる。1回使えば消える。"
       }
     }
   }

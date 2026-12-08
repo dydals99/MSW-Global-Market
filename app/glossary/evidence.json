@@ -5,7 +5,8 @@
     "ko": "KMS 389",
     "zhTw": "TWMS 256",
     "zhCn": "CMS 202",
-    "en": "GMS 270"
+    "en": "GMS 270",
+    "ja": "JMS 444"
   },
   "entries": {
     "boss.zakum": {
@@ -24,6 +25,10 @@
         },
         "en": {
           "name": "Zakum",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ジャクム",
           "excerpt": ""
         }
       }
@@ -45,6 +50,10 @@
         "en": {
           "name": "Horntail",
           "excerpt": ""
+        },
+        "ja": {
+          "name": "ホーンテイル",
+          "excerpt": ""
         }
       }
     },
@@ -64,6 +73,10 @@
         },
         "en": {
           "name": "Pink Bean",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ピンクビーン",
           "excerpt": ""
         }
       }
@@ -85,6 +98,10 @@
         "en": {
           "name": "Papulatus",
           "excerpt": ""
+        },
+        "ja": {
+          "name": "ビシャスプラント",
+          "excerpt": ""
         }
       }
     },
@@ -105,6 +122,10 @@
         "en": {
           "name": "Magnus",
           "excerpt": ""
+        },
+        "ja": {
+          "name": "マグナス",
+          "excerpt": ""
         }
       }
     },
@@ -112,19 +133,23 @@
       "map/100000000": {
         "ko": {
           "name": "헤네시스",
-          "excerpt": ""
+          "excerpt": "헤네시스"
         },
         "zhTw": {
           "name": "弓箭手村",
-          "excerpt": ""
+          "excerpt": "弓箭手村"
         },
         "zhCn": {
           "name": "射手村",
-          "excerpt": ""
+          "excerpt": "射手村"
         },
         "en": {
           "name": "Henesys",
-          "excerpt": ""
+          "excerpt": "Henesys"
+        },
+        "ja": {
+          "name": "ヘネシス",
+          "excerpt": "ヘネシス"
         }
       }
     },
@@ -132,19 +157,23 @@
       "map/101000000": {
         "ko": {
           "name": "엘리니아",
-          "excerpt": ""
+          "excerpt": "엘리니아"
         },
         "zhTw": {
           "name": "魔法森林",
-          "excerpt": ""
+          "excerpt": "魔法森林"
         },
         "zhCn": {
           "name": "魔法密林",
-          "excerpt": ""
+          "excerpt": "魔法密林"
         },
         "en": {
           "name": "Ellinia",
-          "excerpt": ""
+          "excerpt": "Ellinia"
+        },
+        "ja": {
+          "name": "エリニア",
+          "excerpt": "エリニア"
         }
       }
     },
@@ -152,19 +181,23 @@
       "map/102000000": {
         "ko": {
           "name": "페리온",
-          "excerpt": ""
+          "excerpt": "페리온"
         },
         "zhTw": {
           "name": "勇士之村",
-          "excerpt": ""
+          "excerpt": "勇士之村"
         },
         "zhCn": {
           "name": "勇士部落",
-          "excerpt": ""
+          "excerpt": "勇士部落"
         },
         "en": {
           "name": "Perion",
-          "excerpt": ""
+          "excerpt": "Perion"
+        },
+        "ja": {
+          "name": "ペリオン",
+          "excerpt": "ペリオン"
         }
       }
     },
@@ -172,19 +205,23 @@
       "map/103000000": {
         "ko": {
           "name": "커닝시티",
-          "excerpt": ""
+          "excerpt": "커닝시티"
         },
         "zhTw": {
           "name": "墮落城市",
-          "excerpt": ""
+          "excerpt": "墮落城市"
         },
         "zhCn": {
           "name": "废弃都市",
-          "excerpt": ""
+          "excerpt": "废弃都市"
         },
         "en": {
           "name": "Kerning City",
-          "excerpt": ""
+          "excerpt": "Kerning City"
+        },
+        "ja": {
+          "name": "カニングシティー",
+          "excerpt": "カニングシティー"
         }
       }
     },
@@ -192,19 +229,23 @@
       "map/104000000": {
         "ko": {
           "name": "리스항구",
-          "excerpt": ""
+          "excerpt": "리스항구"
         },
         "zhTw": {
           "name": "維多利亞港",
-          "excerpt": ""
+          "excerpt": "維多利亞港"
         },
         "zhCn": {
           "name": "明珠港",
-          "excerpt": ""
+          "excerpt": "明珠港"
         },
         "en": {
           "name": "Lith Harbor",
-          "excerpt": ""
+          "excerpt": "Lith Harbor"
+        },
+        "ja": {
+          "name": "港口",
+          "excerpt": "リス港口"
         }
       }
     },
@@ -224,6 +265,10 @@
         },
         "en": {
           "name": "Fafnir Mistilteinn",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ファフニールミスティルテーイン",
           "excerpt": ""
         }
       }
@@ -245,6 +290,10 @@
         "en": {
           "name": "Fafnir Wind Chaser",
           "excerpt": ""
+        },
+        "ja": {
+          "name": "ファフニールウィンドチェイサー",
+          "excerpt": ""
         }
       }
     },
@@ -264,6 +313,10 @@
         },
         "en": {
           "name": "Maple Soul Singer",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "メイプルバゼラード",
           "excerpt": ""
         }
       }
@@ -285,6 +338,10 @@
         "en": {
           "name": "Maple Claw",
           "excerpt": ""
+        },
+        "ja": {
+          "name": "メイプルスロンズ",
+          "excerpt": ""
         }
       }
     },
@@ -304,6 +361,10 @@
         },
         "en": {
           "name": "Maple Staff",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "メイプルスタッフ",
           "excerpt": ""
         }
       }
@@ -325,6 +386,10 @@
         "en": {
           "name": "Zakum Helmet",
           "excerpt": ""
+        },
+        "ja": {
+          "name": "ジャクムの兜(旧式)",
+          "excerpt": ""
         }
       }
     },
@@ -344,6 +409,10 @@
         },
         "en": {
           "name": "Horntail Necklace",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ホーンテイルのネックレス",
           "excerpt": ""
         }
       }
@@ -365,6 +434,10 @@
         "en": {
           "name": "Royal Warrior Helm",
           "excerpt": ""
+        },
+        "ja": {
+          "name": "ハイネスウォーリアヘルム",
+          "excerpt": ""
         }
       }
     },
@@ -384,6 +457,10 @@
         },
         "en": {
           "name": "Pink Adventurer Cape",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "冒険者のマント(桃)",
           "excerpt": ""
         }
       }
@@ -405,6 +482,10 @@
         "en": {
           "name": "Work Gloves",
           "excerpt": ""
+        },
+        "ja": {
+          "name": "軍手",
+          "excerpt": ""
         }
       }
     },
@@ -425,6 +506,10 @@
         "en": {
           "name": "Red Potion",
           "excerpt": ""
+        },
+        "ja": {
+          "name": "赤い薬",
+          "excerpt": "赤い薬草で作った薬。 HPを50回"
         }
       }
     },
@@ -444,6 +529,10 @@
         },
         "en": {
           "name": "Power Elixir",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "パワーエリクサー",
           "excerpt": ""
         }
       }
@@ -465,6 +554,10 @@
         "en": {
           "name": "Subi Throwing-Stars",
           "excerpt": ""
+        },
+        "ja": {
+          "name": "水の手裏剣",
+          "excerpt": ""
         }
       }
     },
@@ -484,6 +577,10 @@
         },
         "en": {
           "name": "Scroll for Gloves for ATT 60%",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "攻撃の書(手袋)60%",
           "excerpt": ""
         }
       }
@@ -505,6 +602,10 @@
         "en": {
           "name": "Return Scroll - Nearest Town",
           "excerpt": ""
+        },
+        "ja": {
+          "name": "帰還の書",
+          "excerpt": ""
         }
       }
     },
@@ -525,6 +626,10 @@
         "en": {
           "name": "Mesos",
           "excerpt": "Mesos earned during "
+        },
+        "ja": {
+          "name": "メル",
+          "excerpt": "イベントでメルを獲得できます。"
         }
       }
     },
@@ -545,6 +650,10 @@
         "en": {
           "name": "EXP",
           "excerpt": "EXP earned during "
+        },
+        "ja": {
+          "name": "経験値",
+          "excerpt": "イベントで経験値を獲得できます。"
         }
       }
     },
@@ -564,6 +673,10 @@
         },
         "en": {
           "name": "Blessing of the Guild",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ギルドの祝福",
           "excerpt": ""
         }
       }
@@ -585,6 +698,10 @@
         "en": {
           "name": "Party Elixir",
           "excerpt": "embers of your party."
+        },
+        "ja": {
+          "name": "グループエリクサー",
+          "excerpt": "グループ全体にエリクサーの効果が与える"
         }
       }
     },
@@ -605,6 +722,10 @@
         "en": {
           "name": "Hero of the Alliance",
           "excerpt": "y Damage +30% Boss Damage +15% C"
+        },
+        "ja": {
+          "name": "連合の英雄",
+          "excerpt": "スター攻撃時のダメージ+30%ボスモンスター攻撃時のダメージ+1"
         }
       }
     },
@@ -625,6 +746,10 @@
         "en": {
           "name": "Megaphone",
           "excerpt": ""
+        },
+        "ja": {
+          "name": "拡声器",
+          "excerpt": "ャラクターの発言がワールドの全チャンネルに聞こえる"
         }
       },
       "item/2320000": {
@@ -643,6 +768,10 @@
         "en": {
           "name": "Teleport Rock",
           "excerpt": "is in the same channel at the same wo"
+        },
+        "ja": {
+          "name": "テレポストーン",
+          "excerpt": "る。 また同じワールド、チャンネル内の#c特定のキャラクターがい"
         }
       }
     },
@@ -662,6 +791,10 @@
         },
         "en": {
           "name": "Chaos Scroll 60%",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "混沌の書60%",
           "excerpt": ""
         }
       }
@@ -683,6 +816,10 @@
         "en": {
           "name": "Red Potion",
           "excerpt": "A potion made out of re"
+        },
+        "ja": {
+          "name": "赤い薬",
+          "excerpt": "赤い薬草で作った薬。 HPを50回"
         }
       }
     },
@@ -703,6 +840,10 @@
         "en": {
           "name": "Subi Throwing-Stars",
           "excerpt": "Throwing stars made of steel"
+        },
+        "ja": {
+          "name": "水の手裏剣",
+          "excerpt": "鋼鉄で作った手裏剣。  攻撃力 + 15"
         }
       }
     },
@@ -723,6 +864,10 @@
         "en": {
           "name": "Red Cube",
           "excerpt": "ifully crafted cube that  randoml"
+        },
+        "ja": {
+          "name": "レッドキューブ",
+          "excerpt": "新しく設定されるという神秘的なキューブ。 封印の錠を使用した装備に"
         }
       }
     },
@@ -743,6 +888,10 @@
         "en": {
           "name": "Sage Pill: Star Force",
           "excerpt": "r. Do. #c - Star Force + 20  - Dur"
+        },
+        "ja": {
+          "name": "仙人の霊薬：スターフォース",
+          "excerpt": "仙人の霊薬。 #c - スターフォース+20  - 持続時間6"
         }
       }
     },
@@ -763,6 +912,10 @@
         "en": {
           "name": "Red Cube",
           "excerpt": "onfigures the Potential on a piece of "
+        },
+        "ja": {
+          "name": "レッドキューブ",
+          "excerpt": "装備アイテムの潜在能力が自動的に新しく設定されるとい"
         }
       }
     },
@@ -783,6 +936,10 @@
         "en": {
           "name": "Bonus Potential Cube",
           "excerpt": "of equipment's Bonus Potential. Does not affe"
+        },
+        "ja": {
+          "name": "マスターアディショナルミラクルキューブ",
+          "excerpt": "装備アイテムのアディショナル潜在能力を自動的に再設定する神秘的なキ"
         }
       }
     },
@@ -803,6 +960,10 @@
         "en": {
           "name": "Black Rebirth Flame",
           "excerpt": "at already has bonus stats to reroll the "
+        },
+        "ja": {
+          "name": "黒い転生の炎",
+          "excerpt": "すでに追加オプションを獲得した装備アイテムに使用す"
         }
       }
     },
@@ -823,6 +984,10 @@
         "en": {
           "name": "Song Pyun",
           "excerpt": "Attack Power and Magic ATT "
+        },
+        "ja": {
+          "name": "松餅(気象アイテム)",
+          "excerpt": "15分間攻撃力と魔力を30上昇させる。"
         }
       }
     },
@@ -843,6 +1008,10 @@
         "en": {
           "name": "Intermediate Concentration Potion",
           "excerpt": "that increases Critical Rate by 3% for 2 ho"
+        },
+        "ja": {
+          "name": "中級集中の秘薬",
+          "excerpt": "れた神秘の薬。使用すると2時間クリティカル率が3%ずつ増加する。ただし、秘"
         }
       }
     },
@@ -863,6 +1032,10 @@
         "en": {
           "name": "Hero of the Alliance",
           "excerpt": "s Damage +15% Critical Damage +3%#"
+        },
+        "ja": {
+          "name": "連合の英雄",
+          "excerpt": "スター攻撃時のダメージ+15%クリティカルダメージ+3%"
         }
       },
       "item/3700514": {
@@ -881,6 +1054,10 @@
         "en": {
           "name": "Paragon of the Alliance",
           "excerpt": " Defense +30% Critical Damage +5%#"
+        },
+        "ja": {
+          "name": "連合の神話",
+          "excerpt": "ンスター防御率無視+30% クリティカルダメージ+5%"
         }
       }
     },

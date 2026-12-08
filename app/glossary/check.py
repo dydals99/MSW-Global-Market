@@ -1,4 +1,4 @@
-"""용어 사전의 이름이 한국·대만·중국·글로벌 클라이언트 데이터와 같은지 대조한다.
+"""용어 사전의 이름이 한국·대만·중국·글로벌·일본 클라이언트 데이터와 같은지 대조한다.
 
 python check.py            저장해 둔 근거(evidence.json)와 대조. 인터넷이 필요 없다
 python check.py --fetch    게임 데이터를 다시 조회해 근거를 새로 만든 뒤 대조
@@ -18,11 +18,15 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "content" / "RootDesk" / "MyDesk" / "Glossary"
 EVIDENCE = HERE / "evidence.json"
 API = "https://maplestory.io/api"
-CLIENTS = {"ko": ("KMS", "389"), "zhTw": ("TWMS", "256"), "zhCn": ("CMS", "202"), "en": ("GMS", "270")}
+CLIENTS = {"ko": ("KMS", "389"), "zhTw": ("TWMS", "256"), "zhCn": ("CMS", "202"), "en": ("GMS", "270"),
+           "ja": ("JMS", "444")}
 LANGS = list(CLIENTS)
+# 채팅 번역은 아직 네 언어만 지원한다. 일본어는 이름에만 있다.
+CHAT_LANGS = ["ko", "zhTw", "zhCn", "en"]
 KINDS = {"chat", "term", "phrase", "pattern", "unit"}
 # 중국 클라이언트는 수식어가 붙은 이름만 있어(暗黑龙王的灵魂, 时间的宠儿－品克缤) 그 안의 보스 이름만 쓴다.
-PARTIAL_NAMES = {("boss.horntail", "zhCn"), ("boss.pinkbean", "zhCn")}
+# 일본 클라이언트의 리스항구는 맵 이름이 港口뿐이라 지역 이름(リス港口)을 쓴다.
+PARTIAL_NAMES = {("boss.horntail", "zhCn"), ("boss.pinkbean", "zhCn"), ("town.lith", "ja")}
 
 
 def read_csv(name):
@@ -48,12 +52,12 @@ def get_json(region, version, path):
 
 
 def fetch(job):
-    """이름과 설명을 가져온다."""
+    """이름과 설명을 가져온다. 맵은 설명 대신 지역 이름을 가져온다."""
     source, lang = job
     is_item = source.startswith("item/")
     data = get_json(*CLIENTS[lang], source if is_item else f"{source}/name")
     text = data["description"] if is_item else data
-    return {"name": text["name"], "description": text.get("description") or ""}
+    return {"name": text["name"], "description": text.get("description") or text.get("streetName") or ""}
 
 
 def excerpt(text, word):
@@ -62,14 +66,19 @@ def excerpt(text, word):
     return text[max(0, at - 15) : at + len(word) + 15].replace("\r", "").replace("\\r", "").replace("\\n", " ") if at >= 0 else ""
 
 
+def row_langs(row):
+    """은어 행은 채팅 언어만, 공식 명칭 행은 모든 언어를 대조한다."""
+    return CHAT_LANGS if "lang" in row else LANGS
+
+
 def build_evidence(rows):
-    jobs = sorted({(source, lang) for row in rows for source in game_sources(row) for lang in LANGS})
+    jobs = sorted({(source, lang) for row in rows for source in game_sources(row) for lang in row_langs(row)})
     with ThreadPoolExecutor(4) as pool:
         found = dict(zip(jobs, pool.map(fetch, jobs)))
     entries = {}
     for row in rows:
         for source in game_sources(row):
-            for lang in LANGS:
+            for lang in row_langs(row):
                 text = found[source, lang]
                 entries.setdefault(row["id"], {}).setdefault(source, {})[lang] = {
                     "name": text["name"], "excerpt": excerpt(text["description"], row[lang])}
@@ -89,7 +98,7 @@ def check_terms(rows, evidence):
     errors = []
     for row in rows:
         # 웹 출처가 함께 있는 은어는 번역이 유저 표현일 수 있어 원문만 게임 데이터와 대조한다.
-        langs = [row["lang"]] if "lang" in row and "http" in row["#source"] else LANGS
+        langs = [row["lang"]] if "lang" in row and "http" in row["#source"] else row_langs(row)
         for lang in langs:
             found = [texts[lang] for texts in evidence.get(row["id"], {}).values()]
             word = row[lang].lower()
@@ -109,10 +118,10 @@ def check_slang(rows):
         if key in seen:
             errors.append(f"ChatSlang 중복: {key}")
         seen.add(key)
-        if row["lang"] not in LANGS or row["kind"] not in KINDS:
+        if row["lang"] not in CHAT_LANGS or row["kind"] not in KINDS:
             errors.append(f"ChatSlang 잘못된 값: {key}")
         elif row["kind"] in ("chat", "term"):
-            errors += [f"ChatSlang {key}: {lang} 번역 없음" for lang in LANGS if lang != row["lang"] and not row[lang]]
+            errors += [f"ChatSlang {key}: {lang} 번역 없음" for lang in CHAT_LANGS if lang != row["lang"] and not row[lang]]
         elif not row["plain"]:
             errors.append(f"ChatSlang {key}: plain 없음")
     return errors
