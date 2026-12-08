@@ -1,0 +1,13 @@
+{
+  "criteria": "03-glossary와 같은 기준. 핵심 뜻(행동, 대상, 금액)과 게임 용어가 모두 맞으면 통과, 어색한 문법은 허용, 원문을 그대로 보여 준 경우는 실패. Claude가 MADLAD와 Gemma의 번역을 섞어 출처를 가린 채 판정했다.",
+  "failed": {
+    "gemma4-e2b-it-qat": {
+      "raw": "t01-en t01-zh t02-en t02-zh t03-en t03-zh t04-en t04-zh t12-en t12-zh t13-ko t14-en t14-ko t15-en t15-ko t16-en t16-ko t17-en t17-ko t19-ko t19-zh t21-zh t22-ko t22-zh t23-zh",
+      "glossary": "t04-en t04-zh t11-zh t15-en t15-ko t16-en t16-ko"
+    },
+    "madlad400-3b": {
+      "raw": "t01-en t01-zh t02-en t02-zh t03-en t03-zh t04-zh t05-zh t07-en t08-en t08-zh t09-en t09-zh t12-en t12-zh t13-ko t14-en t14-ko t15-en t15-ko t16-en t16-ko t17-en t17-ko t18-en t18-ko t19-ko t19-zh t20-zh t21-zh t22-ko t22-zh t23-zh",
+      "glossary": "t04-zh t07-zh t09-en t09-zh t11-en t11-zh t15-en t15-ko t16-en t16-ko t18-en t18-ko"
+    }
+  }
+}

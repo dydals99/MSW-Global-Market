@@ -1,0 +1,419 @@
+{
+  "model": "gemma4:e2b-it-qat",
+  "server": "ollama",
+  "modes": {
+    "raw": {
+      "p50Ms": 280.4,
+      "p95Ms": 335.1,
+      "throughput": {
+        "1": {
+          "messagesPerSecond": 3.7,
+          "p95Ms": 330.2
+        },
+        "8": {
+          "messagesPerSecond": 6.2,
+          "p95Ms": 1476.9
+        },
+        "16": {
+          "messagesPerSecond": 7.9,
+          "p95Ms": 2576.0
+        },
+        "32": {
+          "messagesPerSecond": 7.9,
+          "p95Ms": 4491.0
+        }
+      },
+      "routes": {
+        "model": 20
+      },
+      "rows": [
+        {
+          "id": "d01",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "350만 메소에 팔아요.",
+          "route": "model",
+          "output": "我賣350萬法幣。"
+        },
+        {
+          "id": "d01",
+          "src": "ko",
+          "tgt": "en",
+          "text": "350만 메소에 팔아요.",
+          "route": "model",
+          "output": "Selling for 3.5 million 메소."
+        },
+        {
+          "id": "d02",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "자쿰 같이 잡으실 분 두 명 구해요.",
+          "route": "model",
+          "output": "找兩個人一起打扎쿰。"
+        },
+        {
+          "id": "d02",
+          "src": "ko",
+          "tgt": "en",
+          "text": "자쿰 같이 잡으실 분 두 명 구해요.",
+          "route": "model",
+          "output": "Looking for two people to clear Zakarum together."
+        },
+        {
+          "id": "d03",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "주문서 실패해서 장비가 파괴됐어요.",
+          "route": "model",
+          "output": "訂單失敗了，裝備被毀了。"
+        },
+        {
+          "id": "d03",
+          "src": "ko",
+          "tgt": "en",
+          "text": "주문서 실패해서 장비가 파괴됐어요.",
+          "route": "model",
+          "output": "The order failed, and the equipment was destroyed."
+        },
+        {
+          "id": "d04",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "자쿰 ㄱㄱ",
+          "route": "model",
+          "output": "去扎쿰吧"
+        },
+        {
+          "id": "d04",
+          "src": "ko",
+          "tgt": "en",
+          "text": "자쿰 ㄱㄱ",
+          "route": "model",
+          "output": "Let's go to Zakarum"
+        },
+        {
+          "id": "d05",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "ㅇㅈ ㅋㅋㅋ",
+          "route": "model",
+          "output": "認同 哈哈"
+        },
+        {
+          "id": "d05",
+          "src": "ko",
+          "tgt": "en",
+          "text": "ㅇㅈ ㅋㅋㅋ",
+          "route": "model",
+          "output": "Agreed lol"
+        },
+        {
+          "id": "d06",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "ㄱㄷ 물약 사고 감",
+          "route": "model",
+          "output": "等一下，去買藥水。"
+        },
+        {
+          "id": "d06",
+          "src": "ko",
+          "tgt": "en",
+          "text": "ㄱㄷ 물약 사고 감",
+          "route": "model",
+          "output": "Wait, go buy potions."
+        },
+        {
+          "id": "d07",
+          "src": "ko",
+          "tgt": "zh",
+          "text": "조금만 깎아 주시면 바로 살게요.",
+          "route": "model",
+          "output": "再便宜一點，我馬上買。"
+        },
+        {
+          "id": "d07",
+          "src": "ko",
+          "tgt": "en",
+          "text": "조금만 깎아 주시면 바로 살게요.",
+          "route": "model",
+          "output": "If you lower the price a little, I'll buy it right away."
+        },
+        {
+          "id": "d08",
+          "src": "en",
+          "tgt": "ko",
+          "text": "brb, need to restock pots",
+          "route": "model",
+          "output": "잠시만, 냄비 재고 채워야 해"
+        },
+        {
+          "id": "d08",
+          "src": "en",
+          "tgt": "zh",
+          "text": "brb, need to restock pots",
+          "route": "model",
+          "output": "我稍等，需要補充鍋子"
+        },
+        {
+          "id": "d09",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "這把劍賣多少楓幣？",
+          "route": "model",
+          "output": "이 검 얼마에 팔아요?"
+        },
+        {
+          "id": "d09",
+          "src": "zh",
+          "tgt": "en",
+          "text": "這把劍賣多少楓幣？",
+          "route": "model",
+          "output": "How much Maple Points is this sword worth?"
+        },
+        {
+          "id": "d10",
+          "src": "zh",
+          "tgt": "ko",
+          "text": "徵兩個人一起打殘暴炎魔",
+          "route": "model",
+          "output": "두 명 같이 잔혹한 불마를 잡을 사람 구함"
+        },
+        {
+          "id": "d10",
+          "src": "zh",
+          "tgt": "en",
+          "text": "徵兩個人一起打殘暴炎魔",
+          "route": "model",
+          "output": "Looking for two people to fight the brutal flame demon together"
+        }
+      ]
+    },
+    "glossary": {
+      "p50Ms": 306.2,
+      "p95Ms": 566.3,
+      "throughput": {
+        "1": {
+          "messagesPerSecond": 3.6,
+          "p95Ms": 562.7
+        },
+        "8": {
+          "messagesPerSecond": 6.0,
+          "p95Ms": 2611.6
+        },
+        "16": {
+          "messagesPerSecond": 8.0,
+          "p95Ms": 3778.3
+        },
+        "32": {
+          "messagesPerSecond": 8.1,
+          "p95Ms": 7680.4
+        }
+      },
+      "routes": {
+        "model": 13,
+        "dictionary": 4,
+        "retry": 2,
+        "original": 1
+      },
+      "rows": [
+        {
+          "id": "d01",
+          "src": "ko",
+          "text": "350만 메소에 팔아요.",
+          "tgt": "zh",
+          "route": "model",
+          "input": "X0X에 팔아요.",
+          "raw": "我賣X0X。",
+          "output": "我賣350萬楓幣。"
+        },
+        {
+          "id": "d01",
+          "src": "ko",
+          "text": "350만 메소에 팔아요.",
+          "tgt": "en",
+          "route": "model",
+          "input": "X0X에 팔아요.",
+          "raw": "Selling X0X.",
+          "output": "Selling 3,500,000 mesos."
+        },
+        {
+          "id": "d02",
+          "src": "ko",
+          "text": "자쿰 같이 잡으실 분 두 명 구해요.",
+          "tgt": "zh",
+          "route": "model",
+          "input": "X0X 같이 잡으실 분 두 명 구해요.",
+          "raw": "找兩個人一起打X0X。",
+          "output": "找兩個人一起打殘暴炎魔。"
+        },
+        {
+          "id": "d02",
+          "src": "ko",
+          "text": "자쿰 같이 잡으실 분 두 명 구해요.",
+          "tgt": "en",
+          "route": "model",
+          "input": "X0X 같이 잡으실 분 두 명 구해요.",
+          "raw": "Looking for two people to clear X0X.",
+          "output": "Looking for two people to clear Zakum."
+        },
+        {
+          "id": "d03",
+          "src": "ko",
+          "text": "주문서 실패해서 장비가 파괴됐어요.",
+          "tgt": "zh",
+          "route": "model",
+          "input": "X0X 실패해서 장비가 파괴됐어요.",
+          "raw": "X0X 失敗了，裝備被毀了。",
+          "output": "卷軸失敗了，裝備被毀了。"
+        },
+        {
+          "id": "d03",
+          "src": "ko",
+          "text": "주문서 실패해서 장비가 파괴됐어요.",
+          "tgt": "en",
+          "route": "model",
+          "input": "X0X 실패해서 장비가 파괴됐어요.",
+          "raw": "X0X failed, and the equipment was destroyed.",
+          "output": "Scroll failed, and the equipment was destroyed."
+        },
+        {
+          "id": "d04",
+          "src": "ko",
+          "text": "자쿰 ㄱㄱ",
+          "tgt": "zh",
+          "route": "dictionary",
+          "output": "殘暴炎魔 走吧"
+        },
+        {
+          "id": "d04",
+          "src": "ko",
+          "text": "자쿰 ㄱㄱ",
+          "tgt": "en",
+          "route": "dictionary",
+          "output": "Zakum let's go"
+        },
+        {
+          "id": "d05",
+          "src": "ko",
+          "text": "ㅇㅈ ㅋㅋㅋ",
+          "tgt": "zh",
+          "route": "dictionary",
+          "output": "同意 哈哈"
+        },
+        {
+          "id": "d05",
+          "src": "ko",
+          "text": "ㅇㅈ ㅋㅋㅋ",
+          "tgt": "en",
+          "route": "dictionary",
+          "output": "agreed haha"
+        },
+        {
+          "id": "d06",
+          "src": "ko",
+          "text": "ㄱㄷ 물약 사고 감",
+          "tgt": "zh",
+          "route": "retry",
+          "input": "ㄱㄷ X0X 사고 감",
+          "raw": "等一下，喝藥。去買。",
+          "output": "等一下，買藥水去",
+          "retryRaw": "等一下，買藥水去"
+        },
+        {
+          "id": "d06",
+          "src": "ko",
+          "text": "ㄱㄷ 물약 사고 감",
+          "tgt": "en",
+          "route": "retry",
+          "input": "ㄱㄷ X0X 사고 감",
+          "raw": "Wait, potion. Go buy.",
+          "output": "wait a moment, buy a potion and go",
+          "retryRaw": "wait a moment, buy a potion and go"
+        },
+        {
+          "id": "d07",
+          "src": "ko",
+          "text": "조금만 깎아 주시면 바로 살게요.",
+          "tgt": "zh",
+          "route": "model",
+          "input": "조금만 깎아 주시면 바로 살게요.",
+          "raw": "再便宜一點，我馬上買。",
+          "output": "再便宜一點，我馬上買。"
+        },
+        {
+          "id": "d07",
+          "src": "ko",
+          "text": "조금만 깎아 주시면 바로 살게요.",
+          "tgt": "en",
+          "route": "model",
+          "input": "조금만 깎아 주시면 바로 살게요.",
+          "raw": "If you lower the price a little, I'll buy it right away.",
+          "output": "If you lower the price a little, I'll buy it right away."
+        },
+        {
+          "id": "d08",
+          "src": "en",
+          "text": "brb, need to restock pots",
+          "tgt": "ko",
+          "route": "model",
+          "input": "brb, need to restock X0X",
+          "raw": "금방 올게요, X0X 재고 채워야 돼",
+          "output": "금방 올게요, 물약 재고 채워야 돼"
+        },
+        {
+          "id": "d08",
+          "src": "en",
+          "text": "brb, need to restock pots",
+          "tgt": "zh",
+          "route": "model",
+          "input": "brb, need to restock X0X",
+          "raw": "馬上回來，需要補滿X0X",
+          "output": "馬上回來，需要補滿藥水"
+        },
+        {
+          "id": "d09",
+          "src": "zh",
+          "text": "這把劍賣多少楓幣？",
+          "tgt": "ko",
+          "route": "original",
+          "input": "這把劍賣多少X0X？",
+          "raw": "이 검 얼마에 팔아요?",
+          "output": null,
+          "retryRaw": "이 검 얼마에 팔아요?"
+        },
+        {
+          "id": "d09",
+          "src": "zh",
+          "text": "這把劍賣多少楓幣？",
+          "tgt": "en",
+          "route": "model",
+          "input": "這把劍賣多少X0X？",
+          "raw": "How much X0X is this sword selling for?",
+          "output": "How much mesos is this sword selling for?"
+        },
+        {
+          "id": "d10",
+          "src": "zh",
+          "text": "徵兩個人一起打殘暴炎魔",
+          "tgt": "ko",
+          "route": "model",
+          "input": "徵兩個人一起打X0X",
+          "raw": "X0X 같이 할 사람 두 명 구합니다",
+          "output": "자쿰 같이 할 사람 두 명 구합니다"
+        },
+        {
+          "id": "d10",
+          "src": "zh",
+          "text": "徵兩個人一起打殘暴炎魔",
+          "tgt": "en",
+          "route": "model",
+          "input": "徵兩個人一起打X0X",
+          "raw": "Looking for two people to play X0X together",
+          "output": "Looking for two people to play Zakum together"
+        }
+      ]
+    }
+  },
+  "gpuMemoryMb": 3429
+}
