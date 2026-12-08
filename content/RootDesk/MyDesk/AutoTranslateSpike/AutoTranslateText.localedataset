@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "localedataset://4b0d36ab-0ad2-4c86-b71b-8f53e246ee33",
+  "ContentType": "x-mod/localedataset",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "26.11.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "name": "AutoTranslateText",
+      "id": "4b0d36ab-0ad2-4c86-b71b-8f53e246ee33",
+      "serveronly": false,
+      "syncDataSetWebUrl": "",
+      "iswebsync": false
+    }
+  }
+}

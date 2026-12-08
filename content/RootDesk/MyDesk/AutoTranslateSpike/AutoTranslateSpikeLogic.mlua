@@ -1,0 +1,151 @@
+@Logic
+script AutoTranslateSpikeLogic extends Logic
+
+	property boolean RunOnStart = false
+
+	property Entity panel = "b7c29760-40b8-4d4c-ac0b-3dcd8dc35305"
+
+	property Entity closeButton = "e1bfba63-6eb0-40bb-9060-e44905aba245"
+
+	property table samples = {}
+
+	property string shownLocale = ""
+
+	property integer pollTimerId = 0
+
+	property any closeHandler = nil
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		-- 공개한 월드에서는 로그를 보기 어려워 값을 모두 화면에 보여 준다.
+		if not isvalid(self.panel) then
+			log_warning("[VRF] auto-translate panel missing")
+			return
+		end
+		-- 검증이 끝나 평소에는 닫아 둔다. 다시 시험할 때만 RunOnStart를 켠다.
+		if not self.RunOnStart then
+			self.panel.Enable = false
+			return
+		end
+		self.samples = {
+			{ term = "boss.zakum" },
+			{ term = "town.henesys" },
+			{ term = "item.1302030" },
+			{ term = "item.2070000" },
+			{ term = "system.meso" },
+			{ key = "shop_buy" },
+			{ key = "stat_bossDamage" },
+			{ key = "shop_notEnoughMeso" },
+			{ desc = "item.2000000" },
+		}
+		self.closeHandler = self.closeButton:ConnectEvent(ButtonClickEvent, self.OnClose)
+		self:Refresh()
+		self.pollTimerId = _TimerService:SetTimerRepeat(self.CheckLocale, 1)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnEndPlay()
+		-- 언어 확인 타이머와 버튼 이벤트를 지운다.
+		if self.pollTimerId > 0 then
+			_TimerService:ClearTimer(self.pollTimerId)
+			self.pollTimerId = 0
+		end
+		if self.closeHandler ~= nil and isvalid(self.closeButton) then
+			self.closeButton:DisconnectEvent(ButtonClickEvent, self.closeHandler)
+			self.closeHandler = nil
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnClose()
+		-- 시험 화면을 닫는다.
+		self.panel.Enable = false
+	end
+
+	@ExecSpace("ClientOnly")
+	method void CheckLocale()
+		-- 플레이 중에 언어가 바뀌면 화면을 다시 채운다.
+		if _LocalizationService.CurrentLocaleId ~= self.shownLocale then
+			self:Refresh()
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method string NameColumn(string locale)
+		-- 언어 코드를 용어 사전의 열 이름으로 바꾼다. 없는 언어는 영어 이름을 쓴다.
+		local columns = { ["ko"] = "ko", ["en"] = "en", ["zh-tw"] = "zhTw", ["zh-cn"] = "zhCn", ["ja"] = "ja" }
+		return columns[string.lower(locale)] or "en"
+	end
+
+	@ExecSpace("ClientOnly")
+	method string ReadCell(string tableName, string id, string column)
+		-- 데이터셋에서 id가 같은 행의 값을 읽는다. 없으면 이유를 알 수 있는 글자를 돌려준다.
+		local dataSet = _DataService:GetTable(tableName)
+		if dataSet == nil then
+			return "(no table)"
+		end
+		local row = dataSet:FindRow("id", id)
+		if row == nil then
+			return "(no row)"
+		end
+		return row:GetItem(column) or "(no column)"
+	end
+
+	@ExecSpace("ClientOnly")
+	method string ExpectedText(table sample, string locale)
+		-- 우리 데이터에 있는 번역을 찾는다.
+		if sample.key ~= nil then
+			return tostring(_LocalizationService:GetText(sample.key))
+		end
+		local column = self:NameColumn(locale)
+		if sample.term ~= nil then
+			return self:ReadCell("GameTerms", sample.term, column)
+		end
+		return self:ReadCell("ShopItems", sample.desc, "desc" .. string.upper(string.sub(column, 1, 1)) .. string.sub(column, 2))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SetCell(string rowName, string cellName, string text)
+		-- 행과 칸 이름으로 글자를 넣는다.
+		local row = self.panel:GetChildByName(rowName)
+		local cell = row ~= nil and row:GetChildByName(cellName) or nil
+		if cell == nil then
+			log_warning("[VRF] auto-translate cell missing " .. rowName .. "/" .. cellName)
+			return
+		end
+		cell.TextGUIRendererComponent.Text = text
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Refresh()
+		-- 스크립트로 넣는 칸, 우리 번역 칸, 아래쪽 확인 값을 채운다.
+		local locale = tostring(_LocalizationService.CurrentLocaleId)
+		self.shownLocale = locale
+		log("[VRF] auto-translate locale=" .. locale)
+
+		for i, sample in ipairs(self.samples) do
+			local source = ""
+			if sample.key ~= nil then
+				source = tostring(_LocalizationService:GetTranslatorForLocale("ko"):GetText(sample.key))
+			elseif sample.term ~= nil then
+				source = self:ReadCell("GameTerms", sample.term, "ko")
+			else
+				source = self:ReadCell("ShopItems", sample.desc, "descKo")
+			end
+			local expected = self:ExpectedText(sample, locale)
+			self:SetCell("Row" .. tostring(i), "Script", source)
+			self:SetCell("Row" .. tostring(i), "Expected", expected)
+			log("[VRF] auto-translate row" .. tostring(i) .. " " .. source .. " => " .. expected)
+		end
+
+		-- 한국어 칸만 채운 문자열이 다른 언어에서 무엇으로 나오는지 본다. 왼쪽은 자동 번역을 끈 칸, 오른쪽은 켠 칸이다.
+		local koOnly = tostring(_LocalizationService:GetText("spike_koOnly"))
+		-- 자동 번역 언어에서는 GetText가 원문을 돌려준다. 언어를 직접 지정한 결과도 함께 본다.
+		local byLocale = tostring(_LocalizationService:GetTranslatorForLocale(locale):GetText("shop_buy"))
+		self:SetCell("Info", "Locale", "CurrentLocaleId = [" .. locale .. "]   GetText(shop_buy) = [" .. tostring(_LocalizationService:GetText("shop_buy")) .. "]   Translator(shop_buy) = [" .. byLocale .. "]")
+		self:SetCell("Info", "KoOnlyOff", "GetText(spike_koOnly) = [" .. koOnly .. "]")
+		self:SetCell("Info", "KoOnlyOn", koOnly)
+		log("[VRF] auto-translate koOnly=[" .. koOnly .. "]")
+	end
+
+end

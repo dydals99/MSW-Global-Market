@@ -1,0 +1,33 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "codeblock://1a1e3364-4fee-4a29-b447-4cd2c744fea5",
+  "ContentType": "x-mod/codeblock",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "26.11.0.0",
+  "StudioVersion": "",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "CoreVersion": {
+        "Major": 0,
+        "Minor": 2
+      },
+      "ScriptVersion": {
+        "Major": 1,
+        "Minor": 1
+      },
+      "Description": "",
+      "Id": "1a1e3364-4fee-4a29-b447-4cd2c744fea5",
+      "Language": 1,
+      "Name": "AutoTranslateSpikeLogic",
+      "Type": 5,
+      "Source": 0,
+      "Target": null
+    }
+  }
+}
