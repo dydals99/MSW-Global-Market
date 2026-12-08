@@ -1,43 +1,43 @@
-﻿id,category,ko,zh,en,#source
-boss.zakum,boss,자쿰,殘暴炎魔,Zakum,mob/8800002
-boss.horntail,boss,혼테일,闇黑龍王,Horntail,mob/8810018
-boss.pinkbean,boss,핑크빈,皮卡啾,Pink Bean,mob/8820001
-boss.papulatus,boss,파풀라투스,拉圖斯,Papulatus,mob/8500002
-boss.magnus,boss,매그너스,梅格耐斯,Magnus,mob/8880000
-town.henesys,town,헤네시스,弓箭手村,Henesys,map/100000000
-town.ellinia,town,엘리니아,魔法森林,Ellinia,map/101000000
-town.perion,town,페리온,勇士之村,Perion,map/102000000
-town.kerning,town,커닝시티,墮落城市,Kerning City,map/103000000
-town.lith,town,리스항구,維多利亞港,Lith Harbor,map/104000000
-item.1302275,weapon,파프니르 미스틸테인,夫尼爾長青劍,Fafnir Mistilteinn,item/1302275
-item.1452205,weapon,파프니르 윈드체이서,夫尼爾風之長弓,Fafnir Wind Chaser,item/1452205
-item.1302030,weapon,메이플 켈트 소드,楓葉戰劍,Maple Soul Singer,item/1302030
-item.1472030,weapon,메이플 스론즈,楓葉指套,Maple Claw,item/1472030
-item.1382009,weapon,메이플 스태프,楓葉之杖,Maple Staff,item/1382009
-item.1002357,armor,자쿰의 투구,殘暴炎魔頭盔,Zakum Helmet,item/1002357
-item.1122000,armor,혼테일의 목걸이,闇黑龍王項鍊,Horntail Necklace,item/1122000
-item.1003797,armor,하이네스 워리어헬름,高貴的戰士頭盔,Royal Warrior Helm,item/1003797
-item.1102041,armor,분홍색 모험가의 망토,粉紅冒險家披風,Pink Adventurer Cape,item/1102041
-item.1082002,armor,노가다 목장갑,工地手套,Work Gloves,item/1082002
-item.2000000,consume,빨간 포션,紅色藥水,Red Potion,item/2000000
-item.2000005,consume,파워 엘릭서,超級藥水,Power Elixir,item/2000005
-item.2070000,consume,수비 표창,海星鏢,Subi Throwing-Stars,item/2070000
-item.2040804,consume,장갑 공격력 주문서 60%,手套攻擊卷軸60%,Scroll for Gloves for ATT 60%,item/2040804
-item.2030000,consume,마을 귀환 주문서,回家卷軸,Return Scroll - Nearest Town,item/2030000
-system.meso,system,메소,楓幣,mesos,item/4036313
-system.exp,system,경험치,經驗值,EXP,item/4036314
-system.guild,system,길드,公會,guild,item/2023300
-system.party,system,파티,隊伍,party,item/2022161
-system.boss,system,보스,BOSS,boss,item/3700512
-system.channel,system,채널,頻道,channel,item/5071000 item/2320000
-system.scroll,system,주문서,卷軸,scroll,item/2049100
-system.potion,system,포션,藥水,potion,item/2000000
-system.star,system,표창,飛鏢,throwing star,item/2070000
-system.cube,system,큐브,方塊,cube,item/5062009
-system.starforce,system,스타포스,星力,Star Force,item/2023947
-system.potential,system,잠재능력,潛能,Potential,item/5062009
-system.bonuspotential,system,에디셔널 잠재능력,附加潛在能力,Bonus Potential,item/5062500
-system.bonusstat,system,추가옵션,附加屬性,bonus stats,item/2048753
-system.attack,system,공격력,攻擊力,Attack Power,item/2022100
-system.critrate,system,크리티컬 확률,爆擊機率,Critical Rate,item/2003530
-system.critdamage,system,크리티컬 데미지,爆擊傷害,Critical Damage,item/3700512
+﻿id,category,ko,zhTw,zhCn,en,#source
+boss.zakum,boss,자쿰,殘暴炎魔,扎昆,Zakum,mob/8800002
+boss.horntail,boss,혼테일,闇黑龍王,暗黑龙王,Horntail,mob/8810018
+boss.pinkbean,boss,핑크빈,皮卡啾,品克缤,Pink Bean,mob/8820001
+boss.papulatus,boss,파풀라투스,拉圖斯,帕普拉图斯,Papulatus,mob/8500002
+boss.magnus,boss,매그너스,梅格耐斯,麦格纳斯,Magnus,mob/8880000
+town.henesys,town,헤네시스,弓箭手村,射手村,Henesys,map/100000000
+town.ellinia,town,엘리니아,魔法森林,魔法密林,Ellinia,map/101000000
+town.perion,town,페리온,勇士之村,勇士部落,Perion,map/102000000
+town.kerning,town,커닝시티,墮落城市,废弃都市,Kerning City,map/103000000
+town.lith,town,리스항구,維多利亞港,明珠港,Lith Harbor,map/104000000
+item.1302275,weapon,파프니르 미스틸테인,夫尼爾長青劍,法弗纳银槲之剑,Fafnir Mistilteinn,item/1302275
+item.1452205,weapon,파프니르 윈드체이서,夫尼爾風之長弓,法弗纳追风者,Fafnir Wind Chaser,item/1452205
+item.1302030,weapon,메이플 켈트 소드,楓葉戰劍,枫叶剑,Maple Soul Singer,item/1302030
+item.1472030,weapon,메이플 스론즈,楓葉指套,小枫叶拳,Maple Claw,item/1472030
+item.1382009,weapon,메이플 스태프,楓葉之杖,枫叶权杖,Maple Staff,item/1382009
+item.1002357,armor,자쿰의 투구,殘暴炎魔頭盔,扎昆头盔,Zakum Helmet,item/1002357
+item.1122000,armor,혼테일의 목걸이,闇黑龍王項鍊,黑龙项环,Horntail Necklace,item/1122000
+item.1003797,armor,하이네스 워리어헬름,高貴的戰士頭盔,高贵战士头盔,Royal Warrior Helm,item/1003797
+item.1102041,armor,분홍색 모험가의 망토,粉紅冒險家披風,浪人披风(粉),Pink Adventurer Cape,item/1102041
+item.1082002,armor,노가다 목장갑,工地手套,工地手套,Work Gloves,item/1082002
+item.2000000,consume,빨간 포션,紅色藥水,红色药水,Red Potion,item/2000000
+item.2000005,consume,파워 엘릭서,超級藥水,超级药水,Power Elixir,item/2000005
+item.2070000,consume,수비 표창,海星鏢,海星镖,Subi Throwing-Stars,item/2070000
+item.2040804,consume,장갑 공격력 주문서 60%,手套攻擊卷軸60%,手套攻击卷轴60%,Scroll for Gloves for ATT 60%,item/2040804
+item.2030000,consume,마을 귀환 주문서,回家卷軸,回城卷轴,Return Scroll - Nearest Town,item/2030000
+system.meso,system,메소,楓幣,金币,mesos,item/4036313
+system.exp,system,경험치,經驗值,经验值,EXP,item/4036314
+system.guild,system,길드,公會,家族,guild,item/2023300
+system.party,system,파티,隊伍,组队,party,item/2022161
+system.boss,system,보스,BOSS,BOSS,boss,item/3700512
+system.channel,system,채널,頻道,频道,channel,item/5071000 item/2320000
+system.scroll,system,주문서,卷軸,卷轴,scroll,item/2049100
+system.potion,system,포션,藥水,药水,potion,item/2000000
+system.star,system,표창,飛鏢,飞镖,throwing star,item/2070000
+system.cube,system,큐브,方塊,魔方,cube,item/5062009
+system.starforce,system,스타포스,星力,星之力,Star Force,item/2023947
+system.potential,system,잠재능력,潛能,潜能,Potential,item/5062009
+system.bonuspotential,system,에디셔널 잠재능력,附加潛在能力,附加潜能,Bonus Potential,item/5062500
+system.bonusstat,system,추가옵션,附加屬性,额外属性,bonus stats,item/2048753
+system.attack,system,공격력,攻擊力,攻击力,Attack Power,item/2022100
+system.critrate,system,크리티컬 확률,爆擊機率,暴击率,Critical Rate,item/2003530
+system.critdamage,system,크리티컬 데미지,爆擊傷害,暴击伤害,Critical Damage,item/3700512 item/3700514

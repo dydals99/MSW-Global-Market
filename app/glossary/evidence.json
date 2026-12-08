@@ -1,9 +1,10 @@
 {
   "api": "https://maplestory.io/api",
-  "fetchedOn": "2026-12-07",
+  "fetchedOn": "2026-12-08",
   "clients": {
     "ko": "KMS 389",
-    "zh": "TWMS 256",
+    "zhTw": "TWMS 256",
+    "zhCn": "CMS 202",
     "en": "GMS 270"
   },
   "entries": {
@@ -13,8 +14,12 @@
           "name": "자쿰",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "殘暴炎魔",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "扎昆",
           "excerpt": ""
         },
         "en": {
@@ -29,8 +34,12 @@
           "name": "혼테일",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "闇黑龍王",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "暗黑龙王的灵魂",
           "excerpt": ""
         },
         "en": {
@@ -45,8 +54,12 @@
           "name": "핑크빈",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "皮卡啾",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "时间的宠儿－品克缤",
           "excerpt": ""
         },
         "en": {
@@ -61,8 +74,12 @@
           "name": "파풀라투스",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "拉圖斯",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "帕普拉图斯",
           "excerpt": ""
         },
         "en": {
@@ -77,8 +94,12 @@
           "name": "매그너스",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "梅格耐斯",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "麦格纳斯",
           "excerpt": ""
         },
         "en": {
@@ -93,8 +114,12 @@
           "name": "헤네시스",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "弓箭手村",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "射手村",
           "excerpt": ""
         },
         "en": {
@@ -109,8 +134,12 @@
           "name": "엘리니아",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "魔法森林",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "魔法密林",
           "excerpt": ""
         },
         "en": {
@@ -125,8 +154,12 @@
           "name": "페리온",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "勇士之村",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "勇士部落",
           "excerpt": ""
         },
         "en": {
@@ -141,8 +174,12 @@
           "name": "커닝시티",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "墮落城市",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "废弃都市",
           "excerpt": ""
         },
         "en": {
@@ -157,8 +194,12 @@
           "name": "리스항구",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "維多利亞港",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "明珠港",
           "excerpt": ""
         },
         "en": {
@@ -173,8 +214,12 @@
           "name": "파프니르 미스틸테인",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "夫尼爾長青劍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "法弗纳银槲之剑",
           "excerpt": ""
         },
         "en": {
@@ -189,8 +234,12 @@
           "name": "파프니르 윈드체이서",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "夫尼爾風之長弓",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "法弗纳追风者",
           "excerpt": ""
         },
         "en": {
@@ -205,8 +254,12 @@
           "name": "메이플 켈트 소드",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "楓葉戰劍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "枫叶剑",
           "excerpt": ""
         },
         "en": {
@@ -221,8 +274,12 @@
           "name": "메이플 스론즈",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "楓葉指套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "小枫叶拳",
           "excerpt": ""
         },
         "en": {
@@ -237,8 +294,12 @@
           "name": "메이플 스태프",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "楓葉之杖",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "枫叶权杖",
           "excerpt": ""
         },
         "en": {
@@ -253,8 +314,12 @@
           "name": "자쿰의 투구",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "殘暴炎魔頭盔",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "扎昆头盔",
           "excerpt": ""
         },
         "en": {
@@ -269,8 +334,12 @@
           "name": "혼테일의 목걸이",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "闇黑龍王項鍊",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黑龙项环",
           "excerpt": ""
         },
         "en": {
@@ -285,8 +354,12 @@
           "name": "하이네스 워리어헬름",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "高貴的戰士頭盔",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "高贵战士头盔",
           "excerpt": ""
         },
         "en": {
@@ -301,8 +374,12 @@
           "name": "분홍색 모험가의 망토",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "粉紅冒險家披風",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "浪人披风(粉)",
           "excerpt": ""
         },
         "en": {
@@ -317,7 +394,11 @@
           "name": "노가다 목장갑",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
+          "name": "工地手套",
+          "excerpt": ""
+        },
+        "zhCn": {
           "name": "工地手套",
           "excerpt": ""
         },
@@ -333,8 +414,12 @@
           "name": "빨간 포션",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "紅色藥水",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "红色药水",
           "excerpt": ""
         },
         "en": {
@@ -349,8 +434,12 @@
           "name": "파워 엘릭서",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "超級藥水",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "超级药水",
           "excerpt": ""
         },
         "en": {
@@ -365,8 +454,12 @@
           "name": "수비 표창",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "海星鏢",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "海星镖",
           "excerpt": ""
         },
         "en": {
@@ -381,8 +474,12 @@
           "name": "장갑 공격력 주문서 60%",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "手套攻擊卷軸60%",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "手套攻击卷轴60%",
           "excerpt": ""
         },
         "en": {
@@ -397,8 +494,12 @@
           "name": "마을 귀환 주문서",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "回家卷軸",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "回城卷轴",
           "excerpt": ""
         },
         "en": {
@@ -413,9 +514,13 @@
           "name": "메소",
           "excerpt": "이벤트를 통해 메소를 획득 할 수 있습니다."
         },
-        "zh": {
+        "zhTw": {
           "name": "楓幣",
           "excerpt": "透過活動可獲得楓幣。"
+        },
+        "zhCn": {
+          "name": "金币",
+          "excerpt": "通过参加活动可以获得金币。"
         },
         "en": {
           "name": "Mesos",
@@ -429,9 +534,13 @@
           "name": "경험치",
           "excerpt": "이벤트를 통해 경험치를 획득할 수 있습니다."
         },
-        "zh": {
+        "zhTw": {
           "name": "經驗值",
           "excerpt": "可透過活動獲得經驗值。"
+        },
+        "zhCn": {
+          "name": "经验值",
+          "excerpt": "通过参加活动可以获得经验值。"
         },
         "en": {
           "name": "EXP",
@@ -445,8 +554,12 @@
           "name": "길드의 축복",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "公會的祝福",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "家族的祝福",
           "excerpt": ""
         },
         "en": {
@@ -461,9 +574,13 @@
           "name": "파티 엘릭서",
           "excerpt": "파티원 전체에게 엘릭서를 사용한"
         },
-        "zh": {
+        "zhTw": {
           "name": "隊伍特殊藥水",
           "excerpt": ""
+        },
+        "zhCn": {
+          "name": "组队特殊药水",
+          "excerpt": "对组队全体成员使用特殊药水"
         },
         "en": {
           "name": "Party Elixir",
@@ -477,9 +594,13 @@
           "name": "연합의 영웅",
           "excerpt": "터 공격 시 데미지 +30%보스 몬스터 공격 시 데미지 +"
         },
-        "zh": {
+        "zhTw": {
           "name": "聯盟的英雄",
           "excerpt": "一般怪物時傷害 +30%攻擊 Boss 怪物時傷害 +15%爆擊傷害"
+        },
+        "zhCn": {
+          "name": "联盟的英雄",
+          "excerpt": "击普通怪物时的伤害+30%攻击BOSS怪物时的伤害+15%爆击伤害+"
         },
         "en": {
           "name": "Hero of the Alliance",
@@ -493,9 +614,13 @@
           "name": "확성기",
           "excerpt": "캐릭터가 하는 말이 소속 채널 전체에 다 들린다."
         },
-        "zh": {
+        "zhTw": {
           "name": "紅喇叭",
           "excerpt": "使用後，該「頻道」上的所有人都可以看到發言的內"
+        },
+        "zhCn": {
+          "name": "红喇叭",
+          "excerpt": "使用后，该频道上的所有人都可以看到."
         },
         "en": {
           "name": "Megaphone",
@@ -507,9 +632,13 @@
           "name": "순간이동의 돌",
           "excerpt": "는 돌이다. 같은 월드 및 채널에 있는 #c특정 캐릭터가 "
         },
-        "zh": {
+        "zhTw": {
           "name": "瞬移之石",
           "excerpt": ""
+        },
+        "zhCn": {
+          "name": "高级瞬移之石",
+          "excerpt": "的石头。可以移动到同一世界同一频道的#c特定角色所在的地图#。"
         },
         "en": {
           "name": "Teleport Rock",
@@ -523,8 +652,12 @@
           "name": "혼돈의 주문서 60%",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "混沌卷軸60%",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "混沌卷轴60%",
           "excerpt": ""
         },
         "en": {
@@ -539,9 +672,13 @@
           "name": "빨간 포션",
           "excerpt": ""
         },
-        "zh": {
+        "zhTw": {
           "name": "紅色藥水",
           "excerpt": "紅色藥草研磨作成的藥水，恢復HP約50"
+        },
+        "zhCn": {
+          "name": "红色药水",
+          "excerpt": "红色药草研磨作成的药水.  恢复血量约50."
         },
         "en": {
           "name": "Red Potion",
@@ -555,9 +692,13 @@
           "name": "수비 표창",
           "excerpt": "강철로 만든 표창이다. 여러 개가 들어있으며"
         },
-        "zh": {
+        "zhTw": {
           "name": "海星鏢",
           "excerpt": "用鋼鐵製作的飛鏢，全部使用完畢後需要補充。 "
+        },
+        "zhCn": {
+          "name": "海星镖",
+          "excerpt": "用钢铁制作而成的飞镖。装有很多个，全部用完后必须重"
         },
         "en": {
           "name": "Subi Throwing-Stars",
@@ -571,9 +712,13 @@
           "name": "레드 큐브",
           "excerpt": "새롭게 설정시켜주는 신비한 큐브이다.  #c레어 등급 이"
         },
-        "zh": {
+        "zhTw": {
           "name": "紅色方塊",
           "excerpt": "可以重新設定裝備道具潛能的神秘方塊 擁有比奇幻方塊還高的性能\\"
+        },
+        "zhCn": {
+          "name": "超级神奇魔方",
+          "excerpt": "可以重新设置装备道具潜能的神奇魔方。 #c只能用于B级到SS级"
         },
         "en": {
           "name": "Red Cube",
@@ -587,9 +732,13 @@
           "name": "신선의 영약 : 스타포스",
           "excerpt": " 영약이다. #c - 스타포스 + 20  - 지속시"
         },
-        "zh": {
+        "zhTw": {
           "name": "神仙秘藥：星力",
           "excerpt": "製作的神仙秘藥。 #c-星力+20 -持續時間60分"
+        },
+        "zhCn": {
+          "name": "神丹妙药：星之力",
+          "excerpt": "的神丹妙药。 #c - 星之力+20  - 持续时间6"
         },
         "en": {
           "name": "Sage Pill: Star Force",
@@ -603,9 +752,13 @@
           "name": "레드 큐브",
           "excerpt": "장비 아이템의 잠재능력을 새롭게 설정시켜주는 신비"
         },
-        "zh": {
+        "zhTw": {
           "name": "紅色方塊",
           "excerpt": "可以重新設定裝備道具潛能的神秘方塊 擁有比奇幻方塊還"
+        },
+        "zhCn": {
+          "name": "超级神奇魔方",
+          "excerpt": "可以重新设置装备道具潜能的神奇魔方。 #c只能用于B"
         },
         "en": {
           "name": "Red Cube",
@@ -619,9 +772,13 @@
           "name": "에디셔널 큐브",
           "excerpt": "장비 아이템의 에디셔널 잠재능력을 새롭게 설정시켜 준다는 "
         },
-        "zh": {
+        "zhTw": {
           "name": "附加方塊",
           "excerpt": "重新設定裝備道具的附加潛在能力的神秘方塊。不會影響既有的潛在"
+        },
+        "zhCn": {
+          "name": "大师附加神奇魔方",
+          "excerpt": "可对附加潜能进行修改的神秘魔方。对原有的潜"
         },
         "en": {
           "name": "Bonus Potential Cube",
@@ -635,9 +792,13 @@
           "name": "검은 환생의 불꽃",
           "excerpt": "이미 추가옵션을 획득한 장비 아이템에 사"
         },
-        "zh": {
+        "zhTw": {
           "name": "暗黑輪迴星火",
           "excerpt": "若使用於已有附加屬性的裝備道具，會按照機率重設該道"
+        },
+        "zhCn": {
+          "name": "黑暗涅槃火焰",
+          "excerpt": "用于已获得额外属性的道具，有一定的概率重设该道具"
         },
         "en": {
           "name": "Black Rebirth Flame",
@@ -651,9 +812,13 @@
           "name": "송편",
           "excerpt": "공격력 30, 마력 30을 15분"
         },
-        "zh": {
+        "zhTw": {
           "name": "松糕",
           "excerpt": "15分鐘內使攻擊力上升30、魔力上升30。"
+        },
+        "zhCn": {
+          "name": "松糕",
+          "excerpt": "15分钟内攻击力提升30、魔力提升30。"
         },
         "en": {
           "name": "Song Pyun",
@@ -667,9 +832,13 @@
           "name": "중급 집중의 비약",
           "excerpt": "다. 사용하면 2시간 동안 크리티컬 확률이 3% 증가한다. 단, 비"
         },
-        "zh": {
+        "zhTw": {
           "name": "中級集中的秘藥",
           "excerpt": "技術的神秘藥水。使用後2小時內爆擊機率增加3%。但秘藥一次只能使用1"
+        },
+        "zhCn": {
+          "name": "中等集中秘药",
+          "excerpt": "术的神秘药水。使用后，2小时内暴击率提高3%。但一次只能使用1个秘"
         },
         "en": {
           "name": "Intermediate Concentration Potion",
@@ -683,25 +852,89 @@
           "name": "연합의 영웅",
           "excerpt": "터 공격 시 데미지 +15%크리티컬 데미지 +3%  클릭으로 "
         },
-        "zh": {
+        "zhTw": {
           "name": "聯盟的英雄",
           "excerpt": "Boss 怪物時傷害 +15%爆擊傷害 +3%  可透過點擊"
+        },
+        "zhCn": {
+          "name": "联盟的英雄",
+          "excerpt": ""
         },
         "en": {
           "name": "Hero of the Alliance",
           "excerpt": "s Damage +15% Critical Damage +3%#"
         }
+      },
+      "item/3700514": {
+        "ko": {
+          "name": "연합의 신화",
+          "excerpt": " 방어율 무시 +30% 크리티컬 데미지 +5%  클릭으로 "
+        },
+        "zhTw": {
+          "name": "聯盟的神話",
+          "excerpt": "0% 無視防禦率+30% 爆擊傷害+5%  點擊即可切換"
+        },
+        "zhCn": {
+          "name": "联盟的神话",
+          "excerpt": "% 无视防御率 +30% 暴击伤害 +5%  可通过点击"
+        },
+        "en": {
+          "name": "Paragon of the Alliance",
+          "excerpt": " Defense +30% Critical Damage +5%#"
+        }
       }
     },
-    "slang.물약": {
+    "slang.ko.만렙": {
+      "item/5530441": {
+        "ko": {
+          "name": "신비한 성장의 축복 교환권",
+          "excerpt": " 28일까지 사용 가능하며 만렙 캐릭터는 사용해도 효과를 "
+        },
+        "zhTw": {
+          "name": "神秘成長的祝福交換券",
+          "excerpt": "13年2月 28日為止可使用，滿等級的角色即使使用，也看不到效果"
+        },
+        "zhCn": {
+          "name": "神秘成长祝福交换券",
+          "excerpt": "2013年2月28日之前使用，满级角色使用后不会有任何效果。#"
+        },
+        "en": {
+          "name": "Surprising Growth Crystal Coupon",
+          "excerpt": ""
+        }
+      },
+      "item/2430724": {
+        "ko": {
+          "name": "메이플의 9번째 생일 축하 카드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "楓之谷第8個生日賀卡",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "冒险岛的第九个生日祝福卡",
+          "excerpt": "得相应的经验值。 #c注意，满级角色使用无效，只能在2012年"
+        },
+        "en": {
+          "name": "Maple 8th Birthday Card",
+          "excerpt": "s no effect on max level characters. Ca"
+        }
+      }
+    },
+    "slang.ko.물약": {
       "item/2210184": {
         "ko": {
           "name": "스타포스 포탈 변신물약",
           "excerpt": "포탈 랜덤 변신물약의 힘으로 스타포스 포탈로 "
         },
-        "zh": {
+        "zhTw": {
           "name": "星之力傳送點變身藥水",
           "excerpt": "使用傳送點隨機變身藥水而變成了星之力傳送點。#c右擊"
+        },
+        "zhCn": {
+          "name": "星之力传送口变身药水",
+          "excerpt": "由于传送口随机变身药水的力量，变身成了星之力传送口。"
         },
         "en": {
           "name": "Star Force Portal Transformation Potion",
@@ -709,19 +942,139 @@
         }
       }
     },
-    "slang.狩獵場": {
+    "slang.zhTw.滿等": {
+      "item/5530441": {
+        "ko": {
+          "name": "신비한 성장의 축복 교환권",
+          "excerpt": " 28일까지 사용 가능하며 만렙 캐릭터는 사용해도 효과를 "
+        },
+        "zhTw": {
+          "name": "神秘成長的祝福交換券",
+          "excerpt": "13年2月 28日為止可使用，滿等級的角色即使使用，也看不到效果"
+        },
+        "zhCn": {
+          "name": "神秘成长祝福交换券",
+          "excerpt": "2013年2月28日之前使用，满级角色使用后不会有任何效果。#"
+        },
+        "en": {
+          "name": "Surprising Growth Crystal Coupon",
+          "excerpt": ""
+        }
+      },
+      "item/2430724": {
+        "ko": {
+          "name": "메이플의 9번째 생일 축하 카드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "楓之谷第8個生日賀卡",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "冒险岛的第九个生日祝福卡",
+          "excerpt": "得相应的经验值。 #c注意，满级角色使用无效，只能在2012年"
+        },
+        "en": {
+          "name": "Maple 8th Birthday Card",
+          "excerpt": "s no effect on max level characters. Ca"
+        }
+      }
+    },
+    "slang.zhTw.狩獵場": {
       "item/2439141": {
         "ko": {
           "name": "염원의 불씨",
           "excerpt": "나에게 받은 염원의 불씨. 사냥터에서 사용하면 설치되며 #c"
         },
-        "zh": {
+        "zhTw": {
           "name": "心願火種",
           "excerpt": "向赫麗娜取得的心願火種。在狩獵場使用即可設置，可在#c10分鐘"
+        },
+        "zhCn": {
+          "name": "心愿火种",
+          "excerpt": "从赫丽娜处领取的心愿火种。在猎场中使用时埋下火种，可在#c10"
         },
         "en": {
           "name": "Determination Ember",
           "excerpt": "lace it in the Hunting Grounds and defeat Mo"
+        }
+      }
+    },
+    "slang.zhCn.满级": {
+      "item/5530441": {
+        "ko": {
+          "name": "신비한 성장의 축복 교환권",
+          "excerpt": " 28일까지 사용 가능하며 만렙 캐릭터는 사용해도 효과를 "
+        },
+        "zhTw": {
+          "name": "神秘成長的祝福交換券",
+          "excerpt": "13年2月 28日為止可使用，滿等級的角色即使使用，也看不到效果"
+        },
+        "zhCn": {
+          "name": "神秘成长祝福交换券",
+          "excerpt": "2013年2月28日之前使用，满级角色使用后不会有任何效果。#"
+        },
+        "en": {
+          "name": "Surprising Growth Crystal Coupon",
+          "excerpt": ""
+        }
+      },
+      "item/2430724": {
+        "ko": {
+          "name": "메이플의 9번째 생일 축하 카드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "楓之谷第8個生日賀卡",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "冒险岛的第九个生日祝福卡",
+          "excerpt": "得相应的经验值。 #c注意，满级角色使用无效，只能在2012年"
+        },
+        "en": {
+          "name": "Maple 8th Birthday Card",
+          "excerpt": "s no effect on max level characters. Ca"
+        }
+      }
+    },
+    "slang.zhCn.猎场": {
+      "item/2439141": {
+        "ko": {
+          "name": "염원의 불씨",
+          "excerpt": "나에게 받은 염원의 불씨. 사냥터에서 사용하면 설치되며 #c"
+        },
+        "zhTw": {
+          "name": "心願火種",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "心愿火种",
+          "excerpt": "从赫丽娜处领取的心愿火种。在猎场中使用时埋下火种，可在#c10"
+        },
+        "en": {
+          "name": "Determination Ember",
+          "excerpt": "lace it in the Hunting Grounds and defeat Mo"
+        }
+      }
+    },
+    "slang.zhCn.黑龙": {
+      "item/1122000": {
+        "ko": {
+          "name": "혼테일의 목걸이",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "闇黑龍王項鍊",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黑龙项环",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Horntail Necklace",
+          "excerpt": ""
         }
       }
     }

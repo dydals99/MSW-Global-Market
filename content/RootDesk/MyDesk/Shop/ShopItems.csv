@@ -1,16 +1,16 @@
-﻿id,tab,reqLevel,price,grade,options,bonusOptions,descKo,descZh,descEn,#case
-item.1302275,weapon,150,850000000,legendary,str:40|dex:40|attack:164|bossDamage:30|ignoreDefense:10,critRate:12|critDamage:8|allStat:9|damage:10|maxHp:500,,,,옵션 10줄
-item.1452205,weapon,150,620000000,unique,str:40|dex:40|attack:160|bossDamage:30|ignoreDefense:10,dex:9|attack:9,,,,
-item.1302030,weapon,43,1500000,normal,attack:60,,,,,
-item.1472030,weapon,35,1200000,rare,attack:20,luk:6,,,,
-item.1382009,weapon,35,1300000,normal,maxHp:100|attack:35|magicAttack:48,,,,,
-item.1002357,armor,50,35000000,epic,str:15|dex:15|int:15|luk:15|defense:150,allStat:6|maxHp:300,,,,
-item.1122000,armor,120,9999999999,unique,str:7|dex:7|int:7|luk:7|defense:108,allStat:9|critRate:8,,,,가장 큰 가격
-item.1003797,armor,150,480000000,normal,str:40|dex:40|maxHp:360|maxMp:360|attack:2|defense:390|ignoreDefense:10,,,,,
-item.1102041,armor,50,25000000,rare,attack:2|defense:7,attack:6,모험가임을 상징하는 분홍색 모험가 망토이다.,象徵冒險家的粉紅色披風。,A pink cape for the prototypical adventurer.,
-item.1082002,armor,10,50000,normal,defense:2,,,,,빈 설명
-item.2000000,consume,0,50,normal,hpRecover:50,,붉은 약초로 만든 물약이다. HP를 약 50 회복시킨다.,紅色藥草研磨作成的藥水，恢復HP約50,A potion made out of red herbs. Recovers 50 HP.,
-item.2000005,consume,0,5000,normal,hpRecoverRate:100|mpRecoverRate:100,,"전설의 비약이다. HP, MP를 모두 회복시킨다. 단, 최대 HP, MP가 999,999를 초과할 경우는 HP, MP를 999,999 회복한다.","傳說中的秘藥。 可恢復所有HP與MP。但是，當最大HP與MP超過999,999時，只能恢復HP與MP 999,999。","This potion is truly legendary. Recovers all Max HP and MP, with a limit of 999,999 HP and MP if your Max HP and MP is over 999,999.",긴 설명
-item.2070000,consume,10,500,normal,attack:15,,강철로 만든 표창이다. 여러 개가 들어있으며 모두 사용했다면 다시 충전해야 한다. 공격력 + 15,用鋼鐵製作的飛鏢，全部使用完畢後需要補充。 攻擊力 + 15,"Throwing stars made of steel. Once they run out, they need to be recharged. Attack +15",
-item.2040804,consume,0,12000000,normal,attack:2|successRate:60,,장갑에 공격력 향상 옵션을 추가한다. 성공률 60% 공격력 +2,手套攻擊性選項增加 使用商城道具-卷軸成功提升卡(60%卷軸專用)，可以提升卷軸成功機率。 成功率60% 攻擊力+2,Improves Attack on gloves. Success Rate: 60% Attack Power +2,긴 이름
-item.2030000,consume,0,400,normal,,,현재 위치에서 가장 가까운 마을로 귀환할 수 있는 주문서이다. 한 번 사용하면 사라진다. 모든 마을 잡화상점에서 구입할 수 있다.,使用此卷軸時可返回離當前位置最近的村莊。使用一次就會消失。可於所有村莊雜貨商店內購得。,A scroll that returns you to the town set as the return point of the current map. It will disappear once used.,옵션 없음
+﻿id,tab,reqLevel,price,grade,options,bonusOptions,descKo,descZhTw,descZhCn,descEn,#case
+item.1302275,weapon,150,850000000,legendary,str:40|dex:40|attack:164|bossDamage:30|ignoreDefense:10,critRate:12|critDamage:8|allStat:9|damage:10|maxHp:500,,,,,옵션 10줄
+item.1452205,weapon,150,620000000,unique,str:40|dex:40|attack:160|bossDamage:30|ignoreDefense:10,dex:9|attack:9,,,,,
+item.1302030,weapon,43,1500000,normal,attack:60,,,,,,
+item.1472030,weapon,35,1200000,rare,attack:20,luk:6,,,,,
+item.1382009,weapon,35,1300000,normal,maxHp:100|attack:35|magicAttack:48,,,,,,
+item.1002357,armor,50,35000000,epic,str:15|dex:15|int:15|luk:15|defense:150,allStat:6|maxHp:300,,,,,
+item.1122000,armor,120,9999999999,unique,str:7|dex:7|int:7|luk:7|defense:108,allStat:9|critRate:8,,,,,가장 큰 가격
+item.1003797,armor,150,480000000,normal,str:40|dex:40|maxHp:360|maxMp:360|attack:2|defense:390|ignoreDefense:10,,,,,,
+item.1102041,armor,50,25000000,rare,attack:2|defense:7,attack:6,모험가임을 상징하는 분홍색 모험가 망토이다.,象徵冒險家的粉紅色披風。,表示浪人的粉红披风,A pink cape for the prototypical adventurer.,
+item.1082002,armor,10,50000,normal,defense:2,,,,,,빈 설명
+item.2000000,consume,0,50,normal,hpRecover:50,,붉은 약초로 만든 물약이다. HP를 약 50 회복시킨다.,紅色藥草研磨作成的藥水，恢復HP約50,红色药草研磨作成的药水. 恢复血量约50.,A potion made out of red herbs. Recovers 50 HP.,
+item.2000005,consume,0,5000,normal,hpRecoverRate:100|mpRecoverRate:100,,"전설의 비약이다. HP, MP를 모두 회복시킨다. 단, 최대 HP, MP가 999,999를 초과할 경우는 HP, MP를 999,999 회복한다.","傳說中的秘藥。 可恢復所有HP與MP。但是，當最大HP與MP超過999,999時，只能恢復HP與MP 999,999。","传说中的秘药. 使血量、魔量全部恢复.但最大血量、魔量超过999,999时，血量、魔量恢复999,999.","This potion is truly legendary. Recovers all Max HP and MP, with a limit of 999,999 HP and MP if your Max HP and MP is over 999,999.",긴 설명
+item.2070000,consume,10,500,normal,attack:15,,강철로 만든 표창이다. 여러 개가 들어있으며 모두 사용했다면 다시 충전해야 한다. 공격력 + 15,用鋼鐵製作的飛鏢，全部使用完畢後需要補充。 攻擊力 + 15,用钢铁制作而成的飞镖。装有很多个，全部用完后必须重新补充。 攻击力+ 15,"Throwing stars made of steel. Once they run out, they need to be recharged. Attack +15",
+item.2040804,consume,0,12000000,normal,attack:2|successRate:60,,장갑에 공격력 향상 옵션을 추가한다. 성공률 60% 공격력 +2,手套攻擊性選項增加 使用商城道具-卷軸成功提升卡(60%卷軸專用)，可以提升卷軸成功機率。 成功率60% 攻擊力+2,为手套增加物理攻击力属性。 成功率60% 攻击力+2,Improves Attack on gloves. Success Rate: 60% Attack Power +2,긴 이름
+item.2030000,consume,0,400,normal,,,현재 위치에서 가장 가까운 마을로 귀환할 수 있는 주문서이다. 한 번 사용하면 사라진다. 모든 마을 잡화상점에서 구입할 수 있다.,使用此卷軸時可返回離當前位置最近的村莊。使用一次就會消失。可於所有村莊雜貨商店內購得。,可以从当前位置返回最近村庄的卷轴。使用一次后消失。可在所有村庄杂货店中购买。,A scroll that returns you to the town set as the return point of the current map. It will disappear once used.,옵션 없음

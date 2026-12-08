@@ -1,4 +1,4 @@
-"""용어 사전의 이름이 한국·대만·글로벌 클라이언트 데이터와 같은지 대조한다.
+"""용어 사전의 이름이 한국·대만·중국·글로벌 클라이언트 데이터와 같은지 대조한다.
 
 python check.py            저장해 둔 근거(evidence.json)와 대조. 인터넷이 필요 없다
 python check.py --fetch    게임 데이터를 다시 조회해 근거를 새로 만든 뒤 대조
@@ -18,9 +18,11 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "content" / "RootDesk" / "MyDesk" / "Glossary"
 EVIDENCE = HERE / "evidence.json"
 API = "https://maplestory.io/api"
-CLIENTS = {"ko": ("KMS", "389"), "zh": ("TWMS", "256"), "en": ("GMS", "270")}
+CLIENTS = {"ko": ("KMS", "389"), "zhTw": ("TWMS", "256"), "zhCn": ("CMS", "202"), "en": ("GMS", "270")}
 LANGS = list(CLIENTS)
 KINDS = {"chat", "term", "phrase", "pattern", "unit"}
+# 중국 클라이언트는 수식어가 붙은 이름만 있어(暗黑龙王的灵魂, 时间的宠儿－品克缤) 그 안의 보스 이름만 쓴다.
+PARTIAL_NAMES = {("boss.horntail", "zhCn"), ("boss.pinkbean", "zhCn")}
 
 
 def read_csv(name):
@@ -75,16 +77,23 @@ def build_evidence(rows):
     return {"api": API, "fetchedOn": datetime.date.today().isoformat(), "clients": clients, "entries": entries}
 
 
-def check_terms(rows, evidence):
+def check_duplicates(rows):
     errors = []
     for field in ("id", *LANGS):
         values = [row[field].lower() for row in rows]
         errors += [f"GameTerms {field} 중복: {v}" for v in sorted({v for v in values if values.count(v) > 1})]
+    return errors
+
+
+def check_terms(rows, evidence):
+    errors = []
     for row in rows:
-        for lang in LANGS:
+        # 웹 출처가 함께 있는 은어는 번역이 유저 표현일 수 있어 원문만 게임 데이터와 대조한다.
+        langs = [row["lang"]] if "lang" in row and "http" in row["#source"] else LANGS
+        for lang in langs:
             found = [texts[lang] for texts in evidence.get(row["id"], {}).values()]
             word = row[lang].lower()
-            if row["category"] == "system":
+            if row["category"] == "system" or (row["id"], lang) in PARTIAL_NAMES:
                 ok = any(word in (t["name"] + " " + t["excerpt"]).lower() for t in found)
             else:
                 ok = any(row[lang] == t["name"] for t in found)
@@ -117,14 +126,14 @@ def main():
 
     terms, slang = read_csv("GameTerms"), read_csv("ChatSlang")
     # 은어 중 게임 데이터에 근거가 있는 행도 함께 대조한다.
-    slang_terms = [{**row, "id": f"slang.{row['text']}", "category": "system", row["lang"]: row["text"]}
+    slang_terms = [{**row, "id": f"slang.{row['lang']}.{row['text']}", "category": "system", row["lang"]: row["text"]}
                    for row in slang if game_sources(row)]
     if args.fetch:
         evidence = build_evidence(terms + slang_terms)
         EVIDENCE.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     entries = json.loads(EVIDENCE.read_text(encoding="utf-8"))["entries"]
 
-    errors = check_terms(terms, entries) + check_terms(slang_terms, entries) + check_slang(slang)
+    errors = check_duplicates(terms) + check_terms(terms + slang_terms, entries) + check_slang(slang)
     print("\n".join(errors) or "문제 없음")
     print(f"용어 {len(terms)}개, 은어 {len(slang)}개(출처 없음 {sum(not r['#source'] for r in slang)}개), 오류 {len(errors)}개")
     sys.exit(bool(errors))

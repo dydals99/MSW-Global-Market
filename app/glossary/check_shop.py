@@ -19,7 +19,7 @@ from check import API, CLIENTS, LANGS, get_json, read_csv
 HERE = Path(__file__).resolve().parent
 SHOP = HERE.parents[1] / "content" / "RootDesk" / "MyDesk" / "Shop" / "ShopItems.csv"
 EVIDENCE = HERE / "evidence_shop.json"
-DESC = {"ko": "descKo", "zh": "descZh", "en": "descEn"}
+DESC = {"ko": "descKo", "zhTw": "descZhTw", "zhCn": "descZhCn", "en": "descEn"}
 GRADES = {"normal", "rare", "epic", "unique", "legendary"}
 # 클라이언트 데이터의 능력치 이름 → 사전에서 쓰는 이름
 STATS = {

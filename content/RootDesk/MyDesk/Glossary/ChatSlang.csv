@@ -1,52 +1,67 @@
-﻿lang,text,kind,plain,ko,zh,en,#source
-ko,ㄱㄱ,chat,,,走吧,let's go,https://migaku.com/blog/korean/korean-texting-slang
-ko,ㄱㄷ,chat,,,等一下,wait a moment,https://en.wiktionary.org/wiki/ㄱㄷ
-ko,ㅇㅈ,chat,,,同意,agreed,https://migaku.com/blog/korean/korean-texting-slang
-ko,ㅇㅋ,chat,,,OK,OK,https://migaku.com/blog/korean/korean-texting-slang
-ko,ㄴㄴ,chat,,,不要,no,https://migaku.com/blog/korean/korean-texting-slang
-ko,ㅅㄱ,chat,,,辛苦了,good work,https://thesmartlocal.com/korea/korean-texting-slang/
-ko,ㄱㅅ,chat,,,謝謝,thanks,https://migaku.com/blog/korean/korean-texting-slang
-ko,ㅈㅅ,chat,,,抱歉,sorry,https://migaku.com/blog/korean/korean-texting-slang
-ko,ㅊㅋ,chat,,,恭喜,congrats,https://migaku.com/blog/korean/korean-texting-slang
-ko,ㅊㅊ,chat,,,恭喜,congrats,https://en.wiktionary.org/wiki/ㅊㅊ
-ko,ㅂㅂ,chat,,,掰掰,bye,https://migaku.com/blog/korean/korean-texting-slang
-ko,ㅋㅋ,chat,,,哈哈,haha,https://migaku.com/blog/korean/korean-texting-slang
-ko,ㅎㅎ,chat,,,呵呵,hehe,https://migaku.com/blog/korean/korean-texting-slang
-ko,ㅠㅠ,chat,,,嗚嗚,T_T,https://en.wiktionary.org/wiki/ㅠㅠ
-ko,만렙,term,,,滿等,max level,https://ko.wiktionary.org/wiki/만렙
-ko,물약,term,,,藥水,potion,item/2210184
-ko,사냥터,term,,,練功地點,hunting ground,https://forum.gamer.com.tw/B.php?bsn=7650&qt=1&q=練功地點
-zh,3Q,chat,,고마워요,,thanks,https://en.wiktionary.org/wiki/3Q
-zh,886,chat,,안녕히 가세요,,bye,https://en.wiktionary.org/wiki/88
-zh,XD,chat,,ㅋㅋ,,haha,https://en.wiktionary.org/wiki/XD
-zh,安安,chat,,안녕하세요,,hi,https://en.wiktionary.org/wiki/安安
-zh,++,chat,,파티 초대해 주세요,,please invite me to the party,https://forum.gamer.com.tw/Co.php?bsn=7650&sn=4841180
-zh,打王,phrase,擊敗BOSS,,,,https://forum.gamer.com.tw/Co.php?bsn=7650&sn=4841180
-zh,缺人,phrase,招募成員,,,,
-zh,滿等,term,,만렙,,max level,
-zh,練功地點,term,,사냥터,,hunting ground,https://forum.gamer.com.tw/B.php?bsn=7650&qt=1&q=練功地點
-zh,狩獵場,term,,사냥터,,hunting ground,item/2439141
-zh,練功,term,,사냥,,training,https://forum.gamer.com.tw/C.php?bsn=85994&snA=937
-zh,龍王,term,,혼테일,,Horntail,https://forum.gamer.com.tw/Co.php?bsn=7650&sn=4841180
-zh,炎魔,term,,자쿰,,Zakum,https://forum.gamer.com.tw/Co.php?bsn=7650&sn=4841180
-zh,收{term},pattern,我想買{term},,,,
-zh,售{term},pattern,我要賣{term},,,,
-zh,W,unit,10000,,,,https://forum.gamer.com.tw/Co.php?bsn=7650&sn=4841180
-zh,E,unit,100000000,,,,https://forum.gamer.com.tw/Co.php?bsn=7650&sn=4841180
-en,brb,chat,,금방 올게요,馬上回來,,https://ayumilove.net/maplestory-abbreviations/
-en,afk,chat,,자리 비워요,暫時離開,,https://ayumilove.net/maplestory-abbreviations/
-en,omw,chat,,가는 중이에요,在路上了,,https://ayumilove.net/maplestory-abbreviations/
-en,thx,chat,,고마워요,謝謝,,https://en.wiktionary.org/wiki/thx
-en,gz,chat,,축하해요,恭喜,,https://en.wiktionary.org/wiki/gz
-en,lol,chat,,ㅋㅋ,哈哈,,https://ayumilove.net/maplestory-abbreviations/
-en,gg,chat,,수고하셨어요,辛苦了,,https://ayumilove.net/maplestory-abbreviations/
-en,cc,chat,,채널 옮겨 주세요,請換頻道,,https://ayumilove.net/maplestory-abbreviations/
-en,pots,term,,포션,藥水,,https://ayumilove.net/maplestory-abbreviations/
-en,wts,phrase,I am selling,,,,https://ayumilove.net/maplestory-abbreviations/
-en,wtb,phrase,I want to buy,,,,https://ayumilove.net/maplestory-abbreviations/
-en,S>,phrase,I am selling,,,,https://ayumilove.net/maplestory-abbreviations/
-en,B>,phrase,I want to buy,,,,https://ayumilove.net/maplestory-abbreviations/
-en,lfg,phrase,I am looking for a party,,,,https://en.wiktionary.org/wiki/LFG
-en,k,unit,1000,,,,
-en,m,unit,1000000,,,,
-en,b,unit,1000000000,,,,
+﻿lang,text,kind,plain,ko,zhTw,zhCn,en,#source
+ko,ㄱㄱ,chat,,,走吧,走吧,let's go,https://migaku.com/blog/korean/korean-texting-slang
+ko,ㄱㄷ,chat,,,等一下,等一下,wait a moment,https://en.wiktionary.org/wiki/ㄱㄷ
+ko,ㅇㅈ,chat,,,同意,同意,agreed,https://migaku.com/blog/korean/korean-texting-slang
+ko,ㅇㅋ,chat,,,OK,OK,OK,https://migaku.com/blog/korean/korean-texting-slang
+ko,ㄴㄴ,chat,,,不要,不要,no,https://migaku.com/blog/korean/korean-texting-slang
+ko,ㅅㄱ,chat,,,辛苦了,辛苦了,good work,https://thesmartlocal.com/korea/korean-texting-slang/
+ko,ㄱㅅ,chat,,,謝謝,谢谢,thanks,https://migaku.com/blog/korean/korean-texting-slang
+ko,ㅈㅅ,chat,,,抱歉,抱歉,sorry,https://migaku.com/blog/korean/korean-texting-slang
+ko,ㅊㅋ,chat,,,恭喜,恭喜,congrats,https://migaku.com/blog/korean/korean-texting-slang
+ko,ㅊㅊ,chat,,,恭喜,恭喜,congrats,https://en.wiktionary.org/wiki/ㅊㅊ
+ko,ㅂㅂ,chat,,,掰掰,拜拜,bye,https://migaku.com/blog/korean/korean-texting-slang
+ko,ㅋㅋ,chat,,,哈哈,哈哈,haha,https://migaku.com/blog/korean/korean-texting-slang
+ko,ㅎㅎ,chat,,,呵呵,嘿嘿,hehe,https://migaku.com/blog/korean/korean-texting-slang
+ko,ㅠㅠ,chat,,,嗚嗚,呜呜,T_T,https://en.wiktionary.org/wiki/ㅠㅠ
+ko,만렙,term,,,滿等,满级,max level,https://ko.wiktionary.org/wiki/만렙 item/5530441 item/2430724
+ko,물약,term,,,藥水,药水,potion,item/2210184
+ko,사냥터,term,,,練功地點,猎场,hunting ground,https://forum.gamer.com.tw/B.php?bsn=7650&qt=1&q=練功地點
+zhTw,3Q,chat,,고마워요,,谢谢,thanks,https://en.wiktionary.org/wiki/3Q
+zhTw,886,chat,,안녕히 가세요,,拜拜,bye,https://en.wiktionary.org/wiki/88
+zhTw,XD,chat,,ㅋㅋ,,哈哈,haha,https://en.wiktionary.org/wiki/XD
+zhTw,安安,chat,,안녕하세요,,你好,hi,https://en.wiktionary.org/wiki/安安
+zhTw,++,chat,,파티 초대해 주세요,,求组队,please invite me to the party,https://forum.gamer.com.tw/Co.php?bsn=7650&sn=4841180
+zhTw,打王,phrase,擊敗BOSS,,,,,https://forum.gamer.com.tw/Co.php?bsn=7650&sn=4841180
+zhTw,缺人,phrase,招募成員,,,,,
+zhTw,滿等,term,,만렙,,满级,max level,item/5530441 item/2430724
+zhTw,練功地點,term,,사냥터,,猎场,hunting ground,https://forum.gamer.com.tw/B.php?bsn=7650&qt=1&q=練功地點
+zhTw,狩獵場,term,,사냥터,,猎场,hunting ground,item/2439141
+zhTw,練功,term,,사냥,,练级,training,https://forum.gamer.com.tw/C.php?bsn=85994&snA=937
+zhTw,龍王,term,,혼테일,,暗黑龙王,Horntail,https://forum.gamer.com.tw/Co.php?bsn=7650&sn=4841180
+zhTw,炎魔,term,,자쿰,,扎昆,Zakum,https://forum.gamer.com.tw/Co.php?bsn=7650&sn=4841180
+zhTw,收{term},pattern,我想買{term},,,,,https://en.wiktionary.org/wiki/收
+zhTw,售{term},pattern,我要賣{term},,,,,
+zhTw,W,unit,10000,,,,,https://forum.gamer.com.tw/Co.php?bsn=7650&sn=4841180
+zhTw,E,unit,100000000,,,,,https://forum.gamer.com.tw/Co.php?bsn=7650&sn=4841180
+zhCn,3Q,chat,,고마워요,謝謝,,thanks,https://en.wiktionary.org/wiki/3Q
+zhCn,88,chat,,안녕히 가세요,掰掰,,bye,https://en.wiktionary.org/wiki/88
+zhCn,886,chat,,안녕히 가세요,掰掰,,bye,https://migaku.com/blog/chinese/chinese-texting-slang
+zhCn,666,chat,,대단해요,太強了,,awesome,https://en.wiktionary.org/wiki/666
+zhCn,233,chat,,ㅋㅋ,哈哈,,haha,https://en.wiktionary.org/wiki/233
+zhCn,挂机,term,,잠수,掛機,,AFK,https://en.wiktionary.org/wiki/掛機
+zhCn,满级,term,,만렙,滿等,,max level,item/5530441 item/2430724
+zhCn,猎场,term,,사냥터,練功地點,,hunting ground,item/2439141 https://forum.gamer.com.tw/B.php?bsn=7650&qt=1&q=練功地點
+zhCn,黑龙,term,,혼테일,闇黑龍王,,Horntail,item/1122000
+zhCn,PB,term,,핑크빈,皮卡啾,,Pink Bean,https://www.233leyuan.com/post-detail/1981809828975916555
+zhCn,缺人,phrase,招募成员,,,,,
+zhCn,收{term},pattern,我想买{term},,,,,https://en.wiktionary.org/wiki/收
+zhCn,出{term},pattern,我要卖{term},,,,,
+zhCn,W,unit,10000,,,,,https://en.wiktionary.org/wiki/W
+zhCn,E,unit,100000000,,,,,
+en,brb,chat,,금방 올게요,馬上回來,马上回来,,https://ayumilove.net/maplestory-abbreviations/
+en,afk,chat,,자리 비워요,暫時離開,暂时离开,,https://ayumilove.net/maplestory-abbreviations/
+en,omw,chat,,가는 중이에요,在路上了,在路上了,,https://ayumilove.net/maplestory-abbreviations/
+en,thx,chat,,고마워요,謝謝,谢谢,,https://en.wiktionary.org/wiki/thx
+en,gz,chat,,축하해요,恭喜,恭喜,,https://en.wiktionary.org/wiki/gz
+en,lol,chat,,ㅋㅋ,哈哈,哈哈,,https://ayumilove.net/maplestory-abbreviations/
+en,gg,chat,,수고하셨어요,辛苦了,辛苦了,,https://ayumilove.net/maplestory-abbreviations/
+en,cc,chat,,채널 옮겨 주세요,請換頻道,请换频道,,https://ayumilove.net/maplestory-abbreviations/
+en,pots,term,,포션,藥水,药水,,https://ayumilove.net/maplestory-abbreviations/
+en,wts,phrase,I am selling,,,,,https://ayumilove.net/maplestory-abbreviations/
+en,wtb,phrase,I want to buy,,,,,https://ayumilove.net/maplestory-abbreviations/
+en,S>,phrase,I am selling,,,,,https://ayumilove.net/maplestory-abbreviations/
+en,B>,phrase,I want to buy,,,,,https://ayumilove.net/maplestory-abbreviations/
+en,lfg,phrase,I am looking for a party,,,,,https://en.wiktionary.org/wiki/LFG
+en,k,unit,1000,,,,,
+en,m,unit,1000000,,,,,
+en,b,unit,1000000000,,,,,
