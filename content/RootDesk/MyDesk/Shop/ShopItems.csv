@@ -1,4 +1,4 @@
-id,tab,reqLevel,price,grade,options,bonusOptions,descKo,descZh,descEn,#case
+﻿id,tab,reqLevel,price,grade,options,bonusOptions,descKo,descZh,descEn,#case
 item.1302275,weapon,150,850000000,legendary,str:40|dex:40|attack:164|bossDamage:30|ignoreDefense:10,critRate:12|critDamage:8|allStat:9|damage:10|maxHp:500,,,,옵션 10줄
 item.1452205,weapon,150,620000000,unique,str:40|dex:40|attack:160|bossDamage:30|ignoreDefense:10,dex:9|attack:9,,,,
 item.1302030,weapon,43,1500000,normal,attack:60,,,,,

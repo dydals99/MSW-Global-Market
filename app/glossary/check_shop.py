@@ -103,7 +103,7 @@ def main():
                     "clients": {lang: " ".join(client) for lang, client in CLIENTS.items()}, "items": found}
         EVIDENCE.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     evidence = json.loads(EVIDENCE.read_text(encoding="utf-8"))["items"]
-    with open(SHOP, encoding="utf-8", newline="") as file:
+    with open(SHOP, encoding="utf-8-sig", newline="") as file:
         rows = list(csv.DictReader(file))
 
     errors = check(rows, terms, evidence)

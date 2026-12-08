@@ -24,7 +24,8 @@ KINDS = {"chat", "term", "phrase", "pattern", "unit"}
 
 
 def read_csv(name):
-    with open(DATA / f"{name}.csv", encoding="utf-8", newline="") as file:
+    # Maker가 저장한 CSV에는 BOM이 붙는다. utf-8-sig는 BOM이 없어도 읽는다.
+    with open(DATA / f"{name}.csv", encoding="utf-8-sig", newline="") as file:
         return list(csv.DictReader(file))
 
 

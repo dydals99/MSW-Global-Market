@@ -55,7 +55,7 @@ script HttpSpikeLogic extends Logic
 		local sentAt = self:NowMs()
 		local response = _HttpService:PostAndWait(self.EchoUrl, body)
 		local elapsed = self:NowMs() - sentAt
-
+		
 		if _UtilLogic:IsNilorEmptyString(response) then
 			log_warning("[VRF] " .. source .. " seq=" .. tostring(seq) .. " empty response")
 			return -1
@@ -94,12 +94,12 @@ script HttpSpikeLogic extends Logic
 		end
 		self.hasRun = true
 		local userId = senderUserId
-
+		
 		log("[VRF] server-post start url=" .. self.EchoUrl)
 		if string.sub(self.EchoUrl, 1, 7) == "http://" then
 			_HttpService.httpEnabled = true
 		end
-
+		
 		-- 첫 요청(seq 0)은 연결 비용이 섞이므로 통계에서 뺀다.
 		log("[VRF] server-post warmup " .. tostring(self:PostEcho("server-post", 0)) .. "ms")
 		local samples = {}
@@ -154,7 +154,7 @@ script HttpSpikeLogic extends Logic
 		else
 			self.clientFailCount = self.clientFailCount + 1
 		end
-
+		
 		if seq < self.SampleCount then
 			self:SendClientEcho(seq + 1)
 			return
