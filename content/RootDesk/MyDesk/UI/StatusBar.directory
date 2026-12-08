@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "directory://1b331b42d8a34995b03af72c2c6b0423",
+  "ContentType": "x-mod/directory",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "26.11.0.0",
+  "StudioVersion": "",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "entry_id": "directory://1b331b42d8a34995b03af72c2c6b0423",
+      "name": "StatusBar",
+      "lock": false,
+      "folding": false,
+      "nameEditable": true
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "directory://47bcc8aa2b7147d98988cf0bb1dd062d",
+  "ContentType": "x-mod/directory",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "26.11.0.0",
+  "StudioVersion": "",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "entry_id": "directory://47bcc8aa2b7147d98988cf0bb1dd062d",
+      "name": "Chat",
+      "lock": false,
+      "folding": false,
+      "nameEditable": true
+    }
+  }
+}

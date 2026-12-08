@@ -1,0 +1,241 @@
+@Component
+script ChatBar extends Component
+	-- Attached to /ui/DefaultGroup/BottomBar. Status bar chat: input field, scrollable chat log above the bar,
+	-- Enter to focus / send. Fold (-) hides the log and shows the latest line inside the input row (the input comes back
+	-- while typing), unfold (+) restores the log. Lines come via _ChatLogic.
+
+	property TextGUIRendererInputComponent input = "4ff39768-5c19-4325-be28-fe553d7f965c"
+	property ScrollLayoutGroupComponent list = "3d0ab426-0b58-4db2-b472-c63b89041db2"
+	property Entity lineTemplate = "e558168e-2b6f-4e88-93ed-207478fac05d"
+	property Entity logPanel = "2b08fd9f-74ae-47e9-aac8-e0451eb8323f"
+	property Entity foldButton = "c8cfb9d4-b33f-41c4-b96f-b249fdd1c4d7"
+	property Entity unfoldButton = "e3e1e29f-0e03-4f3d-848e-28927441ac0d"
+	property Entity latestRow = "c023765c-a713-4a76-b9b2-5c9ea6c3db11"
+	property TextGUIRendererComponent latestText = "f9298b3f-0cbd-479e-aa8a-c778593b7705"
+	property Entity scrollBar = "94fc73fe-6297-4a51-927c-4294a38f0572"
+	property integer maxStoredLines = 50
+	property string systemColor = "#FFFF00"
+	property string welcomeMessage = "[알림] 월드에 오신 것을 환영합니다! Enter 키로 채팅을 시작하세요."
+
+	property table lines = {}
+	property table lineEntities = {}
+	property boolean folded = false
+	property number sinceSubmit = 99
+	property any submitHandler = nil
+	property any keyHandler = nil
+	property any foldHandler = nil
+	property any unfoldHandler = nil
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		-- Wires input/keyboard/fold events and prints the welcome line.
+		self.lines = {}
+		self.lineEntities = {}
+		if not isvalid(self.input) or not isvalid(self.list) or not isvalid(self.lineTemplate) then
+			log_warning("[VRF] ChatBar: input/list/lineTemplate not bound")
+			return
+		end
+		self.lineTemplate:SetEnable(false)
+		self.input.Text = ""
+		self.submitHandler = self.input.Entity:ConnectEvent(TextInputSubmitEvent, self.OnSubmit)
+		self.keyHandler = _InputService:ConnectEvent(KeyDownEvent, self.OnKeyDown)
+		if isvalid(self.foldButton) then
+			self.foldHandler = self.foldButton:ConnectEvent(ButtonClickEvent, self.OnFold)
+		end
+		if isvalid(self.unfoldButton) then
+			self.unfoldHandler = self.unfoldButton:ConnectEvent(ButtonClickEvent, self.OnUnfold)
+		end
+		self:AddSystemLine(self.welcomeMessage)
+		self:SetFolded(false)
+		log("[VRF] ChatBar begin")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		-- Tracks time since the last submit so the same Enter press does not re-open the input,
+		-- and swaps the folded row with the input when focus changes.
+		self.sinceSubmit = self.sinceSubmit + delta
+		self:RefreshLatestRow()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnEndPlay()
+		-- Releases every event handler connected in OnBeginPlay.
+		if self.submitHandler ~= nil and isvalid(self.input) then
+			self.input.Entity:DisconnectEvent(TextInputSubmitEvent, self.submitHandler)
+		end
+		if self.keyHandler ~= nil then
+			_InputService:DisconnectEvent(KeyDownEvent, self.keyHandler)
+		end
+		if self.foldHandler ~= nil and isvalid(self.foldButton) then
+			self.foldButton:DisconnectEvent(ButtonClickEvent, self.foldHandler)
+		end
+		if self.unfoldHandler ~= nil and isvalid(self.unfoldButton) then
+			self.unfoldButton:DisconnectEvent(ButtonClickEvent, self.unfoldHandler)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnKeyDown(KeyDownEvent event)
+		-- Enter focuses the chat input (MapleStory style) unless that Enter just sent a message.
+		if event.key ~= KeyboardKey.Return and event.key ~= KeyboardKey.KeypadEnter then
+			return
+		end
+		if self.input.IsFocused or self.sinceSubmit < 0.2 then
+			return
+		end
+		self.input:ActivateInputField()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnSubmit(TextInputSubmitEvent event)
+		-- Sends the typed line to the server relay and clears the field.
+		self.sinceSubmit = 0
+		local text = event.Text
+		self.input.Text = ""
+		-- The field re-applies its own text right after Submit, so clear again shortly after.
+		local clear = function()
+			if isvalid(self.input) then
+				self.input.Text = ""
+			end
+		end
+		_TimerService:SetTimerOnce(clear, 0.05)
+		if text == nil then
+			return
+		end
+		text = string.match(text, "^%s*(.-)%s*$")
+		if text == nil or text == "" then
+			return
+		end
+		log("[VRF] ChatBar submit len=" .. tostring(#text))
+		_ChatLogic:SendChat(text)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void AddChatLine(string name, string text)
+		-- Appends "name : text" to the log (rich-text tags in user input are neutralised).
+		self:PushLine(self:Sanitize(name) .. " : " .. self:Sanitize(text))
+		log("[VRF] ChatBar line name=" .. tostring(name) .. " total=" .. tostring(#self.lines))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void AddSystemLine(string text)
+		-- Appends a yellow system/notice line.
+		self:PushLine("<color=" .. self.systemColor .. ">" .. self:Sanitize(text) .. "</color>")
+	end
+
+	@ExecSpace("ClientOnly")
+	method string Sanitize(string text)
+		-- Breaks '<' so user text cannot inject rich-text tags.
+		if text == nil then
+			return ""
+		end
+		return (string.gsub(text, "<", "<\u{200B}"))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void PushLine(string line)
+		-- Stores a line (with its wrapped height), keeps the newest maxStoredLines and refreshes the list.
+		local renderer = self.lineTemplate.TextGUIRendererComponent
+		local width = self.lineTemplate.UITransformComponent.RectSize.x
+		local height = renderer:GetPreferredHeight(line, width)
+		if height == nil or height < 1 then
+			height = renderer.FontSize + 2
+		end
+		table.insert(self.lines, { text = line, height = height })
+		while #self.lines > self.maxStoredLines do
+			table.remove(self.lines, 1)
+		end
+
+		-- Grow the entity pool until every stored line has a row; rows are reused once the cap is reached.
+		while #self.lineEntities < #self.lines do
+			local row = self.lineTemplate:Clone("Line" .. tostring(#self.lineEntities + 1))
+			row:SetEnable(true)
+			table.insert(self.lineEntities, row)
+		end
+		for i, entry in ipairs(self.lines) do
+			local row = self.lineEntities[i]
+			row.TextGUIRendererComponent.Text = entry.text
+			row.UITransformComponent.RectSize = Vector2(width, entry.height)
+		end
+		self:ApplyLayout()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ApplyLayout()
+		-- Shows the log or the folded row for the current state and pins the log to the newest line.
+		self.logPanel:SetEnable(not self.folded)
+		local last = self.lines[#self.lines]
+		if last ~= nil then
+			self.latestText.Text = last.text
+		end
+		self:RefreshLatestRow()
+		if self.folded then
+			return
+		end
+		local lineHeight = self.lineTemplate.TextGUIRendererComponent:GetPreferredHeight("A", self.lineTemplate.UITransformComponent.RectSize.x)
+		self.scrollBar.ChatScrollBar:SetSizes(self:GetContentHeight(), self.list.Entity.UITransformComponent.RectSize.y, lineHeight + self.list.Spacing)
+		self:ScrollToBottom()
+		-- The layout group re-arranges children on a later frame; pin again once it has.
+		local again = function()
+			if isvalid(self.list) then
+				self:ScrollToBottom()
+			end
+		end
+		_TimerService:SetTimerOnce(again, 0.05)
+	end
+
+	@ExecSpace("ClientOnly")
+	method number GetContentHeight()
+		-- Returns the height of every stored line including spacing and padding.
+		local padding = self.list.Padding
+		local height = padding.top + padding.bottom + self.list.Spacing * math.max(0, #self.lines - 1)
+		for _, entry in ipairs(self.lines) do
+			height = height + entry.height
+		end
+		return height
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RefreshLatestRow()
+		-- The folded row covers the input, so it is shown only while the log is folded and nobody is typing.
+		local show = self.folded and not self.input.IsFocused
+		if self.latestRow.Enable ~= show then
+			self.latestRow:SetEnable(show)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ScrollToBottom()
+		-- Scrolls to the newest row (the disabled template is child 0, rows follow it).
+		if #self.lineEntities > 0 then
+			self.list:SetScrollPositionByItemIndex(#self.lineEntities)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnFold(ButtonClickEvent event)
+		-- "-" : hides the log and shows the most recent line inside the input row.
+		self:SetFolded(true)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUnfold(ButtonClickEvent event)
+		-- "+" : restores the full scrollable log.
+		self:SetFolded(false)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SetFolded(boolean isFolded)
+		-- Applies the folded/unfolded state and swaps the two toggle buttons.
+		self.folded = isFolded
+		if isvalid(self.foldButton) then
+			self.foldButton:SetEnable(not isFolded)
+		end
+		if isvalid(self.unfoldButton) then
+			self.unfoldButton:SetEnable(isFolded)
+		end
+		self:ApplyLayout()
+		log("[VRF] ChatBar folded=" .. tostring(isFolded))
+	end
+end

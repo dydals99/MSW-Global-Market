@@ -1,0 +1,193 @@
+@Component
+script ChatScrollBar extends Component
+	-- Attached to ChatLog/ScrollBar. Scroll bar with arrow buttons for the chat log: the built-in bar always spans the
+	-- full list height, so it cannot leave room for arrows. Scroll position is 0 at the top and 1 at the bottom.
+
+	property ScrollLayoutGroupComponent list = "3d0ab426-0b58-4db2-b472-c63b89041db2"
+	property Entity bar = "0714cac5-3c74-42f8-8a4b-973d16fed9e6"
+	property Entity logPanel = "2b08fd9f-74ae-47e9-aac8-e0451eb8323f"
+	property Entity track = "1647dd82-cdfb-4ded-a437-5d46458f2079"
+	property Entity handle = "28e225c0-86f4-4027-ba46-9dd810823537"
+	property Entity upButton = "a9e9733c-5ba5-4fcb-8110-0b7b23c24110"
+	property Entity downButton = "944bb8c3-8e22-474a-90ef-a9c8d36775ae"
+	property number minHandleHeight = 10
+	property integer wheelLines = 2
+
+	property number contentHeight = 0
+	property number viewHeight = 0
+	property number lineStep = 0
+	property number lastPosition = -1
+	property number grabOffset = 0
+	property any upHandler = nil
+	property any downHandler = nil
+	property any touchHandler = nil
+	property any dragHandler = nil
+	property any wheelHandler = nil
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		-- Wires the arrow buttons, the draggable track and the mouse wheel.
+		self.upHandler = self.upButton:ConnectEvent(ButtonClickEvent, self.OnUp)
+		self.downHandler = self.downButton:ConnectEvent(ButtonClickEvent, self.OnDown)
+		self.touchHandler = self.track:ConnectEvent(UITouchDownEvent, self.OnTrackDown)
+		self.dragHandler = self.track:ConnectEvent(UITouchDragEvent, self.OnTrackDrag)
+		self.wheelHandler = _InputService:ConnectEvent(MouseScrollEvent, self.OnWheel)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		-- Follows scrolling done elsewhere (new lines pin the log to the bottom).
+		local position = self.list:GetScrollNormalizedPosition(UITransformAxis.Vertical)
+		if math.abs(position - self.lastPosition) > 0.0001 then
+			self:RefreshHandle()
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnEndPlay()
+		-- Releases every event handler connected in OnBeginPlay.
+		if self.upHandler ~= nil and isvalid(self.upButton) then
+			self.upButton:DisconnectEvent(ButtonClickEvent, self.upHandler)
+		end
+		if self.downHandler ~= nil and isvalid(self.downButton) then
+			self.downButton:DisconnectEvent(ButtonClickEvent, self.downHandler)
+		end
+		if self.wheelHandler ~= nil then
+			_InputService:DisconnectEvent(MouseScrollEvent, self.wheelHandler)
+		end
+		if isvalid(self.track) then
+			if self.touchHandler ~= nil then
+				self.track:DisconnectEvent(UITouchDownEvent, self.touchHandler)
+			end
+			if self.dragHandler ~= nil then
+				self.track:DisconnectEvent(UITouchDragEvent, self.dragHandler)
+			end
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SetSizes(number content, number view, number step)
+		-- Called by ChatBar when the total line height changes; sizes the handle to the visible share.
+		-- step is the distance one arrow click scrolls.
+		self.contentHeight = content
+		self.viewHeight = view
+		self.lineStep = step
+		self:RefreshHandle()
+	end
+
+	@ExecSpace("ClientOnly")
+	method number GetHiddenHeight()
+		-- Returns how far the log can scroll (0 when every line fits).
+		return math.max(0, self.contentHeight - self.viewHeight)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RefreshHandle()
+		-- Places the handle for the current scroll position; hides it when there is nothing to scroll.
+		self.lastPosition = self.list:GetScrollNormalizedPosition(UITransformAxis.Vertical)
+		local scrollable = self:GetHiddenHeight() > 0
+		self.handle:SetEnable(scrollable)
+		if not scrollable then
+			return
+		end
+		local trackHeight = self.track.UITransformComponent.RectSize.y
+		local height = math.max(self.minHandleHeight, trackHeight * self.viewHeight / self.contentHeight)
+		local transform = self.handle.UITransformComponent
+		local position = math.min(1, math.max(0, self.lastPosition))
+		transform.RectSize = Vector2(transform.RectSize.x, height)
+		transform.anchoredPosition = Vector2(transform.anchoredPosition.x, (trackHeight - height) * (1 - position))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ScrollTo(number position)
+		-- Moves the log to a position between 0 (top) and 1 (bottom).
+		if self:GetHiddenHeight() <= 0 then
+			return
+		end
+		self.list:SetScrollNormalizedPosition(UITransformAxis.Vertical, math.min(1, math.max(0, position)))
+		self:RefreshHandle()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ScrollByLine(number count)
+		-- Scrolls by a number of lines: negative is up (older), positive is down (newer).
+		local hidden = self:GetHiddenHeight()
+		if hidden <= 0 then
+			return
+		end
+		local position = self.list:GetScrollNormalizedPosition(UITransformAxis.Vertical)
+		self:ScrollTo(position + count * self.lineStep / hidden)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUp(ButtonClickEvent event)
+		-- Arrow up: one line toward older chat.
+		self:ScrollByLine(-1)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnDown(ButtonClickEvent event)
+		-- Arrow down: one line toward newer chat.
+		self:ScrollByLine(1)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnWheel(MouseScrollEvent event)
+		-- The list itself does not react to the wheel, so scroll here while the pointer is over the open log.
+		if event.ScrollDelta == 0 or not self.logPanel.Enable or not self:IsPointerOverLog() then
+			return
+		end
+		if event.ScrollDelta > 0 then
+			self:ScrollByLine(-self.wheelLines)
+		else
+			self:ScrollByLine(self.wheelLines)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean IsPointerOverLog()
+		-- The log pivot is its bottom-left corner; ScreenToLocalUIPosition ignores UIScale, so the bar scale is applied here.
+		local transform = self.logPanel.UITransformComponent
+		local point = _UILogic:ScreenToLocalUIPosition(_InputService:GetCursorPosition(), transform)
+		local scale = self.bar.UITransformComponent.UIScale
+		return point.x >= 0 and point.y >= 0 and point.x <= transform.RectSize.x * scale.x and point.y <= transform.RectSize.y * scale.y
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnTrackDown(UITouchDownEvent event)
+		-- Remembers where the handle was grabbed; pressing the empty track centers the handle on the pointer.
+		local y = self:GetTrackY(event.TouchPoint)
+		local transform = self.handle.UITransformComponent
+		local bottom = transform.anchoredPosition.y
+		local height = transform.RectSize.y
+		if y >= bottom and y <= bottom + height then
+			self.grabOffset = y - bottom
+		else
+			self.grabOffset = height / 2
+		end
+		self:DragTo(y)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnTrackDrag(UITouchDragEvent event)
+		-- Keeps the grabbed point of the handle under the pointer.
+		self:DragTo(self:GetTrackY(event.TouchPoint))
+	end
+
+	@ExecSpace("ClientOnly")
+	method number GetTrackY(Vector2 touchPoint)
+		-- Returns the pointer height on the track (0 = bottom). ScreenToLocalUIPosition ignores UIScale,
+		-- so the status bar scale set by StatusBarScaler is divided out here.
+		local y = _UILogic:ScreenToLocalUIPosition(touchPoint, self.track.UITransformComponent).y
+		return y / self.bar.UITransformComponent.UIScale.y
+	end
+
+	@ExecSpace("ClientOnly")
+	method void DragTo(number y)
+		-- Converts a pointer height on the track (0 = bottom) to a scroll position.
+		local range = self.track.UITransformComponent.RectSize.y - self.handle.UITransformComponent.RectSize.y
+		if range > 0 then
+			self:ScrollTo(1 - (y - self.grabOffset) / range)
+		end
+	end
+end

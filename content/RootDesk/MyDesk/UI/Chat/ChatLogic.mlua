@@ -1,0 +1,86 @@
+@Logic
+script ChatLogic extends Logic
+	-- World-wide chat relay: client -> server (validate, speech balloon) -> all clients (chat log).
+
+	property integer maxLength = 70
+	property string barPath = "/ui/DefaultGroup/BottomBar"
+	property number balloonSeconds = 5
+	property number balloonOffset = -1.5
+	property table balloonTimers = {}
+
+	@ExecSpace("Server")
+	method void SendChat(string message)
+		-- Receives a chat line from a client, shows it as the sender's speech balloon and relays it to everyone.
+		if message == nil then
+			return
+		end
+		local text = string.match(message, "^%s*(.-)%s*$")
+		if text == nil or text == "" then
+			return
+		end
+		if utf8.len(text) ~= nil and utf8.len(text) > self.maxLength then
+			text = string.sub(text, 1, utf8.offset(text, self.maxLength + 1) - 1)
+		end
+
+		local player = _UserService:GetUserEntityByUserId(senderUserId)
+		if not isvalid(player) then
+			log_warning("[VRF] ChatLogic: sender entity not found " .. tostring(senderUserId))
+			return
+		end
+		local name = player.PlayerComponent.Nickname
+		if name == nil or name == "" then
+			name = player.Name
+		end
+
+		local balloon = player.ChatBalloonComponent
+		if balloon ~= nil then
+			self:ShowBalloon(player, senderUserId, text)
+		end
+
+		log(string.format("[VRF] ChatLogic relay name=%s len=%d balloon=%s", name, #text, tostring(balloon ~= nil)))
+		self:BroadcastChat(name, text)
+	end
+
+	@ExecSpace("ServerOnly")
+	method void ShowBalloon(Entity player, string userId, string text)
+		-- Shows text above the player for balloonSeconds. The player balloon only reacts to the engine chat window
+		-- in ChatMode, so it is switched to always-show mode and hidden again by clearing Message on a timer.
+		local balloon = player.ChatBalloonComponent
+		balloon.ChatModeEnabled = false
+		balloon.HideDuration = 0
+		balloon.AutoShowEnabled = true
+		balloon.Offset = self.balloonOffset
+		-- A repeated identical line would not re-sync, so alternate a trailing space.
+		if balloon.Message == text then
+			balloon.Message = text .. " "
+		else
+			balloon.Message = text
+		end
+
+		local oldTimer = self.balloonTimers[userId]
+		if oldTimer ~= nil then
+			_TimerService:ClearTimer(oldTimer)
+		end
+		local clear = function()
+			self.balloonTimers[userId] = nil
+			if isvalid(player) and player.ChatBalloonComponent ~= nil then
+				player.ChatBalloonComponent.Message = ""
+			end
+		end
+		self.balloonTimers[userId] = _TimerService:SetTimerOnce(clear, self.balloonSeconds)
+	end
+
+	@ExecSpace("Multicast")
+	method void BroadcastChat(string name, string text)
+		-- Delivers a relayed chat line to every client's status bar chat log.
+		if not self:IsClient() then
+			return
+		end
+		local bar = _EntityService:GetEntityByPath(self.barPath)
+		if not isvalid(bar) or bar.ChatBar == nil then
+			log_warning("[VRF] ChatLogic: ChatBar not found on client")
+			return
+		end
+		bar.ChatBar:AddChatLine(name, text)
+	end
+end
