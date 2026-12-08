@@ -1,0 +1,8 @@
+{
+  "criteria": "핵심 뜻(행동, 대상, 금액)과 게임 용어가 모두 맞으면 통과. 어색한 문법은 허용. 절 하나가 빠지거나, 뜻이 있는 은어(666, omw)가 그대로 남거나, 원문을 그대로 보여 준 경우는 실패. Claude가 세 방식의 번역을 섞어 출처를 가린 채 판정했다.",
+  "failed": {
+    "madlad": "k1-zhTw k1-zhCn k1-en k2-zhTw k2-zhCn k2-en k3-zhTw k3-zhCn k6-zhTw k6-zhCn k7-zhTw k7-zhCn k7-en t3-ko t4-ko t5-en t6-ko t6-en t7-ko c1-ko c1-en c2-ko c4-ko c4-en c5-ko c6-ko c6-en c7-ko c7-en e1-ko e3-ko e3-zhTw e3-zhCn e5-zhTw e5-zhCn e7-ko",
+    "ollama": "k5-zhTw k5-zhCn k5-en t5-ko c1-ko c1-en c2-ko c3-ko c3-en e7-ko e7-zhTw e7-zhCn",
+    "vllm": "k1-zhTw k1-zhCn t1-ko t5-ko t5-en t6-ko c1-ko c1-en c2-ko c3-ko c3-en c6-ko e4-ko e4-zhTw e4-zhCn e7-ko"
+  }
+}

@@ -1,0 +1,997 @@
+{
+  "engine": "vllm",
+  "rows": [
+    {
+      "id": "k1",
+      "src": "ko",
+      "tgt": "zhTw",
+      "text": "자쿰의 투구 3500만에 사실 분 귓말 주세요.",
+      "route": "model",
+      "output": "殘暴炎魔頭盔3500萬真的可以私聊嗎？"
+    },
+    {
+      "id": "k1",
+      "src": "ko",
+      "tgt": "zhCn",
+      "text": "자쿰의 투구 3500만에 사실 분 귓말 주세요.",
+      "route": "model",
+      "output": "扎昆头盔3500万真的可以私聊吗？"
+    },
+    {
+      "id": "k1",
+      "src": "ko",
+      "tgt": "en",
+      "text": "자쿰의 투구 3500만에 사실 분 귓말 주세요.",
+      "route": "model",
+      "output": "Can I get a private message for Zakum Helmet 35,000,000?"
+    },
+    {
+      "id": "k2",
+      "src": "ko",
+      "tgt": "zhTw",
+      "text": "매그너스 파티에 힐러 한 명만 더 오면 출발해요.",
+      "route": "retry",
+      "output": "梅格耐斯隊伍，再加一個治療師就出發了。"
+    },
+    {
+      "id": "k2",
+      "src": "ko",
+      "tgt": "zhCn",
+      "text": "매그너스 파티에 힐러 한 명만 더 오면 출발해요.",
+      "route": "retry",
+      "output": "麦格纳斯组队，再加一个治疗师就出发了。"
+    },
+    {
+      "id": "k2",
+      "src": "ko",
+      "tgt": "en",
+      "text": "매그너스 파티에 힐러 한 명만 더 오면 출발해요.",
+      "route": "retry",
+      "output": "Magnus, if one more healer joins the party, we'll leave."
+    },
+    {
+      "id": "k3",
+      "src": "ko",
+      "tgt": "zhTw",
+      "text": "경험치 이벤트 언제 끝나는지 아세요?",
+      "route": "model",
+      "output": "你知道經驗值活動什麼時候結束嗎？"
+    },
+    {
+      "id": "k3",
+      "src": "ko",
+      "tgt": "zhCn",
+      "text": "경험치 이벤트 언제 끝나는지 아세요?",
+      "route": "model",
+      "output": "你知道经验值活动什么时候结束吗？"
+    },
+    {
+      "id": "k3",
+      "src": "ko",
+      "tgt": "en",
+      "text": "경험치 이벤트 언제 끝나는지 아세요?",
+      "route": "model",
+      "output": "Do you know when the EXP event ends?"
+    },
+    {
+      "id": "k4",
+      "src": "ko",
+      "tgt": "zhTw",
+      "text": "방금 빨간 포션 잘못 샀는데 환불 되나요?",
+      "route": "model",
+      "output": "我剛買了錯了紅色藥水，可以退款嗎？"
+    },
+    {
+      "id": "k4",
+      "src": "ko",
+      "tgt": "zhCn",
+      "text": "방금 빨간 포션 잘못 샀는데 환불 되나요?",
+      "route": "model",
+      "output": "我刚买了错了红色药水，可以退款吗？"
+    },
+    {
+      "id": "k4",
+      "src": "ko",
+      "tgt": "en",
+      "text": "방금 빨간 포션 잘못 샀는데 환불 되나요?",
+      "route": "model",
+      "output": "I just bought the wrong Red Potion, can I get a refund?"
+    },
+    {
+      "id": "k5",
+      "src": "ko",
+      "tgt": "zhTw",
+      "text": "ㅎㅇ 2채널로 와 주세요",
+      "route": "model",
+      "output": "嗨，2頻道來吧"
+    },
+    {
+      "id": "k5",
+      "src": "ko",
+      "tgt": "zhCn",
+      "text": "ㅎㅇ 2채널로 와 주세요",
+      "route": "model",
+      "output": "嗨，2频道来吧"
+    },
+    {
+      "id": "k5",
+      "src": "ko",
+      "tgt": "en",
+      "text": "ㅎㅇ 2채널로 와 주세요",
+      "route": "model",
+      "output": "Hi, come to 2channel"
+    },
+    {
+      "id": "k6",
+      "src": "ko",
+      "tgt": "zhTw",
+      "text": "이 가격이면 사기 아니에요? 너무 싼데",
+      "route": "model",
+      "output": "這個價格不是詐騙嗎？太便宜了。"
+    },
+    {
+      "id": "k6",
+      "src": "ko",
+      "tgt": "zhCn",
+      "text": "이 가격이면 사기 아니에요? 너무 싼데",
+      "route": "model",
+      "output": "这个价格不是诈骗吗？太便宜了。"
+    },
+    {
+      "id": "k6",
+      "src": "ko",
+      "tgt": "en",
+      "text": "이 가격이면 사기 아니에요? 너무 싼데",
+      "route": "model",
+      "output": "Isn't this price a scam? It's too cheap."
+    },
+    {
+      "id": "k7",
+      "src": "ko",
+      "tgt": "zhTw",
+      "text": "렉 때문에 죽었어요 ㅠㅠ 조금만 기다려 주세요",
+      "route": "model",
+      "output": "因為卡頓死了ㅠㅠ請等一下"
+    },
+    {
+      "id": "k7",
+      "src": "ko",
+      "tgt": "zhCn",
+      "text": "렉 때문에 죽었어요 ㅠㅠ 조금만 기다려 주세요",
+      "route": "model",
+      "output": "因为卡顿死了ㅠㅠ请等一下"
+    },
+    {
+      "id": "k7",
+      "src": "ko",
+      "tgt": "en",
+      "text": "렉 때문에 죽었어요 ㅠㅠ 조금만 기다려 주세요",
+      "route": "model",
+      "output": "I died because of lag ㅠㅠ Please wait a moment"
+    },
+    {
+      "id": "t1",
+      "src": "zhTw",
+      "tgt": "ko",
+      "text": "有人要一起打拉圖斯嗎？還差兩個",
+      "route": "model",
+      "output": "파풀라투스 같이 할 사람?"
+    },
+    {
+      "id": "t1",
+      "src": "zhTw",
+      "tgt": "zhCn",
+      "text": "有人要一起打拉圖斯嗎？還差兩個",
+      "route": "convert",
+      "output": "有人要一起打帕普拉图斯吗？还差两个"
+    },
+    {
+      "id": "t1",
+      "src": "zhTw",
+      "tgt": "en",
+      "text": "有人要一起打拉圖斯嗎？還差兩個",
+      "route": "model",
+      "output": "Anyone want to play Papulatus? Need two more."
+    },
+    {
+      "id": "t2",
+      "src": "zhTw",
+      "tgt": "ko",
+      "text": "售楓葉之杖，80萬楓幣，可以議價",
+      "route": "model",
+      "output": "메이플 스태프를 팔고 싶어요, 80만 메소, 가격 협상 가능해요."
+    },
+    {
+      "id": "t2",
+      "src": "zhTw",
+      "tgt": "zhCn",
+      "text": "售楓葉之杖，80萬楓幣，可以議價",
+      "route": "convert",
+      "output": "售枫叶权杖，80万金币，可以议价"
+    },
+    {
+      "id": "t2",
+      "src": "zhTw",
+      "tgt": "en",
+      "text": "售楓葉之杖，80萬楓幣，可以議價",
+      "route": "model",
+      "output": "I want to sell Maple Staff, 800,000 mesos, willing to negotiate."
+    },
+    {
+      "id": "t3",
+      "src": "zhTw",
+      "tgt": "ko",
+      "text": "剛剛斷線了，不好意思",
+      "route": "model",
+      "output": "방금 연결이 끊겼어요, 죄송해요."
+    },
+    {
+      "id": "t3",
+      "src": "zhTw",
+      "tgt": "zhCn",
+      "text": "剛剛斷線了，不好意思",
+      "route": "convert",
+      "output": "刚刚断线了，不好意思"
+    },
+    {
+      "id": "t3",
+      "src": "zhTw",
+      "tgt": "en",
+      "text": "剛剛斷線了，不好意思",
+      "route": "model",
+      "output": "Just disconnected, sorry."
+    },
+    {
+      "id": "t4",
+      "src": "zhTw",
+      "tgt": "ko",
+      "text": "這件披風的潛能不錯，你要賣多少？",
+      "route": "model",
+      "output": "이 망토의 잠재력(잠재능력) 괜찮네요. 얼마에 팔 거예요?"
+    },
+    {
+      "id": "t4",
+      "src": "zhTw",
+      "tgt": "zhCn",
+      "text": "這件披風的潛能不錯，你要賣多少？",
+      "route": "convert",
+      "output": "这件披风的潜能不错，你要卖多少？"
+    },
+    {
+      "id": "t4",
+      "src": "zhTw",
+      "tgt": "en",
+      "text": "這件披風的潛能不錯，你要賣多少？",
+      "route": "model",
+      "output": "This cloak's potential (Potential) is good. How much are you selling it for?"
+    },
+    {
+      "id": "t5",
+      "src": "zhTw",
+      "tgt": "ko",
+      "text": "我先去吃飯，等等再練功",
+      "route": "original",
+      "output": null
+    },
+    {
+      "id": "t5",
+      "src": "zhTw",
+      "tgt": "zhCn",
+      "text": "我先去吃飯，等等再練功",
+      "route": "convert",
+      "output": "我先去吃饭，等等再练级"
+    },
+    {
+      "id": "t5",
+      "src": "zhTw",
+      "tgt": "en",
+      "text": "我先去吃飯，等等再練功",
+      "route": "original",
+      "output": null
+    },
+    {
+      "id": "t6",
+      "src": "zhTw",
+      "tgt": "ko",
+      "text": "安安 請問維多利亞港怎麼走？",
+      "route": "model",
+      "output": "안안, 리스항구는 어떻게 가나요?"
+    },
+    {
+      "id": "t6",
+      "src": "zhTw",
+      "tgt": "zhCn",
+      "text": "安安 請問維多利亞港怎麼走？",
+      "route": "convert",
+      "output": "你好请问明珠港怎么走？"
+    },
+    {
+      "id": "t6",
+      "src": "zhTw",
+      "tgt": "en",
+      "text": "安安 請問維多利亞港怎麼走？",
+      "route": "model",
+      "output": "Hi, how do I get to Lith Harbor?"
+    },
+    {
+      "id": "t7",
+      "src": "zhTw",
+      "tgt": "ko",
+      "text": "方塊太貴了，等特價再買",
+      "route": "model",
+      "output": "큐브 너무 비싸요, 특가 때 사요"
+    },
+    {
+      "id": "t7",
+      "src": "zhTw",
+      "tgt": "zhCn",
+      "text": "方塊太貴了，等特價再買",
+      "route": "convert",
+      "output": "魔方太贵了，等特价再买"
+    },
+    {
+      "id": "t7",
+      "src": "zhTw",
+      "tgt": "en",
+      "text": "方塊太貴了，等特價再買",
+      "route": "model",
+      "output": "Cube is too expensive, I'll buy it at the special price."
+    },
+    {
+      "id": "c1",
+      "src": "zhCn",
+      "tgt": "ko",
+      "text": "出扎昆头盔，3500W，要的密我",
+      "route": "model",
+      "output": "자쿰의 투구를 팔고 싶어요, 3500만, 비밀을 주세요."
+    },
+    {
+      "id": "c1",
+      "src": "zhCn",
+      "tgt": "zhTw",
+      "text": "出扎昆头盔，3500W，要的密我",
+      "route": "convert",
+      "output": "出殘暴炎魔頭盔，3500萬，要的密我"
+    },
+    {
+      "id": "c1",
+      "src": "zhCn",
+      "tgt": "en",
+      "text": "出扎昆头盔，3500W，要的密我",
+      "route": "model",
+      "output": "I want to sell Zakum Helmet, 35,000,000, give me the secret."
+    },
+    {
+      "id": "c2",
+      "src": "zhCn",
+      "tgt": "ko",
+      "text": "有没有人一起打黑龙？还缺一个牧师",
+      "route": "model",
+      "output": "혼테일 같이 할 사람?"
+    },
+    {
+      "id": "c2",
+      "src": "zhCn",
+      "tgt": "zhTw",
+      "text": "有没有人一起打黑龙？还缺一个牧师",
+      "route": "convert",
+      "output": "有沒有人一起打闇黑龍王？還缺一個牧師"
+    },
+    {
+      "id": "c2",
+      "src": "zhCn",
+      "tgt": "en",
+      "text": "有没有人一起打黑龙？还缺一个牧师",
+      "route": "model",
+      "output": "Anyone want to play Horntail? Still need a priest."
+    },
+    {
+      "id": "c3",
+      "src": "zhCn",
+      "tgt": "ko",
+      "text": "666 你这把武器攻击力好高",
+      "route": "model",
+      "output": "666 너 이 무기 공격력 높네"
+    },
+    {
+      "id": "c3",
+      "src": "zhCn",
+      "tgt": "zhTw",
+      "text": "666 你这把武器攻击力好高",
+      "route": "convert",
+      "output": "太強了你這把武器攻擊力好高"
+    },
+    {
+      "id": "c3",
+      "src": "zhCn",
+      "tgt": "en",
+      "text": "666 你这把武器攻击力好高",
+      "route": "model",
+      "output": "666 Your weapon Attack Power is so high"
+    },
+    {
+      "id": "c4",
+      "src": "zhCn",
+      "tgt": "ko",
+      "text": "射手村这边太卡了，换个频道吧",
+      "route": "model",
+      "output": "헤네시스 쪽이 너무 느려요, 채널로 바꿔요"
+    },
+    {
+      "id": "c4",
+      "src": "zhCn",
+      "tgt": "zhTw",
+      "text": "射手村这边太卡了，换个频道吧",
+      "route": "convert",
+      "output": "弓箭手村這邊太卡了，換個頻道吧"
+    },
+    {
+      "id": "c4",
+      "src": "zhCn",
+      "tgt": "en",
+      "text": "射手村这边太卡了，换个频道吧",
+      "route": "model",
+      "output": "Henesys is too slow, let's change to channel"
+    },
+    {
+      "id": "c5",
+      "src": "zhCn",
+      "tgt": "ko",
+      "text": "收魔方，价格好商量",
+      "route": "model",
+      "output": "큐브를 사고 싶어요, 가격은 상의해요"
+    },
+    {
+      "id": "c5",
+      "src": "zhCn",
+      "tgt": "zhTw",
+      "text": "收魔方，价格好商量",
+      "route": "convert",
+      "output": "收方塊，價格好商量"
+    },
+    {
+      "id": "c5",
+      "src": "zhCn",
+      "tgt": "en",
+      "text": "收魔方，价格好商量",
+      "route": "model",
+      "output": "I want to buy cube, let's discuss the price"
+    },
+    {
+      "id": "c6",
+      "src": "zhCn",
+      "tgt": "ko",
+      "text": "我刚到满级，求家族收留",
+      "route": "model",
+      "output": "방금 만렙에 도착했어요, 길드에게 입양해주세요."
+    },
+    {
+      "id": "c6",
+      "src": "zhCn",
+      "tgt": "zhTw",
+      "text": "我刚到满级，求家族收留",
+      "route": "convert",
+      "output": "我剛到滿等，求公會收留"
+    },
+    {
+      "id": "c6",
+      "src": "zhCn",
+      "tgt": "en",
+      "text": "我刚到满级，求家族收留",
+      "route": "retry",
+      "output": "I just reached max level, please accept me into the guild."
+    },
+    {
+      "id": "c7",
+      "src": "zhCn",
+      "tgt": "ko",
+      "text": "不好意思点错了，可以重新交易一下吗？",
+      "route": "model",
+      "output": "죄송해요, 잘못 눌렀어요. 다시 거래할 수 있을까요?"
+    },
+    {
+      "id": "c7",
+      "src": "zhCn",
+      "tgt": "zhTw",
+      "text": "不好意思点错了，可以重新交易一下吗？",
+      "route": "convert",
+      "output": "不好意思點錯了，可以重新交易一下嗎？"
+    },
+    {
+      "id": "c7",
+      "src": "zhCn",
+      "tgt": "en",
+      "text": "不好意思点错了，可以重新交易一下吗？",
+      "route": "model",
+      "output": "Sorry, I clicked the wrong thing. Can I trade again?"
+    },
+    {
+      "id": "e1",
+      "src": "en",
+      "tgt": "ko",
+      "text": "S> Fafnir Wind Chaser 600m, pm offers",
+      "route": "model",
+      "output": "파프니르 윈드체이서 6억을 판매합니다, PM 문의"
+    },
+    {
+      "id": "e1",
+      "src": "en",
+      "tgt": "zhTw",
+      "text": "S> Fafnir Wind Chaser 600m, pm offers",
+      "route": "model",
+      "output": "我出售夫尼爾風之長弓6億，PM洽談"
+    },
+    {
+      "id": "e1",
+      "src": "en",
+      "tgt": "zhCn",
+      "text": "S> Fafnir Wind Chaser 600m, pm offers",
+      "route": "model",
+      "output": "我出售法弗纳追风者6亿，PM洽谈"
+    },
+    {
+      "id": "e2",
+      "src": "en",
+      "tgt": "ko",
+      "text": "Anyone need a cleric for Papulatus?",
+      "route": "model",
+      "output": "파풀라투스를 위해 성직자가 필요하신 분 있나요?"
+    },
+    {
+      "id": "e2",
+      "src": "en",
+      "tgt": "zhTw",
+      "text": "Anyone need a cleric for Papulatus?",
+      "route": "model",
+      "output": "有人需要拉圖斯的牧師嗎？"
+    },
+    {
+      "id": "e2",
+      "src": "en",
+      "tgt": "zhCn",
+      "text": "Anyone need a cleric for Papulatus?",
+      "route": "model",
+      "output": "有人需要帕普拉图斯的牧师吗？"
+    },
+    {
+      "id": "e3",
+      "src": "en",
+      "tgt": "ko",
+      "text": "Is that price per scroll or for all of them?",
+      "route": "model",
+      "output": "그 가격은 주문서당 가격이야, 아니면 전부 가격이야?"
+    },
+    {
+      "id": "e3",
+      "src": "en",
+      "tgt": "zhTw",
+      "text": "Is that price per scroll or for all of them?",
+      "route": "model",
+      "output": "這個價格是每張卷軸的價格，還是所有它們的價格？"
+    },
+    {
+      "id": "e3",
+      "src": "en",
+      "tgt": "zhCn",
+      "text": "Is that price per scroll or for all of them?",
+      "route": "model",
+      "output": "这个价格是每张卷轴的价格，还是所有它们的价格？"
+    },
+    {
+      "id": "e4",
+      "src": "en",
+      "tgt": "ko",
+      "text": "omw, don't start the boss without me",
+      "route": "model",
+      "output": "omw 보스 시작하기 전에 나 없으면 안 돼"
+    },
+    {
+      "id": "e4",
+      "src": "en",
+      "tgt": "zhTw",
+      "text": "omw, don't start the boss without me",
+      "route": "model",
+      "output": "omw不要在我之前開始BOSS"
+    },
+    {
+      "id": "e4",
+      "src": "en",
+      "tgt": "zhCn",
+      "text": "omw, don't start the boss without me",
+      "route": "model",
+      "output": "omw不要在我之前开始BOSS"
+    },
+    {
+      "id": "e5",
+      "src": "en",
+      "tgt": "ko",
+      "text": "My inventory is full, give me a sec.",
+      "route": "model",
+      "output": "인벤토리가 가득 찼어, 잠시만 기다려."
+    },
+    {
+      "id": "e5",
+      "src": "en",
+      "tgt": "zhTw",
+      "text": "My inventory is full, give me a sec.",
+      "route": "model",
+      "output": "我的背包滿了，等一下。"
+    },
+    {
+      "id": "e5",
+      "src": "en",
+      "tgt": "zhCn",
+      "text": "My inventory is full, give me a sec.",
+      "route": "model",
+      "output": "我的背包满了，等一下。"
+    },
+    {
+      "id": "e6",
+      "src": "en",
+      "tgt": "ko",
+      "text": "That guy scammed me, don't trade with him.",
+      "route": "model",
+      "output": "그 놈 나한테 사기쳤어, 그랑 거래하지 마."
+    },
+    {
+      "id": "e6",
+      "src": "en",
+      "tgt": "zhTw",
+      "text": "That guy scammed me, don't trade with him.",
+      "route": "model",
+      "output": "那傢夥騙了我，不要和他交易。"
+    },
+    {
+      "id": "e6",
+      "src": "en",
+      "tgt": "zhCn",
+      "text": "That guy scammed me, don't trade with him.",
+      "route": "model",
+      "output": "那家伙骗了我，不要和他交易。"
+    },
+    {
+      "id": "e7",
+      "src": "en",
+      "tgt": "ko",
+      "text": "Can you carry me through Pink Bean? I'll pay 50m.",
+      "route": "model",
+      "output": "핑크빈을 데려다 줄 수 있어? 5000만을 낼게."
+    },
+    {
+      "id": "e7",
+      "src": "en",
+      "tgt": "zhTw",
+      "text": "Can you carry me through Pink Bean? I'll pay 50m.",
+      "route": "model",
+      "output": "你能帶我過皮卡啾嗎？我會付5000萬。"
+    },
+    {
+      "id": "e7",
+      "src": "en",
+      "tgt": "zhCn",
+      "text": "Can you carry me through Pink Bean? I'll pay 50m.",
+      "route": "model",
+      "output": "你能带我过品克缤吗？我会付5000万。"
+    }
+  ],
+  "raw": {
+    "k1": [
+      {
+        "zhTw": [
+          "X0X X1X 真的可以私聊嗎？"
+        ],
+        "en": [
+          "Can I get a private message for X0X X1X?"
+        ]
+      }
+    ],
+    "k2": [
+      {
+        "zhTw": [
+          "매그너스, 파티에 힐러 한 명만 더 오면 출발해요.",
+          "梅格耐斯隊伍，再加一個治療師就出發了。"
+        ],
+        "en": [
+          "X0X, we can start if one more healer joins the party.",
+          "Magnus, if one more healer joins the party, we'll leave."
+        ]
+      }
+    ],
+    "k3": [
+      {
+        "zhTw": [
+          "你知道X0X活動什麼時候結束嗎？"
+        ],
+        "en": [
+          "Do you know when the X0X event ends?"
+        ]
+      }
+    ],
+    "k4": [
+      {
+        "zhTw": [
+          "我剛買了錯了X0X，可以退款嗎？"
+        ],
+        "en": [
+          "I just bought the wrong X0X, can I get a refund?"
+        ]
+      }
+    ],
+    "k5": [
+      {
+        "zhTw": [
+          "嗨，2X0X來吧"
+        ],
+        "en": [
+          "Hi, come to 2X0X"
+        ]
+      }
+    ],
+    "k6": [
+      {
+        "zhTw": [
+          "這個價格不是詐騙嗎？太便宜了。"
+        ],
+        "en": [
+          "Isn't this price a scam? It's too cheap."
+        ]
+      }
+    ],
+    "k7": [
+      {
+        "zhTw": [
+          "因為卡頓死了 ㅠㅠ 請等一下"
+        ],
+        "en": [
+          "I died because of lag ㅠㅠ Please wait a moment"
+        ]
+      }
+    ],
+    "t1": [
+      {
+        "ko": [
+          "X0X 같이 할 사람?"
+        ],
+        "en": [
+          "Anyone want to play X0X? Need two more."
+        ]
+      }
+    ],
+    "t2": [
+      {
+        "ko": [
+          "X0X를 팔고 싶어요, X1X, 가격 협상 가능해요."
+        ],
+        "en": [
+          "I want to sell X0X, X1X, willing to negotiate."
+        ]
+      }
+    ],
+    "t3": [
+      {
+        "ko": [
+          "방금 연결이 끊겼어요, 죄송해요."
+        ],
+        "en": [
+          "Just disconnected, sorry."
+        ]
+      }
+    ],
+    "t4": [
+      {
+        "ko": [
+          "이 망토의 잠재력(X0X) 괜찮네요. 얼마에 팔 거예요?"
+        ],
+        "en": [
+          "This cloak's potential (X0X) is good. How much are you selling it for?"
+        ]
+      }
+    ],
+    "t5": [
+      {
+        "ko": [
+          "먼저 밥 먹으러 갈게, 나중에 훈련할게",
+          "먼저 밥 먹고, 나중에 연습할게."
+        ],
+        "en": [
+          "I'm going to eat first, I'll do the training later",
+          "I'll go eat first, then I'll train."
+        ]
+      }
+    ],
+    "t6": [
+      {
+        "ko": [
+          "안안, X0X는 어떻게 가나요?"
+        ],
+        "en": [
+          "Hi, how do I get to X0X?"
+        ]
+      }
+    ],
+    "t7": [
+      {
+        "ko": [
+          "X0X 너무 비싸요, 특가 때 사요"
+        ],
+        "en": [
+          "X0X is too expensive, I'll buy it at the special price."
+        ]
+      }
+    ],
+    "c1": [
+      {
+        "ko": [
+          "X0X를 팔고 싶어요, X1X, 비밀을 주세요."
+        ],
+        "en": [
+          "I want to sell X0X, X1X, give me the secret."
+        ]
+      }
+    ],
+    "c2": [
+      {
+        "ko": [
+          "X0X 같이 할 사람?"
+        ],
+        "en": [
+          "Anyone want to play X0X? Still need a priest."
+        ]
+      }
+    ],
+    "c3": [
+      {
+        "ko": [
+          "666 너 이 무기 X0X 높네"
+        ],
+        "en": [
+          "666 Your weapon X0X is so high"
+        ]
+      }
+    ],
+    "c4": [
+      {
+        "ko": [
+          "X0X 쪽이 너무 느려요, X1X로 바꿔요"
+        ],
+        "en": [
+          "X0X is too slow, let's change to X1X"
+        ]
+      }
+    ],
+    "c5": [
+      {
+        "ko": [
+          "X0X를 사고 싶어요, 가격은 상의해요"
+        ],
+        "en": [
+          "I want to buy X0X, let's discuss the price"
+        ]
+      }
+    ],
+    "c6": [
+      {
+        "ko": [
+          "방금 X0X에 도착했어요, X1X에게 입양해주세요."
+        ],
+        "en": [
+          "I just arrived at X0X, please adopt me.",
+          "I just reached max level, please accept me into the guild."
+        ]
+      }
+    ],
+    "c7": [
+      {
+        "ko": [
+          "죄송해요, 잘못 눌렀어요. 다시 거래할 수 있을까요?"
+        ],
+        "en": [
+          "Sorry, I clicked the wrong thing. Can I trade again?"
+        ]
+      }
+    ],
+    "e1": [
+      {
+        "ko": [
+          "X0X X1X를 판매합니다, PM 문의"
+        ],
+        "zhTw": [
+          "我出售X0X X1X，PM 洽談"
+        ]
+      }
+    ],
+    "e2": [
+      {
+        "ko": [
+          "X0X를 위해 성직자가 필요하신 분 있나요?"
+        ],
+        "zhTw": [
+          "有人需要X0X的牧師嗎？"
+        ]
+      }
+    ],
+    "e3": [
+      {
+        "ko": [
+          "그 가격은 X0X당 가격이야, 아니면 전부 가격이야?"
+        ],
+        "zhTw": [
+          "這個價格是每張X0X的價格，還是所有它們的價格？"
+        ]
+      }
+    ],
+    "e4": [
+      {
+        "ko": [
+          "omw X0X 시작하기 전에 나 없으면 안 돼"
+        ],
+        "zhTw": [
+          "omw 不要在我之前開始X0X"
+        ]
+      }
+    ],
+    "e5": [
+      {
+        "ko": [
+          "인벤토리가 가득 찼어, 잠시만 기다려."
+        ],
+        "zhTw": [
+          "我的背包滿了，等一下。"
+        ]
+      }
+    ],
+    "e6": [
+      {
+        "ko": [
+          "그 놈 나한테 사기쳤어, 그랑 거래하지 마."
+        ],
+        "zhTw": [
+          "那傢夥騙了我，不要和他交易。"
+        ]
+      }
+    ],
+    "e7": [
+      {
+        "ko": [
+          "X0X를 데려다 줄 수 있어? X1X를 낼게."
+        ],
+        "zhTw": [
+          "你能帶我過X0X嗎？我會付X1X。"
+        ]
+      }
+    ]
+  },
+  "routes": {
+    "model": 64,
+    "retry": 4,
+    "convert": 14,
+    "original": 2
+  },
+  "speed": {
+    "p50Ms": 225,
+    "p95Ms": 451,
+    "concurrent": {
+      "1": {
+        "messagesPerSecond": 4.2,
+        "p50Ms": 222,
+        "p95Ms": 455
+      },
+      "8": {
+        "messagesPerSecond": 18.1,
+        "p50Ms": 413,
+        "p95Ms": 800
+      },
+      "32": {
+        "messagesPerSecond": 32.9,
+        "p50Ms": 912,
+        "p95Ms": 1709
+      },
+      "64": {
+        "messagesPerSecond": 37.6,
+        "p50Ms": 1581,
+        "p95Ms": 2897
+      }
+    }
+  },
+  "gpuMemoryMb": 334
+}

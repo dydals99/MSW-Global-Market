@@ -10,7 +10,7 @@
 | `content/RootDesk/MyDesk/Glossary/` | 용어 사전 (MSW 데이터셋 CSV). 게임, 중계 서버, 에이전트가 함께 읽는다 |
 | `content/RootDesk/MyDesk/Shop/` | 상점 데이터. 아이템 이름은 용어 사전에서 `id`로 찾는다 |
 | `app/glossary/` | 데이터 검사. 용어 사전을 고치면 `check.py`와 `check_shop.py`를, 상점 데이터를 고치면 `check_shop.py`를 실행한다 |
-| `app/relay/` | 번역 중계 서버 (FastAPI + CTranslate2) |
+| `app/relay/` | 번역 중계 서버 (FastAPI + vLLM) |
 | `app/agent/` | UI 검사 에이전트 |
 | `app/spikes/` | 기술 검증 코드. `NN-이름` 폴더 하나가 검증 하나 |
 | `docs/validation.md` | 검증별 목적, 방법, 결과, 결론 |

@@ -1,0 +1,602 @@
+{
+  "engine": "ollama",
+  "rows": [
+    {
+      "id": "d01",
+      "src": "ko",
+      "tgt": "zhTw",
+      "text": "350만 메소에 팔아요.",
+      "route": "retry",
+      "output": "350萬楓幣賣。"
+    },
+    {
+      "id": "d01",
+      "src": "ko",
+      "tgt": "zhCn",
+      "text": "350만 메소에 팔아요.",
+      "route": "retry",
+      "output": "350万金币卖。"
+    },
+    {
+      "id": "d01",
+      "src": "ko",
+      "tgt": "en",
+      "text": "350만 메소에 팔아요.",
+      "route": "model",
+      "output": "Selling for 3,500,000 mesos."
+    },
+    {
+      "id": "d02",
+      "src": "ko",
+      "tgt": "zhTw",
+      "text": "자쿰 같이 잡으실 분 두 명 구해요.",
+      "route": "model",
+      "output": "找兩個人一起打殘暴炎魔。"
+    },
+    {
+      "id": "d02",
+      "src": "ko",
+      "tgt": "zhCn",
+      "text": "자쿰 같이 잡으실 분 두 명 구해요.",
+      "route": "model",
+      "output": "找两个人一起打扎昆。"
+    },
+    {
+      "id": "d02",
+      "src": "ko",
+      "tgt": "en",
+      "text": "자쿰 같이 잡으실 분 두 명 구해요.",
+      "route": "model",
+      "output": "Looking for two people to clear Zakum."
+    },
+    {
+      "id": "d03",
+      "src": "ko",
+      "tgt": "zhTw",
+      "text": "ㄱㄷ 물약 사고 감",
+      "route": "model",
+      "output": "等一下藥水買了"
+    },
+    {
+      "id": "d03",
+      "src": "ko",
+      "tgt": "zhCn",
+      "text": "ㄱㄷ 물약 사고 감",
+      "route": "model",
+      "output": "等一下药水买了"
+    },
+    {
+      "id": "d03",
+      "src": "ko",
+      "tgt": "en",
+      "text": "ㄱㄷ 물약 사고 감",
+      "route": "model",
+      "output": "Wait a moment, bought potion"
+    },
+    {
+      "id": "d04",
+      "src": "ko",
+      "tgt": "zhTw",
+      "text": "ㅊㅊ 드디어 만렙이네",
+      "route": "model",
+      "output": "恭喜終於到滿等了"
+    },
+    {
+      "id": "d04",
+      "src": "ko",
+      "tgt": "zhCn",
+      "text": "ㅊㅊ 드디어 만렙이네",
+      "route": "model",
+      "output": "恭喜终于到满级了"
+    },
+    {
+      "id": "d04",
+      "src": "ko",
+      "tgt": "en",
+      "text": "ㅊㅊ 드디어 만렙이네",
+      "route": "model",
+      "output": "Congrats, finally max level"
+    },
+    {
+      "id": "d05",
+      "src": "ko",
+      "tgt": "zhTw",
+      "text": "이 사냥터 자리 있어요?",
+      "route": "original",
+      "output": null
+    },
+    {
+      "id": "d05",
+      "src": "ko",
+      "tgt": "zhCn",
+      "text": "이 사냥터 자리 있어요?",
+      "route": "original",
+      "output": null
+    },
+    {
+      "id": "d05",
+      "src": "ko",
+      "tgt": "en",
+      "text": "이 사냥터 자리 있어요?",
+      "route": "model",
+      "output": "Is there an hunting ground spot?"
+    },
+    {
+      "id": "d06",
+      "src": "ko",
+      "tgt": "zhTw",
+      "text": "파프니르 미스틸테인 8억 5천에 팝니다",
+      "route": "model",
+      "output": "夫尼爾長青劍賣給8億5000萬"
+    },
+    {
+      "id": "d06",
+      "src": "ko",
+      "tgt": "zhCn",
+      "text": "파프니르 미스틸테인 8억 5천에 팝니다",
+      "route": "model",
+      "output": "法弗纳银槲之剑卖给8亿5000万"
+    },
+    {
+      "id": "d06",
+      "src": "ko",
+      "tgt": "en",
+      "text": "파프니르 미스틸테인 8억 5천에 팝니다",
+      "route": "model",
+      "output": "Selling Fafnir Mistilteinn to 850,000,000"
+    },
+    {
+      "id": "d07",
+      "src": "zhTw",
+      "tgt": "ko",
+      "text": "收飛鏢，500萬楓幣",
+      "route": "model",
+      "output": "표창을 사고 싶어요, 500만 메소"
+    },
+    {
+      "id": "d07",
+      "src": "zhTw",
+      "tgt": "zhCn",
+      "text": "收飛鏢，500萬楓幣",
+      "route": "convert",
+      "output": "收飞镖，500万金币"
+    },
+    {
+      "id": "d07",
+      "src": "zhTw",
+      "tgt": "en",
+      "text": "收飛鏢，500萬楓幣",
+      "route": "model",
+      "output": "I want to buy throwing star, 5,000,000 mesos"
+    },
+    {
+      "id": "d08",
+      "src": "zhTw",
+      "tgt": "ko",
+      "text": "謝謝你幫我打王",
+      "route": "model",
+      "output": "보스를 물리쳐줘서 고마워"
+    },
+    {
+      "id": "d08",
+      "src": "zhTw",
+      "tgt": "zhCn",
+      "text": "謝謝你幫我打王",
+      "route": "convert",
+      "output": "谢谢你帮我打王"
+    },
+    {
+      "id": "d08",
+      "src": "zhTw",
+      "tgt": "en",
+      "text": "謝謝你幫我打王",
+      "route": "model",
+      "output": "Thanks for helping me defeat boss"
+    },
+    {
+      "id": "d09",
+      "src": "zhTw",
+      "tgt": "ko",
+      "text": "公會還有缺人嗎？",
+      "route": "model",
+      "output": "길드에 모집할 멤버 있나요?"
+    },
+    {
+      "id": "d09",
+      "src": "zhTw",
+      "tgt": "zhCn",
+      "text": "公會還有缺人嗎？",
+      "route": "convert",
+      "output": "家族还有缺人吗？"
+    },
+    {
+      "id": "d09",
+      "src": "zhTw",
+      "tgt": "en",
+      "text": "公會還有缺人嗎？",
+      "route": "model",
+      "output": "Does guild still have recruits?"
+    },
+    {
+      "id": "d10",
+      "src": "zhTw",
+      "tgt": "ko",
+      "text": "3Q 886",
+      "route": "dictionary",
+      "output": "고마워요 안녕히 가세요"
+    },
+    {
+      "id": "d10",
+      "src": "zhTw",
+      "tgt": "zhCn",
+      "text": "3Q 886",
+      "route": "convert",
+      "output": "谢谢 拜拜"
+    },
+    {
+      "id": "d10",
+      "src": "zhTw",
+      "tgt": "en",
+      "text": "3Q 886",
+      "route": "dictionary",
+      "output": "thanks bye"
+    },
+    {
+      "id": "d11",
+      "src": "zhCn",
+      "tgt": "ko",
+      "text": "收飞镖，500W金币",
+      "route": "model",
+      "output": "표창을 사고 싶어요, 500만 메소"
+    },
+    {
+      "id": "d11",
+      "src": "zhCn",
+      "tgt": "zhTw",
+      "text": "收飞镖，500W金币",
+      "route": "convert",
+      "output": "收飛鏢，500萬楓幣"
+    },
+    {
+      "id": "d11",
+      "src": "zhCn",
+      "tgt": "en",
+      "text": "收飞镖，500W金币",
+      "route": "model",
+      "output": "I want to buy throwing star, 5,000,000 mesos"
+    },
+    {
+      "id": "d12",
+      "src": "zhCn",
+      "tgt": "ko",
+      "text": "这把剑卖多少金币？",
+      "route": "original",
+      "output": null
+    },
+    {
+      "id": "d12",
+      "src": "zhCn",
+      "tgt": "zhTw",
+      "text": "这把剑卖多少金币？",
+      "route": "convert",
+      "output": "這把劍賣多少楓幣？"
+    },
+    {
+      "id": "d12",
+      "src": "zhCn",
+      "tgt": "en",
+      "text": "这把剑卖多少金币？",
+      "route": "model",
+      "output": "How much is this sword selling for mesos?"
+    },
+    {
+      "id": "d13",
+      "src": "zhCn",
+      "tgt": "ko",
+      "text": "233333 88",
+      "route": "dictionary",
+      "output": "ㅋㅋ 안녕히 가세요"
+    },
+    {
+      "id": "d13",
+      "src": "zhCn",
+      "tgt": "zhTw",
+      "text": "233333 88",
+      "route": "convert",
+      "output": "哈哈 掰掰"
+    },
+    {
+      "id": "d13",
+      "src": "zhCn",
+      "tgt": "en",
+      "text": "233333 88",
+      "route": "dictionary",
+      "output": "haha bye"
+    },
+    {
+      "id": "d14",
+      "src": "zhCn",
+      "tgt": "ko",
+      "text": "我在射手村等你，带了88个红色药水",
+      "route": "model",
+      "output": "헤네시스에서 기다릴게, 빨간 포션 88개 챙겼어"
+    },
+    {
+      "id": "d14",
+      "src": "zhCn",
+      "tgt": "zhTw",
+      "text": "我在射手村等你，带了88个红色药水",
+      "route": "convert",
+      "output": "我在弓箭手村等你，帶了88個紅色藥水"
+    },
+    {
+      "id": "d14",
+      "src": "zhCn",
+      "tgt": "en",
+      "text": "我在射手村等你，带了88个红色药水",
+      "route": "model",
+      "output": "I'll wait for you in Henesys, I brought 88 Red Potion"
+    },
+    {
+      "id": "d15",
+      "src": "en",
+      "tgt": "ko",
+      "text": "wts Zakum helmet, 30m mesos",
+      "route": "model",
+      "output": "자쿰의 투구 판매합니다, 3000만 메소"
+    },
+    {
+      "id": "d15",
+      "src": "en",
+      "tgt": "zhTw",
+      "text": "wts Zakum helmet, 30m mesos",
+      "route": "model",
+      "output": "出售殘暴炎魔頭盔，3000萬楓幣"
+    },
+    {
+      "id": "d15",
+      "src": "en",
+      "tgt": "zhCn",
+      "text": "wts Zakum helmet, 30m mesos",
+      "route": "model",
+      "output": "出售扎昆头盔，3000万金币"
+    },
+    {
+      "id": "d16",
+      "src": "en",
+      "tgt": "ko",
+      "text": "brb, need to restock pots",
+      "route": "model",
+      "output": "금방 올게요, 포션 재고 채워야 돼"
+    },
+    {
+      "id": "d16",
+      "src": "en",
+      "tgt": "zhTw",
+      "text": "brb, need to restock pots",
+      "route": "model",
+      "output": "馬上回來，需要補藥水"
+    },
+    {
+      "id": "d16",
+      "src": "en",
+      "tgt": "zhCn",
+      "text": "brb, need to restock pots",
+      "route": "model",
+      "output": "马上回来，需要补药水"
+    },
+    {
+      "id": "d17",
+      "src": "en",
+      "tgt": "ko",
+      "text": "I can't beat Horntail alone.",
+      "route": "model",
+      "output": "혼테일 혼자서는 이길 수 없어."
+    },
+    {
+      "id": "d17",
+      "src": "en",
+      "tgt": "zhTw",
+      "text": "I can't beat Horntail alone.",
+      "route": "model",
+      "output": "我一個人打不了闇黑龍王。"
+    },
+    {
+      "id": "d17",
+      "src": "en",
+      "tgt": "zhCn",
+      "text": "I can't beat Horntail alone.",
+      "route": "model",
+      "output": "我一个人打不了暗黑龙王。"
+    },
+    {
+      "id": "d18",
+      "src": "en",
+      "tgt": "ko",
+      "text": "gz lol",
+      "route": "dictionary",
+      "output": "축하해요 ㅋㅋ"
+    },
+    {
+      "id": "d18",
+      "src": "en",
+      "tgt": "zhTw",
+      "text": "gz lol",
+      "route": "dictionary",
+      "output": "恭喜 哈哈"
+    },
+    {
+      "id": "d18",
+      "src": "en",
+      "tgt": "zhCn",
+      "text": "gz lol",
+      "route": "dictionary",
+      "output": "恭喜 哈哈"
+    }
+  ],
+  "raw": {
+    "d01": [
+      {
+        "zhTw": [
+          "我賣350萬金幣。",
+          "350萬楓幣賣。"
+        ],
+        "en": [
+          "Selling for X0X."
+        ]
+      }
+    ],
+    "d02": [
+      {
+        "zhTw": [
+          "找兩個人一起打X0X。"
+        ],
+        "en": [
+          "Looking for two people to clear X0X."
+        ]
+      }
+    ],
+    "d03": [
+      {
+        "zhTw": [
+          "等一下 X0X 買了"
+        ],
+        "en": [
+          "Wait a moment, bought X0X"
+        ]
+      }
+    ],
+    "d04": [
+      {
+        "zhTw": [
+          "恭喜終於到X0X了"
+        ],
+        "en": [
+          "Congrats, finally X0X"
+        ]
+      }
+    ],
+    "d05": [
+      {
+        "zhTw": [
+          "有這個狩獵場嗎？",
+          "這個狩獵地點有空嗎？"
+        ],
+        "en": [
+          "Is there an X0X spot?"
+        ]
+      }
+    ],
+    "d06": [
+      {
+        "zhTw": [
+          "X0X 賣給 X1X"
+        ],
+        "en": [
+          "Selling X0X to X1X"
+        ]
+      }
+    ],
+    "d07": [
+      {
+        "ko": [
+          "X0X를 사고 싶어요, X1X"
+        ],
+        "en": [
+          "I want to buy X0X, X1X"
+        ]
+      }
+    ],
+    "d08": [
+      {
+        "ko": [
+          "X0X를 물리쳐줘서 고마워"
+        ],
+        "en": [
+          "Thanks for helping me defeat X0X"
+        ]
+      }
+    ],
+    "d09": [
+      {
+        "ko": [
+          "X0X에 모집할 멤버 있나요?"
+        ],
+        "en": [
+          "Does X0X still have recruits?"
+        ]
+      }
+    ],
+    "d10": [],
+    "d11": [
+      {
+        "ko": [
+          "X0X를 사고 싶어요, X1X"
+        ],
+        "en": [
+          "I want to buy X0X, X1X"
+        ]
+      }
+    ],
+    "d12": [
+      {
+        "ko": [
+          "이 검 얼마에 팔아요?",
+          "이 검 얼마에 팔아요?"
+        ],
+        "en": [
+          "How much is this sword selling for X0X?"
+        ]
+      }
+    ],
+    "d13": [],
+    "d14": [
+      {
+        "ko": [
+          "X0X에서 기다릴게, X1X 88개 챙겼어"
+        ],
+        "en": [
+          "I'll wait for you in X0X, I brought 88 X1X"
+        ]
+      }
+    ],
+    "d15": [
+      {
+        "ko": [
+          "X0X 판매합니다, X1X"
+        ],
+        "zhTw": [
+          "出售X0X，X1X"
+        ]
+      }
+    ],
+    "d16": [
+      {
+        "ko": [
+          "금방 올게요, X0X 재고 채워야 돼"
+        ],
+        "zhTw": [
+          "馬上回來，需要補 X0X"
+        ]
+      }
+    ],
+    "d17": [
+      {
+        "ko": [
+          "X0X 혼자서는 이길 수 없어."
+        ],
+        "zhTw": [
+          "我一個人打不了 X0X。"
+        ]
+      }
+    ],
+    "d18": []
+  },
+  "routes": {
+    "retry": 2,
+    "model": 34,
+    "original": 3,
+    "convert": 8,
+    "dictionary": 7
+  }
+}
