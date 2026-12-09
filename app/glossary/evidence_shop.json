@@ -1,6 +1,6 @@
 {
   "api": "https://maplestory.io/api",
-  "fetchedOn": "2026-12-08",
+  "fetchedOn": "2026-12-09",
   "clients": {
     "ko": "KMS 389",
     "zhTw": "TWMS 256",
@@ -9,15 +9,17 @@
     "ja": "JMS 444"
   },
   "items": {
-    "item.1302275": {
-      "reqLevel": 150,
+    "item.1302012": {
+      "tab": "weapon",
+      "type": "oneHandedSword",
+      "job": "warrior",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
       "options": {
-        "str": 40,
-        "dex": 40,
-        "attack": 164,
-        "bossDamage": 30,
-        "ignoreDefense": 10
+        "attack": 83
       },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
       "desc": {
         "ko": "",
         "zhTw": "",
@@ -26,15 +28,17 @@
         "ja": ""
       }
     },
-    "item.1452205": {
-      "reqLevel": 150,
+    "item.1302018": {
+      "tab": "weapon",
+      "type": "oneHandedSword",
+      "job": "warrior",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
       "options": {
-        "str": 40,
-        "dex": 40,
-        "attack": 160,
-        "bossDamage": 30,
-        "ignoreDefense": 10
+        "attack": 88
       },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
       "desc": {
         "ko": "",
         "zhTw": "",
@@ -43,11 +47,17 @@
         "ja": ""
       }
     },
-    "item.1302030": {
-      "reqLevel": 43,
+    "item.1302023": {
+      "tab": "weapon",
+      "type": "oneHandedSword",
+      "job": "warrior",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
       "options": {
-        "attack": 60
+        "attack": 93
       },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
       "desc": {
         "ko": "",
         "zhTw": "",
@@ -56,11 +66,17 @@
         "ja": ""
       }
     },
-    "item.1472030": {
-      "reqLevel": 35,
+    "item.1302056": {
+      "tab": "weapon",
+      "type": "oneHandedSword",
+      "job": "warrior",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
       "options": {
-        "attack": 20
+        "attack": 98
       },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
       "desc": {
         "ko": "",
         "zhTw": "",
@@ -69,13 +85,17 @@
         "ja": ""
       }
     },
-    "item.1382009": {
-      "reqLevel": 35,
+    "item.1302059": {
+      "tab": "weapon",
+      "type": "oneHandedSword",
+      "job": "warrior",
+      "reqLevel": 110,
+      "upgradeSlots": 7,
       "options": {
-        "maxHp": 100,
-        "attack": 35,
-        "magicAttack": 48
+        "attack": 103
       },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
       "desc": {
         "ko": "",
         "zhTw": "",
@@ -84,32 +104,4832 @@
         "ja": ""
       }
     },
-    "item.1002357": {
-      "reqLevel": 50,
-      "options": {
-        "str": 15,
-        "dex": 15,
-        "int": 15,
-        "luk": 15,
-        "defense": 150
-      },
-      "desc": {
-        "ko": "",
-        "zhTw": "",
-        "zhCn": "",
-        "en": "",
-        "ja": ""
-      }
-    },
-    "item.1122000": {
+    "item.1302149": {
+      "tab": "weapon",
+      "type": "oneHandedSword",
+      "job": "warrior",
       "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "attack": 110
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1312010": {
+      "tab": "weapon",
+      "type": "oneHandedAxe",
+      "job": "warrior",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 83
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1312011": {
+      "tab": "weapon",
+      "type": "oneHandedAxe",
+      "job": "warrior",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 88
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1312015": {
+      "tab": "weapon",
+      "type": "oneHandedAxe",
+      "job": "warrior",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 93
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1312030": {
+      "tab": "weapon",
+      "type": "oneHandedAxe",
+      "job": "warrior",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 98
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1312097": {
+      "tab": "weapon",
+      "type": "oneHandedAxe",
+      "job": "warrior",
+      "reqLevel": 110,
+      "upgradeSlots": 8,
+      "options": {
+        "str": 5,
+        "dex": 5,
+        "maxHp": 100,
+        "attack": 111
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "전용 주문서와 주문의 흔적 사용 가능",
+        "zhTw": "可使用專用卷軸和咒文的痕跡",
+        "zhCn": "可使用专用卷轴和咒语痕迹",
+        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
+        "ja": "専用呪文書と呪文の痕跡使用可能"
+      }
+    },
+    "item.1312095": {
+      "tab": "weapon",
+      "type": "oneHandedAxe",
+      "job": "warrior",
+      "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "attack": 110
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1322020": {
+      "tab": "weapon",
+      "type": "oneHandedBlunt",
+      "job": "warrior",
+      "reqLevel": 75,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 85
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1322028": {
+      "tab": "weapon",
+      "type": "oneHandedBlunt",
+      "job": "warrior",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 88
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1322029": {
+      "tab": "weapon",
+      "type": "oneHandedBlunt",
+      "job": "warrior",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 93
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1322045": {
+      "tab": "weapon",
+      "type": "oneHandedBlunt",
+      "job": "warrior",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 98
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1322137": {
+      "tab": "weapon",
+      "type": "oneHandedBlunt",
+      "job": "warrior",
+      "reqLevel": 110,
+      "upgradeSlots": 8,
+      "options": {
+        "str": 5,
+        "dex": 5,
+        "maxHp": 100,
+        "attack": 111
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "전용 주문서와 주문의 흔적 사용 가능",
+        "zhTw": "可使用專用卷軸和咒文的痕跡",
+        "zhCn": "可使用专用卷轴和咒语痕迹",
+        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
+        "ja": "専用呪文書と呪文の痕跡使用可能"
+      }
+    },
+    "item.1322135": {
+      "tab": "weapon",
+      "type": "oneHandedBlunt",
+      "job": "warrior",
+      "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "attack": 110
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1402012": {
+      "tab": "weapon",
+      "type": "twoHandedSword",
+      "job": "warrior",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 85
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1402015": {
+      "tab": "weapon",
+      "type": "twoHandedSword",
+      "job": "warrior",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 90
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1402016": {
+      "tab": "weapon",
+      "type": "twoHandedSword",
+      "job": "warrior",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 95
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1402035": {
+      "tab": "weapon",
+      "type": "twoHandedSword",
+      "job": "warrior",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 100
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1402036": {
+      "tab": "weapon",
+      "type": "twoHandedSword",
+      "job": "warrior",
+      "reqLevel": 110,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 105
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1402091": {
+      "tab": "weapon",
+      "type": "twoHandedSword",
+      "job": "warrior",
+      "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "attack": 116
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1412008": {
+      "tab": "weapon",
+      "type": "twoHandedAxe",
+      "job": "warrior",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 87
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1412009": {
+      "tab": "weapon",
+      "type": "twoHandedAxe",
+      "job": "warrior",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 92
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1412010": {
+      "tab": "weapon",
+      "type": "twoHandedAxe",
+      "job": "warrior",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 97
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1412021": {
+      "tab": "weapon",
+      "type": "twoHandedAxe",
+      "job": "warrior",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 102
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1412026": {
+      "tab": "weapon",
+      "type": "twoHandedAxe",
+      "job": "warrior",
+      "reqLevel": 110,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 107
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1412033": {
+      "tab": "weapon",
+      "type": "twoHandedAxe",
+      "job": "warrior",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 114
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1422010": {
+      "tab": "weapon",
+      "type": "twoHandedBlunt",
+      "job": "warrior",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 87
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1422012": {
+      "tab": "weapon",
+      "type": "twoHandedBlunt",
+      "job": "warrior",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 92
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1422013": {
+      "tab": "weapon",
+      "type": "twoHandedBlunt",
+      "job": "warrior",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 97
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1422027": {
+      "tab": "weapon",
+      "type": "twoHandedBlunt",
+      "job": "warrior",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 102
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1422028": {
+      "tab": "weapon",
+      "type": "twoHandedBlunt",
+      "job": "warrior",
+      "reqLevel": 110,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 107
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1422037": {
+      "tab": "weapon",
+      "type": "twoHandedBlunt",
+      "job": "warrior",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 114
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1432007": {
+      "tab": "weapon",
+      "type": "spear",
+      "job": "warrior",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 87
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1432010": {
+      "tab": "weapon",
+      "type": "spear",
+      "job": "warrior",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 92
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1432011": {
+      "tab": "weapon",
+      "type": "spear",
+      "job": "warrior",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 97
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1432030": {
+      "tab": "weapon",
+      "type": "spear",
+      "job": "warrior",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 102
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1432102": {
+      "tab": "weapon",
+      "type": "spear",
+      "job": "warrior",
+      "reqLevel": 110,
+      "upgradeSlots": 8,
+      "options": {
+        "str": 5,
+        "dex": 5,
+        "maxHp": 100,
+        "attack": 116
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "전용 주문서와 주문의 흔적 사용 가능",
+        "zhTw": "可使用專用卷軸和咒文的痕跡",
+        "zhCn": "可使用专用卷轴和咒语痕迹",
+        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
+        "ja": "専用呪文書と呪文の痕跡使用可能"
+      }
+    },
+    "item.1432084": {
+      "tab": "weapon",
+      "type": "spear",
+      "job": "warrior",
+      "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "attack": 114
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1442008": {
+      "tab": "weapon",
+      "type": "polearm",
+      "job": "warrior",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 87
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1442019": {
+      "tab": "weapon",
+      "type": "polearm",
+      "job": "warrior",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 92
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1442020": {
+      "tab": "weapon",
+      "type": "polearm",
+      "job": "warrior",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 97
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1442044": {
+      "tab": "weapon",
+      "type": "polearm",
+      "job": "warrior",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 102
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1442139": {
+      "tab": "weapon",
+      "type": "polearm",
+      "job": "warrior",
+      "reqLevel": 110,
+      "upgradeSlots": 8,
+      "options": {
+        "str": 5,
+        "dex": 5,
+        "maxHp": 100,
+        "attack": 103
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "전용 주문서와 주문의 흔적 사용 가능",
+        "zhTw": "可使用專用卷軸和咒文的痕跡",
+        "zhCn": "可使用专用卷轴和咒语痕迹",
+        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
+        "ja": "専用呪文書と呪文の痕跡使用可能"
+      }
+    },
+    "item.1442113": {
+      "tab": "weapon",
+      "type": "polearm",
+      "job": "warrior",
+      "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "attack": 117
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1372016": {
+      "tab": "weapon",
+      "type": "wand",
+      "job": "magician",
+      "reqLevel": 78,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 57,
+        "magicAttack": 93
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1372009": {
+      "tab": "weapon",
+      "type": "wand",
+      "job": "magician",
+      "reqLevel": 88,
+      "upgradeSlots": 7,
+      "options": {
+        "int": 1,
+        "attack": 63,
+        "magicAttack": 103
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1372010": {
+      "tab": "weapon",
+      "type": "wand",
+      "job": "magician",
+      "reqLevel": 98,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 69,
+        "magicAttack": 113
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1372032": {
+      "tab": "weapon",
+      "type": "wand",
+      "job": "magician",
+      "reqLevel": 108,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 75,
+        "magicAttack": 123
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1372044": {
+      "tab": "weapon",
+      "type": "wand",
+      "job": "magician",
+      "reqLevel": 118,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 82,
+        "magicAttack": 138
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1372080": {
+      "tab": "weapon",
+      "type": "wand",
+      "job": "magician",
+      "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "attack": 85,
+        "magicAttack": 137
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1382010": {
+      "tab": "weapon",
+      "type": "staff",
+      "job": "magician",
+      "reqLevel": 75,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 59,
+        "magicAttack": 90
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1382008": {
+      "tab": "weapon",
+      "type": "staff",
+      "job": "magician",
+      "reqLevel": 85,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 65,
+        "magicAttack": 100
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1382035": {
+      "tab": "weapon",
+      "type": "staff",
+      "job": "magician",
+      "reqLevel": 95,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 71,
+        "magicAttack": 110
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1382127": {
+      "tab": "weapon",
+      "type": "staff",
+      "job": "magician",
+      "reqLevel": 110,
+      "upgradeSlots": 8,
+      "options": {
+        "int": 5,
+        "luk": 5,
+        "maxMp": 100,
+        "attack": 85,
+        "magicAttack": 132
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "전용 주문서와 주문의 흔적 사용 가능",
+        "zhTw": "可使用專用卷軸和咒文的痕跡",
+        "zhCn": "可使用专用卷轴和咒语痕迹",
+        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
+        "ja": "専用呪文書と呪文の痕跡使用可能"
+      }
+    },
+    "item.1382102": {
+      "tab": "weapon",
+      "type": "staff",
+      "job": "magician",
+      "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "attack": 85,
+        "magicAttack": 139
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1452009": {
+      "tab": "weapon",
+      "type": "bow",
+      "job": "bowman",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 80
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1452013": {
+      "tab": "weapon",
+      "type": "bow",
+      "job": "bowman",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 85
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1452025": {
+      "tab": "weapon",
+      "type": "bow",
+      "job": "bowman",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 2,
+        "attack": 90
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1452019": {
+      "tab": "weapon",
+      "type": "bow",
+      "job": "bowman",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 95
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1452132": {
+      "tab": "weapon",
+      "type": "bow",
+      "job": "bowman",
+      "reqLevel": 110,
+      "upgradeSlots": 8,
+      "options": {
+        "str": 5,
+        "dex": 5,
+        "maxHp": 50,
+        "maxMp": 20,
+        "attack": 108
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "전용 주문서와 주문의 흔적 사용 가능",
+        "zhTw": "可使用專用卷軸和咒文的痕跡",
+        "zhCn": "可使用专用卷轴和咒语痕迹",
+        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
+        "ja": "専用呪文書と呪文の痕跡使用可能"
+      }
+    },
+    "item.1452107": {
+      "tab": "weapon",
+      "type": "bow",
+      "job": "bowman",
+      "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "attack": 109
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1462009": {
+      "tab": "weapon",
+      "type": "crossbow",
+      "job": "bowman",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 83
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1462011": {
+      "tab": "weapon",
+      "type": "crossbow",
+      "job": "bowman",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 88
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1462022": {
+      "tab": "weapon",
+      "type": "crossbow",
+      "job": "bowman",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 93
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1462015": {
+      "tab": "weapon",
+      "type": "crossbow",
+      "job": "bowman",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 98
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1462039": {
+      "tab": "weapon",
+      "type": "crossbow",
+      "job": "bowman",
+      "reqLevel": 110,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 103
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1462094": {
+      "tab": "weapon",
+      "type": "crossbow",
+      "job": "bowman",
+      "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "attack": 112
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1472026": {
+      "tab": "weapon",
+      "type": "claw",
+      "job": "thief",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "luk": 4,
+        "attack": 34,
+        "defense": 3
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1472031": {
+      "tab": "weapon",
+      "type": "claw",
+      "job": "thief",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 5,
+        "attack": 38,
+        "defense": 4
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1472033": {
+      "tab": "weapon",
+      "type": "claw",
+      "job": "thief",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 6,
+        "attack": 42,
+        "defense": 5
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1472053": {
+      "tab": "weapon",
+      "type": "claw",
+      "job": "thief",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "luk": 6,
+        "attack": 46,
+        "defense": 6
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1472051": {
+      "tab": "weapon",
+      "type": "claw",
+      "job": "thief",
+      "reqLevel": 110,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 7,
+        "attack": 50
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1472118": {
+      "tab": "weapon",
+      "type": "claw",
+      "job": "thief",
+      "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "attack": 58
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1332018": {
+      "tab": "weapon",
+      "type": "dagger",
+      "job": "thief",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 77
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1332022": {
+      "tab": "weapon",
+      "type": "dagger",
+      "job": "warrior|thief",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 85
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1332026": {
+      "tab": "weapon",
+      "type": "dagger",
+      "job": "warrior|thief",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 90
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1332051": {
+      "tab": "weapon",
+      "type": "dagger",
+      "job": "warrior|thief",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 95
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1332153": {
+      "tab": "weapon",
+      "type": "dagger",
+      "job": "thief",
+      "reqLevel": 110,
+      "upgradeSlots": 8,
+      "options": {
+        "dex": 5,
+        "luk": 5,
+        "maxHp": 50,
+        "maxMp": 20,
+        "attack": 106
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "전용 주문서와 주문의 흔적 사용 가능",
+        "zhTw": "可使用專用卷軸和咒文的痕跡",
+        "zhCn": "可使用专用卷轴和咒语痕迹",
+        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
+        "ja": "専用呪文書と呪文の痕跡使用可能"
+      }
+    },
+    "item.1332126": {
+      "tab": "weapon",
+      "type": "dagger",
+      "job": "thief",
+      "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "attack": 109
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1342005": {
+      "tab": "weapon",
+      "type": "katara",
+      "job": "thief",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "maxHp": 280,
+        "attack": 43
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1342006": {
+      "tab": "weapon",
+      "type": "katara",
+      "job": "thief",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "maxHp": 310,
+        "attack": 47
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1342007": {
+      "tab": "weapon",
+      "type": "katara",
+      "job": "thief",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "maxHp": 340,
+        "attack": 48
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1342008": {
+      "tab": "weapon",
+      "type": "katara",
+      "job": "thief",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "maxHp": 370,
+        "attack": 52
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1342042": {
+      "tab": "weapon",
+      "type": "katara",
+      "job": "thief",
+      "reqLevel": 110,
+      "upgradeSlots": 8,
+      "options": {
+        "maxHp": 50,
+        "maxMp": 20,
+        "attack": 58
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "전용 주문서와 주문의 흔적 사용 가능",
+        "zhTw": "可使用專用卷軸和咒文的痕跡",
+        "zhCn": "可使用专用卷轴和咒语痕迹",
+        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
+        "ja": "専用呪文書と呪文の痕跡使用可能"
+      }
+    },
+    "item.1342011": {
+      "tab": "weapon",
+      "type": "katara",
+      "job": "thief",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 58
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1482009": {
+      "tab": "weapon",
+      "type": "knuckle",
+      "job": "pirate",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 62
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1482010": {
+      "tab": "weapon",
+      "type": "knuckle",
+      "job": "pirate",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 66
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1482011": {
+      "tab": "weapon",
+      "type": "knuckle",
+      "job": "pirate",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 70
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1482012": {
+      "tab": "weapon",
+      "type": "knuckle",
+      "job": "pirate",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 74
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1482105": {
+      "tab": "weapon",
+      "type": "knuckle",
+      "job": "pirate",
+      "reqLevel": 110,
+      "upgradeSlots": 8,
+      "options": {
+        "str": 5,
+        "dex": 5,
+        "maxHp": 80,
+        "attack": 84
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "전용 주문서와 주문의 흔적 사용 가능",
+        "zhTw": "可使用專用卷軸和咒文的痕跡",
+        "zhCn": "可使用专用卷轴和咒语痕迹",
+        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
+        "ja": "専用呪文書と呪文の痕跡使用可能"
+      }
+    },
+    "item.1482080": {
+      "tab": "weapon",
+      "type": "knuckle",
+      "job": "pirate",
+      "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "attack": 88
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1492009": {
+      "tab": "weapon",
+      "type": "gun",
+      "job": "pirate",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 62
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1492010": {
+      "tab": "weapon",
+      "type": "gun",
+      "job": "pirate",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 66
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1492011": {
+      "tab": "weapon",
+      "type": "gun",
+      "job": "pirate",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 70
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1492012": {
+      "tab": "weapon",
+      "type": "gun",
+      "job": "pirate",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 74
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1492104": {
+      "tab": "weapon",
+      "type": "gun",
+      "job": "pirate",
+      "reqLevel": 110,
+      "upgradeSlots": 8,
+      "options": {
+        "str": 5,
+        "dex": 5,
+        "maxHp": 50,
+        "maxMp": 20,
+        "attack": 84
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "전용 주문서와 주문의 흔적 사용 가능",
+        "zhTw": "可使用專用卷軸和咒文的痕跡",
+        "zhCn": "可使用专用卷轴和咒语痕迹",
+        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
+        "ja": "専用呪文書と呪文の痕跡使用可能"
+      }
+    },
+    "item.1492081": {
+      "tab": "weapon",
+      "type": "gun",
+      "job": "pirate",
+      "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "attack": 86
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1522009": {
+      "tab": "weapon",
+      "type": "dualBowgun",
+      "job": "bowman",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 80
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1522010": {
+      "tab": "weapon",
+      "type": "dualBowgun",
+      "job": "bowman",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 85
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1522011": {
+      "tab": "weapon",
+      "type": "dualBowgun",
+      "job": "bowman",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 90
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1522012": {
+      "tab": "weapon",
+      "type": "dualBowgun",
+      "job": "bowman",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 95
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1522014": {
+      "tab": "weapon",
+      "type": "dualBowgun",
+      "job": "bowman",
+      "reqLevel": 110,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 100
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1522056": {
+      "tab": "weapon",
+      "type": "dualBowgun",
+      "job": "bowman",
+      "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "dex": 5,
+        "attack": 114
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1532009": {
+      "tab": "weapon",
+      "type": "handCannon",
+      "job": "pirate",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 87,
+        "defense": 42
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1532010": {
+      "tab": "weapon",
+      "type": "handCannon",
+      "job": "pirate",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 92,
+        "defense": 45
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1532011": {
+      "tab": "weapon",
+      "type": "handCannon",
+      "job": "pirate",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 97,
+        "defense": 51
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1532012": {
+      "tab": "weapon",
+      "type": "handCannon",
+      "job": "pirate",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "attack": 102,
+        "defense": 56
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1532040": {
+      "tab": "weapon",
+      "type": "handCannon",
+      "job": "pirate",
+      "reqLevel": 110,
+      "upgradeSlots": 8,
+      "options": {
+        "str": 5,
+        "dex": 5,
+        "maxHp": 50,
+        "maxMp": 20,
+        "attack": 116,
+        "defense": 92
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "전용 주문서와 주문의 흔적 사용 가능",
+        "zhTw": "可使用專用卷軸和咒文的痕跡",
+        "zhCn": "可使用专用卷轴和咒语痕迹",
+        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
+        "ja": "専用呪文書と呪文の痕跡使用可能"
+      }
+    },
+    "item.1532019": {
+      "tab": "weapon",
+      "type": "handCannon",
+      "job": "pirate",
+      "reqLevel": 120,
+      "upgradeSlots": 8,
+      "options": {
+        "attack": 117,
+        "defense": 92
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1352003": {
+      "tab": "weapon",
+      "type": "magicArrow",
+      "job": "bowman",
+      "reqLevel": 100,
+      "upgradeSlots": 0,
+      "options": {},
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "정령의 축복이 깃든 마법 화살이다. 전용 슬롯에 장착하면 화살 소비 없이 듀얼 보우건을 사용할 수 있으며, 잠재능력 부여 주문서를 사용해 잠재능력을 부여할 수 있다.",
+        "zhTw": "具有精靈之祝福的魔法箭. 裝配在專用欄位，不用消耗箭也能使用雙弩槍，使用潛在能力賦予卷軸就能賦予潛在能力。",
+        "zhCn": "蕴藏着精灵的祝福的魔法箭矢。装备在专用物品栏中，不需要消耗箭矢就可以使用双弓弩枪，可以使用潜能附加卷轴附加潜能。",
+        "en": "Magic arrows blessed by the spirits. Equip them with Dual Bowguns to have infinite ammo. Potential can be added with a Potential Scroll.",
+        "ja": "精霊の祝福が宿る魔法の矢。専用スロットに装着すると矢を消費することなく、デュアルボウガンを使用することができる。また潜在能力覚醒の書を使用して潜在能力を付与できる。"
+      }
+    },
+    "item.1092015": {
+      "tab": "weapon",
+      "type": "shield",
+      "job": "warrior",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "defense": 56
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": "デーモン系職業は装備できません。"
+      }
+    },
+    "item.1092023": {
+      "tab": "weapon",
+      "type": "shield",
+      "job": "warrior",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "defense": 60
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": "デーモン系職業は装備できません。"
+      }
+    },
+    "item.1092026": {
+      "tab": "weapon",
+      "type": "shield",
+      "job": "warrior",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 2,
+        "defense": 66
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": "デーモン系職業は装備できません。"
+      }
+    },
+    "item.1099004": {
+      "tab": "weapon",
+      "type": "shield",
+      "job": "warrior",
+      "reqLevel": 100,
+      "upgradeSlots": 0,
+      "options": {
+        "str": 12,
+        "dex": 12,
+        "maxHp": 600,
+        "maxMp": 110,
+        "defense": 85
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1092060": {
+      "tab": "weapon",
+      "type": "shield",
+      "job": "warrior",
+      "reqLevel": 110,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 7,
+        "dex": 4,
+        "defense": 78
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": "デーモン系職業は装備できません。"
+      }
+    },
+    "item.1092058": {
+      "tab": "weapon",
+      "type": "shield",
+      "job": "warrior",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 7,
+        "dex": 5,
+        "defense": 100
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": "デーモン系職業は装備できません。"
+      }
+    },
+    "item.1102026": {
+      "tab": "armor",
+      "type": "cape",
+      "job": "common",
+      "reqLevel": 75,
+      "upgradeSlots": 5,
+      "options": {
+        "defense": 25
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1102139": {
+      "tab": "armor",
+      "type": "cape",
+      "job": "common",
+      "reqLevel": 80,
+      "upgradeSlots": 5,
+      "options": {
+        "maxMp": 15,
+        "defense": 28
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "제뉴미스트 소속의 상급 연금술사임을 증명하는 망토이다.",
+        "zhTw": "象徵隸屬於蒙特鳩的高級煉金術士的披風。",
+        "zhCn": "证明蒙特鸠所属的上级炼金术士的披风",
+        "en": "The proud owner of this cape signifies the fact that the person's a high-leveled alchemist from Zenumist.",
+        "ja": ""
+      }
+    },
+    "item.1102047": {
+      "tab": "armor",
+      "type": "cape",
+      "job": "common",
+      "reqLevel": 95,
+      "upgradeSlots": 5,
+      "options": {
+        "defense": 37
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1102172": {
+      "tab": "armor",
+      "type": "cape",
+      "job": "common",
+      "reqLevel": 120,
+      "upgradeSlots": 5,
+      "options": {
+        "defense": 55
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002287": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "bowman",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 2,
+        "dex": 2,
+        "maxMp": 15,
+        "defense": 45
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002275": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "bowman",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 3,
+        "dex": 2,
+        "defense": 51
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002404": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "bowman",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 1,
+        "dex": 4,
+        "defense": 57
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002406": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "bowman",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 2,
+        "dex": 4,
+        "maxMp": 20,
+        "defense": 63
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002547": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "bowman",
+      "reqLevel": 110,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 2,
+        "dex": 6,
+        "maxHp": 20,
+        "defense": 69
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1003156": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "bowman",
+      "reqLevel": 120,
+      "upgradeSlots": 10,
+      "options": {
+        "str": 3,
+        "dex": 7,
+        "maxHp": 25,
+        "defense": 85
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1050062": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "bowman",
+      "reqLevel": 70,
+      "upgradeSlots": 10,
+      "options": {
+        "str": 5,
+        "dex": 2,
+        "maxMp": 25,
+        "defense": 75
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1050075": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "bowman",
+      "reqLevel": 80,
+      "upgradeSlots": 10,
+      "options": {
+        "str": 6,
+        "dex": 2,
+        "maxMp": 30,
+        "defense": 85
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1051082": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "bowman",
+      "reqLevel": 90,
+      "upgradeSlots": 10,
+      "options": {
+        "str": 6,
+        "dex": 3,
+        "defense": 95
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1050106": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "bowman",
+      "reqLevel": 100,
+      "upgradeSlots": 10,
+      "options": {
+        "str": 6,
+        "dex": 4,
+        "defense": 105
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1052071": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "bowman",
+      "reqLevel": 110,
+      "upgradeSlots": 10,
+      "options": {
+        "str": 6,
+        "dex": 8,
+        "defense": 115
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1052301": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "bowman",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 6,
+        "dex": 9,
+        "defense": 135
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072165": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "bowman",
+      "reqLevel": 70,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 2,
+        "dex": 2,
+        "defense": 40
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072182": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "bowman",
+      "reqLevel": 80,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 3,
+        "dex": 2,
+        "defense": 46
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072203": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "bowman",
+      "reqLevel": 90,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 2,
+        "dex": 3,
+        "defense": 52
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072227": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "bowman",
+      "reqLevel": 100,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 2,
+        "dex": 4,
+        "defense": 58
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072269": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "bowman",
+      "reqLevel": 110,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 2,
+        "dex": 6,
+        "defense": 64
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072473": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "bowman",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 3,
+        "dex": 6,
+        "defense": 70
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082107": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "bowman",
+      "reqLevel": 70,
+      "upgradeSlots": 5,
+      "options": {
+        "dex": 3,
+        "defense": 27
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082109": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "bowman",
+      "reqLevel": 80,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 1,
+        "dex": 2,
+        "maxMp": 10,
+        "defense": 30
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082125": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "bowman",
+      "reqLevel": 90,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 1,
+        "dex": 3,
+        "defense": 34
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082158": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "bowman",
+      "reqLevel": 100,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 2,
+        "dex": 4,
+        "maxMp": 10,
+        "defense": 38
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082163": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "bowman",
+      "reqLevel": 110,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 4,
+        "dex": 6,
+        "maxMp": 30,
+        "defense": 44
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082287": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "bowman",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 5,
+        "dex": 7,
+        "maxMp": 30,
+        "defense": 48
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1102264": {
+      "tab": "armor",
+      "type": "cape",
+      "job": "bowman",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 1,
+        "dex": 1,
+        "int": 1,
+        "luk": 1,
+        "defense": 55
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002283": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "thief",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 2,
+        "luk": 2,
+        "maxMp": 15,
+        "defense": 45
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002327": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "thief",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 3,
+        "luk": 2,
+        "defense": 51
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002324": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "thief",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 3,
+        "luk": 2,
+        "defense": 57
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002380": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "thief",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 3,
+        "luk": 3,
+        "defense": 63
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002550": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "thief",
+      "reqLevel": 110,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 3,
+        "luk": 5,
+        "maxHp": 20,
+        "defense": 69
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1003157": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "thief",
+      "reqLevel": 120,
+      "upgradeSlots": 10,
+      "options": {
+        "dex": 4,
+        "luk": 6,
+        "maxHp": 25,
+        "defense": 85
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1040105": {
+      "tab": "armor",
+      "type": "top",
+      "job": "thief",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 4,
+        "luk": 2,
+        "maxMp": 10,
+        "defense": 58
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1041105": {
+      "tab": "armor",
+      "type": "top",
+      "job": "thief",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 5,
+        "luk": 1,
+        "maxMp": 15,
+        "defense": 64
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1040116": {
+      "tab": "armor",
+      "type": "top",
+      "job": "thief",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 5,
+        "luk": 2,
+        "maxMp": 20,
+        "defense": 70
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1061099": {
+      "tab": "armor",
+      "type": "bottom",
+      "job": "thief",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 2,
+        "defense": 45
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1061104": {
+      "tab": "armor",
+      "type": "bottom",
+      "job": "thief",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 3,
+        "luk": 1,
+        "defense": 51
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1060105": {
+      "tab": "armor",
+      "type": "bottom",
+      "job": "thief",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 3,
+        "luk": 2,
+        "defense": 57
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1050096": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "thief",
+      "reqLevel": 100,
+      "upgradeSlots": 10,
+      "options": {
+        "str": 7,
+        "luk": 3,
+        "defense": 105
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1052072": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "thief",
+      "reqLevel": 110,
+      "upgradeSlots": 10,
+      "options": {
+        "dex": 4,
+        "luk": 8,
+        "defense": 115
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1052302": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "thief",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 5,
+        "luk": 8,
+        "defense": 135
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072161": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "thief",
+      "reqLevel": 70,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 3,
+        "luk": 1,
+        "defense": 40
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072172": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "thief",
+      "reqLevel": 80,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 3,
+        "luk": 2,
+        "defense": 46
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072193": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "thief",
+      "reqLevel": 90,
+      "upgradeSlots": 5,
+      "options": {
+        "dex": 3,
+        "luk": 2,
+        "defense": 52
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072213": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "thief",
+      "reqLevel": 100,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 4,
+        "luk": 2,
+        "defense": 58
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072272": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "thief",
+      "reqLevel": 110,
+      "upgradeSlots": 5,
+      "options": {
+        "dex": 3,
+        "luk": 4,
+        "defense": 64
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072474": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "thief",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 4,
+        "luk": 5,
+        "defense": 70
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082095": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "thief",
+      "reqLevel": 70,
+      "upgradeSlots": 5,
+      "options": {
+        "luk": 2,
+        "defense": 26
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082119": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "thief",
+      "reqLevel": 80,
+      "upgradeSlots": 5,
+      "options": {
+        "dex": 2,
+        "luk": 3,
+        "maxMp": 15,
+        "defense": 31
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082142": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "thief",
+      "reqLevel": 90,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 3,
+        "luk": 3,
+        "defense": 33
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082135": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "thief",
+      "reqLevel": 100,
+      "upgradeSlots": 5,
+      "options": {
+        "dex": 4,
+        "luk": 3,
+        "defense": 37
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082167": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "thief",
+      "reqLevel": 110,
+      "upgradeSlots": 5,
+      "options": {
+        "dex": 5,
+        "luk": 6,
+        "defense": 43
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082288": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "thief",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 6,
+        "luk": 7,
+        "maxMp": 30,
+        "defense": 46
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1102265": {
+      "tab": "armor",
+      "type": "cape",
+      "job": "thief",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 1,
+        "dex": 1,
+        "int": 1,
+        "luk": 1,
+        "defense": 55
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002253": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "magician",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "int": 3,
+        "luk": 1,
+        "maxMp": 25,
+        "defense": 36
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002271": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "magician",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "int": 2,
+        "luk": 3,
+        "defense": 42
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002363": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "magician",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "int": 2,
+        "luk": 3,
+        "maxMp": 30,
+        "defense": 48
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002398": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "magician",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "int": 3,
+        "luk": 4,
+        "defense": 52
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002773": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "magician",
+      "reqLevel": 110,
+      "upgradeSlots": 7,
+      "options": {
+        "int": 5,
+        "luk": 5,
+        "maxMp": 25,
+        "defense": 56
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1003155": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "magician",
+      "reqLevel": 120,
+      "upgradeSlots": 10,
+      "options": {
+        "int": 7,
+        "luk": 5,
+        "maxMp": 25,
+        "defense": 70
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1050072": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "magician",
+      "reqLevel": 78,
+      "upgradeSlots": 10,
+      "options": {
+        "int": 2,
+        "luk": 6,
+        "maxMp": 35,
+        "defense": 68
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1050092": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "magician",
+      "reqLevel": 88,
+      "upgradeSlots": 10,
+      "options": {
+        "int": 3,
+        "luk": 6,
+        "maxMp": 40,
+        "defense": 76
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1050102": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "magician",
+      "reqLevel": 98,
+      "upgradeSlots": 10,
+      "options": {
+        "int": 4,
+        "luk": 6,
+        "maxMp": 45,
+        "defense": 84
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1052076": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "magician",
+      "reqLevel": 108,
+      "upgradeSlots": 10,
+      "options": {
+        "int": 8,
+        "luk": 4,
+        "maxMp": 50,
+        "defense": 92
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1052156": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "magician",
+      "reqLevel": 118,
+      "upgradeSlots": 10,
+      "options": {
+        "int": 9,
+        "luk": 4,
+        "maxMp": 50,
+        "defense": 100
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1052300": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "magician",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "int": 9,
+        "luk": 5,
+        "maxMp": 50,
+        "defense": 110
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072159": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "magician",
+      "reqLevel": 70,
+      "upgradeSlots": 5,
+      "options": {
+        "int": 3,
+        "luk": 1,
+        "magicAttack": 1,
+        "defense": 27
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072177": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "magician",
+      "reqLevel": 80,
+      "upgradeSlots": 5,
+      "options": {
+        "int": 2,
+        "luk": 3,
+        "defense": 31
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072206": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "magician",
+      "reqLevel": 90,
+      "upgradeSlots": 5,
+      "options": {
+        "int": 2,
+        "luk": 3,
+        "magicAttack": 1,
+        "defense": 35
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072223": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "magician",
+      "reqLevel": 100,
+      "upgradeSlots": 5,
+      "options": {
+        "int": 3,
+        "luk": 3,
+        "defense": 39
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072268": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "magician",
+      "reqLevel": 110,
+      "upgradeSlots": 5,
+      "options": {
+        "int": 4,
+        "luk": 3,
+        "magicAttack": 1,
+        "defense": 43
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072472": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "magician",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "int": 5,
+        "luk": 4,
+        "defense": 47
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082098": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "magician",
+      "reqLevel": 70,
+      "upgradeSlots": 5,
+      "options": {
+        "int": 2,
+        "defense": 26
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082121": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "magician",
+      "reqLevel": 80,
+      "upgradeSlots": 5,
+      "options": {
+        "int": 2,
+        "luk": 1,
+        "maxMp": 10,
+        "defense": 30
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082131": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "magician",
+      "reqLevel": 90,
+      "upgradeSlots": 5,
+      "options": {
+        "int": 3,
+        "luk": 1,
+        "defense": 34
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082151": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "magician",
+      "reqLevel": 100,
+      "upgradeSlots": 5,
+      "options": {
+        "int": 3,
+        "luk": 3,
+        "defense": 37
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082164": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "magician",
+      "reqLevel": 110,
+      "upgradeSlots": 5,
+      "options": {
+        "int": 5,
+        "luk": 5,
+        "defense": 45
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082286": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "magician",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "int": 6,
+        "luk": 6,
+        "maxMp": 15,
+        "defense": 50
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1102263": {
+      "tab": "armor",
+      "type": "cape",
+      "job": "magician",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 1,
+        "dex": 1,
+        "int": 1,
+        "luk": 1,
+        "defense": 55
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002094": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "warrior",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "defense": 70
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002338": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "warrior",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "dex": 2,
+        "defense": 80
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002531": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "warrior",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 3,
+        "defense": 90
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002377": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "warrior",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 2,
+        "defense": 100
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002551": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "warrior",
+      "reqLevel": 110,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 5,
+        "defense": 110
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1003154": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "warrior",
+      "reqLevel": 120,
+      "upgradeSlots": 10,
+      "options": {
+        "str": 7,
+        "defense": 130
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1040104": {
+      "tab": "armor",
+      "type": "top",
+      "job": "warrior",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 4,
+        "dex": 2,
+        "maxMp": 10,
+        "defense": 75
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1041119": {
+      "tab": "armor",
+      "type": "top",
+      "job": "warrior",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 2,
+        "dex": 5,
+        "maxMp": 20,
+        "defense": 95
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1040120": {
+      "tab": "armor",
+      "type": "top",
+      "job": "warrior",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 2,
+        "dex": 6,
+        "defense": 105
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1060092": {
+      "tab": "armor",
+      "type": "bottom",
+      "job": "warrior",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 2,
+        "defense": 60
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1061120": {
+      "tab": "armor",
+      "type": "bottom",
+      "job": "warrior",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 3,
+        "dex": 2,
+        "maxMp": 20,
+        "defense": 76
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1061121": {
+      "tab": "armor",
+      "type": "bottom",
+      "job": "warrior",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 3,
+        "dex": 4,
+        "maxMp": 25,
+        "defense": 84
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1051077": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "warrior",
+      "reqLevel": 80,
+      "upgradeSlots": 10,
+      "options": {
+        "str": 4,
+        "dex": 4,
+        "defense": 132
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1052075": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "warrior",
+      "reqLevel": 110,
+      "upgradeSlots": 10,
+      "options": {
+        "str": 8,
+        "dex": 6,
+        "defense": 180
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1052299": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "warrior",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 9,
+        "dex": 7,
+        "defense": 206
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072155": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "warrior",
+      "reqLevel": 70,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 2,
+        "dex": 2,
+        "defense": 42
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072210": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "warrior",
+      "reqLevel": 80,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 2,
+        "dex": 3,
+        "defense": 48
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072197": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "warrior",
+      "reqLevel": 90,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 3,
+        "dex": 2,
+        "defense": 54
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072220": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "warrior",
+      "reqLevel": 100,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 2,
+        "dex": 4,
+        "defense": 60
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072273": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "warrior",
+      "reqLevel": 110,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 5,
+        "dex": 3,
+        "defense": 72
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072471": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "warrior",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 6,
+        "dex": 3,
+        "defense": 84
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082103": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "warrior",
+      "reqLevel": 70,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 2,
+        "defense": 27
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082114": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "warrior",
+      "reqLevel": 80,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 2,
+        "dex": 1,
+        "maxMp": 10,
+        "defense": 31
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082129": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "warrior",
+      "reqLevel": 90,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 4,
+        "dex": 2,
+        "defense": 36
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082139": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "warrior",
+      "reqLevel": 100,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 5,
+        "dex": 2,
+        "maxMp": 10,
+        "defense": 39
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082168": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "warrior",
+      "reqLevel": 110,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 6,
+        "dex": 3,
+        "maxMp": 20,
+        "defense": 46
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082285": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "warrior",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 7,
+        "dex": 4,
+        "maxHp": 25,
+        "defense": 51
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1102262": {
+      "tab": "armor",
+      "type": "cape",
+      "job": "warrior",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 1,
+        "dex": 1,
+        "int": 1,
+        "luk": 1,
+        "defense": 55
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002637": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "pirate",
+      "reqLevel": 70,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 3,
+        "dex": 1,
+        "defense": 45
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002640": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "pirate",
+      "reqLevel": 80,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 3,
+        "dex": 2,
+        "defense": 51
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002643": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "pirate",
+      "reqLevel": 90,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 3,
+        "dex": 2,
+        "defense": 57
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002646": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "pirate",
+      "reqLevel": 100,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 4,
+        "dex": 2,
+        "defense": 63
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1002649": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "pirate",
+      "reqLevel": 110,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 4,
+        "dex": 4,
+        "defense": 69
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1003158": {
+      "tab": "armor",
+      "type": "hat",
+      "job": "pirate",
+      "reqLevel": 120,
+      "upgradeSlots": 10,
+      "options": {
+        "str": 6,
+        "dex": 6,
+        "defense": 85
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1052122": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "pirate",
+      "reqLevel": 70,
+      "upgradeSlots": 10,
+      "options": {
+        "str": 5,
+        "dex": 2,
+        "maxHp": 10,
+        "defense": 75
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1052125": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "pirate",
+      "reqLevel": 80,
+      "upgradeSlots": 10,
+      "options": {
+        "str": 6,
+        "dex": 2,
+        "maxHp": 15,
+        "defense": 85
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1052128": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "pirate",
+      "reqLevel": 90,
+      "upgradeSlots": 10,
+      "options": {
+        "str": 6,
+        "dex": 3,
+        "defense": 95
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1052131": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "pirate",
+      "reqLevel": 100,
+      "upgradeSlots": 10,
+      "options": {
+        "str": 7,
+        "dex": 3,
+        "defense": 105
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1052134": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "pirate",
+      "reqLevel": 110,
+      "upgradeSlots": 10,
       "options": {
         "str": 7,
         "dex": 7,
-        "int": 7,
-        "luk": 7,
-        "defense": 108
+        "maxHp": 20,
+        "defense": 115
       },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
       "desc": {
         "ko": "",
         "zhTw": "",
@@ -118,17 +4938,20 @@
         "ja": ""
       }
     },
-    "item.1003797": {
-      "reqLevel": 150,
+    "item.1052303": {
+      "tab": "armor",
+      "type": "overall",
+      "job": "pirate",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
       "options": {
-        "str": 40,
-        "dex": 40,
-        "maxHp": 360,
-        "maxMp": 360,
-        "attack": 2,
-        "defense": 390,
-        "ignoreDefense": 10
+        "str": 8,
+        "dex": 8,
+        "maxHp": 50,
+        "defense": 135
       },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
       "desc": {
         "ko": "",
         "zhTw": "",
@@ -137,25 +4960,19 @@
         "ja": ""
       }
     },
-    "item.1102041": {
-      "reqLevel": 50,
+    "item.1072309": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "pirate",
+      "reqLevel": 70,
+      "upgradeSlots": 5,
       "options": {
-        "attack": 2,
-        "defense": 7
+        "str": 3,
+        "dex": 1,
+        "defense": 40
       },
-      "desc": {
-        "ko": "모험가임을 상징하는 분홍색 모험가 망토이다.",
-        "zhTw": "象徵冒險家的粉紅色披風。",
-        "zhCn": "表示浪人的粉红披风",
-        "en": "A pink cape for the prototypical adventurer.",
-        "ja": ""
-      }
-    },
-    "item.1082002": {
-      "reqLevel": 10,
-      "options": {
-        "defense": 2
-      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
       "desc": {
         "ko": "",
         "zhTw": "",
@@ -164,25 +4981,327 @@
         "ja": ""
       }
     },
-    "item.2000000": {
+    "item.1072312": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "pirate",
+      "reqLevel": 80,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 3,
+        "dex": 2,
+        "defense": 46
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072315": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "pirate",
+      "reqLevel": 90,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 5,
+        "defense": 52
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072318": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "pirate",
+      "reqLevel": 100,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 6,
+        "defense": 58
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072321": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "pirate",
+      "reqLevel": 110,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 4,
+        "dex": 4,
+        "defense": 64
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1072475": {
+      "tab": "armor",
+      "type": "shoes",
+      "job": "pirate",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 5,
+        "dex": 5,
+        "defense": 70
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082204": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "pirate",
+      "reqLevel": 70,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 1,
+        "dex": 1,
+        "defense": 28
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082207": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "pirate",
+      "reqLevel": 80,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 2,
+        "dex": 1,
+        "maxHp": 10,
+        "defense": 32
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082210": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "pirate",
+      "reqLevel": 90,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 2,
+        "dex": 4,
+        "defense": 36
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082213": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "pirate",
+      "reqLevel": 100,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 3,
+        "dex": 4,
+        "defense": 40
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082216": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "pirate",
+      "reqLevel": 110,
+      "upgradeSlots": 5,
+      "options": {
+        "str": 5,
+        "dex": 5,
+        "maxHp": 15,
+        "defense": 44
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1082289": {
+      "tab": "armor",
+      "type": "glove",
+      "job": "pirate",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 6,
+        "dex": 6,
+        "maxHp": 20,
+        "defense": 48
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.1102266": {
+      "tab": "armor",
+      "type": "cape",
+      "job": "pirate",
+      "reqLevel": 120,
+      "upgradeSlots": 7,
+      "options": {
+        "str": 1,
+        "dex": 1,
+        "int": 1,
+        "luk": 1,
+        "defense": 55
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": true,
+      "desc": {
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
+      }
+    },
+    "item.2711000": {
+      "tab": "consume",
+      "type": "cube",
+      "job": "",
       "reqLevel": 0,
-      "options": {
-        "hpRecover": 50
-      },
+      "upgradeSlots": 0,
+      "options": {},
+      "tradeBlock": false,
+      "equipTradeBlock": false,
       "desc": {
-        "ko": "붉은 약초로 만든 물약이다. HP를 약 50 회복시킨다.",
-        "zhTw": "紅色藥草研磨作成的藥水，恢復HP約50",
-        "zhCn": "红色药草研磨作成的药水. 恢复血量约50.",
-        "en": "A potion made out of red herbs. Recovers 50 HP.",
-        "ja": "赤い薬草で作った薬。 HPを50回復させる"
+        "ko": "장비 아이템의 잠재능력을 새롭게 설정시켜 주는 미라클 큐브지만 왠지 어둠의 기운이 느껴진다. 레어 등급 이상부터 에픽 등급까지의 아이템에만 사용 가능 결과물 최고 등급: 에픽 잠재능력을 새롭게 설정",
+        "zhTw": "重新設定裝備潛能的奇幻方塊，不知道為什麼有種黑暗的氣息。 只能在特殊等級以上至稀有等級的道具使用 結果最高等級：稀有 重新設定潛在能力",
+        "zhCn": "可以刷新装备道具潜能的神奇魔方，但是可以感觉到黑暗的气息。 只能用于B级到A级的道具 产物最高等级：A级 重新设置潜能",
+        "en": "This Miracle Cube supposedly brings out the hidden potential in equipment, but it reeks of dark energy. Can only be used on items from Rare to Epic Max Result: Epic Resets existing potentials.",
+        "ja": "装備アイテムの潜在能力を自動的に再設定する神秘的なキューブだが、何だか闇のオーラが感じられる。 ※レアからエピック等級の装備に使用可 ※結果物の最高等級：エピック ※次の場合はこのキューブを使用できません。 ・「封印の錠」を使用した装備 ・潜在能力を覚醒していない装備 潜在能力を新たに設定"
+      }
+    },
+    "item.2730002": {
+      "tab": "consume",
+      "type": "cube",
+      "job": "",
+      "reqLevel": 0,
+      "upgradeSlots": 0,
+      "options": {},
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "장비 아이템의 에디셔널 잠재능력을 새롭게 설정시켜 준다는 신비한 큐브이다. 기존 잠재 능력에는 영향을 끼치지 않는다. 에디셔널 잠재등급이 레어 등급이상부터 에픽 등급까지의 아이템에만 사용 가능 결과물 최고 등급: 에픽 에디셔널 잠재능력을 새롭게 설정",
+        "zhTw": "重新設定裝備道具的附加潛在能力的神秘的方塊。不影響原有的潛在能力。 附加潛在能力只能在能力特殊等級以上到稀有等級等級的道具上使用 成品最高等級：稀有 重設附加潛在能力",
+        "zhCn": "能够重新设定装备附加潜能的神秘魔方。对原有潜能不造成影响。 只能用于附加潜能等级为B级的物品 结果物最高等级: B级 重新设定附加潜能",
+        "en": "A powerful cube that reconfigures a piece of equipment's Bonus Potential. Does not affect existing regular Potentials. Only usable on items with Rare to Epic bonus potential. Max Result: Epic Resets Bonus Potential.",
+        "ja": "装備アイテムのアディショナル潜在能力を自動的に再設定する神秘的なキューブ。既存の潜在能力には影響を与えない。 アディショナル潜在等級がレア等級からエピック等級のアイテムにのみ使用可能 結果物の最高等級：エピック ※次の場合はこのキューブを使用できません。 ・「封印の錠」を使用した装備 ・アディショナル潜在能力を覚醒していない装備 アディショナル潜在能力を新しく設定"
+      }
+    },
+    "item.2000004": {
+      "tab": "consume",
+      "type": "potion",
+      "job": "",
+      "reqLevel": 0,
+      "upgradeSlots": 0,
+      "options": {
+        "hpRecoverRate": 50,
+        "mpRecoverRate": 50
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "전설의 비약이다. HP, MP를 약 50% 회복시킨다. 단, 최대 HP, MP가 999,999를 초과할 경우는 HP, MP를 499,999 회복한다.",
+        "zhTw": "傳說中的秘藥。 約可恢復HP與MP 50%。但是，當最大HP與MP超過999,999時，只能恢復HP與MP 499,999。",
+        "zhCn": "传说中的秘药。 使血量、魔量恢复约50%。但最大血量、魔量超过999,999时，血量、魔量恢复499,999。",
+        "en": "This potion is truly legendary. Recovers 50% of Max HP and MP, with a limit of 499,999 HP and MP if your Max HP and MP is over 999,999.",
+        "ja": "伝説の秘薬。 HP、MPを50%回復させる。ただし、最大HP、MPが999,999を超過した場合はHP、MPを499,999回復させる。"
       }
     },
     "item.2000005": {
+      "tab": "consume",
+      "type": "potion",
+      "job": "",
       "reqLevel": 0,
+      "upgradeSlots": 0,
       "options": {
         "hpRecoverRate": 100,
         "mpRecoverRate": 100
       },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
       "desc": {
         "ko": "전설의 비약이다. HP, MP를 모두 회복시킨다. 단, 최대 HP, MP가 999,999를 초과할 경우는 HP, MP를 999,999 회복한다.",
         "zhTw": "傳說中的秘藥。 可恢復所有HP與MP。但是，當最大HP與MP超過999,999時，只能恢復HP與MP 999,999。",
@@ -191,42 +5310,135 @@
         "ja": "伝説の秘薬。 HP、MPをすべて回復させる。ただし、最大HP、MPが999,999を超過した場合はHP、MPを999,999回復させる。"
       }
     },
-    "item.2070000": {
-      "reqLevel": 10,
-      "options": {
-        "attack": 15
-      },
+    "item.2050004": {
+      "tab": "consume",
+      "type": "potion",
+      "job": "",
+      "reqLevel": 0,
+      "upgradeSlots": 0,
+      "options": {},
+      "tradeBlock": false,
+      "equipTradeBlock": false,
       "desc": {
-        "ko": "강철로 만든 표창이다. 여러 개가 들어있으며 모두 사용했다면 다시 충전해야 한다. 공격력 + 15",
-        "zhTw": "用鋼鐵製作的飛鏢，全部使用完畢後需要補充。 攻擊力 + 15",
-        "zhCn": "用钢铁制作而成的飞镖。装有很多个，全部用完后必须重新补充。 攻击力+ 15",
-        "en": "Throwing stars made of steel. Once they run out, they need to be recharged. Attack +15",
-        "ja": "鋼鉄で作った手裏剣。 攻撃力 + 15"
+        "ko": "아래 상태이상을 회복할 수 있다. 중독 봉인 빗나감 허약 저주",
+        "zhTw": "以下的狀態異常，皆可恢復。 中毒 封印 黑暗狀態 虛弱 詛咒",
+        "zhCn": "可以恢复以下状态异常。 中毒 封印 打偏 虚弱 诅咒",
+        "en": "Cures the following Abnormal Statuses: Poison Seal Miss Weakness Curse",
+        "ja": "次の状態異常を回復できる。 中毒 封印 的外し 虚弱 呪い"
       }
     },
-    "item.2040804": {
+    "item.2049100": {
+      "tab": "consume",
+      "type": "scroll",
+      "job": "",
       "reqLevel": 0,
+      "upgradeSlots": 0,
       "options": {
-        "attack": 2,
         "successRate": 60
       },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
       "desc": {
-        "ko": "장갑에 공격력 향상 옵션을 추가한다. 성공률 60% 공격력 +2",
-        "zhTw": "手套攻擊性選項增加 使用商城道具-卷軸成功提升卡(60%卷軸專用)，可以提升卷軸成功機率。 成功率60% 攻擊力+2",
-        "zhCn": "为手套增加物理攻击力属性。 成功率60% 攻击力+2",
-        "en": "Improves Attack on gloves. Success Rate: 60% Attack Power +2",
-        "ja": "手袋に攻撃力向上オプションを追加する。 成功率 60% 攻撃力 +2"
+        "ko": "장비의 현재 옵션을 더 좋거나 나쁘게 조정한다. 장비가 가지고 있는 공격력/마력/STR/DEX/INT/LUK/방어력/이동속도/점프력/최대 HP/최대 MP가 각각 정해진 확률에 따라 상승, 유지, 하락 한다. 단, 옵션은 0보다 낮게 설정될 순 없다. 캐시아이템에는 사용 할 수 없다. 성공률 60% +5 (0.99%) +4 (1.98%) +3 (10.21%) +2 (15.87%) +1 (19.31%) +0 (18.38%) -1 (13.7%) -2 (8.0%) -3 (3.65%) -4 (2.97%) -5 (4.94%) 최대 HP,MP는 10씩 변화한다.",
+        "zhTw": "將裝備目前屬性調整得更好或更壞。 裝備所具有的攻擊力/魔力/STR/DEX/INT/LUK/防禦力/移動速度/跳躍力/最大HP/最大MP都根據各自的機率上升、維持、下降。 但是，屬性設定不能低於0。 不可用於現金道具。 成功率60% +5 (0.99%) +4 (1.98%) +3 (10.21%) +2 (15.87%) +1 (19.31%) +0 (18.38%) -1 (13.7%) -2 (8.0%) -3 (3.65%) -4 (2.97%) -5 (4.94%) 最大HP、MP各改變10。",
+        "zhCn": "将装备的现有属性调整得更好或更差。装备拥有的攻击力/魔力/力量/敏捷/智力/运气/防御力/移动速度/跳跃力/最大血量/最大魔量各自按照固定的概率提升、保持或下降。不过，属性不能低于0。 无法用于现金道具。 成功率60% 属性值-5~+5 最大血量、魔量数值各变化10。",
+        "en": "Alters equipment for better or worse. Some stats are not affected. Cannot be used on Cash items. Success Rate: 60% Reconfigures equipment stats",
+        "ja": "装備の現在オプションをより良くまたは悪く調整する。一部のオプションは影響を受けなくてポイントアイテムには使用できない。 成功率60% 装備のオプションを任意調整"
       }
     },
-    "item.2030000": {
+    "item.2049116": {
+      "tab": "consume",
+      "type": "scroll",
+      "job": "",
       "reqLevel": 0,
-      "options": {},
+      "upgradeSlots": 0,
+      "options": {
+        "successRate": 60
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
       "desc": {
-        "ko": "현재 위치에서 가장 가까운 마을로 귀환할 수 있는 주문서이다. 한 번 사용하면 사라진다. 모든 마을 잡화상점에서 구입할 수 있다.",
-        "zhTw": "使用此卷軸時可返回離當前位置最近的村莊。使用一次就會消失。可於所有村莊雜貨商店內購得。",
-        "zhCn": "可以从当前位置返回最近村庄的卷轴。使用一次后消失。可在所有村庄杂货店中购买。",
-        "en": "A scroll that returns you to the town set as the return point of the current map. It will disappear once used.",
-        "ja": "一番近い町に移動できる。1回使えば消える。"
+        "ko": "장비의 현재 옵션을 혼돈의 주문서보다 더 좋거나 나쁘게 조정한다. 장비가 가지고 있는 공격력/마력/STR/DEX/INT/LUK/방어력/이동속도/점프력/최대 HP/최대 MP가 각각 정해진 확률에 따라 상승, 유지, 하락 한다. 단, 옵션은 0보다 낮게 설정될 순 없다. 캐시아이템에는 사용 할 수 없다. 성공률 60% +6 (0.99%) +4 (1.98%) +3 (10.21%) +2 (15.87%) +1 (19.31%) +0 (18.38%) -1 (13.7%) -2 (8.0%) -3 (3.65%) -4 (2.97%) -6 (4.94%) 최대 HP,MP는 10씩 변화한다.",
+        "zhTw": "將設備目前的屬性調整成比混沌卷軸更好或更差的。 裝備所具有的攻擊力/魔力/STR/DEX/INT/LUK/防禦力/移動速度/跳躍力/最大HP/最大MP根據各自機率上升、維持、下降。 但是，屬性設定不能低於0。 不可用於現金道具。 成功率60% +6 (0.99%) +4 (1.98%) +3 (10.21%) +2 (15.87%) +1 (19.31%) +0 (18.38%) -1 (13.7%) -2 (8.0%) -3 (3.65%) -4 (2.97%) -6 (4.94%) 最大HP、MP各改變10。",
+        "zhCn": "和混沌卷轴相比，可以将装备的当前属性变得更好或更差。装备拥有的攻击力/魔力/力量/敏捷/智力/运气/防御力/移动速度/跳跃力/最大血量/最大魔量各自按照固定的概率提升、保持或下降。不过，属性不能低于0。 无法用于现金道具。 成功率60% 属性值 -6~+6 最大血量、魔量数值各变化10。",
+        "en": "Alters equipment for better or worse stats than the Chaos Scroll. Some stats are not affected. Success Rate: 60% Reconfigures equipment stats",
+        "ja": "装備の現在オプションを混沌の書より良く、または悪く調整する。一部のオプションは影響を受けない。 成功率60% 装備のオプションを任意調整"
+      }
+    },
+    "item.2049004": {
+      "tab": "consume",
+      "type": "scroll",
+      "job": "",
+      "reqLevel": 0,
+      "upgradeSlots": 0,
+      "options": {
+        "successRate": 10
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "주문서 적용 실패로 차감된 업그레이드 가능 횟수를 회복시킨다. 캐시아이템에는 사용 할 수 없다. 성공률 10% 차감된 업그레이드 가능 횟수 1만큼 회복",
+        "zhTw": "能夠恢復卷軸套用失敗所扣減的可升級次數，無法用於現金道具。 成功率10% 恢復已扣除的可升級次數1",
+        "zhCn": "恢复因使用卷轴失败而扣减的可升级次数。不能用于现金道具。 成功率10% 恢复1次扣减的可升级次数",
+        "en": "Restores exhausted scroll uses. Cannot be used on cash items. Success Rate: 10% Restores 1 scroll use",
+        "ja": "呪文書の適用失敗で差し引かれた呪文書強化可能回数を回復する。ポイントアイテムには使用不可。 成功率10% 差し引かれた呪文書強化可能回数を1回復"
+      }
+    },
+    "item.2470001": {
+      "tab": "consume",
+      "type": "hammer",
+      "job": "",
+      "reqLevel": 0,
+      "upgradeSlots": 0,
+      "options": {
+        "successRate": 50
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "장비 아이템에 업그레이드 가능 횟수를 50%의 확률로 1회 추가해 준다. 아이템 당 1회만 사용할 수 있고 실패했을 경우 차감된 업그레이드 가능 횟수를 회복시켜주는 아이템을 사용하여 회복시킬 수 있다.",
+        "zhTw": "有50%機率可以讓裝備的卷軸使用次數增加1次。每個道具只能使用1次。失敗的情況，可以透過能恢復被扣除卷軸次數的道具來進行恢復。",
+        "zhCn": "有50%的概率给装备道具增加1次可升级次数。每个道具只能使用1次，失败时，可以使用道具恢复扣除的可升级次数。",
+        "en": "This item is no longer in use. Rumors say that it was lost by a wandering blacksmith from somewhere...? Use to obtain Spell Trace x12,000",
+        "ja": "噂によると、流離いの鍛冶屋が失くした物らしいが…。 使用時、ビシャスのハンマー50%を1個獲得"
+      }
+    },
+    "item.2531000": {
+      "tab": "consume",
+      "type": "scroll",
+      "job": "",
+      "reqLevel": 0,
+      "upgradeSlots": 0,
+      "options": {
+        "successRate": 100
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "장비 아이템에 사용하면 이후 1회에 한하여 주문서 사용 실패 시 장비 아이템이 파괴되는 것을 막아주는 프로텍트 실드입니다. 단, 파괴확률이 있는 주문서 사용에 성공해도 프로텍트 실드 효과는 사라집니다.",
+        "zhTw": "使用於裝備道具時，僅限1次，防止卷軸使用失敗時裝備道具破壞的裝備保護卷軸。 但是，如果卷軸使用成功，裝備保護效果也會消失。",
+        "zhCn": "保护之盾，用于装备道具后，仅有1次机会在卷轴使用失败时防止装备道具被破坏。 但即便成功使用有破坏率的卷轴，保护之盾效果也会消失。",
+        "en": "A Shielding Ward that protects a piece of equipment from vanishing due to a failed scroll 1 time when used on it. The Shielding Ward effect will disappear even after a successful use of a scroll with a destruction chance. <Unusable Items> - Equipment that uses only exclusive enhancement scrolls - Fully enhanced equipment - Equipment successfully enhanced 12 or more times - Superior equipment - Pet equipment Success Rate: 100% Safeguards your item against destruction 1 time.",
+        "ja": "装備アイテムに使用すると1回に限り、呪文書使用に失敗した場合、装備アイテムが消滅するのを防いでくれるプロテクトシールド。 ただし、消滅確率がある呪文書の使用に成功してもプロテクトシールド効果は消える。 <使用不可アイテム> - 専用の強化の書のみ使用可能な装備 - 最大強化数値に達している装備 - 強化段階12星以上の装備 - シュペリアル装備 - ペット装備"
+      }
+    },
+    "item.2048310": {
+      "tab": "consume",
+      "type": "scroll",
+      "job": "",
+      "reqLevel": 0,
+      "upgradeSlots": 0,
+      "options": {
+        "successRate": 60
+      },
+      "tradeBlock": false,
+      "equipTradeBlock": false,
+      "desc": {
+        "ko": "업그레이드 가능 횟수의 차감 없이 장비 아이템에 에디셔널 잠재능력을 부여한다. 잠재능력이 부여되어있고 에디셔널 잠재옵션이 부여되지 않은 아이템에만 사용 가능 성공률 60% 에디셔널 잠재능력 3종 부여 (25%) 에디셔널 잠재능력 2종 부여 (75%)",
+        "zhTw": "在不扣除可升級次數的狀態下，賦予裝備附加潛在能力。 只限使用在已賦予潛在能力，但並未賦予附加潛在能力的道具上 成功率60% 賦予附加潛在能力3種(25%) 賦予附加潛在能力2種(75%)",
+        "zhCn": "可以在不扣减升级次数的情况下，在装备道具上赋予附加潜能。 只可用于赋予了潜在能力，但没有赋予附加潜在属性的道具 成功率60% 赋予2~3种附加潜能",
+        "en": "Adds Bonus Potential to equipment that does not have Bonus Potential. Does not exhaust a scroll use. Can only be used on Potential items that do not have Bonus Potential. Success Rate: 60%",
+        "ja": "呪文書強化可能回数の差引なしで装備アイテムにアディショナル潜在能力を付与する。 潜在能力は付与されているが、アディショナル潜在オプションが付与されていないアイテムにのみ使用可能 成功率60%"
       }
     }
   }

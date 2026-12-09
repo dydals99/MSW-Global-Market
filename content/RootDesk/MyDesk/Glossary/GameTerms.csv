@@ -9,21 +9,272 @@ town.ellinia,town,엘리니아,魔法森林,魔法密林,Ellinia,エリニア,ma
 town.perion,town,페리온,勇士之村,勇士部落,Perion,ペリオン,map/102000000
 town.kerning,town,커닝시티,墮落城市,废弃都市,Kerning City,カニングシティー,map/103000000
 town.lith,town,리스항구,維多利亞港,明珠港,Lith Harbor,リス港口,map/104000000
-item.1302275,weapon,파프니르 미스틸테인,夫尼爾長青劍,法弗纳银槲之剑,Fafnir Mistilteinn,ファフニールミスティルテーイン,item/1302275
-item.1452205,weapon,파프니르 윈드체이서,夫尼爾風之長弓,法弗纳追风者,Fafnir Wind Chaser,ファフニールウィンドチェイサー,item/1452205
-item.1302030,weapon,메이플 켈트 소드,楓葉戰劍,枫叶剑,Maple Soul Singer,メイプルバゼラード,item/1302030
-item.1472030,weapon,메이플 스론즈,楓葉指套,小枫叶拳,Maple Claw,メイプルスロンズ,item/1472030
-item.1382009,weapon,메이플 스태프,楓葉之杖,枫叶权杖,Maple Staff,メイプルスタッフ,item/1382009
-item.1002357,armor,자쿰의 투구,殘暴炎魔頭盔,扎昆头盔,Zakum Helmet,ジャクムの兜(旧式),item/1002357
-item.1122000,armor,혼테일의 목걸이,闇黑龍王項鍊,黑龙项环,Horntail Necklace,ホーンテイルのネックレス,item/1122000
-item.1003797,armor,하이네스 워리어헬름,高貴的戰士頭盔,高贵战士头盔,Royal Warrior Helm,ハイネスウォーリアヘルム,item/1003797
-item.1102041,armor,분홍색 모험가의 망토,粉紅冒險家披風,浪人披风(粉),Pink Adventurer Cape,冒険者のマント(桃),item/1102041
-item.1082002,armor,노가다 목장갑,工地手套,工地手套,Work Gloves,軍手,item/1082002
-item.2000000,consume,빨간 포션,紅色藥水,红色药水,Red Potion,赤い薬,item/2000000
+item.1302012,weapon,레드 카타나,火焰刀,火焰刀,Red Katana,妖刀,item/1302012
+item.1302018,weapon,아츠,湯勺,汤勺,Khan,アーツ,item/1302018
+item.1302023,weapon,프라우테,坲羅劍,六脉神剑,Fraute,プラーテ,item/1302023
+item.1302056,weapon,스파타,紫凌劍,一刀两断,Kopis,ファルシオン,item/1302056
+item.1302059,weapon,드래곤 카라벨라,龍泉劍,狂龙闪电剑,Dragon Carabella,ドラゴンカラベラ,item/1302059
+item.1302149,weapon,막스 반 레온 세이버,莫斯凡雷恩馬刀,麦克斯班·雷昂军刀,Marx Von Leon Sabre,マックスヴァンレオンセイバー,item/1302149
+item.1312010,weapon,미하일,黃金斧,米哈尔,Mikhail,ミハエル,item/1312010
+item.1312011,weapon,리프 엑스,花靈之斧,花灵之斧,Gaea,リーフアックス,item/1312011
+item.1312015,weapon,비펜니스,雙利刃斧,战魂之斧,Vifennis,ビペンニス,item/1312015
+item.1312030,weapon,토마호크,印第安戰斧,烛影摇红,Tomahawk,トマホーク,item/1312030
+item.1312097,weapon,드래고닉 라피스라엑스,夢幻龍之琉拉之斧,神龙水晶斧,Dragonic Lapis Axe,ドラゴニックラピスラアックス,item/1312097
+item.1312095,weapon,막스 반 레온 엑스,莫斯凡雷恩之斧,麦克斯班·雷昂战斧,Marx Von Leon Axe,マックスヴァンレオンアックス,item/1312095
+item.1322020,weapon,모던스튬,黃金暴風錘,黄金暴风锤,Bent Judgement,モダンスチュム,item/1322020
+item.1322028,weapon,골든해머,釘頭錘,钉头锤,Heaven's Justice,ゴールデンハンマー,item/1322028
+item.1322029,weapon,루인해머,毀滅之鎚,雷神钉,Ruin Hammer,トライアングルギムレット,item/1322029
+item.1322045,weapon,배틀해머,海克力斯之錘,震雷钉,Battle Hammer,バトルハンマー,item/1322045
+item.1322137,weapon,드래고닉 라피스라해머,夢幻龍之琉拉鬥錘,神龙水晶锤,Dragonic Lapis Hammer,ドラゴニックラピスラハンマー,item/1322137
+item.1322135,weapon,막스 반 레온 해머,莫斯凡雷恩鬥錘,麦克斯班·雷昂战锤,Marx Von Leon Hammer,マックスヴァンレオンハンマー,item/1322135
+item.1402012,weapon,그륜힐,霸王劍,霸王剑,Doombringer,グリュンヒル,item/1402012
+item.1402015,weapon,그레이트 로헨,亞歷山大之劍,亚历山大之剑,Heaven's Gate,グレートロヘン,item/1402015
+item.1402016,weapon,라 투핸더,雙手鐳劍,所罗门之剑,Devil's Sunrise,クレイモア,item/1402016
+item.1402035,weapon,참화도,赤焰刀,斩天刀,The Beheader,殲滅刀,item/1402035
+item.1402036,weapon,드래곤 클레이모어,狂龍劍,飞龙巨剑,Dragon Claymore,ドラゴンクレイモア,item/1402036
+item.1402091,weapon,막스 반 레온 스워드,莫斯凡雷恩電雷劍,麦克斯班·雷昂长剑,Marx Von Leon Sword,マックスヴァンレオンスワード,item/1402091
+item.1412008,weapon,크로노,雷電斧,雷电斧,Chrono,クロノ,item/1412008
+item.1412009,weapon,헬리오스,大力神之斧,大力神之斧,Helios,ヘリオス,item/1412009
+item.1412010,weapon,클로니안 엑스,格洛斧,项羽之斧,Colonian Axe,ジャッドバラアックス,item/1412010
+item.1412021,weapon,타바르,雷神大斧,龙魂祭,Tavar,バタフライ,item/1412021
+item.1412026,weapon,드래곤 배틀엑스,龍王之斧,炼狱魔龙斧,Dragon Battle Axe,ドラゴンタスク,item/1412026
+item.1412033,weapon,타임리스 타바르진,永恆碎黿斧,永恒碎鼋斧,Timeless Tabarzin,タイムリーフタバルジン,item/1412033
+item.1422010,weapon,호프만,封魂之錘,封魂之锤,Gigantic Sledge,ホーフマン,item/1422010
+item.1422012,weapon,크롬,雷神之錘,雷神之锤,The Morningstar,クロム,item/1422012
+item.1422013,weapon,레오마이트,鐳奧釘錘,狮子之魂,Leomite,レオマイト,item/1422013
+item.1422027,weapon,골든 스미스해머,神匠之錘,泰坦之锤,Golden Smith Hammer,ブラッドアイ,item/1422027
+item.1422028,weapon,드래곤 플레임,龍之焰,金龙轰天锤,Dragon Flame,ドラゴンプールトウム,item/1422028
+item.1422037,weapon,타임리스 벨로체,永恆威震天,永恒威震天,Timeless Bellocce,タイムリーフベロチェ,item/1422037
+item.1432007,weapon,스페판,銀龍槍,银龙枪,Redemption,スペハン,item/1432007
+item.1432010,weapon,호진공창,奧丁手戟,奥丁手戟,Omega Spear,歯翼月牙,item/1432010
+item.1432011,weapon,페어프로즌,佛羅利刃,寒冰破魔枪,Fairfrozen,パルチザン,item/1432011
+item.1432030,weapon,피나카,火尖槍,红莲落神枪,Pinaka,テポストピリー,item/1432030
+item.1432102,weapon,드래고닉 벨룸 스피어,夢幻龍之佩倫之火槍,神龙贝伦之矛,Dragonic Bellum Spear,ドラゴニックベルルームスピア,item/1432102
+item.1432084,weapon,막스 반 레온 스피어,莫斯凡雷恩長槍,麦克斯班·雷昂枪,Marx Von Leon Spear,マックスヴァンレオンスピア,item/1432084
+item.1442008,weapon,황룡도,黃龍刀,黄龙刀,The Gold Dragon,黄龍刀,item/1442008
+item.1442019,weapon,월아산,月神刀,月神刀,Eclipse,月牙刀,item/1442019
+item.1442020,weapon,핼버드,飛翔斧,巨灵开山斧,Hellslayer,タバール,item/1442020
+item.1442044,weapon,제드버그,阿基里斯斧矛,战魂斗杀戟,Zedbug,チュロイバー,item/1442044
+item.1442139,weapon,드래고닉 모글레이,夢幻龍之莫格雷,神龙女巫之矛,Dragonic Machlear,ドラゴニックモーグルレイ,item/1442139
+item.1442113,weapon,막스 반 레온 핼버드,莫斯凡雷恩飛翔矛,麦克斯班·雷昂巨灵开山斧,Marx Von Leon Halberd,マックスヴァンレオンタバール,item/1442113
+item.1372016,weapon,피닉스 완드,鳳凰短杖,凤凰短杖,Phoenix Wand,デザートワンド,item/1372016
+item.1372009,weapon,마기코라스,聖權杖,慈悲为怀,Magicodar,マギコダール,item/1372009
+item.1372010,weapon,다이몬의 완드,鬼頭杖,嗜魂法杖,Dimon Wand,ダイモンワンド,item/1372010
+item.1372032,weapon,드래곤 완드,聖龍短杖,佘太君龙杖,Dragon Wand,ドラゴンヘッド,item/1372032
+item.1372044,weapon,타임리스 엔릴 티어,永恆天使氣息,永恒蝶翼杖,Timeless Enlil Tear,タイムリーフエンリルティア,item/1372044
+item.1372080,weapon,알마 반 레온 완드,爾瑪凡雷恩短杖,阿尔玛班·雷昂短杖,Alma Von Leon Wand,アルマヴァンレオンワンド,item/1372080
+item.1382010,weapon,레이든 스태프,死靈法杖,死灵法杖,Dark Ritual,レイドンスタッフ,item/1382010
+item.1382008,weapon,케이그,魔靈之魂,魔灵之魂,Kage,ケイグ,item/1382008
+item.1382035,weapon,블루마린,怒濤之杖,冰肌玲珑杖,Blue Marine,ブルーマリン,item/1382035
+item.1382127,weapon,드래고닉 레바테인,夢幻龍之勝利之劍,神龙毁灭之杖,Dragonic Laevateinn,ドラゴニックメガウッドスタッフ,item/1382127
+item.1382102,weapon,알마 반 레온 스태프,爾瑪凡雷恩長杖,阿尔玛班·雷昂长杖,Alma Von Leon Staff,アルマヴァンレオンスタッフ,item/1382102
+item.1452009,weapon,레드 힌켈,赤神弓,赤神弓,Red Hinkel,ヒュンケル(赤),item/1452009
+item.1452013,weapon,파이어 아룬드,火焰艾倫弓,朱雀弓,Fire Arund,アールン(火),item/1452013
+item.1452025,weapon,메투스 블루,藍色梅杜斯,蓝色梅杜斯,Blue Metus,メトス(青),item/1452025
+item.1452019,weapon,화이트 니스록,白色雷鳥弓,天鹰弓(白),White Nisrock,ニスロック(白),item/1452019
+item.1452132,weapon,드래고닉 바리사다,夢幻龍之 巴力沙達,神龙水精灵弓,Dragonic Barisetter,ドラゴニックバァリサダ,item/1452132
+item.1452107,weapon,팍스 반 레온 보우,帕斯凡雷恩弓,帕克斯班·雷昂弓,Fox Von Leon Bow,パックスヴァンレオンボウ,item/1452107
+item.1462009,weapon,그로스야거,破天弩弓,破天弩弓,Gross Jaeger,グロスヤガ,item/1462009
+item.1462011,weapon,파이어 샬리트,炎帝弩弓,炎帝弩弓,Fire Raven,シャリット(火),item/1462011
+item.1462022,weapon,옐로우 크로우,黃色可撒弩,黄色可撒弩,Yellow Crow,アーキアプテリスク(黄),item/1462022
+item.1462015,weapon,화이트 네쉐르,白色獵鷹弓,光圣鹞弩(白),White Neschere,ネシェル(白),item/1462015
+item.1462039,weapon,드래곤 샤인크로스,飛龍弩,黄金飞龙弩,Dragon Shiner Cross,ドラゴンアクゥアル,item/1462039
+item.1462094,weapon,팍스 반 레온 크로스보우,帕斯凡雷恩十字弓,帕克斯班·雷昂弩,Fox Von Leon Crossbow,パックスヴァンレオンクロスボウ,item/1462094
+item.1472026,weapon,황갑충,黃閃電甲,红闪电甲,Brown Scarab,ビートル(黄),item/1472026
+item.1472031,weapon,코브라스티어,龍之拳,龙之拳,Black Mamba,コブラスティア,item/1472031
+item.1472033,weapon,캐스터스,卡帝斯拳套,虎纹拳套,Casters,スカイドラゴン,item/1472033
+item.1472053,weapon,레드 크리븐,克利思拳套,逆龙咆哮拳,Red Craven,ユニコーン,item/1472053
+item.1472051,weapon,드래곤 그린 슬레브,綠色龍牙拳刃,寒木升龙拳,Dragon Green Sleeve,ドラゴンスロンズ,item/1472051
+item.1472118,weapon,녹스 반 레온 가즈,諾斯凡雷恩鬥拳,诺克斯班·雷昂斗拳,Nox Von Leon Guards,ノックスヴァンレオンカーズ,item/1472118
+item.1332018,weapon,칸디네,鳳凰刃,凤凰刃,Kandine,カンディネ,item/1332018
+item.1332022,weapon,카타르,小妖精刀,小妖精刀,Angelic Betrayal,カタール,item/1332022
+item.1332026,weapon,커세어,可撒之劍,闪电刃,Cursayer,チラニュム,item/1332026
+item.1332051,weapon,골드 트윈 나이프,黃金雙刃,黄金双牙钩,Gold Double Knife,ゴールドツインクロー,item/1332051
+item.1332153,weapon,드래고닉 나겔링,夢幻龍之拿克的短劍,神龙纳格林之刃,Dragonic Nageling,ドラゴニックナゲリング,item/1332153
+item.1332126,weapon,녹스 반 레온 대거,諾斯凡雷恩短刀,诺克斯班·雷昂匕首,Nox Von Leon Dagger,ノックスヴァンレオンダガー,item/1332126
+item.1342005,weapon,천무도,天無刀,天舞刀,Heavenly Katara,サウザンドブレイド,item/1342005
+item.1342006,weapon,용화도,龍華刀,龙火刀,Blazing Dragon Katara,ドラコブレイド,item/1342006
+item.1342007,weapon,만혈도,萬血刀,万血刀,Bloodsoaked Katara,ブラッディーブレイド,item/1342007
+item.1342008,weapon,유성도,流星刀,流星刀,Meteor Katara,ムーンブレイド,item/1342008
+item.1342042,weapon,드래고닉 용연도,夢幻龍之永炎刀,神龙熔岩刀,Dragonic Dragon Katara,ドラゴニックネイルフックブレイド,item/1342042
+item.1342011,weapon,타임리스 코션,永恆之刃,永恒之刃,Timeless Katara,タイムリーフミリオンブレイド,item/1342011
+item.1482009,weapon,베이아 크래쉬,拜爾毀滅拳套,强袭拳甲,Beia Crash,ベイアクラシュー,item/1482009
+item.1482010,weapon,스틸르노,紗羅毀滅拳套,破坏者,Steel Renault,スチールルノ,item/1482010
+item.1482011,weapon,백혈귀,吸血鬼之爪,三刃雪钩,White Fangz,百血鬼,item/1482011
+item.1482012,weapon,킹 센트,王者毀滅拳套,剑龙拳甲,King Cent,キングセント,item/1482012
+item.1482105,weapon,드래고닉 크루시오,夢幻龍之船員西歐,神龙钻心拳套,Dragonic Crusio,ドラゴニッククルシオ,item/1482105
+item.1482080,weapon,코라 반 레온 클로,柯拉凡雷恩之爪,科拉班·雷昂爪,Cora Von Leon Claw,コーラヴァンレオンクロー,item/1482080
+item.1492009,weapon,어비스 슈터,深淵射手,重装手铳,Abyss Shooter,アビスシューター,item/1492009
+item.1492010,weapon,인피티니,因弗蒂之槍,雷明顿,Infinity's Wrath,インピティーニ,item/1492010
+item.1492011,weapon,피스메이커,調停者,鲁格,The Peacemaker,ピースメイカー,item/1492011
+item.1492012,weapon,콘체르토,死亡協奏曲,金枪,Concerto,コンチェルト,item/1492012
+item.1492104,weapon,드래고닉 템페스트,夢幻龍之颱風,神龙暴风短枪,Dragonic Tempest,ドラゴニックテンペスト,item/1492104
+item.1492081,weapon,코라 반 레온 피스톨,柯拉凡雷恩火槍,科拉班·雷昂短枪,Cora Von Leon Pistol,コーラヴァンレオンピストル,item/1492081
+item.1522009,weapon,에오로,艾奧羅,魔灵之翼,Twin Zephyrs,エオロ,item/1522009
+item.1522010,weapon,실피드 스카이아,斯皮德斯凱亞,仙女弩,Sylvan Hunters,シルフィードスカイア,item/1522010
+item.1522011,weapon,하이네스 윌,海內斯月,海神弩,Royal Decrees,ハイネスウィル,item/1522011
+item.1522012,weapon,래티나,雷緹娜,飞燕弩枪,Final Retorts,レティナ,item/1522012
+item.1522014,weapon,드래곤 하이네스,龍之海內斯,金龙弩枪,Dragon Majesty,ドラゴンハイネス,item/1522014
+item.1522056,weapon,팍스 반 레온 듀얼보우건,帕斯凡雷恩雙弩槍,帕克斯班·雷昂双弩枪,Fox Von Leon Dual Bowguns,パックスヴァンレオンデュアルボウガン,item/1522056
+item.1532009,weapon,헬크래쉬,火紋火箭炮,地狱突击,Infernalizer,ヘルクラッシュ,item/1532009
+item.1532010,weapon,라이노,萊諾,犀牛,Deck Sweeper,ライノ,item/1532010
+item.1532011,weapon,알베로,阿貝羅,阿维罗,Bilge Breaker,アルベロ,item/1532011
+item.1532012,weapon,크뤼소스,黃金火箭炮,克吕索斯,Gilded Giant,クリューソス,item/1532012
+item.1532040,weapon,드래고닉 피하트 슈톨츠,夢幻龍之皮哈特火箭筒,神龙血心火炮,Dragonic Gilded Titan,ドラゴニックフィハトシュトルツ,item/1532040
+item.1532019,weapon,코라 반 레온 시즈건,柯拉凡雷恩精銳火砲,科拉班·雷昂攻城炮,Cora Von Leon Siege Gun,コーラヴァンレオンシズガン,item/1532019
+item.1352003,weapon,무한의 마법 화살,無限的魔法箭,无限魔法箭矢,Infinite Magic Arrows,無限の魔法の矢,item/1352003
+item.1092015,weapon,스틸 에인션트 실드,鋼鐵古代盾牌,钢铁古盾牌,Steel Ancient Shield,エンシェントシールド(鋼),item/1092015
+item.1092023,weapon,스틸 아퀼라 실드,青銅尖刺護盾,铜狮鹫盾,Steel Aquila Shield,イーグルシールド(鋼),item/1092023
+item.1092026,weapon,브론즈 칼칸,青銅圓盾,铜圣十字盾,Bronze Kalkan,カルカン(銅),item/1092026
+item.1099004,weapon,극한의 포스실드,極限的力量之盾,极限军团盾,Force Shield of Extremes,極限のフォースシールド,item/1099004
+item.1092060,weapon,블루 드래곤 실드,藍龍盾牌,青龙盾牌,Blue Dragon Shield,ブルードラゴンシールド,item/1092060
+item.1092058,weapon,타임리스 카이트 실드,永恆寒冰盾,永恒寒冰盾,Timeless Kite Shield,タイムリーフウォーリアシールド,item/1092058
+item.1102026,armor,초록색 세라프의 망토,綠妖精披風,绿妖精披风,Green Seraph Cape,シェラプマント(緑),item/1102026
+item.1102139,armor,제뉴미스트의 망토,蒙特鳩的披風,蒙特鸠披风,Zenumist's Cape,ジェニミストのマント(アップグレード),item/1102139
+item.1102047,armor,하늘색 실리스의 망토,深藍色西麗斯斗篷,伯爵披风,Turquoise Musketeer Cape,シリスマント(空),item/1102047
+item.1102172,armor,타임리스 문라이트,永恆月光服,永恒不灭披风,Timeless Moonlight,タイムリーフムーンライト,item/1102172
+item.1002287,armor,베이지 웨어캡,黃司令帽,白黄司令帽,Beige Patriot,ウェアキャップ(駱),item/1002287
+item.1002275,armor,블루 골드윙캡,藍色飛翔帽,蓝黄金翼帽,Blue Falcon,G.ウィングキャップ(青),item/1002275
+item.1002404,armor,그린 아데스햇,綠色昂斯頭盔,鹰眼头盔(绿),Green Arlic Helmet,アデスヘッド(緑),item/1002404
+item.1002406,armor,레드 아르나햇,紅色阿爾納帽,飞羽帽(红),Red Arnah Cap,アルナヘッド(赤),item/1002406
+item.1002547,armor,레드 헌터,紅色獵人帽,红猎人帽子,Red Hunter,レッドハンターハット,item/1002547
+item.1003156,armor,팍스 반 레온 헬멧,帕斯凡雷恩頭盔,帕克斯班·雷昂头盔,Fox Von Leon Helmet,パックスヴァンレオンヘルメット,item/1003156
+item.1050062,armor,베이지 리넥스,黃飄雲之衣,黄飘云之衣,Beige Linnex,リネックス(薄茶),item/1050062
+item.1050075,armor,레드 프리스,紅宮衣,红宫衣,Red Pris,プリス(赤),item/1050075
+item.1051082,armor,레드 아네스,紅色高麗貴婦袍,红色高丽贵妇袍,Red Anes,アネス(赤),item/1051082
+item.1050106,armor,그린 아르주나,綠色卡那裝,绿飞羽服,Green Arzuna,アルジュナ(緑),item/1050106
+item.1052071,armor,레드 맨틀,紅色獵人服,红色斗篷,Red Mantle,レッドラーバ,item/1052071
+item.1052301,armor,팍스 반 레온 배틀슈트,帕斯凡雷恩戰鬥套裝,帕克斯班·雷昂战斗套装,Fox Von Leon Battle Suit,パックスヴァンレオンスーツ,item/1052301
+item.1072165,armor,베이지 리넥스슈즈,黃箭魂鞋,黄箭魂鞋,Beige Elf Shoes,リネックスシューズ(栗),item/1072165
+item.1072182,armor,블루 윙부츠,藍飛翼鞋,蓝飞翼鞋,Blue Wing Boots,ウィングブーツ(青),item/1072182
+item.1072203,armor,레드 아데스슈즈,紅色昂斯鞋,夜精灵靴(红),Red Ades Shoes,アデスシューズ(緋),item/1072203
+item.1072227,armor,레드 아르나슈즈,紅色阿爾納鞋,飞羽鞋(红),Red Arnah Shoes,アルナシューズ(赤),item/1072227
+item.1072269,armor,레드 헌터 슈즈,紅色獵人鞋,红猎人鞋,Red Hunter Shoes,レッドハンターシューズ,item/1072269
+item.1072473,armor,팍스 반 레온 워 부츠,帕斯凡雷恩戰鬥鞋,帕克斯班·雷昂战斗鞋,Fox Von Leon War Boots,パックスヴァンレオンウォーブーツ,item/1072473
+item.1082107,armor,골드 아이즈,黃金神眼手套,黄金神眼手套,Gold Eyes,アイズ(金),item/1082107
+item.1082109,armor,레드 코든,紅天使手套,红天使手套,Red Cordon,コードン(赤),item/1082109
+item.1082125,armor,레드 아데브,紅色亞達夫手套,弦影手套(红),Red Focus,アデブ(赤),item/1082125
+item.1082158,armor,레드 아르시나,紅色條紋手套,红色条纹手套,Red Arcina,アルシナ(赤),item/1082158
+item.1082163,armor,레드 헌터 글로브,紅色獵人手套,红猎人手套,Red Hunter Gloves,レッドハンター,item/1082163
+item.1082287,armor,팍스 반 레온 핸드가드,帕斯凡雷恩手套,帕克斯班·雷昂护手,Fox Von Leon Gloves,パックスヴァンレオンハンドガード,item/1082287
+item.1102264,armor,팍스 반 레온 망토,帕斯凡雷恩披風,帕克斯班·雷昂披风,Fox Von Leon Cape,パックスヴァンレオンマント,item/1102264
+item.1002283,armor,퍼플 루크,紫天空之帽,紫天空之帽,Purple Nightfox,ルーク(紫),item/1002283
+item.1002327,armor,브라운 피레타햇,褐色海盜帽,褐色海盗帽,Brown Pireta Hat,ピレタヘッド(茶),item/1002327
+item.1002324,armor,브라운 쉐이드햇,褐扣帶帽,褐扣带帽,Brown Osfa Hat,シェイドヘッド(茶),item/1002324
+item.1002380,armor,그린 카날 후드,綠色卡奈頭巾,侠盗帽(绿),Green Canal Hood,カナルフード(緑),item/1002380
+item.1002550,armor,블랙 가리나 후드,黑色格麗納帽,黑色格莱西头盔,Black Garina Hood,ブラックライジングフード,item/1002550
+item.1003157,armor,녹스 반 레온 헬멧,諾斯凡雷恩頭盔,诺克斯班·雷昂头盔,Nox Von Leon Helmet,ノックスヴァンレオンヘルメット,item/1003157
+item.1040105,armor,브라운 스타드,褐玄武之甲,褐玄武之甲,Brown Studded Top,スタド(茶),item/1040105
+item.1041105,armor,그린 피라티드,綠隱者之服,绿隐者之服,Green Pirate Blouse,ピラティト(緑),item/1041105
+item.1040116,armor,브라운 쉐이드슈트,褐扣帶護甲,褐扣带护甲,Brown Osfa Suit,シェイドアーマー(茶),item/1040116
+item.1061099,armor,퍼플 루티드 바지,紫朱雀之褲,紫朱雀之裤,Purple Mystique Pants,ルティードパンツ(紫),item/1061099
+item.1061104,armor,그린 피라티드 치마,綠隱者之裙,绿骷髅皮裙,Green Pirate Skirt,ピラティトスカート(緑),item/1061104
+item.1060105,armor,브라운 쉐이드슈트 바지,褐色勇者褲,褐色霹雳裤,Brown Osfa Pants,シェイドパンツ(茶),item/1060105
+item.1050096,armor,그린 카티나스,綠色貓裝,绿侠盗服,Green Katinas,カティナス(緑),item/1050096
+item.1052072,armor,블랙 가리나,黑色格麗納服,黑色格丽纳,Black Garina,ストリートライジング,item/1052072
+item.1052302,armor,녹스 반 레온 배틀슈트,諾斯凡雷恩戰鬥套裝,诺克斯班·雷昂战斗套装,Nox Von Leon Battle Suit,ノックスヴァンレオンスーツ,item/1052302
+item.1072161,armor,퍼플 루티드슈즈,紫龍皮鞋,紫龙皮鞋,Purple Mystique Shoes,ルティードシューズ(紫),item/1072161
+item.1072172,armor,그린 피레타부츠,綠飛影鞋,绿飞影鞋,Green Pirate Boots,ピラテブーツ(緑),item/1072172
+item.1072193,armor,브라운 쉐도우부츠,褐扣帶靴,褐扣带靴,Brown Osfa Boots,シャドウブーツ(茶),item/1072193
+item.1072213,armor,그린 가티나부츠,綠色蒂娜長靴,侠盗长靴(绿),Green Katina Boots,ガティナブーツ(緑),item/1072213
+item.1072272,armor,블랙 가리나 슈즈,黑色卡里納鞋鞋,黑格丽纳鞋,Black Garina Shoes,ブラックライジングシューズ,item/1072272
+item.1072474,armor,녹스 반 레온 워 부츠,諾斯凡雷恩戰鬥鞋,诺克斯班·雷昂战斗鞋,Nox Von Leon War Boots,ノックスヴァンレオンウォーブーツ,item/1072474
+item.1082095,armor,브론즈 와이어스,青銅名譽手套,青铜名誉手套,Bronze Rover,ワイアース(銅),item/1082095
+item.1082119,armor,퍼플 로버,德古拉紫手套,德古拉紫手套,Purple Larceny,ローバ(紫),item/1082119
+item.1082142,armor,그린 미스트라,綠色米斯特手套,幻光手套(蓝),Green Mystra,ミストラ(緑),item/1082142
+item.1082135,armor,블루 아날린,藍色亞納林手套,侠盗手套(蓝),Blue Anelin,アナリン(青),item/1082135
+item.1082167,armor,블랙 가리나 글로브,黑色格麗納手套,黑色格丽纳手套,Black Garina Gloves,ライジンググラブ,item/1082167
+item.1082288,armor,녹스 반 레온 핸드가드,諾斯凡雷恩手套,诺克斯班·雷昂护手,Nox Von Leon Gloves,ノックスヴァンレオンハンドガード,item/1082288
+item.1102265,armor,녹스 반 레온 망토,諾斯凡雷恩披風,诺克斯班·雷昂披风,Nox Von Leon Cape,ノックスヴァンレオンマント,item/1102265
+item.1002253,armor,블루 키튼서클렛,藍神聖之冠,蓝神圣之冠,Blue Infinium Circlet,キトンサクリット(青),item/1002253
+item.1002271,armor,그린 크로스햇,綠十字帽,绿十字帽,Green Galaxy,クロスハット(緑),item/1002271
+item.1002363,armor,녹견랑건,綠色綢緞帽,圣职帽(绿),Green Oriental Fury Hat,絹帽子(緑),item/1002363
+item.1002398,armor,그린 바르햇,綠色巴爾帽,杰斯特帽(绿),Green Varr Hat,バルヘッド(緑),item/1002398
+item.1002773,armor,골드 드래곤 크라운,黃金龍頭冠,金龙头盔,Gold Dragon Crown,ゴールドドラゴンクラウン,item/1002773
+item.1003155,armor,알마 반 레온 헬멧,爾瑪凡雷恩頭盔,阿尔玛班·雷昂头盔,Alma Von Leon Helmet,アルマヴァンレオンヘルメット,item/1003155
+item.1050072,armor,그린 크리시스,綠神仙之服,绿神仙之服,Green Enigmatic,クリシス(緑),item/1050072
+item.1050092,armor,녹견랑포,綠綢緞長袍,绿祭司长袍,Green Oriental Fury Coat,絹道袍(緑),item/1050092
+item.1050102,armor,그린 바루나,綠色羅赤裝,绿幻魔长袍,Green Varuna,バルナ(緑),item/1050102
+item.1052076,armor,블랙 로타네브,藍色羅達服,青龙长袍,Blue Czar,ブラックロタネブ,item/1052076
+item.1052156,armor,타임리스 미스트 블루,永恆奧丁神袍,永恒奥神袍,Timeless Myst Blue,タイムリーフミストブルー,item/1052156
+item.1052300,armor,알마 반 레온 배틀슈트,爾瑪凡雷恩戰鬥套裝,阿尔玛班·雷昂战斗套装,Alma Von Leon Battle Suit,アルマヴァンレオンスーツ,item/1052300
+item.1072159,armor,브라운 라피스샌들,褐水晶涼鞋,褐水晶凉鞋,Brown Lapiz Sandals,クリスタルサンダル(茶),item/1072159
+item.1072177,armor,그린 크리시아슈즈,綠密林之鞋,绿密林之鞋,Green Enigma Shoes,クリシアシューズ(緑),item/1072177
+item.1072206,armor,블루 넬리슈즈,藍色艾倫鞋,杰斯特鞋(蓝),Blue Neli Shoes,ネリシューズ(青),item/1072206
+item.1072223,armor,그린 바르슈즈,綠色巴爾鞋,杰斯特鞋(绿),Green Varr Shoes,バルシューズ(緑),item/1072223
+item.1072268,armor,블루 엘리멘탈 슈즈,藍色羅達鞋,蓝色元素鞋,Blue Elemental Shoes,ブルーエレメンタルシューズ,item/1072268
+item.1072472,armor,알마 반 레온 워 부츠,爾瑪凡雷恩戰鬥鞋,阿尔玛班·雷昂战斗鞋,Alma Von Leon War Boots,アルマヴァンレオンウォーブーツ,item/1072472
+item.1082098,armor,브라운 로린,褐戰魂手套,褐战魂手套,Brown Lorin,ローリン(茶),item/1082098
+item.1082121,armor,그린 와이즈,魔力綠手套,魔力绿手套,Green Clarity,ワイズ(緑),item/1082121
+item.1082131,armor,블루 파쵸네,藍色貴族手套,杰斯特手套(蓝),Blue Sage,パチョネ(青),item/1082131
+item.1082151,armor,그린 시아르,綠色希亞手套,幻魔手套(绿),Green Ciara,シアール(緑),item/1082151
+item.1082164,armor,블루 엘리멘탈 글로브,藍色羅達手套,蓝色元素手套,Blue Elemental Gloves,ブルーエレメンタル,item/1082164
+item.1082286,armor,알마 반 레온 핸드가드,爾瑪凡雷恩手套,阿尔玛班·雷昂护手,Alma Von Leon Gloves,アルマヴァンレオンハンドガード,item/1082286
+item.1102263,armor,알마 반 레온 망토,爾瑪凡雷恩披風,阿尔玛班·雷昂披风,Alma Von Leon Cape,アルマヴァンレオンマント,item/1102263
+item.1002094,armor,브론즈 플레닛,青銅戰盔,青铜战盔,Bronze Planet,ブロンズプレニット,item/1002094
+item.1002338,armor,레드 드래곤 바부타,赤龍頭盔,赤龙头盔,Red Dragon Barbute,ドラゴンバーバット(赤),item/1002338
+item.1002531,armor,실버 그레이스 헬멧,銀色格萊西頭盔,银色格莱西头盔,Silver Grace Helmet,グレースヘルム(銀),item/1002531
+item.1002377,armor,그린 니르첸 투구,綠色尼爾哲頭盔,龙纹头盔(绿),Green Valhalla Helmet,ニルチェンヘルム(緑),item/1002377
+item.1002551,armor,블루 드래곤 투구,藍色龍頭盔,蓝龙头盔,Blue Dragon Helmet,ブルードラゴン兜,item/1002551
+item.1003154,armor,막스 반 레온 헬멧,莫斯凡雷恩頭盔,麦克斯班·雷昂头盔,Marx Von Leon Helmet,マックスヴァンレオンヘルメット,item/1003154
+item.1040104,armor,오리할콘 플라틴,紫礦暴風甲,紫矿暴风甲,Orihalcon Platine,オリハルコンプラティン,item/1040104
+item.1041119,armor,그린 발퀴레,綠貴族鎧甲,绿贵族铠甲,Green Valkyrie,ワルキューレ(緑),item/1041119
+item.1040120,armor,그린 네오스,綠色涅奧斯盔甲,绿龙纹战甲,Green Neos,ネオス(緑),item/1040120
+item.1060092,armor,오리할콘 플라틴 바지,紫礦暴風褲,紫矿暴风裤,Orihalcon Platine Pants,オリハルコンプラティン下,item/1060092
+item.1061120,armor,블러드 발퀴레 치마,紅色虎雲裙,红色虎头裙,Blood Valkyrie Skirt,ワルキューレスカート(赤),item/1061120
+item.1061121,armor,그린 엘소르 치마,綠色厄索爾裙子,绿龙纹裙,Green Lucida Skirt,エソールスカート(緑),item/1061121
+item.1051077,armor,옐로우 배틀엠프리스,黃白銀鎧甲,黄白银铠甲,Yellow Battle Empress,バトルエムプリス(黄),item/1051077
+item.1052075,armor,블루 드래곤 아머,藍色龍盔甲,蓝龙装甲,Blue Dragon Armor,ブルードラゴンアーマー,item/1052075
+item.1052299,armor,막스 반 레온 배틀슈트,莫斯凡雷恩戰鬥套裝,麦克斯班·雷昂战斗套装,Marx Von Leon Battle Suit,マックスヴァンレオンスーツ,item/1052299
+item.1072155,armor,퍼플 카젠부츠,紫飛魂鞋,紫飞魂鞋,Purple Carzen Boots,カゼンブーツ(紫),item/1072155
+item.1072210,armor,레드 리버스부츠,紅色水晶靴,红宝石靴,Red Rivers Boots,リバースブーツ(赤),item/1072210
+item.1072197,armor,오리할콘 워 그리브,紫鱗甲靴,紫鳞甲靴,Orihalcon War Greave,ワーグリブ(菫),item/1072197
+item.1072220,armor,그린 크리센트부츠,綠色新月型長靴,龙纹战靴(绿),Green Crescent Boots,クリセントブーツ(緑),item/1072220
+item.1072273,armor,블루 드래곤 부츠,藍色龍靴,青龙长鞋,Blue Dragon Boots,ブルードラゴンフット,item/1072273
+item.1072471,armor,막스 반 레온 워 부츠,莫斯凡雷恩戰鬥鞋,麦克斯班·雷昂战斗鞋,Marx Von Leon War Boots,マックスヴァンレオンウォーブーツ,item/1072471
+item.1082103,armor,브론즈 허스크,青銅暗影手套,青铜暗影手套,Bronze Husk,ブロンズハスク,item/1082103
+item.1082114,armor,사파이어 엠페러,馬爾斯藍拳套,马尔斯蓝拳套,Sapphire Emperor,エムパラ(青),item/1082114
+item.1082129,armor,퍼플 페로치,紫色費洛奇拳頭,裂天手套(紫),Purple Imperial,ペロッチ(紫),item/1082129
+item.1082139,armor,그린 코르뱅,綠色凱蘭特手套,混天手套(黄),Green Korben,コルバン(緑),item/1082139
+item.1082168,armor,블루 드래곤 건틀렛,藍色龍護腕,青龙手套,Blue Dragon Gauntlet,ブルードラゴングローブ,item/1082168
+item.1082285,armor,막스 반 레온 핸드가드,莫斯凡雷恩手套,麦克斯班·雷昂护手,Marx Von Leon Gloves,マックスヴァンレオンハンドガード,item/1082285
+item.1102262,armor,막스 반 레온 망토,莫斯凡雷恩披風,麦克斯班·雷昂披风,Marx Von Leon Cape,マックスヴァンレオンマント,item/1102262
+item.1002637,armor,블랙 파이렛츠 반다나,黑色海盜頭巾,绞杀包头,Black Pirate's Bandana,パイレーツバンダナ(黒),item/1002637
+item.1002640,armor,블루 샌프 보우트햇,藍色船型帽,冲锋帽,Blue Sun Boat Hat,センフボートハット(青),item/1002640
+item.1002643,armor,레드 브레브하말,紅色勇者頭巾,血海头巾,Red Brave Hamal,ブレイブハマル(赤),item/1002643
+item.1002646,armor,블랙 폴락스 햇,黑色的航海帽,船长帽,Black Polax Hat,ポラックスハット(黒),item/1002646
+item.1002649,armor,카노푸스 햇,海盜船長帽,大海盗,Canopus Hat,カノープスハット,item/1002649
+item.1003158,armor,코라 반 레온 헬멧,柯拉凡雷恩頭盔,科拉班·雷昂头盔,Cora Von Leon Helmet,コーラヴァンレオンヘルメット,item/1003158
+item.1052122,armor,레드 비스카,紅色威斯克套裝,保镖服,Red Viska,ビスカ(赤),item/1052122
+item.1052125,armor,화이트 피니얼,白色潘尼爾套裝,高军服,White Pioneer,フィニアル(白),item/1052125
+item.1052128,armor,화이트 마르퀴니,白色馬其尼套裝,功勋海盗服,White Marquini,マルキーニ(白),item/1052128
+item.1052131,armor,레드 벨리듀크,紅色公爵套裝,高贵海盗服,Red Belly Duke,ベリーデューク(赤),item/1052131
+item.1052134,armor,카노푸스 슈트,海盜船長套裝,海盗船长大衣,Canopus Suit,カノープススーツ,item/1052134
+item.1052303,armor,코라 반 레온 배틀슈트,柯拉凡雷恩戰鬥套裝,科拉班·雷昂战斗套装,Cora Von Leon Battle Suit,コーラヴァンレオンスーツ,item/1052303
+item.1072309,armor,블랙 보이슨 슈즈,黑色航海靴,扬波,Black Voyson Shoes,ポイズンシューズ(黒),item/1072309
+item.1072312,armor,블루얼 페긴트,藍色伯爵靴,伏波,Blue Pageant,ブルアールペギント,item/1072312
+item.1072315,armor,블랙 마르킨츠,黑色馬金斯靴,指挥官,Black Markintz,マルキンツ(黒),item/1072315
+item.1072318,armor,블랙 듀크바킨 슈즈,黑色公爵靴,翻江,Black Duke Barkin Shoes,デュークバキンシューズ(黒),item/1072318
+item.1072321,armor,카노푸스 부츠,海盜船長之靴,镇海,Canopus Boots,カノープスブーツ,item/1072321
+item.1072475,armor,코라 반 레온 워 부츠,柯拉凡雷恩戰鬥鞋,科拉班·雷昂战斗鞋,Cora Von Leon War Boots,コーラヴァンレオンウォーブーツ,item/1072475
+item.1082204,armor,블랙 비스크,黑色威斯克手套,铁手,Black Bisk,ビスク(黒),item/1082204
+item.1082207,armor,블루얼 하프글로브,藍色伯爵手套,青魔手,Blue Halfgloves,ブルアールハーフグローブ,item/1082207
+item.1082210,armor,레드 마르티어,紅色馬蒂爾手套,深红护腕,Red Martier,マルティオ(赤),item/1082210
+item.1082213,armor,블랙 스켈듀크,黑色斯卡洛伯爵手套,骷髅手套,Black Skellduke,スケルデューク(黒),item/1082213
+item.1082216,armor,카노푸스 글로브,海盜船長手套,杀伐手套,Canopus Gloves,カノープスグローブ,item/1082216
+item.1082289,armor,코라 반 레온 핸드가드,柯拉凡雷恩手套,科拉班·雷昂护手,Cora Von Leon Gloves,コーラヴァンレオンハンドガード,item/1082289
+item.1102266,armor,코라 반 레온 망토,柯拉凡雷恩披風,科拉班·雷昂披风,Cora Von Leon Cape,コーラヴァンレオンマント,item/1102266
+item.2711000,consume,수상한 큐브,可疑的方塊,怪异魔方,Occult Cube,怪しいキューブ,item/2711000
+item.2730002,consume,수상한 에디셔널 큐브,可疑的附加方塊,奇异潜能变化魔方,Bonus Mystical Cube,レアアディショナルキューブ,item/2730002
+item.2000004,consume,엘릭서,特殊藥水,特殊药水,Elixir,エリクサー,item/2000004
 item.2000005,consume,파워 엘릭서,超級藥水,超级药水,Power Elixir,パワーエリクサー,item/2000005
-item.2070000,consume,수비 표창,海星鏢,海星镖,Subi Throwing-Stars,水の手裏剣,item/2070000
-item.2040804,consume,장갑 공격력 주문서 60%,手套攻擊卷軸60%,手套攻击卷轴60%,Scroll for Gloves for ATT 60%,攻撃の書(手袋)60%,item/2040804
-item.2030000,consume,마을 귀환 주문서,回家卷軸,回城卷轴,Return Scroll - Nearest Town,帰還の書,item/2030000
+item.2050004,consume,만병통치약,萬能療傷藥,万能疗伤药,All Cure Potion,万病治療薬,item/2050004
+item.2049100,consume,혼돈의 주문서 60%,混沌卷軸60%,混沌卷轴60%,Chaos Scroll 60%,混沌の書60%,item/2049100
+item.2049116,consume,놀라운 혼돈의 주문서 60%,驚訝的混沌卷軸60%,强化混沌卷轴,Miraculous Chaos Scroll 60%,驚きの混沌の書60%,item/2049116
+item.2049004,consume,순백의 주문서 10%,純白的咒文書10%,纯白卷轴,Pure Clean Slate Scroll 10%,純白の書10%,item/2049004
+item.2470001,consume,황금 망치 50%,黃金鐵鎚50%,黄金锤50%,Golden Hammer 50%,黄金つち50%,item/2470001
+item.2531000,consume,프로텍트 주문서,保護卷軸,防爆卷轴,Shielding Ward,プロテクトシールド,item/2531000
+item.2048310,consume,에디셔널 잠재능력 부여 주문서 60%,附加潛在能力賦予卷軸60%,附加潜能附加卷轴,Bonus Potential Scroll 60%,アディショナル潜在能力覚醒の書60%,item/2048310
 system.meso,system,메소,楓幣,金币,mesos,メル,item/4036313
 system.exp,system,경험치,經驗值,经验值,EXP,経験値,item/4036314
 system.guild,system,길드,公會,家族,guild,ギルド,item/2023300

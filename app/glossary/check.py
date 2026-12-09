@@ -9,6 +9,7 @@ import csv
 import datetime
 import json
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -40,7 +41,7 @@ def game_sources(row):
 
 
 def get_json(region, version, path):
-    """API가 가끔 500을 돌려줘 몇 번 다시 시도한다."""
+    """API가 가끔 500을 돌려줘 몇 번 다시 시도한다. 연달아 실패할 때가 있어 시도마다 조금 더 기다린다."""
     request = urllib.request.Request(f"{API}/{region}/{version}/{path}", headers={"User-Agent": "Mozilla/5.0"})
     for attempt in range(6):
         try:
@@ -49,6 +50,7 @@ def get_json(region, version, path):
         except (urllib.error.URLError, TimeoutError) as error:
             if attempt == 5:
                 raise RuntimeError(f"{region} {path}: {error}") from error
+            time.sleep(2 * (attempt + 1))
 
 
 def fetch(job):
@@ -105,7 +107,8 @@ def check_terms(rows, evidence):
             if row["category"] == "system" or (row["id"], lang) in PARTIAL_NAMES:
                 ok = any(word in (t["name"] + " " + t["excerpt"]).lower() for t in found)
             else:
-                ok = any(row[lang] == t["name"] for t in found)
+                # 클라이언트 이름 끝에 공백이 붙은 경우가 있어(블랙 비스크 등) 앞뒤 공백은 지우고 비교한다.
+                ok = any(row[lang] == t["name"].strip() for t in found)
             if not word or not ok:
                 errors.append(f"{row['id']} {lang}: '{row[lang]}'의 근거가 없음 {[t['name'] for t in found]}")
     return errors

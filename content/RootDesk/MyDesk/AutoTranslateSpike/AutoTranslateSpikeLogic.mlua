@@ -27,16 +27,18 @@ script AutoTranslateSpikeLogic extends Logic
 			self.panel.Enable = false
 			return
 		end
+		-- 검증 때는 item.1302030, item.2070000, item.2000000을 썼다.
+		-- 상점 아이템이 경매장 아이템으로 바뀌어 지금 데이터에 있는 아이템으로 바꿨다.
 		self.samples = {
 			{ term = "boss.zakum" },
 			{ term = "town.henesys" },
-			{ term = "item.1302030" },
-			{ term = "item.2070000" },
+			{ term = "item.1302149" },
+			{ term = "item.2531000" },
 			{ term = "system.meso" },
 			{ key = "shop_buy" },
 			{ key = "stat_bossDamage" },
 			{ key = "shop_notEnoughMeso" },
-			{ desc = "item.2000000" },
+			{ desc = "item.2000005" },
 		}
 		self.closeHandler = self.closeButton:ConnectEvent(ButtonClickEvent, self.OnClose)
 		self:Refresh()

@@ -1,6 +1,6 @@
 {
   "api": "https://maplestory.io/api",
-  "fetchedOn": "2026-12-08",
+  "fetchedOn": "2026-12-09",
   "clients": {
     "ko": "KMS 389",
     "zhTw": "TWMS 256",
@@ -249,267 +249,6195 @@
         }
       }
     },
-    "item.1302275": {
-      "item/1302275": {
+    "item.1302012": {
+      "item/1302012": {
         "ko": {
-          "name": "파프니르 미스틸테인",
+          "name": "레드 카타나",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "夫尼爾長青劍",
+          "name": "火焰刀",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "法弗纳银槲之剑",
+          "name": "火焰刀",
           "excerpt": ""
         },
         "en": {
-          "name": "Fafnir Mistilteinn",
+          "name": "Red Katana",
           "excerpt": ""
         },
         "ja": {
-          "name": "ファフニールミスティルテーイン",
+          "name": "妖刀",
           "excerpt": ""
         }
       }
     },
-    "item.1452205": {
-      "item/1452205": {
+    "item.1302018": {
+      "item/1302018": {
         "ko": {
-          "name": "파프니르 윈드체이서",
+          "name": "아츠",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "夫尼爾風之長弓",
+          "name": "湯勺",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "法弗纳追风者",
+          "name": "汤勺",
           "excerpt": ""
         },
         "en": {
-          "name": "Fafnir Wind Chaser",
+          "name": "Khan",
           "excerpt": ""
         },
         "ja": {
-          "name": "ファフニールウィンドチェイサー",
+          "name": "アーツ",
           "excerpt": ""
         }
       }
     },
-    "item.1302030": {
-      "item/1302030": {
+    "item.1302023": {
+      "item/1302023": {
         "ko": {
-          "name": "메이플 켈트 소드",
+          "name": "프라우테",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "楓葉戰劍",
+          "name": "坲羅劍",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "枫叶剑",
+          "name": "六脉神剑",
           "excerpt": ""
         },
         "en": {
-          "name": "Maple Soul Singer",
+          "name": "Fraute",
           "excerpt": ""
         },
         "ja": {
-          "name": "メイプルバゼラード",
+          "name": "プラーテ",
           "excerpt": ""
         }
       }
     },
-    "item.1472030": {
-      "item/1472030": {
+    "item.1302056": {
+      "item/1302056": {
         "ko": {
-          "name": "메이플 스론즈",
+          "name": "스파타",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "楓葉指套",
+          "name": "紫凌劍",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "小枫叶拳",
+          "name": "一刀两断",
           "excerpt": ""
         },
         "en": {
-          "name": "Maple Claw",
+          "name": "Kopis",
           "excerpt": ""
         },
         "ja": {
-          "name": "メイプルスロンズ",
+          "name": "ファルシオン",
           "excerpt": ""
         }
       }
     },
-    "item.1382009": {
-      "item/1382009": {
+    "item.1302059": {
+      "item/1302059": {
         "ko": {
-          "name": "메이플 스태프",
+          "name": "드래곤 카라벨라",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "楓葉之杖",
+          "name": "龍泉劍",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "枫叶权杖",
+          "name": "狂龙闪电剑",
           "excerpt": ""
         },
         "en": {
-          "name": "Maple Staff",
+          "name": "Dragon Carabella",
           "excerpt": ""
         },
         "ja": {
-          "name": "メイプルスタッフ",
+          "name": "ドラゴンカラベラ",
           "excerpt": ""
         }
       }
     },
-    "item.1002357": {
-      "item/1002357": {
+    "item.1302149": {
+      "item/1302149": {
         "ko": {
-          "name": "자쿰의 투구",
+          "name": "막스 반 레온 세이버",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "殘暴炎魔頭盔",
+          "name": "莫斯凡雷恩馬刀",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "扎昆头盔",
+          "name": "麦克斯班·雷昂军刀",
           "excerpt": ""
         },
         "en": {
-          "name": "Zakum Helmet",
+          "name": "Marx Von Leon Sabre",
           "excerpt": ""
         },
         "ja": {
-          "name": "ジャクムの兜(旧式)",
+          "name": "マックスヴァンレオンセイバー",
           "excerpt": ""
         }
       }
     },
-    "item.1122000": {
-      "item/1122000": {
+    "item.1312010": {
+      "item/1312010": {
         "ko": {
-          "name": "혼테일의 목걸이",
+          "name": "미하일",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "闇黑龍王項鍊",
+          "name": "黃金斧",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "黑龙项环",
+          "name": "米哈尔",
           "excerpt": ""
         },
         "en": {
-          "name": "Horntail Necklace",
+          "name": "Mikhail",
           "excerpt": ""
         },
         "ja": {
-          "name": "ホーンテイルのネックレス",
+          "name": "ミハエル",
           "excerpt": ""
         }
       }
     },
-    "item.1003797": {
-      "item/1003797": {
+    "item.1312011": {
+      "item/1312011": {
         "ko": {
-          "name": "하이네스 워리어헬름",
+          "name": "리프 엑스",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "高貴的戰士頭盔",
+          "name": "花靈之斧",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "高贵战士头盔",
+          "name": "花灵之斧",
           "excerpt": ""
         },
         "en": {
-          "name": "Royal Warrior Helm",
+          "name": "Gaea",
           "excerpt": ""
         },
         "ja": {
-          "name": "ハイネスウォーリアヘルム",
+          "name": "リーフアックス",
           "excerpt": ""
         }
       }
     },
-    "item.1102041": {
-      "item/1102041": {
+    "item.1312015": {
+      "item/1312015": {
         "ko": {
-          "name": "분홍색 모험가의 망토",
+          "name": "비펜니스",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "粉紅冒險家披風",
+          "name": "雙利刃斧",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "浪人披风(粉)",
+          "name": "战魂之斧",
           "excerpt": ""
         },
         "en": {
-          "name": "Pink Adventurer Cape",
+          "name": "Vifennis",
           "excerpt": ""
         },
         "ja": {
-          "name": "冒険者のマント(桃)",
+          "name": "ビペンニス",
           "excerpt": ""
         }
       }
     },
-    "item.1082002": {
-      "item/1082002": {
+    "item.1312030": {
+      "item/1312030": {
         "ko": {
-          "name": "노가다 목장갑",
+          "name": "토마호크",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "工地手套",
+          "name": "印第安戰斧",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "工地手套",
+          "name": "烛影摇红",
           "excerpt": ""
         },
         "en": {
-          "name": "Work Gloves",
+          "name": "Tomahawk",
           "excerpt": ""
         },
         "ja": {
-          "name": "軍手",
+          "name": "トマホーク",
           "excerpt": ""
         }
       }
     },
-    "item.2000000": {
-      "item/2000000": {
+    "item.1312097": {
+      "item/1312097": {
         "ko": {
-          "name": "빨간 포션",
+          "name": "드래고닉 라피스라엑스",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "紅色藥水",
+          "name": "夢幻龍之琉拉之斧",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "红色药水",
+          "name": "神龙水晶斧",
           "excerpt": ""
         },
         "en": {
-          "name": "Red Potion",
+          "name": "Dragonic Lapis Axe",
           "excerpt": ""
         },
         "ja": {
-          "name": "赤い薬",
-          "excerpt": "赤い薬草で作った薬。 HPを50回"
+          "name": "ドラゴニックラピスラアックス",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1312095": {
+      "item/1312095": {
+        "ko": {
+          "name": "막스 반 레온 엑스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "莫斯凡雷恩之斧",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "麦克斯班·雷昂战斧",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Marx Von Leon Axe",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "マックスヴァンレオンアックス",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1322020": {
+      "item/1322020": {
+        "ko": {
+          "name": "모던스튬",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黃金暴風錘",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黄金暴风锤",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Bent Judgement",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "モダンスチュム",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1322028": {
+      "item/1322028": {
+        "ko": {
+          "name": "골든해머",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "釘頭錘",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "钉头锤",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Heaven's Justice",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ゴールデンハンマー",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1322029": {
+      "item/1322029": {
+        "ko": {
+          "name": "루인해머",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "毀滅之鎚",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "雷神钉",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Ruin Hammer",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "トライアングルギムレット",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1322045": {
+      "item/1322045": {
+        "ko": {
+          "name": "배틀해머",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "海克力斯之錘",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "震雷钉",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Battle Hammer",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "バトルハンマー",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1322137": {
+      "item/1322137": {
+        "ko": {
+          "name": "드래고닉 라피스라해머",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "夢幻龍之琉拉鬥錘",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "神龙水晶锤",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragonic Lapis Hammer",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴニックラピスラハンマー",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1322135": {
+      "item/1322135": {
+        "ko": {
+          "name": "막스 반 레온 해머",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "莫斯凡雷恩鬥錘",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "麦克斯班·雷昂战锤",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Marx Von Leon Hammer",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "マックスヴァンレオンハンマー",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1402012": {
+      "item/1402012": {
+        "ko": {
+          "name": "그륜힐",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "霸王劍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "霸王剑",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Doombringer",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "グリュンヒル",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1402015": {
+      "item/1402015": {
+        "ko": {
+          "name": "그레이트 로헨",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "亞歷山大之劍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "亚历山大之剑",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Heaven's Gate",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "グレートロヘン",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1402016": {
+      "item/1402016": {
+        "ko": {
+          "name": "라 투핸더",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "雙手鐳劍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "所罗门之剑",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Devil's Sunrise",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "クレイモア",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1402035": {
+      "item/1402035": {
+        "ko": {
+          "name": "참화도",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "赤焰刀",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "斩天刀",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "The Beheader",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "殲滅刀",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1402036": {
+      "item/1402036": {
+        "ko": {
+          "name": "드래곤 클레이모어",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "狂龍劍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "飞龙巨剑",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragon Claymore",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴンクレイモア",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1402091": {
+      "item/1402091": {
+        "ko": {
+          "name": "막스 반 레온 스워드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "莫斯凡雷恩電雷劍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "麦克斯班·雷昂长剑",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Marx Von Leon Sword",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "マックスヴァンレオンスワード",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1412008": {
+      "item/1412008": {
+        "ko": {
+          "name": "크로노",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "雷電斧",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "雷电斧",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Chrono",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "クロノ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1412009": {
+      "item/1412009": {
+        "ko": {
+          "name": "헬리오스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "大力神之斧",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "大力神之斧",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Helios",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ヘリオス",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1412010": {
+      "item/1412010": {
+        "ko": {
+          "name": "클로니안 엑스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "格洛斧",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "项羽之斧",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Colonian Axe",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ジャッドバラアックス",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1412021": {
+      "item/1412021": {
+        "ko": {
+          "name": "타바르",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "雷神大斧",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "龙魂祭",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Tavar",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "バタフライ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1412026": {
+      "item/1412026": {
+        "ko": {
+          "name": "드래곤 배틀엑스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "龍王之斧",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "炼狱魔龙斧",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragon Battle Axe",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴンタスク",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1412033": {
+      "item/1412033": {
+        "ko": {
+          "name": "타임리스 타바르진",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "永恆碎黿斧",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "永恒碎鼋斧",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Timeless Tabarzin",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "タイムリーフタバルジン",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1422010": {
+      "item/1422010": {
+        "ko": {
+          "name": "호프만",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "封魂之錘",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "封魂之锤",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Gigantic Sledge",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ホーフマン",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1422012": {
+      "item/1422012": {
+        "ko": {
+          "name": "크롬",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "雷神之錘",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "雷神之锤",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "The Morningstar",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "クロム",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1422013": {
+      "item/1422013": {
+        "ko": {
+          "name": "레오마이트",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "鐳奧釘錘",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "狮子之魂",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Leomite",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "レオマイト",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1422027": {
+      "item/1422027": {
+        "ko": {
+          "name": "골든 스미스해머",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "神匠之錘",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "泰坦之锤",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Golden Smith Hammer",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブラッドアイ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1422028": {
+      "item/1422028": {
+        "ko": {
+          "name": "드래곤 플레임",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "龍之焰",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "金龙轰天锤",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragon Flame",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴンプールトウム ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1422037": {
+      "item/1422037": {
+        "ko": {
+          "name": "타임리스 벨로체",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "永恆威震天",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "永恒威震天",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Timeless Bellocce",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "タイムリーフベロチェ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1432007": {
+      "item/1432007": {
+        "ko": {
+          "name": "스페판",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "銀龍槍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "银龙枪",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Redemption",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "スペハン",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1432010": {
+      "item/1432010": {
+        "ko": {
+          "name": "호진공창",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "奧丁手戟",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "奥丁手戟",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Omega Spear",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "歯翼月牙",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1432011": {
+      "item/1432011": {
+        "ko": {
+          "name": "페어프로즌",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "佛羅利刃",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "寒冰破魔枪",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Fairfrozen",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "パルチザン",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1432030": {
+      "item/1432030": {
+        "ko": {
+          "name": "피나카",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "火尖槍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "红莲落神枪",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Pinaka",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "テポストピリー",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1432102": {
+      "item/1432102": {
+        "ko": {
+          "name": "드래고닉 벨룸 스피어",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "夢幻龍之佩倫之火槍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "神龙贝伦之矛",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragonic Bellum Spear",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴニックベルルームスピア",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1432084": {
+      "item/1432084": {
+        "ko": {
+          "name": "막스 반 레온 스피어",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "莫斯凡雷恩長槍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "麦克斯班·雷昂枪",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Marx Von Leon Spear",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "マックスヴァンレオンスピア",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1442008": {
+      "item/1442008": {
+        "ko": {
+          "name": "황룡도",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黃龍刀",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黄龙刀",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "The Gold Dragon",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "黄龍刀",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1442019": {
+      "item/1442019": {
+        "ko": {
+          "name": "월아산",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "月神刀",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "月神刀",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Eclipse",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "月牙刀",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1442020": {
+      "item/1442020": {
+        "ko": {
+          "name": "핼버드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "飛翔斧",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "巨灵开山斧",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Hellslayer",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "タバール",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1442044": {
+      "item/1442044": {
+        "ko": {
+          "name": "제드버그",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "阿基里斯斧矛",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "战魂斗杀戟",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Zedbug",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "チュロイバー",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1442139": {
+      "item/1442139": {
+        "ko": {
+          "name": "드래고닉 모글레이",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "夢幻龍之莫格雷",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "神龙女巫之矛",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragonic Machlear",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴニックモーグルレイ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1442113": {
+      "item/1442113": {
+        "ko": {
+          "name": "막스 반 레온 핼버드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "莫斯凡雷恩飛翔矛",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "麦克斯班·雷昂巨灵开山斧",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Marx Von Leon Halberd",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "マックスヴァンレオンタバール",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1372016": {
+      "item/1372016": {
+        "ko": {
+          "name": "피닉스 완드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "鳳凰短杖",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "凤凰短杖",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Phoenix Wand",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "デザートワンド",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1372009": {
+      "item/1372009": {
+        "ko": {
+          "name": "마기코라스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "聖權杖",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "慈悲为怀",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Magicodar",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "マギコダール",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1372010": {
+      "item/1372010": {
+        "ko": {
+          "name": "다이몬의 완드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "鬼頭杖",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "嗜魂法杖",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dimon Wand",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ダイモンワンド",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1372032": {
+      "item/1372032": {
+        "ko": {
+          "name": "드래곤 완드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "聖龍短杖",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "佘太君龙杖",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragon Wand",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴンヘッド",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1372044": {
+      "item/1372044": {
+        "ko": {
+          "name": "타임리스 엔릴 티어",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "永恆天使氣息",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "永恒蝶翼杖",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Timeless Enlil Tear",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "タイムリーフエンリルティア",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1372080": {
+      "item/1372080": {
+        "ko": {
+          "name": "알마 반 레온 완드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "爾瑪凡雷恩短杖",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "阿尔玛班·雷昂短杖",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Alma Von Leon Wand",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アルマヴァンレオンワンド",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1382010": {
+      "item/1382010": {
+        "ko": {
+          "name": "레이든 스태프",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "死靈法杖",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "死灵法杖",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dark Ritual",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "レイドンスタッフ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1382008": {
+      "item/1382008": {
+        "ko": {
+          "name": "케이그",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "魔靈之魂",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "魔灵之魂",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Kage",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ケイグ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1382035": {
+      "item/1382035": {
+        "ko": {
+          "name": "블루마린",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "怒濤之杖",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "冰肌玲珑杖",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Marine",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブルーマリン",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1382127": {
+      "item/1382127": {
+        "ko": {
+          "name": "드래고닉 레바테인",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "夢幻龍之勝利之劍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "神龙毁灭之杖",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragonic Laevateinn",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴニックメガウッドスタッフ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1382102": {
+      "item/1382102": {
+        "ko": {
+          "name": "알마 반 레온 스태프",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "爾瑪凡雷恩長杖",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "阿尔玛班·雷昂长杖",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Alma Von Leon Staff",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アルマヴァンレオンスタッフ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1452009": {
+      "item/1452009": {
+        "ko": {
+          "name": "레드 힌켈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "赤神弓",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "赤神弓",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Hinkel",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ヒュンケル(赤)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1452013": {
+      "item/1452013": {
+        "ko": {
+          "name": "파이어 아룬드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "火焰艾倫弓",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "朱雀弓",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Fire Arund",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アールン(火)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1452025": {
+      "item/1452025": {
+        "ko": {
+          "name": "메투스 블루",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍色梅杜斯",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "蓝色梅杜斯",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Metus",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "メトス(青)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1452019": {
+      "item/1452019": {
+        "ko": {
+          "name": "화이트 니스록",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "白色雷鳥弓",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "天鹰弓(白)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "White Nisrock",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ニスロック(白)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1452132": {
+      "item/1452132": {
+        "ko": {
+          "name": "드래고닉 바리사다",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "夢幻龍之 巴力沙達",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "神龙水精灵弓",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragonic Barisetter",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴニックバァリサダ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1452107": {
+      "item/1452107": {
+        "ko": {
+          "name": "팍스 반 레온 보우",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "帕斯凡雷恩弓",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "帕克斯班·雷昂弓",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Fox Von Leon Bow",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "パックスヴァンレオンボウ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1462009": {
+      "item/1462009": {
+        "ko": {
+          "name": "그로스야거",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "破天弩弓",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "破天弩弓",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Gross Jaeger",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "グロスヤガ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1462011": {
+      "item/1462011": {
+        "ko": {
+          "name": "파이어 샬리트",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "炎帝弩弓",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "炎帝弩弓",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Fire Raven",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "シャリット(火)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1462022": {
+      "item/1462022": {
+        "ko": {
+          "name": "옐로우 크로우",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黃色可撒弩",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黄色可撒弩",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Yellow Crow",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アーキアプテリスク(黄)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1462015": {
+      "item/1462015": {
+        "ko": {
+          "name": "화이트 네쉐르",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "白色獵鷹弓",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "光圣鹞弩(白)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "White Neschere",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ネシェル(白)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1462039": {
+      "item/1462039": {
+        "ko": {
+          "name": "드래곤 샤인크로스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "飛龍弩",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黄金飞龙弩",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragon Shiner Cross",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴンアクゥアル",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1462094": {
+      "item/1462094": {
+        "ko": {
+          "name": "팍스 반 레온 크로스보우",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "帕斯凡雷恩十字弓",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "帕克斯班·雷昂弩",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Fox Von Leon Crossbow",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "パックスヴァンレオンクロスボウ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1472026": {
+      "item/1472026": {
+        "ko": {
+          "name": "황갑충",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黃閃電甲",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "红闪电甲",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Brown Scarab",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ビートル(黄)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1472031": {
+      "item/1472031": {
+        "ko": {
+          "name": "코브라스티어",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "龍之拳",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "龙之拳",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Black Mamba",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "コブラスティア",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1472033": {
+      "item/1472033": {
+        "ko": {
+          "name": "캐스터스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "卡帝斯拳套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "虎纹拳套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Casters",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "スカイドラゴン",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1472053": {
+      "item/1472053": {
+        "ko": {
+          "name": "레드 크리븐",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "克利思拳套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "逆龙咆哮拳",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Craven",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ユニコーン",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1472051": {
+      "item/1472051": {
+        "ko": {
+          "name": "드래곤 그린 슬레브",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色龍牙拳刃",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "寒木升龙拳",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragon Green Sleeve",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴンスロンズ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1472118": {
+      "item/1472118": {
+        "ko": {
+          "name": "녹스 반 레온 가즈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "諾斯凡雷恩鬥拳",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "诺克斯班·雷昂斗拳",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Nox Von Leon Guards",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ノックスヴァンレオンカーズ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1332018": {
+      "item/1332018": {
+        "ko": {
+          "name": "칸디네",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "鳳凰刃",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "凤凰刃",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Kandine",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "カンディネ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1332022": {
+      "item/1332022": {
+        "ko": {
+          "name": "카타르",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "小妖精刀",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "小妖精刀",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Angelic Betrayal",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "カタール",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1332026": {
+      "item/1332026": {
+        "ko": {
+          "name": "커세어",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "可撒之劍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "闪电刃",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Cursayer",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "チラニュム",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1332051": {
+      "item/1332051": {
+        "ko": {
+          "name": "골드 트윈 나이프",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黃金雙刃",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黄金双牙钩",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Gold Double Knife",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ゴールドツインクロー",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1332153": {
+      "item/1332153": {
+        "ko": {
+          "name": "드래고닉 나겔링",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "夢幻龍之拿克的短劍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "神龙纳格林之刃",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragonic Nageling",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴニックナゲリング",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1332126": {
+      "item/1332126": {
+        "ko": {
+          "name": "녹스 반 레온 대거",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "諾斯凡雷恩短刀",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "诺克斯班·雷昂匕首",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Nox Von Leon Dagger",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ノックスヴァンレオンダガー",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1342005": {
+      "item/1342005": {
+        "ko": {
+          "name": "천무도",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "天無刀",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "天舞刀",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Heavenly Katara",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "サウザンドブレイド",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1342006": {
+      "item/1342006": {
+        "ko": {
+          "name": "용화도",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "龍華刀",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "龙火刀",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blazing Dragon Katara",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラコブレイド",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1342007": {
+      "item/1342007": {
+        "ko": {
+          "name": "만혈도",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "萬血刀",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "万血刀",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Bloodsoaked Katara",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブラッディーブレイド",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1342008": {
+      "item/1342008": {
+        "ko": {
+          "name": "유성도",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "流星刀",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "流星刀",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Meteor Katara",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ムーンブレイド",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1342042": {
+      "item/1342042": {
+        "ko": {
+          "name": "드래고닉 용연도",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "夢幻龍之永炎刀",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "神龙熔岩刀",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragonic Dragon Katara",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴニックネイルフックブレイド",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1342011": {
+      "item/1342011": {
+        "ko": {
+          "name": "타임리스 코션",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "永恆之刃",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "永恒之刃",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Timeless Katara",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "タイムリーフミリオンブレイド",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1482009": {
+      "item/1482009": {
+        "ko": {
+          "name": "베이아 크래쉬",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "拜爾毀滅拳套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "强袭拳甲",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Beia Crash",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ベイアクラシュー",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1482010": {
+      "item/1482010": {
+        "ko": {
+          "name": "스틸르노",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紗羅毀滅拳套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "破坏者",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Steel Renault",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "スチールルノ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1482011": {
+      "item/1482011": {
+        "ko": {
+          "name": "백혈귀",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "吸血鬼之爪",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "三刃雪钩",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "White Fangz",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "百血鬼",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1482012": {
+      "item/1482012": {
+        "ko": {
+          "name": "킹 센트",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "王者毀滅拳套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "剑龙拳甲",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "King Cent",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "キングセント",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1482105": {
+      "item/1482105": {
+        "ko": {
+          "name": "드래고닉 크루시오",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "夢幻龍之船員西歐",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "神龙钻心拳套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragonic Crusio",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴニッククルシオ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1482080": {
+      "item/1482080": {
+        "ko": {
+          "name": "코라 반 레온 클로",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "柯拉凡雷恩之爪",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "科拉班·雷昂爪",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Cora Von Leon Claw",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "コーラヴァンレオンクロー",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1492009": {
+      "item/1492009": {
+        "ko": {
+          "name": "어비스 슈터",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "深淵射手",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "重装手铳",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Abyss Shooter",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アビスシューター",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1492010": {
+      "item/1492010": {
+        "ko": {
+          "name": "인피티니",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "因弗蒂之槍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "雷明顿",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Infinity's Wrath",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "インピティーニ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1492011": {
+      "item/1492011": {
+        "ko": {
+          "name": "피스메이커",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "調停者",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "鲁格",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "The Peacemaker",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ピースメイカー",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1492012": {
+      "item/1492012": {
+        "ko": {
+          "name": "콘체르토",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "死亡協奏曲",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "金枪",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Concerto",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "コンチェルト",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1492104": {
+      "item/1492104": {
+        "ko": {
+          "name": "드래고닉 템페스트",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "夢幻龍之颱風",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "神龙暴风短枪",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragonic Tempest",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴニックテンペスト",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1492081": {
+      "item/1492081": {
+        "ko": {
+          "name": "코라 반 레온 피스톨",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "柯拉凡雷恩火槍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "科拉班·雷昂短枪",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Cora Von Leon Pistol",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "コーラヴァンレオンピストル",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1522009": {
+      "item/1522009": {
+        "ko": {
+          "name": "에오로",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "艾奧羅",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "魔灵之翼",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Twin Zephyrs",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "エオロ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1522010": {
+      "item/1522010": {
+        "ko": {
+          "name": "실피드 스카이아",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "斯皮德斯凱亞",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "仙女弩",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Sylvan Hunters",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "シルフィードスカイア",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1522011": {
+      "item/1522011": {
+        "ko": {
+          "name": "하이네스 윌",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "海內斯月",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "海神弩",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Royal Decrees",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ハイネスウィル",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1522012": {
+      "item/1522012": {
+        "ko": {
+          "name": "래티나",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "雷緹娜",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "飞燕弩枪",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Final Retorts",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "レティナ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1522014": {
+      "item/1522014": {
+        "ko": {
+          "name": "드래곤 하이네스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "龍之海內斯",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "金龙弩枪",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragon Majesty",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴンハイネス",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1522056": {
+      "item/1522056": {
+        "ko": {
+          "name": "팍스 반 레온 듀얼보우건",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "帕斯凡雷恩雙弩槍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "帕克斯班·雷昂双弩枪",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Fox Von Leon Dual Bowguns",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "パックスヴァンレオンデュアルボウガン",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1532009": {
+      "item/1532009": {
+        "ko": {
+          "name": "헬크래쉬",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "火紋火箭炮",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "地狱突击",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Infernalizer",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ヘルクラッシュ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1532010": {
+      "item/1532010": {
+        "ko": {
+          "name": "라이노",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "萊諾",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "犀牛",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Deck Sweeper",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ライノ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1532011": {
+      "item/1532011": {
+        "ko": {
+          "name": "알베로",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "阿貝羅 ",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "阿维罗",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Bilge Breaker",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": " アルベロ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1532012": {
+      "item/1532012": {
+        "ko": {
+          "name": "크뤼소스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黃金火箭炮",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "克吕索斯",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Gilded Giant",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "クリューソス",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1532040": {
+      "item/1532040": {
+        "ko": {
+          "name": "드래고닉 피하트 슈톨츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "夢幻龍之皮哈特火箭筒",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "神龙血心火炮",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Dragonic Gilded Titan",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴニックフィハトシュトルツ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1532019": {
+      "item/1532019": {
+        "ko": {
+          "name": "코라 반 레온 시즈건",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "柯拉凡雷恩精銳火砲",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "科拉班·雷昂攻城炮",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Cora Von Leon Siege Gun",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "コーラヴァンレオンシズガン",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1352003": {
+      "item/1352003": {
+        "ko": {
+          "name": "무한의 마법 화살",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "無限的魔法箭",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "无限魔法箭矢",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Infinite Magic Arrows",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "無限の魔法の矢",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1092015": {
+      "item/1092015": {
+        "ko": {
+          "name": "스틸 에인션트 실드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "鋼鐵古代盾牌",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "钢铁古盾牌",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Steel Ancient Shield",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "エンシェントシールド(鋼)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1092023": {
+      "item/1092023": {
+        "ko": {
+          "name": "스틸 아퀼라 실드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "青銅尖刺護盾",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "铜狮鹫盾",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Steel Aquila Shield",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "イーグルシールド(鋼)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1092026": {
+      "item/1092026": {
+        "ko": {
+          "name": "브론즈 칼칸",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "青銅圓盾",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "铜圣十字盾",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Bronze Kalkan",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "カルカン(銅)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1099004": {
+      "item/1099004": {
+        "ko": {
+          "name": "극한의 포스실드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "極限的力量之盾",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "极限军团盾",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Force Shield of Extremes",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "極限のフォースシールド",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1092060": {
+      "item/1092060": {
+        "ko": {
+          "name": "블루 드래곤 실드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍龍盾牌",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "青龙盾牌",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Dragon Shield",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブルードラゴンシールド",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1092058": {
+      "item/1092058": {
+        "ko": {
+          "name": "타임리스 카이트 실드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "永恆寒冰盾",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "永恒寒冰盾",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Timeless Kite Shield",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "タイムリーフウォーリアシールド",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1102026": {
+      "item/1102026": {
+        "ko": {
+          "name": "초록색 세라프의 망토",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠妖精披風",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "绿妖精披风",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Seraph Cape",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "シェラプマント(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1102139": {
+      "item/1102139": {
+        "ko": {
+          "name": "제뉴미스트의 망토",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "蒙特鳩的披風",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "蒙特鸠披风",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Zenumist's Cape",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ジェニミストのマント(アップグレード)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1102047": {
+      "item/1102047": {
+        "ko": {
+          "name": "하늘색 실리스의 망토",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "深藍色西麗斯斗篷",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "伯爵披风",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Turquoise Musketeer Cape",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "シリスマント(空)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1102172": {
+      "item/1102172": {
+        "ko": {
+          "name": "타임리스 문라이트",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "永恆月光服",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "永恒不灭披风",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Timeless Moonlight",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "タイムリーフムーンライト",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002287": {
+      "item/1002287": {
+        "ko": {
+          "name": "베이지 웨어캡",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黃司令帽",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "白黄司令帽",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Beige Patriot",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ウェアキャップ(駱)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002275": {
+      "item/1002275": {
+        "ko": {
+          "name": "블루 골드윙캡",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍色飛翔帽",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "蓝黄金翼帽",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Falcon",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "G.ウィングキャップ(青)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002404": {
+      "item/1002404": {
+        "ko": {
+          "name": "그린 아데스햇",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色昂斯頭盔",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "鹰眼头盔(绿)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Arlic Helmet",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アデスヘッド(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002406": {
+      "item/1002406": {
+        "ko": {
+          "name": "레드 아르나햇",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色阿爾納帽",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "飞羽帽(红)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Arnah Cap",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アルナヘッド(赤)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002547": {
+      "item/1002547": {
+        "ko": {
+          "name": "레드 헌터",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色獵人帽",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "红猎人帽子",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Hunter",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "レッドハンターハット",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1003156": {
+      "item/1003156": {
+        "ko": {
+          "name": "팍스 반 레온 헬멧",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "帕斯凡雷恩頭盔",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "帕克斯班·雷昂头盔",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Fox Von Leon Helmet",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "パックスヴァンレオンヘルメット",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1050062": {
+      "item/1050062": {
+        "ko": {
+          "name": "베이지 리넥스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黃飄雲之衣",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黄飘云之衣",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Beige Linnex",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "リネックス(薄茶)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1050075": {
+      "item/1050075": {
+        "ko": {
+          "name": "레드 프리스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅宮衣",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "红宫衣",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Pris",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "プリス(赤)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1051082": {
+      "item/1051082": {
+        "ko": {
+          "name": "레드 아네스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色高麗貴婦袍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "红色高丽贵妇袍",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Anes",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アネス(赤)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1050106": {
+      "item/1050106": {
+        "ko": {
+          "name": "그린 아르주나",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色卡那裝",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "绿飞羽服",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Arzuna",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アルジュナ(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1052071": {
+      "item/1052071": {
+        "ko": {
+          "name": "레드 맨틀",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色獵人服",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "红色斗篷",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Mantle",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "レッドラーバ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1052301": {
+      "item/1052301": {
+        "ko": {
+          "name": "팍스 반 레온 배틀슈트",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "帕斯凡雷恩戰鬥套裝",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "帕克斯班·雷昂战斗套装",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Fox Von Leon Battle Suit",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "パックスヴァンレオンスーツ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072165": {
+      "item/1072165": {
+        "ko": {
+          "name": "베이지 리넥스슈즈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黃箭魂鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黄箭魂鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Beige Elf Shoes",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "リネックスシューズ(栗)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072182": {
+      "item/1072182": {
+        "ko": {
+          "name": "블루 윙부츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍飛翼鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "蓝飞翼鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Wing Boots",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ウィングブーツ(青)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072203": {
+      "item/1072203": {
+        "ko": {
+          "name": "레드 아데스슈즈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色昂斯鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "夜精灵靴(红)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Ades Shoes",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アデスシューズ(緋)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072227": {
+      "item/1072227": {
+        "ko": {
+          "name": "레드 아르나슈즈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色阿爾納鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "飞羽鞋(红)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Arnah Shoes",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アルナシューズ(赤)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072269": {
+      "item/1072269": {
+        "ko": {
+          "name": "레드 헌터 슈즈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色獵人鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "红猎人鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Hunter Shoes",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "レッドハンターシューズ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072473": {
+      "item/1072473": {
+        "ko": {
+          "name": "팍스 반 레온 워 부츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "帕斯凡雷恩戰鬥鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "帕克斯班·雷昂战斗鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Fox Von Leon War Boots",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "パックスヴァンレオンウォーブーツ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082107": {
+      "item/1082107": {
+        "ko": {
+          "name": "골드 아이즈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黃金神眼手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黄金神眼手套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Gold Eyes",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アイズ(金)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082109": {
+      "item/1082109": {
+        "ko": {
+          "name": "레드 코든",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅天使手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "红天使手套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Cordon",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "コードン(赤)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082125": {
+      "item/1082125": {
+        "ko": {
+          "name": "레드 아데브",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色亞達夫手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "弦影手套(红)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Focus",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アデブ(赤)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082158": {
+      "item/1082158": {
+        "ko": {
+          "name": "레드 아르시나",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色條紋手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "红色条纹手套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Arcina",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アルシナ(赤)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082163": {
+      "item/1082163": {
+        "ko": {
+          "name": "레드 헌터 글로브",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色獵人手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "红猎人手套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Hunter Gloves",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "レッドハンター",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082287": {
+      "item/1082287": {
+        "ko": {
+          "name": "팍스 반 레온 핸드가드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "帕斯凡雷恩手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "帕克斯班·雷昂护手",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Fox Von Leon Gloves",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "パックスヴァンレオンハンドガード",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1102264": {
+      "item/1102264": {
+        "ko": {
+          "name": "팍스 반 레온 망토",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "帕斯凡雷恩披風",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "帕克斯班·雷昂披风",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Fox Von Leon Cape",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "パックスヴァンレオンマント",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002283": {
+      "item/1002283": {
+        "ko": {
+          "name": "퍼플 루크",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紫天空之帽",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "紫天空之帽",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Purple Nightfox",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ルーク(紫)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002327": {
+      "item/1002327": {
+        "ko": {
+          "name": "브라운 피레타햇",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "褐色海盜帽",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "褐色海盗帽",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Brown Pireta Hat",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ピレタヘッド(茶)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002324": {
+      "item/1002324": {
+        "ko": {
+          "name": "브라운 쉐이드햇",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "褐扣帶帽",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "褐扣带帽",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Brown Osfa Hat",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "シェイドヘッド(茶)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002380": {
+      "item/1002380": {
+        "ko": {
+          "name": "그린 카날 후드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色卡奈頭巾",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "侠盗帽(绿)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Canal Hood",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "カナルフード(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002550": {
+      "item/1002550": {
+        "ko": {
+          "name": "블랙 가리나 후드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黑色格麗納帽",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黑色格莱西头盔",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Black Garina Hood",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブラックライジングフード",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1003157": {
+      "item/1003157": {
+        "ko": {
+          "name": "녹스 반 레온 헬멧",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "諾斯凡雷恩頭盔",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "诺克斯班·雷昂头盔",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Nox Von Leon Helmet",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ノックスヴァンレオンヘルメット",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1040105": {
+      "item/1040105": {
+        "ko": {
+          "name": "브라운 스타드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "褐玄武之甲",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "褐玄武之甲",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Brown Studded Top",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "スタド(茶)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1041105": {
+      "item/1041105": {
+        "ko": {
+          "name": "그린 피라티드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠隱者之服",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "绿隐者之服",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Pirate Blouse",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ピラティト(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1040116": {
+      "item/1040116": {
+        "ko": {
+          "name": "브라운 쉐이드슈트",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "褐扣帶護甲",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "褐扣带护甲",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Brown Osfa Suit",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "シェイドアーマー(茶)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1061099": {
+      "item/1061099": {
+        "ko": {
+          "name": "퍼플 루티드 바지",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紫朱雀之褲",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "紫朱雀之裤",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Purple Mystique Pants",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ルティードパンツ(紫)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1061104": {
+      "item/1061104": {
+        "ko": {
+          "name": "그린 피라티드 치마",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠隱者之裙",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "绿骷髅皮裙",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Pirate Skirt",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ピラティトスカート(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1060105": {
+      "item/1060105": {
+        "ko": {
+          "name": "브라운 쉐이드슈트 바지",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "褐色勇者褲",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "褐色霹雳裤",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Brown Osfa Pants",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "シェイドパンツ(茶)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1050096": {
+      "item/1050096": {
+        "ko": {
+          "name": "그린 카티나스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色貓裝 ",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "绿侠盗服",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Katinas",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "カティナス(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1052072": {
+      "item/1052072": {
+        "ko": {
+          "name": "블랙 가리나",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黑色格麗納服",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黑色格丽纳",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Black Garina",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ストリートライジング",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1052302": {
+      "item/1052302": {
+        "ko": {
+          "name": "녹스 반 레온 배틀슈트",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "諾斯凡雷恩戰鬥套裝",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "诺克斯班·雷昂战斗套装",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Nox Von Leon Battle Suit",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ノックスヴァンレオンスーツ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072161": {
+      "item/1072161": {
+        "ko": {
+          "name": "퍼플 루티드슈즈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紫龍皮鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "紫龙皮鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Purple Mystique Shoes",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ルティードシューズ(紫)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072172": {
+      "item/1072172": {
+        "ko": {
+          "name": "그린 피레타부츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠飛影鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "绿飞影鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Pirate Boots",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ピラテブーツ(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072193": {
+      "item/1072193": {
+        "ko": {
+          "name": "브라운 쉐도우부츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "褐扣帶靴",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "褐扣带靴",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Brown Osfa Boots",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "シャドウブーツ(茶)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072213": {
+      "item/1072213": {
+        "ko": {
+          "name": "그린 가티나부츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色蒂娜長靴",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "侠盗长靴(绿)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Katina Boots",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ガティナブーツ(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072272": {
+      "item/1072272": {
+        "ko": {
+          "name": "블랙 가리나 슈즈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黑色卡里納鞋鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黑格丽纳鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Black Garina Shoes",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブラックライジングシューズ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072474": {
+      "item/1072474": {
+        "ko": {
+          "name": "녹스 반 레온 워 부츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "諾斯凡雷恩戰鬥鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "诺克斯班·雷昂战斗鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Nox Von Leon War Boots",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ノックスヴァンレオンウォーブーツ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082095": {
+      "item/1082095": {
+        "ko": {
+          "name": "브론즈 와이어스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "青銅名譽手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "青铜名誉手套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Bronze Rover",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ワイアース(銅)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082119": {
+      "item/1082119": {
+        "ko": {
+          "name": "퍼플 로버",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "德古拉紫手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "德古拉紫手套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Purple Larceny",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ローバ(紫)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082142": {
+      "item/1082142": {
+        "ko": {
+          "name": "그린 미스트라",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色米斯特手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "幻光手套(蓝)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Mystra",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ミストラ(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082135": {
+      "item/1082135": {
+        "ko": {
+          "name": "블루 아날린",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍色亞納林手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "侠盗手套(蓝)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Anelin",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アナリン(青)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082167": {
+      "item/1082167": {
+        "ko": {
+          "name": "블랙 가리나 글로브",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黑色格麗納手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黑色格丽纳手套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Black Garina Gloves",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ライジンググラブ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082288": {
+      "item/1082288": {
+        "ko": {
+          "name": "녹스 반 레온 핸드가드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "諾斯凡雷恩手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "诺克斯班·雷昂护手",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Nox Von Leon Gloves",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ノックスヴァンレオンハンドガード",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1102265": {
+      "item/1102265": {
+        "ko": {
+          "name": "녹스 반 레온 망토",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "諾斯凡雷恩披風",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "诺克斯班·雷昂披风",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Nox Von Leon Cape",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ノックスヴァンレオンマント",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002253": {
+      "item/1002253": {
+        "ko": {
+          "name": "블루 키튼서클렛",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍神聖之冠",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "蓝神圣之冠",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Infinium Circlet",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "キトンサクリット(青)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002271": {
+      "item/1002271": {
+        "ko": {
+          "name": "그린 크로스햇",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠十字帽",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "绿十字帽",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Galaxy",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "クロスハット(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002363": {
+      "item/1002363": {
+        "ko": {
+          "name": "녹견랑건",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色綢緞帽",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "圣职帽(绿)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Oriental Fury Hat",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "絹帽子(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002398": {
+      "item/1002398": {
+        "ko": {
+          "name": "그린 바르햇",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色巴爾帽",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "杰斯特帽(绿)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Varr Hat",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "バルヘッド(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002773": {
+      "item/1002773": {
+        "ko": {
+          "name": "골드 드래곤 크라운",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黃金龍頭冠",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "金龙头盔",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Gold Dragon Crown",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ゴールドドラゴンクラウン",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1003155": {
+      "item/1003155": {
+        "ko": {
+          "name": "알마 반 레온 헬멧",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "爾瑪凡雷恩頭盔",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "阿尔玛班·雷昂头盔",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Alma Von Leon Helmet",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アルマヴァンレオンヘルメット",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1050072": {
+      "item/1050072": {
+        "ko": {
+          "name": "그린 크리시스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠神仙之服",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "绿神仙之服",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Enigmatic",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "クリシス(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1050092": {
+      "item/1050092": {
+        "ko": {
+          "name": "녹견랑포",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠綢緞長袍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "绿祭司长袍",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Oriental Fury Coat",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "絹道袍(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1050102": {
+      "item/1050102": {
+        "ko": {
+          "name": "그린 바루나",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色羅赤裝",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "绿幻魔长袍",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Varuna",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "バルナ(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1052076": {
+      "item/1052076": {
+        "ko": {
+          "name": "블랙 로타네브",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍色羅達服",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "青龙长袍",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Czar",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブラックロタネブ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1052156": {
+      "item/1052156": {
+        "ko": {
+          "name": "타임리스 미스트 블루",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "永恆奧丁神袍",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "永恒奥神袍",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Timeless Myst Blue",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "タイムリーフミストブルー",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1052300": {
+      "item/1052300": {
+        "ko": {
+          "name": "알마 반 레온 배틀슈트",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "爾瑪凡雷恩戰鬥套裝",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "阿尔玛班·雷昂战斗套装",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Alma Von Leon Battle Suit",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アルマヴァンレオンスーツ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072159": {
+      "item/1072159": {
+        "ko": {
+          "name": "브라운 라피스샌들",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "褐水晶涼鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "褐水晶凉鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Brown Lapiz Sandals",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "クリスタルサンダル(茶)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072177": {
+      "item/1072177": {
+        "ko": {
+          "name": "그린 크리시아슈즈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠密林之鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "绿密林之鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Enigma Shoes",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "クリシアシューズ(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072206": {
+      "item/1072206": {
+        "ko": {
+          "name": "블루 넬리슈즈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍色艾倫鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "杰斯特鞋(蓝)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Neli Shoes",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ネリシューズ(青)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072223": {
+      "item/1072223": {
+        "ko": {
+          "name": "그린 바르슈즈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色巴爾鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "杰斯特鞋(绿)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Varr Shoes",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "バルシューズ(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072268": {
+      "item/1072268": {
+        "ko": {
+          "name": "블루 엘리멘탈 슈즈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍色羅達鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "蓝色元素鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Elemental Shoes",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブルーエレメンタルシューズ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072472": {
+      "item/1072472": {
+        "ko": {
+          "name": "알마 반 레온 워 부츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "爾瑪凡雷恩戰鬥鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "阿尔玛班·雷昂战斗鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Alma Von Leon War Boots",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アルマヴァンレオンウォーブーツ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082098": {
+      "item/1082098": {
+        "ko": {
+          "name": "브라운 로린",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "褐戰魂手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "褐战魂手套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Brown Lorin",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ローリン(茶)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082121": {
+      "item/1082121": {
+        "ko": {
+          "name": "그린 와이즈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "魔力綠手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "魔力绿手套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Clarity",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ワイズ(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082131": {
+      "item/1082131": {
+        "ko": {
+          "name": "블루 파쵸네",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍色貴族手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "杰斯特手套(蓝)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Sage",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "パチョネ(青)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082151": {
+      "item/1082151": {
+        "ko": {
+          "name": "그린 시아르",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色希亞手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "幻魔手套(绿)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Ciara",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "シアール(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082164": {
+      "item/1082164": {
+        "ko": {
+          "name": "블루 엘리멘탈 글로브",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍色羅達手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "蓝色元素手套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Elemental Gloves",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブルーエレメンタル",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082286": {
+      "item/1082286": {
+        "ko": {
+          "name": "알마 반 레온 핸드가드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "爾瑪凡雷恩手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "阿尔玛班·雷昂护手",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Alma Von Leon Gloves",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アルマヴァンレオンハンドガード",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1102263": {
+      "item/1102263": {
+        "ko": {
+          "name": "알마 반 레온 망토",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "爾瑪凡雷恩披風",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "阿尔玛班·雷昂披风",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Alma Von Leon Cape",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アルマヴァンレオンマント",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002094": {
+      "item/1002094": {
+        "ko": {
+          "name": "브론즈 플레닛",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "青銅戰盔",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "青铜战盔",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Bronze Planet",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブロンズプレニット",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002338": {
+      "item/1002338": {
+        "ko": {
+          "name": "레드 드래곤 바부타",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "赤龍頭盔",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "赤龙头盔",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Dragon Barbute",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ドラゴンバーバット(赤)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002531": {
+      "item/1002531": {
+        "ko": {
+          "name": "실버 그레이스 헬멧",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "銀色格萊西頭盔",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "银色格莱西头盔",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Silver Grace Helmet",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "グレースヘルム(銀)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002377": {
+      "item/1002377": {
+        "ko": {
+          "name": "그린 니르첸 투구",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色尼爾哲頭盔",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "龙纹头盔(绿)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Valhalla Helmet",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ニルチェンヘルム(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002551": {
+      "item/1002551": {
+        "ko": {
+          "name": "블루 드래곤 투구",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍色龍頭盔",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "蓝龙头盔",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Dragon Helmet",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブルードラゴン兜",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1003154": {
+      "item/1003154": {
+        "ko": {
+          "name": "막스 반 레온 헬멧",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "莫斯凡雷恩頭盔",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "麦克斯班·雷昂头盔",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Marx Von Leon Helmet",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "マックスヴァンレオンヘルメット",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1040104": {
+      "item/1040104": {
+        "ko": {
+          "name": "오리할콘 플라틴",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紫礦暴風甲",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "紫矿暴风甲",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Orihalcon Platine",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "オリハルコンプラティン",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1041119": {
+      "item/1041119": {
+        "ko": {
+          "name": "그린 발퀴레",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠貴族鎧甲",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "绿贵族铠甲",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Valkyrie",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ワルキューレ(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1040120": {
+      "item/1040120": {
+        "ko": {
+          "name": "그린 네오스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色涅奧斯盔甲",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "绿龙纹战甲",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Neos",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ネオス(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1060092": {
+      "item/1060092": {
+        "ko": {
+          "name": "오리할콘 플라틴 바지",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紫礦暴風褲",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "紫矿暴风裤",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Orihalcon Platine Pants",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "オリハルコンプラティン下",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1061120": {
+      "item/1061120": {
+        "ko": {
+          "name": "블러드 발퀴레 치마",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色虎雲裙",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "红色虎头裙",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blood Valkyrie Skirt",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ワルキューレスカート(赤)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1061121": {
+      "item/1061121": {
+        "ko": {
+          "name": "그린 엘소르 치마",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色厄索爾裙子",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "绿龙纹裙",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Lucida Skirt",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "エソールスカート(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1051077": {
+      "item/1051077": {
+        "ko": {
+          "name": "옐로우 배틀엠프리스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黃白銀鎧甲",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黄白银铠甲",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Yellow Battle Empress",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "バトルエムプリス(黄)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1052075": {
+      "item/1052075": {
+        "ko": {
+          "name": "블루 드래곤 아머",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍色龍盔甲",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "蓝龙装甲",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Dragon Armor",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブルードラゴンアーマー",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1052299": {
+      "item/1052299": {
+        "ko": {
+          "name": "막스 반 레온 배틀슈트",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "莫斯凡雷恩戰鬥套裝",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "麦克斯班·雷昂战斗套装",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Marx Von Leon Battle Suit",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "マックスヴァンレオンスーツ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072155": {
+      "item/1072155": {
+        "ko": {
+          "name": "퍼플 카젠부츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紫飛魂鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "紫飞魂鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Purple Carzen Boots",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "カゼンブーツ(紫)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072210": {
+      "item/1072210": {
+        "ko": {
+          "name": "레드 리버스부츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色水晶靴",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "红宝石靴",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Rivers Boots",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "リバースブーツ(赤)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072197": {
+      "item/1072197": {
+        "ko": {
+          "name": "오리할콘 워 그리브",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紫鱗甲靴",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "紫鳞甲靴",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Orihalcon War Greave",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ワーグリブ(菫)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072220": {
+      "item/1072220": {
+        "ko": {
+          "name": "그린 크리센트부츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色新月型長靴",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "龙纹战靴(绿)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Crescent Boots",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "クリセントブーツ(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072273": {
+      "item/1072273": {
+        "ko": {
+          "name": "블루 드래곤 부츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍色龍靴",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "青龙长鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Dragon Boots",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブルードラゴンフット",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072471": {
+      "item/1072471": {
+        "ko": {
+          "name": "막스 반 레온 워 부츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "莫斯凡雷恩戰鬥鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "麦克斯班·雷昂战斗鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Marx Von Leon War Boots",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "マックスヴァンレオンウォーブーツ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082103": {
+      "item/1082103": {
+        "ko": {
+          "name": "브론즈 허스크",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "青銅暗影手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "青铜暗影手套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Bronze Husk",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブロンズハスク",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082114": {
+      "item/1082114": {
+        "ko": {
+          "name": "사파이어 엠페러",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "馬爾斯藍拳套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "马尔斯蓝拳套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Sapphire Emperor",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "エムパラ(青)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082129": {
+      "item/1082129": {
+        "ko": {
+          "name": "퍼플 페로치",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紫色費洛奇拳頭",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "裂天手套(紫)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Purple Imperial",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ペロッチ(紫)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082139": {
+      "item/1082139": {
+        "ko": {
+          "name": "그린 코르뱅",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "綠色凱蘭特手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "混天手套(黄)",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Green Korben",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "コルバン(緑)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082168": {
+      "item/1082168": {
+        "ko": {
+          "name": "블루 드래곤 건틀렛",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍色龍護腕",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "青龙手套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Dragon Gauntlet",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブルードラゴングローブ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082285": {
+      "item/1082285": {
+        "ko": {
+          "name": "막스 반 레온 핸드가드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "莫斯凡雷恩手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "麦克斯班·雷昂护手",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Marx Von Leon Gloves",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "マックスヴァンレオンハンドガード",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1102262": {
+      "item/1102262": {
+        "ko": {
+          "name": "막스 반 레온 망토",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "莫斯凡雷恩披風",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "麦克斯班·雷昂披风",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Marx Von Leon Cape",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "マックスヴァンレオンマント",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002637": {
+      "item/1002637": {
+        "ko": {
+          "name": "블랙 파이렛츠 반다나",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黑色海盜頭巾",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "绞杀包头",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Black Pirate's Bandana",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "パイレーツバンダナ(黒)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002640": {
+      "item/1002640": {
+        "ko": {
+          "name": "블루 샌프 보우트햇",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍色船型帽",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "冲锋帽",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Sun Boat Hat",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "センフボートハット(青)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002643": {
+      "item/1002643": {
+        "ko": {
+          "name": "레드 브레브하말",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色勇者頭巾",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "血海头巾",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Brave Hamal",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブレイブハマル(赤)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002646": {
+      "item/1002646": {
+        "ko": {
+          "name": "블랙 폴락스 햇",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黑色的航海帽",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "船长帽",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Black Polax Hat",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ポラックスハット(黒)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1002649": {
+      "item/1002649": {
+        "ko": {
+          "name": "카노푸스 햇",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "海盜船長帽",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "大海盗",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Canopus Hat",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "カノープスハット",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1003158": {
+      "item/1003158": {
+        "ko": {
+          "name": "코라 반 레온 헬멧",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "柯拉凡雷恩頭盔",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "科拉班·雷昂头盔",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Cora Von Leon Helmet",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "コーラヴァンレオンヘルメット",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1052122": {
+      "item/1052122": {
+        "ko": {
+          "name": "레드 비스카",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色威斯克套裝",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "保镖服",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Viska",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ビスカ(赤)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1052125": {
+      "item/1052125": {
+        "ko": {
+          "name": "화이트 피니얼",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "白色潘尼爾套裝",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "高军服",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "White Pioneer",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "フィニアル(白)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1052128": {
+      "item/1052128": {
+        "ko": {
+          "name": "화이트 마르퀴니",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "白色馬其尼套裝",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "功勋海盗服",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "White Marquini",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "マルキーニ(白)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1052131": {
+      "item/1052131": {
+        "ko": {
+          "name": "레드 벨리듀크",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色公爵套裝",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "高贵海盗服",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Belly Duke",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ベリーデューク(赤)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1052134": {
+      "item/1052134": {
+        "ko": {
+          "name": "카노푸스 슈트",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "海盜船長套裝",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "海盗船长大衣",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Canopus Suit",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "カノープススーツ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1052303": {
+      "item/1052303": {
+        "ko": {
+          "name": "코라 반 레온 배틀슈트",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "柯拉凡雷恩戰鬥套裝",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "科拉班·雷昂战斗套装",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Cora Von Leon Battle Suit",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "コーラヴァンレオンスーツ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072309": {
+      "item/1072309": {
+        "ko": {
+          "name": "블랙 보이슨 슈즈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黑色航海靴",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "扬波",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Black Voyson Shoes",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ポイズンシューズ(黒)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072312": {
+      "item/1072312": {
+        "ko": {
+          "name": "블루얼 페긴트",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍色伯爵靴",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "伏波",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Pageant",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブルアールペギント",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072315": {
+      "item/1072315": {
+        "ko": {
+          "name": "블랙 마르킨츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黑色馬金斯靴",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "指挥官",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Black Markintz",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "マルキンツ(黒)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072318": {
+      "item/1072318": {
+        "ko": {
+          "name": "블랙 듀크바킨 슈즈",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黑色公爵靴",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "翻江",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Black Duke Barkin Shoes",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "デュークバキンシューズ(黒)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072321": {
+      "item/1072321": {
+        "ko": {
+          "name": "카노푸스 부츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "海盜船長之靴",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "镇海",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Canopus Boots",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "カノープスブーツ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1072475": {
+      "item/1072475": {
+        "ko": {
+          "name": "코라 반 레온 워 부츠",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "柯拉凡雷恩戰鬥鞋",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "科拉班·雷昂战斗鞋",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Cora Von Leon War Boots",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "コーラヴァンレオンウォーブーツ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082204": {
+      "item/1082204": {
+        "ko": {
+          "name": "블랙 비스크 ",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黑色威斯克手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "铁手",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Black Bisk ",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ビスク(黒)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082207": {
+      "item/1082207": {
+        "ko": {
+          "name": "블루얼 하프글로브",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "藍色伯爵手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "青魔手",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Blue Halfgloves",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ブルアールハーフグローブ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082210": {
+      "item/1082210": {
+        "ko": {
+          "name": "레드 마르티어",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "紅色馬蒂爾手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "深红护腕",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Red Martier",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "マルティオ(赤)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082213": {
+      "item/1082213": {
+        "ko": {
+          "name": "블랙 스켈듀크",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黑色斯卡洛伯爵手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "骷髅手套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Black Skellduke",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "スケルデューク(黒)",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082216": {
+      "item/1082216": {
+        "ko": {
+          "name": "카노푸스 글로브",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "海盜船長手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "杀伐手套",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Canopus Gloves",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "カノープスグローブ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1082289": {
+      "item/1082289": {
+        "ko": {
+          "name": "코라 반 레온 핸드가드",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "柯拉凡雷恩手套",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "科拉班·雷昂护手",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Cora Von Leon Gloves",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "コーラヴァンレオンハンドガード",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.1102266": {
+      "item/1102266": {
+        "ko": {
+          "name": "코라 반 레온 망토",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "柯拉凡雷恩披風",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "科拉班·雷昂披风",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Cora Von Leon Cape",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "コーラヴァンレオンマント",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.2711000": {
+      "item/2711000": {
+        "ko": {
+          "name": "수상한 큐브",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "可疑的方塊",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "怪异魔方",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Occult Cube",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "怪しいキューブ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.2730002": {
+      "item/2730002": {
+        "ko": {
+          "name": "수상한 에디셔널 큐브",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "可疑的附加方塊",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "奇异潜能变化魔方",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Bonus Mystical Cube",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "レアアディショナルキューブ",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.2000004": {
+      "item/2000004": {
+        "ko": {
+          "name": "엘릭서",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "特殊藥水",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "特殊药水",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Elixir",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "エリクサー",
+          "excerpt": ""
         }
       }
     },
@@ -537,74 +6465,170 @@
         }
       }
     },
-    "item.2070000": {
-      "item/2070000": {
+    "item.2050004": {
+      "item/2050004": {
         "ko": {
-          "name": "수비 표창",
+          "name": "만병통치약",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "海星鏢",
+          "name": "萬能療傷藥",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "海星镖",
+          "name": "万能疗伤药",
           "excerpt": ""
         },
         "en": {
-          "name": "Subi Throwing-Stars",
+          "name": "All Cure Potion",
           "excerpt": ""
         },
         "ja": {
-          "name": "水の手裏剣",
+          "name": "万病治療薬",
           "excerpt": ""
         }
       }
     },
-    "item.2040804": {
-      "item/2040804": {
+    "item.2049100": {
+      "item/2049100": {
         "ko": {
-          "name": "장갑 공격력 주문서 60%",
+          "name": "혼돈의 주문서 60%",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "手套攻擊卷軸60%",
+          "name": "混沌卷軸60%",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "手套攻击卷轴60%",
+          "name": "混沌卷轴60%",
           "excerpt": ""
         },
         "en": {
-          "name": "Scroll for Gloves for ATT 60%",
+          "name": "Chaos Scroll 60%",
           "excerpt": ""
         },
         "ja": {
-          "name": "攻撃の書(手袋)60%",
+          "name": "混沌の書60%",
           "excerpt": ""
         }
       }
     },
-    "item.2030000": {
-      "item/2030000": {
+    "item.2049116": {
+      "item/2049116": {
         "ko": {
-          "name": "마을 귀환 주문서",
+          "name": "놀라운 혼돈의 주문서 60%",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "回家卷軸",
+          "name": "驚訝的混沌卷軸60%",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "回城卷轴",
+          "name": "强化混沌卷轴",
           "excerpt": ""
         },
         "en": {
-          "name": "Return Scroll - Nearest Town",
+          "name": "Miraculous Chaos Scroll 60%",
           "excerpt": ""
         },
         "ja": {
-          "name": "帰還の書",
+          "name": "驚きの混沌の書60%",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.2049004": {
+      "item/2049004": {
+        "ko": {
+          "name": "순백의 주문서 10%",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "純白的咒文書10%",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "纯白卷轴",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Pure Clean Slate Scroll 10%",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "純白の書10%",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.2470001": {
+      "item/2470001": {
+        "ko": {
+          "name": "황금 망치 50%",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黃金鐵鎚50%",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "黄金锤50%",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Golden Hammer 50%",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "黄金つち50%",
+          "excerpt": ""
+        }
+      }
+    },
+    "item.2531000": {
+      "item/2531000": {
+        "ko": {
+          "name": "프로텍트 주문서",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "保護卷軸",
+          "excerpt": "失敗時#c裝備道具破壞的#裝備保護卷軸。 但是，如果卷軸使用成功，"
+        },
+        "zhCn": {
+          "name": "防爆卷轴",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Shielding Ward",
+          "excerpt": "A Shielding Ward that #cprotect"
+        },
+        "ja": {
+          "name": "プロテクトシールド",
+          "excerpt": "ムが消滅するのを防いでくれる#プロテクトシールド。 ただし、消滅確率がある呪"
+        }
+      }
+    },
+    "item.2048310": {
+      "item/2048310": {
+        "ko": {
+          "name": "에디셔널 잠재능력 부여 주문서 60%",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "附加潛在能力賦予卷軸60%",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "附加潜能附加卷轴",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Bonus Potential Scroll 60%",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アディショナル潜在能力覚醒の書60%",
           "excerpt": ""
         }
       }

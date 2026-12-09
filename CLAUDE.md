@@ -9,13 +9,13 @@
 | `content/` | MSW 프로젝트. MSW 툴이 관리한다 |
 | `content/RootDesk/MyDesk/Glossary/` | 용어 사전 (MSW 데이터셋 CSV). 게임, 중계 서버, 에이전트가 함께 읽는다 |
 | `content/RootDesk/MyDesk/Localization/` | 문자열 테이블 `UIText` (MSW LocaleDataSet, 6개 언어). 보스·마을·아이템 이름은 넣지 않는다 |
-| `content/RootDesk/MyDesk/Shop/` | 상점 데이터. 아이템 이름은 용어 사전에서 `id`로 찾는다 |
-| `app/glossary/` | 데이터 검사. 용어 사전을 고치면 `check.py`, `check_shop.py`, `check_ui_text.py`를, 상점 데이터를 고치면 `check_shop.py`를, 문자열 테이블을 고치면 `check_ui_text.py`를 실행한다 |
+| `content/RootDesk/MyDesk/Shop/` | 경매장 아이템 데이터(폴더 이름은 아직 `Shop`). 아이템 이름은 용어 사전에서 `id`로 찾는다 |
+| `app/glossary/` | 데이터 검사. 용어 사전을 고치면 `check.py`, `check_shop.py`, `check_ui_text.py`를, 경매장 아이템 데이터를 고치면 `check_shop.py`를, 문자열 테이블을 고치면 `check_ui_text.py`를 실행한다 |
 | `app/relay/` | 번역 중계 서버 (FastAPI + vLLM) |
 | `app/agent/` | UI 검사 에이전트 |
 | `app/spikes/` | 기술 검증 코드. `NN-이름` 폴더 하나가 검증 하나 |
 | `docs/validation.md` | 검증별 목적, 방법, 결과, 결론 |
-| `docs/glossary.md`, `docs/ui-text.md`, `docs/shop-data.md` | 용어 사전, 문자열 테이블, 상점 데이터의 기준, 출처, 확인 방법 |
+| `docs/glossary.md`, `docs/ui-text.md`, `docs/shop-data.md` | 용어 사전, 문자열 테이블, 경매장 아이템 데이터의 기준, 출처, 확인 방법 |
 
 채팅 번역 흐름: MSW 클라이언트 → MSW 서버 스크립트 → `app/relay` → 번역 모델 → MSW 서버 → 각 클라이언트
 

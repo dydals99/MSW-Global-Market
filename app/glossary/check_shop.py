@@ -1,7 +1,9 @@
-"""상점 샘플 데이터를 용어 사전, 게임 클라이언트 데이터와 대조한다.
+"""경매장 아이템 데이터를 용어 사전, 게임 클라이언트 데이터와 대조한다.
 
 python check_shop.py            저장해 둔 근거(evidence_shop.json)와 대조
 python check_shop.py --fetch    게임 데이터를 다시 조회해 근거를 새로 만든 뒤 대조
+
+아이템마다 한 줄이고, 가격·잠재능력처럼 매물마다 다른 값은 넣지 않는다.
 """
 
 import argparse
@@ -20,14 +22,35 @@ HERE = Path(__file__).resolve().parent
 SHOP = HERE.parents[1] / "content" / "RootDesk" / "MyDesk" / "Shop" / "ShopItems.csv"
 EVIDENCE = HERE / "evidence_shop.json"
 DESC = {"ko": "descKo", "zhTw": "descZhTw", "zhCn": "descZhCn", "en": "descEn", "ja": "descJa"}
+# 잠재능력 등급과, 매물의 잠재능력에 쓸 능력치. 문자열 테이블에 이름이 있어야 한다.
 GRADES = {"normal", "rare", "epic", "unique", "legendary"}
+BONUS_STATS = {"critRate", "critDamage", "allStat", "damage", "maxHp", "attack", "magicAttack", "str", "dex", "int", "luk"}
 # 클라이언트 데이터의 능력치 이름 → 사전에서 쓰는 이름
 STATS = {
     "incSTR": "str", "incDEX": "dex", "incINT": "int", "incLUK": "luk", "incMHP": "maxHp", "incMMP": "maxMp",
     "incPAD": "attack", "incMAD": "magicAttack", "incPDD": "defense", "bdR": "bossDamage", "imdR": "ignoreDefense",
     "success": "successRate", "hp": "hpRecover", "hpR": "hpRecoverRate", "mpR": "mpRecoverRate",
 }
-BONUS_STATS = {"critRate", "critDamage", "allStat", "damage", "maxHp", "attack", "magicAttack", "str", "dex", "int", "luk"}
+# 클라이언트의 세부 분류 → 필터에 쓰는 종류
+TYPES = {
+    "weapon": {
+        "One-Handed Sword": "oneHandedSword", "One-Handed Axe": "oneHandedAxe", "One-Handed Blunt Weapon": "oneHandedBlunt",
+        "Two-Handed Sword": "twoHandedSword", "Two-Handed Axe": "twoHandedAxe", "Two-Handed Blunt": "twoHandedBlunt",
+        "Spear": "spear", "Pole Arm": "polearm", "Wand": "wand", "Staff": "staff", "Bow": "bow", "Crossbow": "crossbow",
+        "Claw": "claw", "Dagger": "dagger", "Katara": "katara", "Knuckle": "knuckle", "Gun": "gun",
+        "Dual Bowgun": "dualBowgun", "Hand Cannon": "handCannon", "Magic Arrow": "magicArrow", "Shield": "shield",
+    },
+    "armor": {"Hat": "hat", "Top": "top", "Bottom": "bottom", "Overall": "overall", "Shoes": "shoes", "Glove": "glove",
+              "Cape": "cape"},
+    "consume": {
+        "Miracle Cube": "cube", "Potion": "potion", "Status Cure": "potion", "Chaos Scroll": "scroll",
+        "Clean Slate Scroll": "scroll", "Protection Scroll": "scroll", "Bonus Potential Scroll": "scroll", "Hammer": "hammer",
+    },
+}
+# 한국 클라이언트에 세부 분류가 비어 있는 아이템
+TYPE_OVERRIDES = {"2730002": "cube"}  # 수상한 에디셔널 큐브
+# 클라이언트의 착용 직업 비트 → 필터에 쓰는 직업. 0은 모든 직업
+JOBS = {1: "warrior", 2: "magician", 4: "bowman", 8: "thief", 16: "pirate"}
 
 
 def clean(text):
@@ -36,13 +59,28 @@ def clean(text):
     return re.sub(r"\s+", " ", text.replace("#c", "").replace("#", "")).strip()
 
 
+def job_names(bits):
+    if not bits:
+        return "common"
+    return "|".join(name for bit, name in JOBS.items() if bits & bit)
+
+
 def fetch_item(item_id):
     items = {lang: get_json(*CLIENTS[lang], f"item/{item_id}") for lang in LANGS}
     meta = items["ko"]["metaInfo"]
     values = {**meta, **(meta.get("consumeSpec") or {})}
+    tab_type = next(((tab, types[items["ko"]["typeInfo"]["subCategory"]]) for tab, types in TYPES.items()
+                     if items["ko"]["typeInfo"]["subCategory"] in types), ("consume", TYPE_OVERRIDES.get(item_id, "")))
+    is_equip = tab_type[0] != "consume"
     return {
+        "tab": tab_type[0],
+        "type": tab_type[1],
+        "job": job_names(meta.get("reqJob") or 0) if is_equip else "",
         "reqLevel": meta.get("reqLevel") or 0,
+        "upgradeSlots": meta.get("tuc") or 0,
         "options": {name: values[key] for key, name in STATS.items() if values.get(key)},
+        "tradeBlock": bool(meta.get("tradeBlock") or meta.get("accountSharable")),
+        "equipTradeBlock": bool(meta.get("equipTradeBlock")),
         "desc": {lang: clean(items[lang]["description"].get("description")) for lang in LANGS},
     }
 
@@ -59,32 +97,36 @@ def check(rows, terms, evidence):
         errors.append(f"용어 사전의 아이템과 다름: {sorted(set(ids) ^ set(expected))}")
     for row in rows:
         found = evidence[row["id"]]
-        options, bonus = parse_options(row["options"]), parse_options(row["bonusOptions"])
-        if row["tab"] != expected.get(row["id"]):
-            errors.append(f"{row['id']}: 탭이 용어 사전의 분류와 다름")
-        if int(row["reqLevel"]) != found["reqLevel"] or options != found["options"]:
-            errors.append(f"{row['id']}: 레벨이나 능력치가 클라이언트와 다름 {found}")
+        if row["tab"] != expected.get(row["id"]) or row["tab"] != found["tab"]:
+            errors.append(f"{row['id']}: 탭이 용어 사전이나 클라이언트의 분류와 다름")
+        if found["tradeBlock"]:
+            errors.append(f"{row['id']}: 클라이언트에 교환 불가로 되어 있음")
+        if (row["type"], row["job"]) != (found["type"], found["job"]) or not row["type"]:
+            errors.append(f"{row['id']}: 종류나 직업이 클라이언트와 다름 {found['type']} {found['job']}")
+        mine = (int(row["reqLevel"]), int(row["upgradeSlots"]), parse_options(row["options"]), row["equipTradeBlock"] == "true")
+        if mine != (found["reqLevel"], found["upgradeSlots"], found["options"], found["equipTradeBlock"]):
+            errors.append(f"{row['id']}: 레벨, 업그레이드 횟수, 능력치, 장착 시 교환 불가 중 클라이언트와 다른 값이 있음")
         errors += [f"{row['id']} {lang}: 설명이 클라이언트와 다름" for lang in LANGS if row[DESC[lang]] != found["desc"][lang]]
-        if not set(bonus) <= BONUS_STATS or row["grade"] not in GRADES or bool(bonus) != (row["grade"] != "normal"):
-            errors.append(f"{row['id']}: 등급이나 추가 옵션이 잘못됨")
-        if int(row["price"]) <= 0:
-            errors.append(f"{row['id']}: 가격이 0 이하")
     return errors
 
 
 def summary(rows, terms):
-    """UI에서 시험할 극단값이 어느 아이템에 있는지 보여 준다."""
+    """UI에서 시험할 극단값과 필터별 개수를 보여 준다."""
     names = {t["id"]: t for t in terms}
-    lines = [f"가장 긴 이름 {lang}: {max((names[r['id']][lang] for r in rows), key=len)}" for lang in LANGS]
+    lines = [f"탭별: {dict(Counter(r['tab'] for r in rows))}",
+             f"종류별: {dict(Counter(r['type'] for r in rows))}",
+             f"직업별(장비): {dict(Counter(r['job'] for r in rows if r['job']))}"]
+    lines += [f"가장 긴 이름 {lang}: {max((names[r['id']][lang] for r in rows), key=len)}" for lang in LANGS]
     lines += [f"가장 긴 설명 {lang}: {max(len(r[DESC[lang]]) for r in rows)}자" for lang in LANGS]
-    count = {r["id"]: len(parse_options(r["options"])) + len(parse_options(r["bonusOptions"])) for r in rows}
-    for label, pick in (("옵션 최대", max), ("옵션 최소", min)):
-        item = pick(count, key=count.get)
-        lines.append(f"{label}: {names[item]['ko']} {count[item]}줄")
-    top = max(rows, key=lambda r: int(r["price"]))
-    lines.append(f"최고 가격: {names[top['id']]['ko']} {int(top['price']):,}")
+    count = {r["id"]: len(parse_options(r["options"])) for r in rows}
+    item = max(count, key=count.get)
+    lines.append(f"능력치 최대: {names[item]['ko']} {count[item]}줄")
+    lines.append(f"능력치 없음: {sum(not c for c in count.values())}개")
+    lines.append(f"장착 시 교환 불가: {sum(r['equipTradeBlock'] == 'true' for r in rows)}개")
     for lang in LANGS:
         lines.append(f"설명 없음 {lang}: {sum(not r[DESC[lang]] for r in rows)}개")
+    partial = [names[r["id"]]["ko"] for r in rows if 0 < sum(bool(r[DESC[lang]]) for lang in LANGS) < len(LANGS)]
+    lines.append(f"일부 언어에만 설명 있음: {partial}")
     return lines
 
 
@@ -108,7 +150,7 @@ def main():
 
     errors = check(rows, terms, evidence)
     print("\n".join(errors or summary(rows, terms)))
-    print(f"상점 아이템 {len(rows)}개, 오류 {len(errors)}개")
+    print(f"경매장 아이템 {len(rows)}개, 오류 {len(errors)}개")
     sys.exit(bool(errors))
 
 
