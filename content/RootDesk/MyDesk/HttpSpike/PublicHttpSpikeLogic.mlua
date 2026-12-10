@@ -1,0 +1,305 @@
+@Logic
+script PublicHttpSpikeLogic extends Logic
+
+	-- 측정할 때만 터널 주소와 임시 키를 채운다. 커밋할 때는 비워 둔다. 비어 있으면 아무것도 하지 않는다.
+	property string BaseUrl = ""
+
+	property string RelayKey = ""
+
+	property integer SampleCount = 10
+
+	property integer BurstCount = 130
+
+	property string SampleText = "안녕하세요 Hello 你好 こんにちは"
+
+	property boolean hasRun = false
+
+	property boolean phase2Run = false
+
+	property boolean keyInBody = false
+
+	property boolean useHeaders = true
+
+	property integer startTimerId = 0
+
+	property integer clientSentAt = 0
+
+	property integer clientFailCount = 0
+
+	property table clientSamples = {}
+
+	method void OnBeginPlay()
+		-- 주소가 채워져 있을 때만, 클라이언트가 들어오고 3초 뒤에 서버에 측정을 부탁한다.
+		if self.BaseUrl == "" then
+			return
+		end
+		if self:IsServer() then
+			self.hasRun = false
+			self.phase2Run = false
+			log("[VRF] public-http server ready published=" .. tostring(Environment:IsPublishedPlay()))
+			return
+		end
+		log("[VRF] public-http client ready")
+		self.startTimerId = _TimerService:SetTimerOnce(function()
+			self.startTimerId = 0
+			self:RequestRun()
+		end, 3)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnEndPlay()
+		-- 시작 전에 나가면 예약한 타이머를 지운다.
+		if self.startTimerId > 0 then
+			_TimerService:ClearTimer(self.startTimerId)
+			self.startTimerId = 0
+		end
+	end
+
+	method integer NowMs()
+		-- 실제 시각을 밀리초로 돌려준다.
+		return DateTime.UtcNow.Elapsed
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Post(string path, table payload, string key, integer expectSeq)
+		-- POST 하나를 보내고 걸린 시간과 결과를 문자열·숫자·참거짓만 담은 표로 돌려준다.
+		-- expectSeq가 0 이상이면 echo 응답이 그 seq와 문장을 그대로 돌려줬는지 ok에 적는다.
+		-- 오류가 나도 측정이 멈추지 않게 pcall로 감싼다.
+		if self.keyInBody then
+			payload.relayKey = key
+		end
+		local encoded, body = pcall(function()
+			return _HttpService:JSONEncode(payload)
+		end)
+		if not encoded then
+			log_warning("[VRF] public-http encode failed " .. path .. " " .. tostring(body))
+			body = _HttpService:JSONEncode({ source = "encode-error", phase = tostring(payload.phase), error = string.sub(tostring(body), 1, 300), relayKey = payload.relayKey })
+		end
+		local headers = {}
+		headers["X-Relay-Key"] = key
+		local sentAt = self:NowMs()
+		local called, response = pcall(function()
+			if self.useHeaders then
+				return _HttpService:PostAndWait(self.BaseUrl .. path, body, HttpContentType.ApplicationJson, headers)
+			end
+			return _HttpService:PostAndWait(self.BaseUrl .. path, body)
+		end)
+		local result = { ms = self:NowMs() - sentAt, called = called, isNil = response == nil, ok = false }
+		if not called then
+			result.error = string.sub(tostring(response), 1, 300)
+		elseif response ~= nil then
+			result.response = string.sub(tostring(response), 1, 300)
+			-- 터널이 HTML 오류 페이지를 돌려줄 수도 있어 해석 실패도 견딘다.
+			local decodedOk, decoded = pcall(function()
+				return _HttpService:JSONDecode(response)
+			end)
+			result.decodedOk = decodedOk
+			if decodedOk and expectSeq >= 0 and decoded ~= nil and decoded.echo ~= nil then
+				result.ok = decoded.echo.seq == expectSeq and decoded.echo.text == self.SampleText
+			end
+		end
+		return result
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Echo(string source, integer seq, integer delayMs)
+		-- /echo로 보내고, 응답이 맞으면 ok=true를 붙여 돌려준다.
+		local path = "/echo"
+		if delayMs > 0 then
+			path = path .. "?delayMs=" .. tostring(delayMs)
+		end
+		return self:Post(path, { source = source, seq = seq, text = self.SampleText }, self.RelayKey, seq)
+	end
+
+	@ExecSpace("ServerOnly")
+	method void Report(string phase, table data)
+		-- 측정 결과를 echo 서버의 /report로 보낸다. 공개 월드의 로그는 볼 수 없어서 결과를 이쪽으로 받는다.
+		data.source = "report"
+		data.phase = phase
+		data.published = Environment:IsPublishedPlay()
+		data.makerPlay = Environment:IsMakerPlay()
+		data.keyInBody = self.keyInBody
+		data.useHeaders = self.useHeaders
+		local result = self:Post("/report", data, self.RelayKey, -1)
+		log("[VRF] public-http report " .. phase .. " called=" .. tostring(result.called) .. " ms=" .. tostring(result.ms) .. " response=" .. tostring(result.response) .. " error=" .. tostring(result.error))
+	end
+
+	method table Stats(table samples)
+		-- 평균, 최소, 최대를 돌려준다.
+		if #samples == 0 then
+			return { count = 0 }
+		end
+		local sum = 0
+		local minMs = samples[1]
+		local maxMs = samples[1]
+		for _, ms in ipairs(samples) do
+			sum = sum + ms
+			minMs = math.min(minMs, ms)
+			maxMs = math.max(maxMs, ms)
+		end
+		return { count = #samples, avg = sum / #samples, min = minMs, max = maxMs, samples = samples }
+	end
+
+	@ExecSpace("Server")
+	method void RequestRun()
+		-- 1단계: 키 전달 방식, 틀린 키의 응답, 서버 왕복 시간을 잰다. 서버 하나에서 한 번만 돈다.
+		if self.BaseUrl == "" or self.hasRun then
+			return
+		end
+		self.hasRun = true
+		local userId = senderUserId
+		log("[VRF] public-http phase1 start")
+
+		-- 헤더로 키를 보낸다. 안 되면 본문으로 바꿔서 나머지를 잰다.
+		local headerTry = self:Echo("key-header", 0, 0)
+		if not headerTry.ok then
+			self.keyInBody = true
+			-- 헤더를 넘기는 것 자체가 오류였다면 이후에는 헤더 없이 보낸다.
+			self.useHeaders = headerTry.called
+		end
+		local bodyTry = nil
+		if self.keyInBody then
+			bodyTry = self:Echo("key-body", 0, 0)
+		end
+		local wrongKey = self:Post("/echo", { source = "wrong-key", seq = 0, text = self.SampleText }, "wrong", -1)
+		log("[VRF] public-http wrong-key called=" .. tostring(wrongKey.called) .. " isNil=" .. tostring(wrongKey.isNil) .. " response=" .. tostring(wrongKey.response) .. " error=" .. tostring(wrongKey.error))
+
+		local samples = {}
+		local fails = {}
+		for seq = 1, self.SampleCount do
+			local result = self:Echo("server-post", seq, 0)
+			if result.ok then
+				table.insert(samples, result.ms)
+			else
+				table.insert(fails, result)
+			end
+		end
+		log("[VRF] public-http phase1 ok=" .. tostring(#samples) .. " fail=" .. tostring(#fails))
+		-- 빈 표는 JSONEncode가 UnknownType 오류를 낸다(Maker 측정). 실패가 없으면 넣지 않는다.
+		local report = {
+			headerTry = headerTry,
+			bodyTry = bodyTry,
+			wrongKey = wrongKey,
+			serverPost = self:Stats(samples),
+		}
+		if #fails > 0 then
+			report.serverPostFails = fails
+		end
+		self:Report("phase1", report)
+		self:StartClientTest(userId)
+	end
+
+	@ExecSpace("Client")
+	method void StartClientTest()
+		-- 2단계: 클라이언트 → 서버 → 중계 → 클라이언트 전체 시간을 잰다. 실제 채팅과 같은 흐름이다.
+		log("[VRF] public-http client-rpc start")
+		self.clientSamples = {}
+		self.clientFailCount = 0
+		self:SendClientEcho(1)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SendClientEcho(integer seq)
+		-- 보낸 시각을 기록하고 서버에 POST를 부탁한다.
+		self.clientSentAt = self:NowMs()
+		self:RequestEcho(seq)
+	end
+
+	@ExecSpace("Server")
+	method void RequestEcho(integer seq)
+		-- 클라이언트 대신 POST를 보내고 결과를 그 클라이언트에게만 돌려준다.
+		local userId = senderUserId
+		local result = self:Echo("client-rpc", seq, 0)
+		local postMs = -1
+		if result.ok then
+			postMs = result.ms
+		end
+		self:ReceiveEcho(seq, postMs, userId)
+	end
+
+	@ExecSpace("Client")
+	method void ReceiveEcho(integer seq, integer postMs)
+		-- 전체 시간을 기록하고 다음 요청을 보낸다. 다 끝나면 서버에 결과를 넘기고 3단계를 부탁한다.
+		local totalMs = self:NowMs() - self.clientSentAt
+		if postMs >= 0 then
+			table.insert(self.clientSamples, totalMs)
+		else
+			self.clientFailCount = self.clientFailCount + 1
+		end
+		if seq < self.SampleCount then
+			self:SendClientEcho(seq + 1)
+			return
+		end
+		log("[VRF] public-http client-rpc done ok=" .. tostring(#self.clientSamples) .. " fail=" .. tostring(self.clientFailCount))
+		self:RequestPhase2(self.clientSamples, self.clientFailCount)
+	end
+
+	@ExecSpace("Server")
+	method void RequestPhase2(table clientSamples, integer clientFailCount)
+		-- 3단계: 느린 응답, 타임아웃, 분당 호출 제한, 제한에 걸린 뒤 풀릴 때까지의 시간을 잰다.
+		if self.BaseUrl == "" or self.phase2Run then
+			return
+		end
+		self.phase2Run = true
+		log("[VRF] public-http phase2 start")
+
+		local slow = self:Echo("slow-5s", 1, 5000)
+		local timeout = self:Echo("timeout-35s", 1, 35000)
+		self:Report("phase2", {
+			clientRpc = self:Stats(clientSamples),
+			clientRpcFails = clientFailCount,
+			slow5s = slow,
+			timeout35s = timeout,
+		})
+
+		-- 앞 단계 요청이 1분 창에서 빠지도록 기다린 뒤, 쉬지 않고 보낸다.
+		wait(65)
+		local burstStart = self:NowMs()
+		local okCount = 0
+		local failCount = 0
+		local firstFail = nil
+		for seq = 1, self.BurstCount do
+			local result = self:Echo("burst", seq, 0)
+			if result.ok then
+				okCount = okCount + 1
+			else
+				failCount = failCount + 1
+				if firstFail == nil then
+					firstFail = { seq = seq, atMs = self:NowMs() - burstStart, result = result }
+				end
+				if failCount >= 3 then
+					break
+				end
+			end
+		end
+		local burstMs = self:NowMs() - burstStart
+		log("[VRF] public-http burst ok=" .. tostring(okCount) .. " fail=" .. tostring(failCount))
+
+		-- 막혔다면 2초마다 다시 보내 풀리는 시점을 잰다. 90초까지 본다.
+		local blockedMs = -1
+		local probes = 0
+		if firstFail ~= nil then
+			local blockedAt = self:NowMs()
+			while self:NowMs() - blockedAt < 90000 do
+				wait(2)
+				probes = probes + 1
+				local probe = self:Echo("unblock-probe", probes, 0)
+				if probe.ok then
+					blockedMs = self:NowMs() - blockedAt
+					break
+				end
+			end
+		end
+		log("[VRF] public-http phase2 done blockedMs=" .. tostring(blockedMs))
+		self:Report("phase3", {
+			burstCount = self.BurstCount,
+			burstOk = okCount,
+			burstFail = failCount,
+			burstMs = burstMs,
+			firstFail = firstFail,
+			blockedMs = blockedMs,
+			unblockProbes = probes,
+		})
+	end
+
+end
