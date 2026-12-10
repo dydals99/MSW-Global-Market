@@ -489,26 +489,26 @@
         }
       }
     },
-    "item.1312097": {
-      "item/1312097": {
+    "item.1312031": {
+      "item/1312031": {
         "ko": {
-          "name": "드래고닉 라피스라엑스",
+          "name": "드래곤 엑스",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "夢幻龍之琉拉之斧",
+          "name": "戰龍斧",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "神龙水晶斧",
+          "name": "狂龙怒斩",
           "excerpt": ""
         },
         "en": {
-          "name": "Dragonic Lapis Axe",
+          "name": "Dragon Axe",
           "excerpt": ""
         },
         "ja": {
-          "name": "ドラゴニックラピスラアックス",
+          "name": "ドラゴンアックス",
           "excerpt": ""
         }
       }
@@ -633,26 +633,26 @@
         }
       }
     },
-    "item.1322137": {
-      "item/1322137": {
+    "item.1322052": {
+      "item/1322052": {
         "ko": {
-          "name": "드래고닉 라피스라해머",
+          "name": "드래곤 메이스",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "夢幻龍之琉拉鬥錘",
+          "name": "龍頭錘",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "神龙水晶锤",
+          "name": "狂龙地锤",
           "excerpt": ""
         },
         "en": {
-          "name": "Dragonic Lapis Hammer",
+          "name": "Dragon Mace",
           "excerpt": ""
         },
         "ja": {
-          "name": "ドラゴニックラピスラハンマー",
+          "name": "ドラゴンメイス",
           "excerpt": ""
         }
       }
@@ -1209,26 +1209,26 @@
         }
       }
     },
-    "item.1432102": {
-      "item/1432102": {
+    "item.1432038": {
+      "item/1432038": {
         "ko": {
-          "name": "드래고닉 벨룸 스피어",
+          "name": "드래곤 팔티잔",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "夢幻龍之佩倫之火槍",
+          "name": "幻龍長槍",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "神龙贝伦之矛",
+          "name": "盘龙七冲枪",
           "excerpt": ""
         },
         "en": {
-          "name": "Dragonic Bellum Spear",
+          "name": "Dragon Faltizan",
           "excerpt": ""
         },
         "ja": {
-          "name": "ドラゴニックベルルームスピア",
+          "name": "ドラゴンパルチザン",
           "excerpt": ""
         }
       }
@@ -1353,26 +1353,26 @@
         }
       }
     },
-    "item.1442139": {
-      "item/1442139": {
+    "item.1442045": {
+      "item/1442045": {
         "ko": {
-          "name": "드래고닉 모글레이",
+          "name": "드래곤 핼버드",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "夢幻龍之莫格雷",
+          "name": "赤龍長矛",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "神龙女巫之矛",
+          "name": "血龙神斧",
           "excerpt": ""
         },
         "en": {
-          "name": "Dragonic Machlear",
+          "name": "Dragon Hellslayer",
           "excerpt": ""
         },
         "ja": {
-          "name": "ドラゴニックモーグルレイ",
+          "name": "ドラゴンソウル",
           "excerpt": ""
         }
       }
@@ -1617,26 +1617,26 @@
         }
       }
     },
-    "item.1382127": {
-      "item/1382127": {
+    "item.1382036": {
+      "item/1382036": {
         "ko": {
-          "name": "드래고닉 레바테인",
+          "name": "드래곤 스태프",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "夢幻龍之勝利之劍",
+          "name": "龍骨長杖",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "神龙毁灭之杖",
+          "name": "黑精灵王杖",
           "excerpt": ""
         },
         "en": {
-          "name": "Dragonic Laevateinn",
+          "name": "Dragon Staff",
           "excerpt": ""
         },
         "ja": {
-          "name": "ドラゴニックメガウッドスタッフ",
+          "name": "ドラゴンスタッフ",
           "excerpt": ""
         }
       }
@@ -1761,26 +1761,26 @@
         }
       }
     },
-    "item.1452132": {
-      "item/1452132": {
+    "item.1452044": {
+      "item/1452044": {
         "ko": {
-          "name": "드래고닉 바리사다",
+          "name": "드래곤 샤인보우",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "夢幻龍之 巴力沙達",
+          "name": "龍形之弓",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "神龙水精灵弓",
+          "name": "金龙振翅弓",
           "excerpt": ""
         },
         "en": {
-          "name": "Dragonic Barisetter",
+          "name": "Dragon Shiner Bow",
           "excerpt": ""
         },
         "ja": {
-          "name": "ドラゴニックバァリサダ",
+          "name": "ドラゴンコンポジット",
           "excerpt": ""
         }
       }
@@ -2193,26 +2193,26 @@
         }
       }
     },
-    "item.1332153": {
-      "item/1332153": {
+    "item.1332050": {
+      "item/1332050": {
         "ko": {
-          "name": "드래고닉 나겔링",
+          "name": "드래곤 크리스",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "夢幻龍之拿克的短劍",
+          "name": "烈風短刃",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "神龙纳格林之刃",
+          "name": "半月龙鳞裂",
           "excerpt": ""
         },
         "en": {
-          "name": "Dragonic Nageling",
+          "name": "Dragon Kreda",
           "excerpt": ""
         },
         "ja": {
-          "name": "ドラゴニックナゲリング",
+          "name": "ドラゴンクリス",
           "excerpt": ""
         }
       }
@@ -2337,26 +2337,26 @@
         }
       }
     },
-    "item.1342042": {
-      "item/1342042": {
+    "item.1342010": {
+      "item/1342010": {
         "ko": {
-          "name": "드래고닉 용연도",
+          "name": "청월도",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "夢幻龍之永炎刀",
+          "name": "青月刀",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "神龙熔岩刀",
+          "name": "清月刀",
           "excerpt": ""
         },
         "en": {
-          "name": "Dragonic Dragon Katara",
+          "name": "Moonshadow Katara",
           "excerpt": ""
         },
         "ja": {
-          "name": "ドラゴニックネイルフックブレイド",
+          "name": "ドラゴンブレイド",
           "excerpt": ""
         }
       }
@@ -2481,26 +2481,26 @@
         }
       }
     },
-    "item.1482105": {
-      "item/1482105": {
+    "item.1482013": {
+      "item/1482013": {
         "ko": {
-          "name": "드래고닉 크루시오",
+          "name": "용아주조",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "夢幻龍之船員西歐",
+          "name": "龍王之爪",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "神龙钻心拳套",
+          "name": "撕裂者",
           "excerpt": ""
         },
         "en": {
-          "name": "Dragonic Crusio",
+          "name": "Dragon Slash Claw",
           "excerpt": ""
         },
         "ja": {
-          "name": "ドラゴニッククルシオ",
+          "name": "ドラゴンクロー",
           "excerpt": ""
         }
       }
@@ -2625,26 +2625,26 @@
         }
       }
     },
-    "item.1492104": {
-      "item/1492104": {
+    "item.1492013": {
+      "item/1492013": {
         "ko": {
-          "name": "드래고닉 템페스트",
+          "name": "드래곤 세인트",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "夢幻龍之颱風",
+          "name": "聖龍金槍",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "神龙暴风短枪",
+          "name": "枭龙",
           "excerpt": ""
         },
         "en": {
-          "name": "Dragonic Tempest",
+          "name": "Dragon Revolver",
           "excerpt": ""
         },
         "ja": {
-          "name": "ドラゴニックテンペスト",
+          "name": "ドラゴンセイント",
           "excerpt": ""
         }
       }
@@ -2913,26 +2913,26 @@
         }
       }
     },
-    "item.1532040": {
-      "item/1532040": {
+    "item.1532014": {
+      "item/1532014": {
         "ko": {
-          "name": "드래고닉 피하트 슈톨츠",
+          "name": "드래곤 헤르츠",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "夢幻龍之皮哈特火箭筒",
+          "name": "龍紋火箭筒",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "神龙血心火炮",
+          "name": "神龙火炮",
           "excerpt": ""
         },
         "en": {
-          "name": "Dragonic Gilded Titan",
+          "name": "Dragon Breaker",
           "excerpt": ""
         },
         "ja": {
-          "name": "ドラゴニックフィハトシュトルツ",
+          "name": "ドラゴンヘルツ",
           "excerpt": ""
         }
       }
@@ -2957,30 +2957,6 @@
         },
         "ja": {
           "name": "コーラヴァンレオンシズガン",
-          "excerpt": ""
-        }
-      }
-    },
-    "item.1352003": {
-      "item/1352003": {
-        "ko": {
-          "name": "무한의 마법 화살",
-          "excerpt": ""
-        },
-        "zhTw": {
-          "name": "無限的魔法箭",
-          "excerpt": ""
-        },
-        "zhCn": {
-          "name": "无限魔法箭矢",
-          "excerpt": ""
-        },
-        "en": {
-          "name": "Infinite Magic Arrows",
-          "excerpt": ""
-        },
-        "ja": {
-          "name": "無限の魔法の矢",
           "excerpt": ""
         }
       }
@@ -3345,26 +3321,26 @@
         }
       }
     },
-    "item.1003156": {
-      "item/1003156": {
+    "item.1002778": {
+      "item/1002778": {
         "ko": {
-          "name": "팍스 반 레온 헬멧",
+          "name": "타임리스 라피드",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "帕斯凡雷恩頭盔",
+          "name": "永恆霓翎帽",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "帕克斯班·雷昂头盔",
+          "name": "永恒霓翎帽",
           "excerpt": ""
         },
         "en": {
-          "name": "Fox Von Leon Helmet",
+          "name": "Timeless Rapido",
           "excerpt": ""
         },
         "ja": {
-          "name": "パックスヴァンレオンヘルメット",
+          "name": "タイムリーフラピッド",
           "excerpt": ""
         }
       }
@@ -3489,26 +3465,26 @@
         }
       }
     },
-    "item.1052301": {
-      "item/1052301": {
+    "item.1052157": {
+      "item/1052157": {
         "ko": {
-          "name": "팍스 반 레온 배틀슈트",
+          "name": "타임리스 에버뉴",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "帕斯凡雷恩戰鬥套裝",
+          "name": "永恆霓翎服",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "帕克斯班·雷昂战斗套装",
+          "name": "永恒巡礼者",
           "excerpt": ""
         },
         "en": {
-          "name": "Fox Von Leon Battle Suit",
+          "name": "Timeless Evernew",
           "excerpt": ""
         },
         "ja": {
-          "name": "パックスヴァンレオンスーツ",
+          "name": "タイムリーフ　エヴァニュ",
           "excerpt": ""
         }
       }
@@ -3633,26 +3609,26 @@
         }
       }
     },
-    "item.1072473": {
-      "item/1072473": {
+    "item.1072357": {
+      "item/1072357": {
         "ko": {
-          "name": "팍스 반 레온 워 부츠",
+          "name": "타임리스 론타노",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "帕斯凡雷恩戰鬥鞋",
+          "name": "永恆霓翎鞋",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "帕克斯班·雷昂战斗鞋",
+          "name": "永恒彩虹鞋",
           "excerpt": ""
         },
         "en": {
-          "name": "Fox Von Leon War Boots",
+          "name": "Timeless Rontano",
           "excerpt": ""
         },
         "ja": {
-          "name": "パックスヴァンレオンウォーブーツ",
+          "name": "タイムリーフ　ロンタノ",
           "excerpt": ""
         }
       }
@@ -3777,50 +3753,26 @@
         }
       }
     },
-    "item.1082287": {
-      "item/1082287": {
+    "item.1082236": {
+      "item/1082236": {
         "ko": {
-          "name": "팍스 반 레온 핸드가드",
+          "name": "타임리스 프레스토",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "帕斯凡雷恩手套",
+          "name": "永恆霓翎手套",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "帕克斯班·雷昂护手",
+          "name": "永恒白云手套",
           "excerpt": ""
         },
         "en": {
-          "name": "Fox Von Leon Gloves",
+          "name": "Timeless Presto",
           "excerpt": ""
         },
         "ja": {
-          "name": "パックスヴァンレオンハンドガード",
-          "excerpt": ""
-        }
-      }
-    },
-    "item.1102264": {
-      "item/1102264": {
-        "ko": {
-          "name": "팍스 반 레온 망토",
-          "excerpt": ""
-        },
-        "zhTw": {
-          "name": "帕斯凡雷恩披風",
-          "excerpt": ""
-        },
-        "zhCn": {
-          "name": "帕克斯班·雷昂披风",
-          "excerpt": ""
-        },
-        "en": {
-          "name": "Fox Von Leon Cape",
-          "excerpt": ""
-        },
-        "ja": {
-          "name": "パックスヴァンレオンマント",
+          "name": "タイムリーフプレストン",
           "excerpt": ""
         }
       }
@@ -3945,26 +3897,26 @@
         }
       }
     },
-    "item.1003157": {
-      "item/1003157": {
+    "item.1002779": {
+      "item/1002779": {
         "ko": {
-          "name": "녹스 반 레온 헬멧",
+          "name": "타임리스 차이브",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "諾斯凡雷恩頭盔",
+          "name": "永恆迷蹤帽",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "诺克斯班·雷昂头盔",
+          "name": "永恒迷踪帽",
           "excerpt": ""
         },
         "en": {
-          "name": "Nox Von Leon Helmet",
+          "name": "Timeless Chive",
           "excerpt": ""
         },
         "ja": {
-          "name": "ノックスヴァンレオンヘルメット",
+          "name": "タイムリーフチャイブ",
           "excerpt": ""
         }
       }
@@ -4161,26 +4113,26 @@
         }
       }
     },
-    "item.1052302": {
-      "item/1052302": {
+    "item.1052158": {
+      "item/1052158": {
         "ko": {
-          "name": "녹스 반 레온 배틀슈트",
+          "name": "타임리스 프린지드",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "諾斯凡雷恩戰鬥套裝",
+          "name": "永恆迷蹤服",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "诺克斯班·雷昂战斗套装",
+          "name": "永恒翻云服",
           "excerpt": ""
         },
         "en": {
-          "name": "Nox Von Leon Battle Suit",
+          "name": "Timeless Prinsid",
           "excerpt": ""
         },
         "ja": {
-          "name": "ノックスヴァンレオンスーツ",
+          "name": "タイムリーフフレンジー",
           "excerpt": ""
         }
       }
@@ -4305,26 +4257,26 @@
         }
       }
     },
-    "item.1072474": {
-      "item/1072474": {
+    "item.1072358": {
+      "item/1072358": {
         "ko": {
-          "name": "녹스 반 레온 워 부츠",
+          "name": "타임리스 문스티드",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "諾斯凡雷恩戰鬥鞋",
+          "name": "永恆迷蹤靴",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "诺克斯班·雷昂战斗鞋",
+          "name": "永恒舞空靴",
           "excerpt": ""
         },
         "en": {
-          "name": "Nox Von Leon War Boots",
+          "name": "Timeless Moonsteed",
           "excerpt": ""
         },
         "ja": {
-          "name": "ノックスヴァンレオンウォーブーツ",
+          "name": "タイムリーフムーンステッド",
           "excerpt": ""
         }
       }
@@ -4449,50 +4401,26 @@
         }
       }
     },
-    "item.1082288": {
-      "item/1082288": {
+    "item.1082237": {
+      "item/1082237": {
         "ko": {
-          "name": "녹스 반 레온 핸드가드",
+          "name": "타임리스 루바브",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "諾斯凡雷恩手套",
+          "name": "永恆迷蹤手套",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "诺克斯班·雷昂护手",
+          "name": "永恒探云手套",
           "excerpt": ""
         },
         "en": {
-          "name": "Nox Von Leon Gloves",
+          "name": "Timeless Lubav",
           "excerpt": ""
         },
         "ja": {
-          "name": "ノックスヴァンレオンハンドガード",
-          "excerpt": ""
-        }
-      }
-    },
-    "item.1102265": {
-      "item/1102265": {
-        "ko": {
-          "name": "녹스 반 레온 망토",
-          "excerpt": ""
-        },
-        "zhTw": {
-          "name": "諾斯凡雷恩披風",
-          "excerpt": ""
-        },
-        "zhCn": {
-          "name": "诺克斯班·雷昂披风",
-          "excerpt": ""
-        },
-        "en": {
-          "name": "Nox Von Leon Cape",
-          "excerpt": ""
-        },
-        "ja": {
-          "name": "ノックスヴァンレオンマント",
+          "name": "タイムリーフルバーブ",
           "excerpt": ""
         }
       }
@@ -4617,26 +4545,26 @@
         }
       }
     },
-    "item.1003155": {
-      "item/1003155": {
+    "item.1002777": {
+      "item/1002777": {
         "ko": {
-          "name": "알마 반 레온 헬멧",
+          "name": "타임리스 코럴",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "爾瑪凡雷恩頭盔",
+          "name": "永恆奧丁帽",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "阿尔玛班·雷昂头盔",
+          "name": "永恒玄妙帽",
           "excerpt": ""
         },
         "en": {
-          "name": "Alma Von Leon Helmet",
+          "name": "Timeless Coral",
           "excerpt": ""
         },
         "ja": {
-          "name": "アルマヴァンレオンヘルメット",
+          "name": "タイムリーフコーラル",
           "excerpt": ""
         }
       }
@@ -4761,30 +4689,6 @@
         }
       }
     },
-    "item.1052300": {
-      "item/1052300": {
-        "ko": {
-          "name": "알마 반 레온 배틀슈트",
-          "excerpt": ""
-        },
-        "zhTw": {
-          "name": "爾瑪凡雷恩戰鬥套裝",
-          "excerpt": ""
-        },
-        "zhCn": {
-          "name": "阿尔玛班·雷昂战斗套装",
-          "excerpt": ""
-        },
-        "en": {
-          "name": "Alma Von Leon Battle Suit",
-          "excerpt": ""
-        },
-        "ja": {
-          "name": "アルマヴァンレオンスーツ",
-          "excerpt": ""
-        }
-      }
-    },
     "item.1072159": {
       "item/1072159": {
         "ko": {
@@ -4905,26 +4809,26 @@
         }
       }
     },
-    "item.1072472": {
-      "item/1072472": {
+    "item.1072356": {
+      "item/1072356": {
         "ko": {
-          "name": "알마 반 레온 워 부츠",
+          "name": "타임리스 카바티나",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "爾瑪凡雷恩戰鬥鞋",
+          "name": "永恆奧丁鞋",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "阿尔玛班·雷昂战斗鞋",
+          "name": "永恒缥缈鞋",
           "excerpt": ""
         },
         "en": {
-          "name": "Alma Von Leon War Boots",
+          "name": "Timeless Cabatina",
           "excerpt": ""
         },
         "ja": {
-          "name": "アルマヴァンレオンウォーブーツ",
+          "name": "タイムリーフ　カバティナ",
           "excerpt": ""
         }
       }
@@ -5049,50 +4953,26 @@
         }
       }
     },
-    "item.1082286": {
-      "item/1082286": {
+    "item.1082235": {
+      "item/1082235": {
         "ko": {
-          "name": "알마 반 레온 핸드가드",
+          "name": "타임리스 헤르모사",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "爾瑪凡雷恩手套",
+          "name": "永恆奧丁手套",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "阿尔玛班·雷昂护手",
+          "name": "永恒逍遥手套",
           "excerpt": ""
         },
         "en": {
-          "name": "Alma Von Leon Gloves",
+          "name": "Timeless Hermosa",
           "excerpt": ""
         },
         "ja": {
-          "name": "アルマヴァンレオンハンドガード",
-          "excerpt": ""
-        }
-      }
-    },
-    "item.1102263": {
-      "item/1102263": {
-        "ko": {
-          "name": "알마 반 레온 망토",
-          "excerpt": ""
-        },
-        "zhTw": {
-          "name": "爾瑪凡雷恩披風",
-          "excerpt": ""
-        },
-        "zhCn": {
-          "name": "阿尔玛班·雷昂披风",
-          "excerpt": ""
-        },
-        "en": {
-          "name": "Alma Von Leon Cape",
-          "excerpt": ""
-        },
-        "ja": {
-          "name": "アルマヴァンレオンマント",
+          "name": "タイムリーフ　ハモサ",
           "excerpt": ""
         }
       }
@@ -5889,26 +5769,26 @@
         }
       }
     },
-    "item.1003158": {
-      "item/1003158": {
+    "item.1002780": {
+      "item/1002780": {
         "ko": {
-          "name": "코라 반 레온 헬멧",
+          "name": "타임리스 콘라드 헨켈",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "柯拉凡雷恩頭盔",
+          "name": "永恆海王星帽",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "科拉班·雷昂头盔",
+          "name": "永恒海王星",
           "excerpt": ""
         },
         "en": {
-          "name": "Cora Von Leon Helmet",
+          "name": "Timeless Conrad Henkel",
           "excerpt": ""
         },
         "ja": {
-          "name": "コーラヴァンレオンヘルメット",
+          "name": "タイムリーフコンラッド・ヘンケル",
           "excerpt": ""
         }
       }
@@ -6033,26 +5913,26 @@
         }
       }
     },
-    "item.1052303": {
-      "item/1052303": {
+    "item.1052159": {
+      "item/1052159": {
         "ko": {
-          "name": "코라 반 레온 배틀슈트",
+          "name": "타임리스 부르군트",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "柯拉凡雷恩戰鬥套裝",
+          "name": "永恆海王星服",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "科拉班·雷昂战斗套装",
+          "name": "永恒霸七海",
           "excerpt": ""
         },
         "en": {
-          "name": "Cora Von Leon Battle Suit",
+          "name": "Timeless Burgunt",
           "excerpt": ""
         },
         "ja": {
-          "name": "コーラヴァンレオンスーツ",
+          "name": "タイムリーフブルグント",
           "excerpt": ""
         }
       }
@@ -6177,26 +6057,26 @@
         }
       }
     },
-    "item.1072475": {
-      "item/1072475": {
+    "item.1072359": {
+      "item/1072359": {
         "ko": {
-          "name": "코라 반 레온 워 부츠",
+          "name": "타임리스 파라온",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "柯拉凡雷恩戰鬥鞋",
+          "name": "永恆海王星靴",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "科拉班·雷昂战斗鞋",
+          "name": "永恒定海靴",
           "excerpt": ""
         },
         "en": {
-          "name": "Cora Von Leon War Boots",
+          "name": "Timeless Faraon",
           "excerpt": ""
         },
         "ja": {
-          "name": "コーラヴァンレオンウォーブーツ",
+          "name": "タイムリーフファラオン",
           "excerpt": ""
         }
       }
@@ -6321,50 +6201,26 @@
         }
       }
     },
-    "item.1082289": {
-      "item/1082289": {
+    "item.1082238": {
+      "item/1082238": {
         "ko": {
-          "name": "코라 반 레온 핸드가드",
+          "name": "타임리스 차알스톤",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "柯拉凡雷恩手套",
+          "name": "永恆海王星手套",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "科拉班·雷昂护手",
+          "name": "永恒抚浪手套",
           "excerpt": ""
         },
         "en": {
-          "name": "Cora Von Leon Gloves",
+          "name": "Timeless Charlston",
           "excerpt": ""
         },
         "ja": {
-          "name": "コーラヴァンレオンハンドガード",
-          "excerpt": ""
-        }
-      }
-    },
-    "item.1102266": {
-      "item/1102266": {
-        "ko": {
-          "name": "코라 반 레온 망토",
-          "excerpt": ""
-        },
-        "zhTw": {
-          "name": "柯拉凡雷恩披風",
-          "excerpt": ""
-        },
-        "zhCn": {
-          "name": "科拉班·雷昂披风",
-          "excerpt": ""
-        },
-        "en": {
-          "name": "Cora Von Leon Cape",
-          "excerpt": ""
-        },
-        "ja": {
-          "name": "コーラヴァンレオンマント",
+          "name": "タイムリーフチャールストン",
           "excerpt": ""
         }
       }
@@ -6393,26 +6249,26 @@
         }
       }
     },
-    "item.2730002": {
-      "item/2730002": {
+    "item.2049700": {
+      "item/2049700": {
         "ko": {
-          "name": "수상한 에디셔널 큐브",
+          "name": "에픽 잠재능력 부여 주문서 100%",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "可疑的附加方塊",
+          "name": "稀有潛在能力卷軸100%",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "奇异潜能变化魔方",
+          "name": "A级潜能附加卷轴 100%",
           "excerpt": ""
         },
         "en": {
-          "name": "Bonus Mystical Cube",
+          "name": "Epic Potential Scroll 100%",
           "excerpt": ""
         },
         "ja": {
-          "name": "レアアディショナルキューブ",
+          "name": "潜在能力覚醒の書(エピック)100%",
           "excerpt": ""
         }
       }
@@ -6537,26 +6393,26 @@
         }
       }
     },
-    "item.2049004": {
-      "item/2049004": {
+    "item.2049400": {
+      "item/2049400": {
         "ko": {
-          "name": "순백의 주문서 10%",
+          "name": "고급 잠재능력 부여 주문서",
           "excerpt": ""
         },
         "zhTw": {
-          "name": "純白的咒文書10%",
+          "name": "高級潛在能力賦予卷軸",
           "excerpt": ""
         },
         "zhCn": {
-          "name": "纯白卷轴",
+          "name": "高级潜能附加卷轴",
           "excerpt": ""
         },
         "en": {
-          "name": "Pure Clean Slate Scroll 10%",
+          "name": "Advanced Potential Scroll",
           "excerpt": ""
         },
         "ja": {
-          "name": "純白の書10%",
+          "name": "高級潜在能力覚醒の書",
           "excerpt": ""
         }
       }

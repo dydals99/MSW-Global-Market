@@ -44,11 +44,10 @@ TYPES = {
               "Cape": "cape"},
     "consume": {
         "Miracle Cube": "cube", "Potion": "potion", "Status Cure": "potion", "Chaos Scroll": "scroll",
-        "Clean Slate Scroll": "scroll", "Protection Scroll": "scroll", "Bonus Potential Scroll": "scroll", "Hammer": "hammer",
+        "Clean Slate Scroll": "scroll", "Protection Scroll": "scroll", "Potential Scroll": "scroll",
+        "Bonus Potential Scroll": "scroll", "Hammer": "hammer",
     },
 }
-# 한국 클라이언트에 세부 분류가 비어 있는 아이템
-TYPE_OVERRIDES = {"2730002": "cube"}  # 수상한 에디셔널 큐브
 # 클라이언트의 착용 직업 비트 → 필터에 쓰는 직업. 0은 모든 직업
 JOBS = {1: "warrior", 2: "magician", 4: "bowman", 8: "thief", 16: "pirate"}
 
@@ -70,7 +69,7 @@ def fetch_item(item_id):
     meta = items["ko"]["metaInfo"]
     values = {**meta, **(meta.get("consumeSpec") or {})}
     tab_type = next(((tab, types[items["ko"]["typeInfo"]["subCategory"]]) for tab, types in TYPES.items()
-                     if items["ko"]["typeInfo"]["subCategory"] in types), ("consume", TYPE_OVERRIDES.get(item_id, "")))
+                     if items["ko"]["typeInfo"]["subCategory"] in types), ("consume", ""))
     is_equip = tab_type[0] != "consume"
     return {
         "tab": tab_type[0],
@@ -107,6 +106,10 @@ def check(rows, terms, evidence):
         if mine != (found["reqLevel"], found["upgradeSlots"], found["options"], found["equipTradeBlock"]):
             errors.append(f"{row['id']}: 레벨, 업그레이드 횟수, 능력치, 장착 시 교환 불가 중 클라이언트와 다른 값이 있음")
         errors += [f"{row['id']} {lang}: 설명이 클라이언트와 다름" for lang in LANGS if row[DESC[lang]] != found["desc"][lang]]
+        # 장비는 아바타 아이템 썸네일, 소비 아이템은 스프라이트를 아이콘으로 쓴다.
+        icon = "thumbnail://[0-9a-f]{32}" if row["tab"] != "consume" else "[0-9a-f]{32}"
+        if not re.fullmatch(icon, row["icon"]):
+            errors.append(f"{row['id']}: 아이콘 RUID 형식이 맞지 않음 {row['icon']!r}")
     return errors
 
 

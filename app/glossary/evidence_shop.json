@@ -199,26 +199,23 @@
         "ja": ""
       }
     },
-    "item.1312097": {
+    "item.1312031": {
       "tab": "weapon",
       "type": "oneHandedAxe",
       "job": "warrior",
       "reqLevel": 110,
-      "upgradeSlots": 8,
+      "upgradeSlots": 7,
       "options": {
-        "str": 5,
-        "dex": 5,
-        "maxHp": 100,
-        "attack": 111
+        "attack": 103
       },
       "tradeBlock": false,
-      "equipTradeBlock": true,
+      "equipTradeBlock": false,
       "desc": {
-        "ko": "전용 주문서와 주문의 흔적 사용 가능",
-        "zhTw": "可使用專用卷軸和咒文的痕跡",
-        "zhCn": "可使用专用卷轴和咒语痕迹",
-        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
-        "ja": "専用呪文書と呪文の痕跡使用可能"
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
       }
     },
     "item.1312095": {
@@ -316,26 +313,23 @@
         "ja": ""
       }
     },
-    "item.1322137": {
+    "item.1322052": {
       "tab": "weapon",
       "type": "oneHandedBlunt",
       "job": "warrior",
       "reqLevel": 110,
-      "upgradeSlots": 8,
+      "upgradeSlots": 7,
       "options": {
-        "str": 5,
-        "dex": 5,
-        "maxHp": 100,
-        "attack": 111
+        "attack": 103
       },
       "tradeBlock": false,
-      "equipTradeBlock": true,
+      "equipTradeBlock": false,
       "desc": {
-        "ko": "전용 주문서와 주문의 흔적 사용 가능",
-        "zhTw": "可使用專用卷軸和咒文的痕跡",
-        "zhCn": "可使用专用卷轴和咒语痕迹",
-        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
-        "ja": "専用呪文書と呪文の痕跡使用可能"
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
       }
     },
     "item.1322135": {
@@ -775,26 +769,23 @@
         "ja": ""
       }
     },
-    "item.1432102": {
+    "item.1432038": {
       "tab": "weapon",
       "type": "spear",
       "job": "warrior",
       "reqLevel": 110,
-      "upgradeSlots": 8,
+      "upgradeSlots": 7,
       "options": {
-        "str": 5,
-        "dex": 5,
-        "maxHp": 100,
-        "attack": 116
+        "attack": 107
       },
       "tradeBlock": false,
-      "equipTradeBlock": true,
+      "equipTradeBlock": false,
       "desc": {
-        "ko": "전용 주문서와 주문의 흔적 사용 가능",
-        "zhTw": "可使用專用卷軸和咒文的痕跡",
-        "zhCn": "可使用专用卷轴和咒语痕迹",
-        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
-        "ja": "専用呪文書と呪文の痕跡使用可能"
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
       }
     },
     "item.1432084": {
@@ -892,26 +883,23 @@
         "ja": ""
       }
     },
-    "item.1442139": {
+    "item.1442045": {
       "tab": "weapon",
       "type": "polearm",
       "job": "warrior",
       "reqLevel": 110,
-      "upgradeSlots": 8,
+      "upgradeSlots": 7,
       "options": {
-        "str": 5,
-        "dex": 5,
-        "maxHp": 100,
-        "attack": 103
+        "attack": 107
       },
       "tradeBlock": false,
-      "equipTradeBlock": true,
+      "equipTradeBlock": false,
       "desc": {
-        "ko": "전용 주문서와 주문의 흔적 사용 가능",
-        "zhTw": "可使用專用卷軸和咒文的痕跡",
-        "zhCn": "可使用专用卷轴和咒语痕迹",
-        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
-        "ja": "専用呪文書と呪文の痕跡使用可能"
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
       }
     },
     "item.1442113": {
@@ -1114,27 +1102,24 @@
         "ja": ""
       }
     },
-    "item.1382127": {
+    "item.1382036": {
       "tab": "weapon",
       "type": "staff",
       "job": "magician",
       "reqLevel": 110,
-      "upgradeSlots": 8,
+      "upgradeSlots": 7,
       "options": {
-        "int": 5,
-        "luk": 5,
-        "maxMp": 100,
-        "attack": 85,
-        "magicAttack": 132
+        "attack": 80,
+        "magicAttack": 125
       },
       "tradeBlock": false,
-      "equipTradeBlock": true,
+      "equipTradeBlock": false,
       "desc": {
-        "ko": "전용 주문서와 주문의 흔적 사용 가능",
-        "zhTw": "可使用專用卷軸和咒文的痕跡",
-        "zhCn": "可使用专用卷轴和咒语痕迹",
-        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
-        "ja": "専用呪文書と呪文の痕跡使用可能"
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
       }
     },
     "item.1382102": {
@@ -1234,27 +1219,23 @@
         "ja": ""
       }
     },
-    "item.1452132": {
+    "item.1452044": {
       "tab": "weapon",
       "type": "bow",
       "job": "bowman",
       "reqLevel": 110,
-      "upgradeSlots": 8,
+      "upgradeSlots": 7,
       "options": {
-        "str": 5,
-        "dex": 5,
-        "maxHp": 50,
-        "maxMp": 20,
-        "attack": 108
+        "attack": 100
       },
       "tradeBlock": false,
-      "equipTradeBlock": true,
+      "equipTradeBlock": false,
       "desc": {
-        "ko": "전용 주문서와 주문의 흔적 사용 가능",
-        "zhTw": "可使用專用卷軸和咒文的痕跡",
-        "zhCn": "可使用专用卷轴和咒语痕迹",
-        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
-        "ja": "専用呪文書と呪文の痕跡使用可能"
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
       }
     },
     "item.1452107": {
@@ -1589,27 +1570,23 @@
         "ja": ""
       }
     },
-    "item.1332153": {
+    "item.1332050": {
       "tab": "weapon",
       "type": "dagger",
       "job": "thief",
       "reqLevel": 110,
-      "upgradeSlots": 8,
+      "upgradeSlots": 7,
       "options": {
-        "dex": 5,
-        "luk": 5,
-        "maxHp": 50,
-        "maxMp": 20,
-        "attack": 106
+        "attack": 98
       },
       "tradeBlock": false,
-      "equipTradeBlock": true,
+      "equipTradeBlock": false,
       "desc": {
-        "ko": "전용 주문서와 주문의 흔적 사용 가능",
-        "zhTw": "可使用專用卷軸和咒文的痕跡",
-        "zhCn": "可使用专用卷轴和咒语痕迹",
-        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
-        "ja": "専用呪文書と呪文の痕跡使用可能"
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
       }
     },
     "item.1332126": {
@@ -1711,25 +1688,24 @@
         "ja": ""
       }
     },
-    "item.1342042": {
+    "item.1342010": {
       "tab": "weapon",
       "type": "katara",
       "job": "thief",
       "reqLevel": 110,
-      "upgradeSlots": 8,
+      "upgradeSlots": 7,
       "options": {
-        "maxHp": 50,
-        "maxMp": 20,
-        "attack": 58
+        "maxHp": 400,
+        "attack": 54
       },
       "tradeBlock": false,
-      "equipTradeBlock": true,
+      "equipTradeBlock": false,
       "desc": {
-        "ko": "전용 주문서와 주문의 흔적 사용 가능",
-        "zhTw": "可使用專用卷軸和咒文的痕跡",
-        "zhCn": "可使用专用卷轴和咒语痕迹",
-        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
-        "ja": "専用呪文書と呪文の痕跡使用可能"
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
       }
     },
     "item.1342011": {
@@ -1827,26 +1803,23 @@
         "ja": ""
       }
     },
-    "item.1482105": {
+    "item.1482013": {
       "tab": "weapon",
       "type": "knuckle",
       "job": "pirate",
       "reqLevel": 110,
-      "upgradeSlots": 8,
+      "upgradeSlots": 7,
       "options": {
-        "str": 5,
-        "dex": 5,
-        "maxHp": 80,
-        "attack": 84
+        "attack": 78
       },
       "tradeBlock": false,
-      "equipTradeBlock": true,
+      "equipTradeBlock": false,
       "desc": {
-        "ko": "전용 주문서와 주문의 흔적 사용 가능",
-        "zhTw": "可使用專用卷軸和咒文的痕跡",
-        "zhCn": "可使用专用卷轴和咒语痕迹",
-        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
-        "ja": "専用呪文書と呪文の痕跡使用可能"
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
       }
     },
     "item.1482080": {
@@ -1944,27 +1917,23 @@
         "ja": ""
       }
     },
-    "item.1492104": {
+    "item.1492013": {
       "tab": "weapon",
       "type": "gun",
       "job": "pirate",
       "reqLevel": 110,
-      "upgradeSlots": 8,
+      "upgradeSlots": 7,
       "options": {
-        "str": 5,
-        "dex": 5,
-        "maxHp": 50,
-        "maxMp": 20,
-        "attack": 84
+        "attack": 78
       },
       "tradeBlock": false,
-      "equipTradeBlock": true,
+      "equipTradeBlock": false,
       "desc": {
-        "ko": "전용 주문서와 주문의 흔적 사용 가능",
-        "zhTw": "可使用專用卷軸和咒文的痕跡",
-        "zhCn": "可使用专用卷轴和咒语痕迹",
-        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
-        "ja": "専用呪文書と呪文の痕跡使用可能"
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
       }
     },
     "item.1492081": {
@@ -2181,28 +2150,24 @@
         "ja": ""
       }
     },
-    "item.1532040": {
+    "item.1532014": {
       "tab": "weapon",
       "type": "handCannon",
       "job": "pirate",
       "reqLevel": 110,
-      "upgradeSlots": 8,
+      "upgradeSlots": 7,
       "options": {
-        "str": 5,
-        "dex": 5,
-        "maxHp": 50,
-        "maxMp": 20,
-        "attack": 116,
-        "defense": 92
+        "attack": 107,
+        "defense": 62
       },
       "tradeBlock": false,
-      "equipTradeBlock": true,
+      "equipTradeBlock": false,
       "desc": {
-        "ko": "전용 주문서와 주문의 흔적 사용 가능",
-        "zhTw": "可使用專用卷軸和咒文的痕跡",
-        "zhCn": "可使用专用卷轴和咒语痕迹",
-        "en": "Only exclusive scrolls and Spell Traces can be used on this.",
-        "ja": "専用呪文書と呪文の痕跡使用可能"
+        "ko": "",
+        "zhTw": "",
+        "zhCn": "",
+        "en": "",
+        "ja": ""
       }
     },
     "item.1532019": {
@@ -2223,23 +2188,6 @@
         "zhCn": "",
         "en": "",
         "ja": ""
-      }
-    },
-    "item.1352003": {
-      "tab": "weapon",
-      "type": "magicArrow",
-      "job": "bowman",
-      "reqLevel": 100,
-      "upgradeSlots": 0,
-      "options": {},
-      "tradeBlock": false,
-      "equipTradeBlock": false,
-      "desc": {
-        "ko": "정령의 축복이 깃든 마법 화살이다. 전용 슬롯에 장착하면 화살 소비 없이 듀얼 보우건을 사용할 수 있으며, 잠재능력 부여 주문서를 사용해 잠재능력을 부여할 수 있다.",
-        "zhTw": "具有精靈之祝福的魔法箭. 裝配在專用欄位，不用消耗箭也能使用雙弩槍，使用潛在能力賦予卷軸就能賦予潛在能力。",
-        "zhCn": "蕴藏着精灵的祝福的魔法箭矢。装备在专用物品栏中，不需要消耗箭矢就可以使用双弓弩枪，可以使用潜能附加卷轴附加潜能。",
-        "en": "Magic arrows blessed by the spirits. Equip them with Dual Bowguns to have infinite ammo. Potential can be added with a Potential Scroll.",
-        "ja": "精霊の祝福が宿る魔法の矢。専用スロットに装着すると矢を消費することなく、デュアルボウガンを使用することができる。また潜在能力覚醒の書を使用して潜在能力を付与できる。"
       }
     },
     "item.1092015": {
@@ -2550,17 +2498,17 @@
         "ja": ""
       }
     },
-    "item.1003156": {
+    "item.1002778": {
       "tab": "armor",
       "type": "hat",
       "job": "bowman",
       "reqLevel": 120,
-      "upgradeSlots": 10,
+      "upgradeSlots": 7,
       "options": {
         "str": 3,
         "dex": 7,
-        "maxHp": 25,
-        "defense": 85
+        "maxHp": 30,
+        "defense": 75
       },
       "tradeBlock": false,
       "equipTradeBlock": true,
@@ -2679,16 +2627,16 @@
         "ja": ""
       }
     },
-    "item.1052301": {
+    "item.1052157": {
       "tab": "armor",
       "type": "overall",
       "job": "bowman",
       "reqLevel": 120,
-      "upgradeSlots": 7,
+      "upgradeSlots": 10,
       "options": {
         "str": 6,
         "dex": 9,
-        "defense": 135
+        "defense": 125
       },
       "tradeBlock": false,
       "equipTradeBlock": true,
@@ -2805,12 +2753,12 @@
         "ja": ""
       }
     },
-    "item.1072473": {
+    "item.1072357": {
       "tab": "armor",
       "type": "shoes",
       "job": "bowman",
       "reqLevel": 120,
-      "upgradeSlots": 7,
+      "upgradeSlots": 5,
       "options": {
         "str": 3,
         "dex": 6,
@@ -2933,40 +2881,17 @@
         "ja": ""
       }
     },
-    "item.1082287": {
+    "item.1082236": {
       "tab": "armor",
       "type": "glove",
       "job": "bowman",
       "reqLevel": 120,
-      "upgradeSlots": 7,
+      "upgradeSlots": 5,
       "options": {
         "str": 5,
         "dex": 7,
         "maxMp": 30,
         "defense": 48
-      },
-      "tradeBlock": false,
-      "equipTradeBlock": true,
-      "desc": {
-        "ko": "",
-        "zhTw": "",
-        "zhCn": "",
-        "en": "",
-        "ja": ""
-      }
-    },
-    "item.1102264": {
-      "tab": "armor",
-      "type": "cape",
-      "job": "bowman",
-      "reqLevel": 120,
-      "upgradeSlots": 7,
-      "options": {
-        "str": 1,
-        "dex": 1,
-        "int": 1,
-        "luk": 1,
-        "defense": 55
       },
       "tradeBlock": false,
       "equipTradeBlock": true,
@@ -3085,17 +3010,17 @@
         "ja": ""
       }
     },
-    "item.1003157": {
+    "item.1002779": {
       "tab": "armor",
       "type": "hat",
       "job": "thief",
       "reqLevel": 120,
-      "upgradeSlots": 10,
+      "upgradeSlots": 7,
       "options": {
         "dex": 4,
         "luk": 6,
-        "maxHp": 25,
-        "defense": 85
+        "maxHp": 30,
+        "defense": 75
       },
       "tradeBlock": false,
       "equipTradeBlock": true,
@@ -3277,16 +3202,16 @@
         "ja": ""
       }
     },
-    "item.1052302": {
+    "item.1052158": {
       "tab": "armor",
       "type": "overall",
       "job": "thief",
       "reqLevel": 120,
-      "upgradeSlots": 7,
+      "upgradeSlots": 10,
       "options": {
         "dex": 5,
         "luk": 8,
-        "defense": 135
+        "defense": 125
       },
       "tradeBlock": false,
       "equipTradeBlock": true,
@@ -3403,12 +3328,12 @@
         "ja": ""
       }
     },
-    "item.1072474": {
+    "item.1072358": {
       "tab": "armor",
       "type": "shoes",
       "job": "thief",
       "reqLevel": 120,
-      "upgradeSlots": 7,
+      "upgradeSlots": 5,
       "options": {
         "dex": 4,
         "luk": 5,
@@ -3529,40 +3454,17 @@
         "ja": ""
       }
     },
-    "item.1082288": {
+    "item.1082237": {
       "tab": "armor",
       "type": "glove",
       "job": "thief",
       "reqLevel": 120,
-      "upgradeSlots": 7,
+      "upgradeSlots": 5,
       "options": {
         "dex": 6,
         "luk": 7,
         "maxMp": 30,
         "defense": 46
-      },
-      "tradeBlock": false,
-      "equipTradeBlock": true,
-      "desc": {
-        "ko": "",
-        "zhTw": "",
-        "zhCn": "",
-        "en": "",
-        "ja": ""
-      }
-    },
-    "item.1102265": {
-      "tab": "armor",
-      "type": "cape",
-      "job": "thief",
-      "reqLevel": 120,
-      "upgradeSlots": 7,
-      "options": {
-        "str": 1,
-        "dex": 1,
-        "int": 1,
-        "luk": 1,
-        "defense": 55
       },
       "tradeBlock": false,
       "equipTradeBlock": true,
@@ -3682,17 +3584,17 @@
         "ja": ""
       }
     },
-    "item.1003155": {
+    "item.1002777": {
       "tab": "armor",
       "type": "hat",
       "job": "magician",
       "reqLevel": 120,
-      "upgradeSlots": 10,
+      "upgradeSlots": 7,
       "options": {
         "int": 7,
         "luk": 5,
         "maxMp": 25,
-        "defense": 70
+        "defense": 60
       },
       "tradeBlock": false,
       "equipTradeBlock": true,
@@ -3814,28 +3716,6 @@
         "ja": ""
       }
     },
-    "item.1052300": {
-      "tab": "armor",
-      "type": "overall",
-      "job": "magician",
-      "reqLevel": 120,
-      "upgradeSlots": 7,
-      "options": {
-        "int": 9,
-        "luk": 5,
-        "maxMp": 50,
-        "defense": 110
-      },
-      "tradeBlock": false,
-      "equipTradeBlock": true,
-      "desc": {
-        "ko": "",
-        "zhTw": "",
-        "zhCn": "",
-        "en": "",
-        "ja": ""
-      }
-    },
     "item.1072159": {
       "tab": "armor",
       "type": "shoes",
@@ -3944,15 +3824,16 @@
         "ja": ""
       }
     },
-    "item.1072472": {
+    "item.1072356": {
       "tab": "armor",
       "type": "shoes",
       "job": "magician",
       "reqLevel": 120,
-      "upgradeSlots": 7,
+      "upgradeSlots": 5,
       "options": {
         "int": 5,
         "luk": 4,
+        "magicAttack": 1,
         "defense": 47
       },
       "tradeBlock": false,
@@ -4070,40 +3951,17 @@
         "ja": ""
       }
     },
-    "item.1082286": {
+    "item.1082235": {
       "tab": "armor",
       "type": "glove",
       "job": "magician",
       "reqLevel": 120,
-      "upgradeSlots": 7,
+      "upgradeSlots": 5,
       "options": {
         "int": 6,
         "luk": 6,
         "maxMp": 15,
         "defense": 50
-      },
-      "tradeBlock": false,
-      "equipTradeBlock": true,
-      "desc": {
-        "ko": "",
-        "zhTw": "",
-        "zhCn": "",
-        "en": "",
-        "ja": ""
-      }
-    },
-    "item.1102263": {
-      "tab": "armor",
-      "type": "cape",
-      "job": "magician",
-      "reqLevel": 120,
-      "upgradeSlots": 7,
-      "options": {
-        "str": 1,
-        "dex": 1,
-        "int": 1,
-        "luk": 1,
-        "defense": 55
       },
       "tradeBlock": false,
       "equipTradeBlock": true,
@@ -4809,16 +4667,16 @@
         "ja": ""
       }
     },
-    "item.1003158": {
+    "item.1002780": {
       "tab": "armor",
       "type": "hat",
       "job": "pirate",
       "reqLevel": 120,
-      "upgradeSlots": 10,
+      "upgradeSlots": 7,
       "options": {
         "str": 6,
         "dex": 6,
-        "defense": 85
+        "defense": 75
       },
       "tradeBlock": false,
       "equipTradeBlock": true,
@@ -4938,17 +4796,17 @@
         "ja": ""
       }
     },
-    "item.1052303": {
+    "item.1052159": {
       "tab": "armor",
       "type": "overall",
       "job": "pirate",
       "reqLevel": 120,
-      "upgradeSlots": 7,
+      "upgradeSlots": 10,
       "options": {
         "str": 8,
         "dex": 8,
-        "maxHp": 50,
-        "defense": 135
+        "maxHp": 30,
+        "defense": 125
       },
       "tradeBlock": false,
       "equipTradeBlock": true,
@@ -5063,12 +4921,12 @@
         "ja": ""
       }
     },
-    "item.1072475": {
+    "item.1072359": {
       "tab": "armor",
       "type": "shoes",
       "job": "pirate",
       "reqLevel": 120,
-      "upgradeSlots": 7,
+      "upgradeSlots": 5,
       "options": {
         "str": 5,
         "dex": 5,
@@ -5191,40 +5049,17 @@
         "ja": ""
       }
     },
-    "item.1082289": {
+    "item.1082238": {
       "tab": "armor",
       "type": "glove",
       "job": "pirate",
       "reqLevel": 120,
-      "upgradeSlots": 7,
+      "upgradeSlots": 5,
       "options": {
         "str": 6,
         "dex": 6,
         "maxHp": 20,
         "defense": 48
-      },
-      "tradeBlock": false,
-      "equipTradeBlock": true,
-      "desc": {
-        "ko": "",
-        "zhTw": "",
-        "zhCn": "",
-        "en": "",
-        "ja": ""
-      }
-    },
-    "item.1102266": {
-      "tab": "armor",
-      "type": "cape",
-      "job": "pirate",
-      "reqLevel": 120,
-      "upgradeSlots": 7,
-      "options": {
-        "str": 1,
-        "dex": 1,
-        "int": 1,
-        "luk": 1,
-        "defense": 55
       },
       "tradeBlock": false,
       "equipTradeBlock": true,
@@ -5253,21 +5088,23 @@
         "ja": "装備アイテムの潜在能力を自動的に再設定する神秘的なキューブだが、何だか闇のオーラが感じられる。 ※レアからエピック等級の装備に使用可 ※結果物の最高等級：エピック ※次の場合はこのキューブを使用できません。 ・「封印の錠」を使用した装備 ・潜在能力を覚醒していない装備 潜在能力を新たに設定"
       }
     },
-    "item.2730002": {
+    "item.2049700": {
       "tab": "consume",
-      "type": "cube",
+      "type": "scroll",
       "job": "",
       "reqLevel": 0,
       "upgradeSlots": 0,
-      "options": {},
+      "options": {
+        "successRate": 100
+      },
       "tradeBlock": false,
       "equipTradeBlock": false,
       "desc": {
-        "ko": "장비 아이템의 에디셔널 잠재능력을 새롭게 설정시켜 준다는 신비한 큐브이다. 기존 잠재 능력에는 영향을 끼치지 않는다. 에디셔널 잠재등급이 레어 등급이상부터 에픽 등급까지의 아이템에만 사용 가능 결과물 최고 등급: 에픽 에디셔널 잠재능력을 새롭게 설정",
-        "zhTw": "重新設定裝備道具的附加潛在能力的神秘的方塊。不影響原有的潛在能力。 附加潛在能力只能在能力特殊等級以上到稀有等級等級的道具上使用 成品最高等級：稀有 重設附加潛在能力",
-        "zhCn": "能够重新设定装备附加潜能的神秘魔方。对原有潜能不造成影响。 只能用于附加潜能等级为B级的物品 结果物最高等级: B级 重新设定附加潜能",
-        "en": "A powerful cube that reconfigures a piece of equipment's Bonus Potential. Does not affect existing regular Potentials. Only usable on items with Rare to Epic bonus potential. Max Result: Epic Resets Bonus Potential.",
-        "ja": "装備アイテムのアディショナル潜在能力を自動的に再設定する神秘的なキューブ。既存の潜在能力には影響を与えない。 アディショナル潜在等級がレア等級からエピック等級のアイテムにのみ使用可能 結果物の最高等級：エピック ※次の場合はこのキューブを使用できません。 ・「封印の錠」を使用した装備 ・アディショナル潜在能力を覚醒していない装備 アディショナル潜在能力を新しく設定"
+        "ko": "레어 등급 이하의 아이템에 사용하면 아이템에 에픽 레벨 잠재능력을 부여한다. 잠재능력 부여 후 돋보기를 통해 봉인된 잠재능력을 확인 할 수 있다. 성공률 100% 잠재 등급이 낮은 아이템의 잠재 등급을 업그레이드 잠재능력 3종 부여 (25%) 잠재능력 2종 부여 (75%) 단, 이미 잠재능력이 부여된 장비에 사용하는 경우에는 기존에 부여된 개수만큼 부여된다.",
+        "zhTw": "使用在特殊等級以下的道具上可以賦予稀有等級的潛在能力。 成功率100% 潛在等級低的道具的潛在等級上升 成功率100% 將潛在等級低的道具升級潛在等級 賦予潛在能力3種(25%) 賦予潛在能力2種(75%) 但，使用於已經賦予潛在能力的裝備時，將賦予和原本一樣的賦予個數。",
+        "zhCn": "用于B级以下的物品，可以在该物品上附加A级潜能。附加潜能后，可以通过放大镜查看封印的潜能。 成功率100% 提升潜能等级较低的道具的潜能等级 赋予2~3种潜能 不过，用在已经被赋予了潜能的装备上时，仅赋予已有个数的潜能。",
+        "en": "Grants Epic Potential to items that are ranked Rare or below. Success Rate: 100% Increases the potential rank of low-ranked potential items.",
+        "ja": "レア等級以下のアイテムに使用すると、エピック等級の潜在能力を付与できる。潜在能力を自動的に再設定する。 成功率100% 潜在等級の低いアイテムの潜在等級をアップグレード"
       }
     },
     "item.2000004": {
@@ -5365,23 +5202,21 @@
         "ja": "装備の現在オプションを混沌の書より良く、または悪く調整する。一部のオプションは影響を受けない。 成功率60% 装備のオプションを任意調整"
       }
     },
-    "item.2049004": {
+    "item.2049400": {
       "tab": "consume",
       "type": "scroll",
       "job": "",
       "reqLevel": 0,
       "upgradeSlots": 0,
-      "options": {
-        "successRate": 10
-      },
+      "options": {},
       "tradeBlock": false,
       "equipTradeBlock": false,
       "desc": {
-        "ko": "주문서 적용 실패로 차감된 업그레이드 가능 횟수를 회복시킨다. 캐시아이템에는 사용 할 수 없다. 성공률 10% 차감된 업그레이드 가능 횟수 1만큼 회복",
-        "zhTw": "能夠恢復卷軸套用失敗所扣減的可升級次數，無法用於現金道具。 成功率10% 恢復已扣除的可升級次數1",
-        "zhCn": "恢复因使用卷轴失败而扣减的可升级次数。不能用于现金道具。 成功率10% 恢复1次扣减的可升级次数",
-        "en": "Restores exhausted scroll uses. Cannot be used on cash items. Success Rate: 10% Restores 1 scroll use",
-        "ja": "呪文書の適用失敗で差し引かれた呪文書強化可能回数を回復する。ポイントアイテムには使用不可。 成功率10% 差し引かれた呪文書強化可能回数を1回復"
+        "ko": "업그레이드 가능 횟수의 차감 없이 일반등급 장비 아이템에 잠재능력을 부여한다. 일반등급 아이템에만 사용 가능 성공률 90% 일반 등급 장비 아이템에 잠재능력 부여 잠재능력 3개 부여 (25%) 잠재능력 2개 부여 (75%)",
+        "zhTw": "在不扣除可升級次數的狀態下，賦予一般裝備道具潛在能力。 只限使用於一般等級的道具 成功率90% 在一般等級裝備道具中賦予潛在能力 賦予潛在能力3個(25%) 賦予潛在能力2個(75%)",
+        "zhCn": "可以在不扣减升级次数的情况下，在C级装备道具上赋予潜能。 只可用于C级道具 成功率90% 赋予普通等级装备道具潜能 赋予2~3种潜能",
+        "en": "Provides Potential for regular equipment items without exhausting scroll uses. Can only be used on regular items. Success Rate: 90% Gives potential to regular equipment.",
+        "ja": "呪文書強化可能回数の差し引きはなく一般等級の装備アイテムに眠っている力を覚醒させる書。 潜在能力を自動的に設定する。 一般等級アイテムにのみ使用可能 成功率90% 一般等級の装備アイテムに潜在能力付与"
       }
     },
     "item.2470001": {
