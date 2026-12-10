@@ -46,6 +46,34 @@ job.battlemage,job,배틀메이지,煉獄巫師,唤灵斗师,Battle Mage,バト�
 job.wildhunter,job,와일드헌터,狂豹獵人,豹弩游侠,Wild Hunter,ワイルドハンター,item/2290238
 job.mechanic,job,메카닉,機甲戰神,机械师,Mechanic,メカニック,item/2290275
 job.demonslayer,job,데몬슬레이어,惡魔殺手,恶魔猎手,Demon Slayer,デーモンスレイヤー,item/2290354
+job.warrior,job,전사,劍士,战士,Warrior,戦士,quest/1401
+job.magician,job,마법사,法師,魔法师,Magician,魔法使い,quest/1402
+job.bowman,job,궁수,弓箭手,弓箭手,Bowman,弓使い,quest/1403
+job.thief,job,도적,盜賊,飞侠,Thief,盗賊,quest/1404
+job.pirate,job,해적,海盜,海盗,Pirate,海賊,quest/1405
+job.fighter,job,파이터,狂戰士,剑客,Fighter,ソードマン,quest/1411
+job.spearman,job,스피어맨,槍騎兵,枪骑士,Spearman,スピアマン,quest/1413
+job.wizardfp,job,"위자드(불, 독)",巫師(火， 毒),火毒法师,Wizard (Fire/Poison),ウィザード(火、毒),quest/1415
+job.wizardil,job,"위자드(썬, 콜)",巫師(冰， 雷),冰雷法师,Wizard (Ice/Lightning),ウィザード(氷、雷),quest/1416
+job.cleric,job,클레릭,僧侶,牧师,Cleric,クレリック,quest/1417
+job.hunter,job,헌터,獵人,猎人,Hunter,ハンター,quest/1419
+job.crossbowman,job,사수,弩弓箭手,弩弓手,Crossbowman,クロスボウマン,quest/1420
+job.assassin,job,어쌔신,刺客,刺客,Assassin,アサシン,quest/1422
+job.bandit,job,시프,俠盜,侠客,Bandit,シーフ,quest/1423
+job.brawler,job,인파이터,打手,拳手,Brawler,インファイター,quest/1425
+job.gunslinger,job,건슬링거,槍手,火枪手,Gunslinger,ガンスリンガー,quest/1426
+job.crusader,job,크루세이더,十字軍,勇士,Crusader,ナイト,quest/1431
+job.whiteknight,job,나이트,騎士,骑士,White Knight,クルセイダー,quest/1432
+job.berserker,job,버서커,嗜血狂騎,狂战士,Berserker,バーサーカー,quest/1433
+job.magefp,job,"메이지(불, 독)",魔導士(火， 毒),火毒巫师,"Mage (Fire, Poison)",メイジ(火、毒),quest/1435
+job.mageil,job,"메이지(썬, 콜)",魔導士(冰，雷),冰雷巫师,"Mage (Ice, Lightning)",メイジ(氷、雷),quest/1436
+job.priest,job,프리스트,祭司,祭司,Priest,プリースト,quest/1437
+job.ranger,job,레인저,遊俠,射手,Ranger,レンジャー,quest/1439
+job.sniper,job,저격수,狙擊手,游侠,Sniper,スナイパー,quest/1440
+job.hermit,job,허밋,暗殺者,无影人,Hermit,ハーミット,quest/1442
+job.chiefbandit,job,시프마스터,神偷,独行客,Chief Bandit,マスターシーフ,quest/1443
+job.marauder,job,버커니어,格鬥家,斗士,Marauder,バッカニア,quest/1445
+job.outlaw,job,발키리,神槍手,大副,Outlaw,ヴァイキング,quest/1446
 item.1302012,weapon,레드 카타나,火焰刀,火焰刀,Red Katana,妖刀,item/1302012
 item.1302018,weapon,아츠,湯勺,汤勺,Khan,アーツ,item/1302018
 item.1302023,weapon,프라우테,坲羅劍,六脉神剑,Fraute,プラーテ,item/1302023

@@ -39,7 +39,7 @@ def read_csv(name):
 
 
 def game_sources(row):
-    return [s for s in row["#source"].split() if s.split("/")[0] in ("item", "mob", "map")]
+    return [s for s in row["#source"].split() if s.split("/")[0] in ("item", "mob", "map", "quest")]
 
 
 def get_json(region, version, path):
@@ -56,8 +56,11 @@ def get_json(region, version, path):
 
 
 def fetch(job):
-    """이름과 설명을 가져온다. 맵은 설명 대신 지역 이름을 가져온다."""
+    """이름과 설명을 가져온다. 맵은 설명 대신 지역 이름을, 퀘스트는 진행 문구를 가져온다."""
     source, lang = job
+    if source.startswith("quest/"):
+        data = get_json(*CLIENTS[lang], source)
+        return {"name": data["name"], "description": " ".join(data.get("messages") or [])}
     is_item = source.startswith("item/")
     data = get_json(*CLIENTS[lang], source if is_item else f"{source}/name")
     text = data["description"] if is_item else data
@@ -106,7 +109,7 @@ def check_terms(rows, evidence):
         for lang in langs:
             found = [texts[lang] for texts in evidence.get(row["id"], {}).values()]
             word = row[lang].lower()
-            # 시스템 용어와 직업 이름은 자체 ID가 없어 아이템 설명(직업 : 비숍) 안에 있는지 본다.
+            # 시스템 용어와 직업 이름은 자체 ID가 없어 아이템 설명(직업 : 비숍)이나 전직 퀘스트(클레릭의 길) 안에 있는지 본다.
             if row["category"] in ("system", "job") or (row["id"], lang) in PARTIAL_NAMES:
                 ok = any(word in (t["name"] + " " + t["excerpt"]).lower() for t in found)
             else:

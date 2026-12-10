@@ -1159,6 +1159,678 @@
         }
       }
     },
+    "job.warrior": {
+      "quest/1401": {
+        "ko": {
+          "name": "전사의 길",
+          "excerpt": "페리온의 전사 전직관 주먹펴고 일어서에게"
+        },
+        "zhTw": {
+          "name": "劍士之路",
+          "excerpt": "和勇士之村的劍士轉職教官武術教練交談，轉職為劍"
+        },
+        "zhCn": {
+          "name": "战士之路",
+          "excerpt": "与勇士部落的战士转职官武术教练对话，转职成战士"
+        },
+        "en": {
+          "name": "Path of the Warrior",
+          "excerpt": "th Balrog, the Warrior Job Instructor"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] 戦士の道",
+          "excerpt": "ペリオンの戦士転職官コブシを開いて立てに話し"
+        }
+      }
+    },
+    "job.magician": {
+      "quest/1402": {
+        "ko": {
+          "name": "마법사의 길",
+          "excerpt": "엘리니아의 마법사 전직관 하인즈에게 말을 걸"
+        },
+        "zhTw": {
+          "name": "法師之路",
+          "excerpt": "和魔法森林的法師轉職官漢斯交談，轉職為法師吧。"
+        },
+        "zhCn": {
+          "name": "魔法师之路",
+          "excerpt": "与魔法密林的魔法师转职官汉斯对话，转职成魔法师吧"
+        },
+        "en": {
+          "name": "Path of the Magician",
+          "excerpt": "eally Old, the Magician Job Instructor"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] 魔法使いの道",
+          "excerpt": "エリニアの魔法使い転職官ハインズに話しかけて魔法"
+        }
+      }
+    },
+    "job.bowman": {
+      "quest/1403": {
+        "ko": {
+          "name": "궁수의 길",
+          "excerpt": "헤네시스의 궁수 전직관 헬레나에게 말을 걸"
+        },
+        "zhTw": {
+          "name": "弓箭手之路",
+          "excerpt": "和弓箭手村的弓箭手轉職官赫麗娜交談，轉"
+        },
+        "zhCn": {
+          "name": "弓箭手之路",
+          "excerpt": "与射手村的弓箭手转职官赫丽娜对话，转职成弓箭手"
+        },
+        "en": {
+          "name": "Path of the Bowman",
+          "excerpt": "na Pierce, the Bowman Job Instructor"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] 弓使いの道",
+          "excerpt": "ヘネシスの弓使い転職官ヘレナに話しかけて弓使い"
+        }
+      }
+    },
+    "job.thief": {
+      "quest/1404": {
+        "ko": {
+          "name": "도적의 길",
+          "excerpt": "커닝시티의 도적 전직관 다크로드에게 말을 "
+        },
+        "zhTw": {
+          "name": "盜賊之路",
+          "excerpt": "和墮落城市的盜賊轉職官達克魯交談，並且轉職為盜"
+        },
+        "zhCn": {
+          "name": "飞侠之路",
+          "excerpt": "与废都的飞侠转职官达克鲁对话，转职成飞侠吧"
+        },
+        "en": {
+          "name": "Path of the Thief",
+          "excerpt": "Dark Lord, the Thief Job Instructor"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] 盗賊の道",
+          "excerpt": "カニングシティーの盗賊転職官ダークロードに話しかけて"
+        }
+      }
+    },
+    "job.pirate": {
+      "quest/1405": {
+        "ko": {
+          "name": "해적의 길",
+          "excerpt": "노틸러스의 해적 전직관 카이린에게 말을 걸"
+        },
+        "zhTw": {
+          "name": "海盜之路",
+          "excerpt": "和鯨魚號的海盜轉職官卡伊琳交談，並且轉職為海"
+        },
+        "zhCn": {
+          "name": "海盗之路",
+          "excerpt": "与诺特勒斯的海盗转职官凯琳对话，转职成海盗吧。"
+        },
+        "en": {
+          "name": "Path of the Pirate",
+          "excerpt": " to Kyrin, the Pirate Job Instructor"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] 海賊の道",
+          "excerpt": "ノーチラスの海賊転職官カイリンに話しかけて海賊"
+        }
+      }
+    },
+    "job.fighter": {
+      "quest/1411": {
+        "ko": {
+          "name": "파이터의 길",
+          "excerpt": "전사 2차 전직, 파이터의 길은 어떨까? 주먹펴고 "
+        },
+        "zhTw": {
+          "name": "狂戰士之路",
+          "excerpt": "劍士 2轉、狂戰士的道路如何呢？向武術教練聽聽說"
+        },
+        "zhCn": {
+          "name": "剑客之路",
+          "excerpt": "战士2转，剑客之路怎么样？去听听武术教练的说"
+        },
+        "en": {
+          "name": "Way of the Fighter",
+          "excerpt": " in becoming a Fighter? Ask Dances wi"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] ソードマンの道",
+          "excerpt": "戦士2次転職、ソードマンの道はどうだろう？コブシを開い"
+        }
+      }
+    },
+    "job.spearman": {
+      "quest/1413": {
+        "ko": {
+          "name": "스피어맨의 길",
+          "excerpt": "스피어맨의 길에 대한 설명을 들어보"
+        },
+        "zhTw": {
+          "name": "槍騎兵之路",
+          "excerpt": "聽聽看有關槍騎兵之路的說明。 如果向要變成槍騎"
+        },
+        "zhCn": {
+          "name": "枪骑士之路",
+          "excerpt": "听听有关枪骑士之路的说明吧。 想成为枪骑士的"
+        },
+        "en": {
+          "name": "Way of the Spearman",
+          "excerpt": " in becoming a Spearman? Ask Dances wi"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] スピアマンの道",
+          "excerpt": "スピアマンの道についての説明を聞いてみよ"
+        }
+      }
+    },
+    "job.wizardfp": {
+      "quest/1415": {
+        "ko": {
+          "name": "위자드(불, 독)의 길",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "巫師(火， 毒)之路",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "火毒法师之路",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Path of Fire and Poison",
+          "excerpt": "he path of the Wizard (Fire/Poison). If you want t"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] ウィザード(火、毒)の道",
+          "excerpt": "ウィザード(火、毒)についての説明を聞いてみよう。"
+        }
+      }
+    },
+    "job.wizardil": {
+      "quest/1416": {
+        "ko": {
+          "name": "위자드(썬, 콜)의 길",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "巫師(冰， 雷)之路",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "冰雷法师之路",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Path of Ice and Lightning",
+          "excerpt": "he path of the Wizard (Ice/Lightning). If you want t"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] ウィザード(氷、雷)の道",
+          "excerpt": "ウィザード(氷、雷)についての説明を聞いてみよう。"
+        }
+      }
+    },
+    "job.cleric": {
+      "quest/1417": {
+        "ko": {
+          "name": "클레릭의 길",
+          "excerpt": "클레릭에 대한 설명을 들어보자. "
+        },
+        "zhTw": {
+          "name": "僧侶之路",
+          "excerpt": "聽取有關僧侶的說明。 已聽取有關僧侶的說明"
+        },
+        "zhCn": {
+          "name": "牧师之路",
+          "excerpt": "听听有关牧师的说明吧。 听完了有关牧师的说"
+        },
+        "en": {
+          "name": "Path of the Cleric",
+          "excerpt": "out becoming a Cleric. Grendel the R"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] クレリックの道",
+          "excerpt": "クレリックについての説明を聞いてみよう。"
+        }
+      }
+    },
+    "job.hunter": {
+      "quest/1419": {
+        "ko": {
+          "name": "헌터의 길",
+          "excerpt": "헬레나에게 헌터에 대한 설명을 듣자. 헬레"
+        },
+        "zhTw": {
+          "name": "獵人之路",
+          "excerpt": "從赫麗娜裡聽到有關獵人的說明 已從赫麗娜聽取有關獵人"
+        },
+        "zhCn": {
+          "name": "猎人之路",
+          "excerpt": "去赫丽娜那里听听有关猎人的说明吧。 在赫丽娜那里听完了"
+        },
+        "en": {
+          "name": "Trail of the Hunter",
+          "excerpt": "out becoming a Hunter. Athena Pierce"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] ハンターの道",
+          "excerpt": "ヘレナにハンターに関する説明を聞こう。 ヘレナ"
+        }
+      }
+    },
+    "job.crossbowman": {
+      "quest/1420": {
+        "ko": {
+          "name": "사수의 길",
+          "excerpt": "헬레나에게 사수에 대한 설명을 듣자. 헬레"
+        },
+        "zhTw": {
+          "name": "弩弓箭手之路",
+          "excerpt": "從赫麗娜裡聽到有關弩弓箭手的說明。 已從赫麗娜聽到有關弩"
+        },
+        "zhCn": {
+          "name": "弩弓手之路",
+          "excerpt": "去赫丽娜那里听听有关弩弓手的说明吧。 在赫丽娜那里听完了"
+        },
+        "en": {
+          "name": "Trail of the Crossbowman",
+          "excerpt": "out becoming a Crossbowman. Athena Pierce"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] クロスボウマンの道",
+          "excerpt": "ヘレナにクロスボウマンに関する説明を聞こう。 ヘレナ"
+        }
+      }
+    },
+    "job.assassin": {
+      "quest/1422": {
+        "ko": {
+          "name": "어쌔신의 길",
+          "excerpt": "다크로드로부터 어쌔신에 대한 설명을 듣자. 다크"
+        },
+        "zhTw": {
+          "name": "刺客之路",
+          "excerpt": "從達克魯裡聽到有關刺客的說明。 從達克魯裡已聽到有關"
+        },
+        "zhCn": {
+          "name": "刺客之路",
+          "excerpt": "去达克鲁那里听听有关刺客的说明吧。 在达克鲁那里听完了"
+        },
+        "en": {
+          "name": "Path of the Assassin",
+          "excerpt": "ut becoming an Assassin. The Dark Lord"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] アサシンの道",
+          "excerpt": "ダークロードからアサシンに関する説明を聞こう。 ダーク"
+        }
+      }
+    },
+    "job.bandit": {
+      "quest/1423": {
+        "ko": {
+          "name": "시프의 길",
+          "excerpt": "다크로드로부터 시프에 대한 설명을 듣자. 다크"
+        },
+        "zhTw": {
+          "name": "俠盜之路",
+          "excerpt": "從達克魯裡聽到有關俠盜的說明。 已從達克魯裡聽到有關"
+        },
+        "zhCn": {
+          "name": "侠客之路",
+          "excerpt": "去达克鲁那里听听有关侠客的说明吧。 在达克鲁那里听完了"
+        },
+        "en": {
+          "name": "Path of the Bandit",
+          "excerpt": "out becoming a Bandit. The Dark Lord"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] シーフの道",
+          "excerpt": "ダークロードからシーフに関する説明を聞こう。 ダーク"
+        }
+      }
+    },
+    "job.brawler": {
+      "quest/1425": {
+        "ko": {
+          "name": "인파이터의 길",
+          "excerpt": "카이린에게 인파이터에 대한 설명을 들어보자. "
+        },
+        "zhTw": {
+          "name": "打手之路",
+          "excerpt": "從卡伊琳聽聽有關打手的說明。 已從卡伊琳聽到有關打"
+        },
+        "zhCn": {
+          "name": "拳手之路",
+          "excerpt": "去凯琳那里听听有关拳手的说明吧。 在凯琳那里听完了有"
+        },
+        "en": {
+          "name": "Brawler of the High Seas",
+          "excerpt": "out becoming a Brawler. Kyrin told yo"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] インファイターの道",
+          "excerpt": "カイリンにインファイターについての説明を聞いてみよう。"
+        }
+      }
+    },
+    "job.gunslinger": {
+      "quest/1426": {
+        "ko": {
+          "name": "건슬링거의 길",
+          "excerpt": "카이린에게 건슬링거에 대한 설명을 듣자. 카이"
+        },
+        "zhTw": {
+          "name": "槍手之路",
+          "excerpt": "從卡伊琳裡聽到槍手的說明。 從卡伊琳裡已聽取有關"
+        },
+        "zhCn": {
+          "name": "火枪手之路",
+          "excerpt": "去凯琳那里听听有关火枪手的说明吧。 在凯琳那里听完了有"
+        },
+        "en": {
+          "name": "Gunslinger of the Seven Seas",
+          "excerpt": "out becoming a Gunslinger. Kyrin told yo"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] ガンスリンガーの道",
+          "excerpt": "カイリンにガンスリンガーに関する説明を聞こう。 カイリ"
+        }
+      }
+    },
+    "job.crusader": {
+      "quest/1431": {
+        "ko": {
+          "name": "크루세이더",
+          "excerpt": "타일러스로부터 크루세이더로 전직하는 방법을 들어보자"
+        },
+        "zhTw": {
+          "name": "十字軍",
+          "excerpt": "從泰勒斯裡聽看看有關轉職為十字軍的方法吧。 想要轉職為十字軍的"
+        },
+        "zhCn": {
+          "name": "勇士",
+          "excerpt": "去泰勒斯那里听听转职成勇士的方法吧。 听说要转职为勇士，"
+        },
+        "en": {
+          "name": "Crusader",
+          "excerpt": "out becoming a Crusader. To become a C"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] ナイト",
+          "excerpt": "タイラスからナイトに転職する方法を聞いてみよう。"
+        }
+      }
+    },
+    "job.whiteknight": {
+      "quest/1432": {
+        "ko": {
+          "name": "나이트",
+          "excerpt": "타일러스로부터 나이트로 전직하는 방법을 들어보자"
+        },
+        "zhTw": {
+          "name": "騎士",
+          "excerpt": "從泰勒斯裡聽看看轉職為騎士的方法吧。 想轉職為騎士的話，"
+        },
+        "zhCn": {
+          "name": "骑士",
+          "excerpt": "去泰勒斯那里听听转职成骑士的方法吧。 听说要转职为骑士，"
+        },
+        "en": {
+          "name": "White Knight",
+          "excerpt": "out becoming a White Knight. To become a W"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] クルセイダー",
+          "excerpt": "タイラスからクルセイダーに転職する方法を聞いてみよう。"
+        }
+      }
+    },
+    "job.berserker": {
+      "quest/1433": {
+        "ko": {
+          "name": "버서커",
+          "excerpt": "타일러스로부터 버서커에 대한 설명을 들어보자. "
+        },
+        "zhTw": {
+          "name": "嗜血狂騎",
+          "excerpt": "從泰勒斯那裡聽聽看關於嗜血狂騎的說明吧. 想要轉職為嗜血狂騎"
+        },
+        "zhCn": {
+          "name": "狂战士",
+          "excerpt": "从泰勒斯那里听说有关狂战士的事情。 听说要转职为狂战士，"
+        },
+        "en": {
+          "name": "Berserker",
+          "excerpt": "out becoming a Berserker. To become a B"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] バーサーカー",
+          "excerpt": "タイラスからバーサーカーに関する説明を聞いてみよう。 "
+        }
+      }
+    },
+    "job.magefp": {
+      "quest/1435": {
+        "ko": {
+          "name": "메이지(불, 독)",
+          "excerpt": "4031059# / 1#k 메이지(불, 독)으로 전직했다!"
+        },
+        "zhTw": {
+          "name": "魔導士(火， 毒)",
+          "excerpt": "059# / 1#k 已轉職為魔導士(火， 毒)！"
+        },
+        "zhCn": {
+          "name": "火毒巫师",
+          "excerpt": "059# / 1#k 转职成了火毒巫师！"
+        },
+        "en": {
+          "name": "Mage (Fire, Poison)",
+          "excerpt": " have become a Mage (Fire, Poison)!"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] メイジ(火、毒)",
+          "excerpt": "ハインズからメイジ(火、毒)に転職する方法を聞いてみよう。"
+        }
+      }
+    },
+    "job.mageil": {
+      "quest/1436": {
+        "ko": {
+          "name": "메이지(썬, 콜)",
+          "excerpt": "4031059# / 1#k 메이지(썬, 콜)로 전직했다!"
+        },
+        "zhTw": {
+          "name": "魔導士(冰，雷)",
+          "excerpt": "059# / 1#k 已轉職為魔導士(冰，雷)！"
+        },
+        "zhCn": {
+          "name": "冰雷巫师",
+          "excerpt": "059# / 1#k 转职成了冰雷巫师！"
+        },
+        "en": {
+          "name": "Mage (Ice, Lightning)",
+          "excerpt": " have become a Mage (Ice, Lightning)!"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] メイジ(氷、雷)",
+          "excerpt": "ハインズからメイジ(氷、雷)に転職する方法を聞いてみよう。"
+        }
+      }
+    },
+    "job.priest": {
+      "quest/1437": {
+        "ko": {
+          "name": "프리스트",
+          "excerpt": "하인즈로부터 프리스트로 전직하는 방법을 들어보자"
+        },
+        "zhTw": {
+          "name": "祭司",
+          "excerpt": "從漢斯裡聽聽有關轉職為祭司的方法吧。 想要轉職為祭司的話"
+        },
+        "zhCn": {
+          "name": "祭司",
+          "excerpt": "去鲁碧那里听听转职成祭司的方法吧。 听说要转职为祭司，"
+        },
+        "en": {
+          "name": "Priest",
+          "excerpt": "out becoming a Priest. To become a P"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] プリースト",
+          "excerpt": "ハインズからプリーストに転職する方法を聞いてみよう。"
+        }
+      }
+    },
+    "job.ranger": {
+      "quest/1439": {
+        "ko": {
+          "name": "레인저",
+          "excerpt": "레네로부터 레인저로 전직하는 방법을 들어보자"
+        },
+        "zhTw": {
+          "name": "遊俠",
+          "excerpt": "從蕾妮裡聽聽有關轉職為遊俠的方法吧。 想要轉職為遊俠的話"
+        },
+        "zhCn": {
+          "name": "射手",
+          "excerpt": "去蕾妮那里听听转职成射手的方法吧。 听说要转职为射手，"
+        },
+        "en": {
+          "name": "Ranger",
+          "excerpt": "out becoming a Ranger. To become a R"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] レンジャー",
+          "excerpt": "レネからレンジャーに転職する方法を聞いてみよう。"
+        }
+      }
+    },
+    "job.sniper": {
+      "quest/1440": {
+        "ko": {
+          "name": "저격수",
+          "excerpt": "레네로부터 저격수로 전직하는 방법을 듣자. "
+        },
+        "zhTw": {
+          "name": "狙擊手",
+          "excerpt": "從蕾妮裡聽聽有關轉職為狙擊手的方法吧。 想要轉職為狙擊手的"
+        },
+        "zhCn": {
+          "name": "游侠",
+          "excerpt": "去蕾妮那里听听转职成游侠的方法吧。 听说要转职为游侠，"
+        },
+        "en": {
+          "name": "Sniper",
+          "excerpt": "out becoming a Sniper. To become a S"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] スナイパー",
+          "excerpt": "レネからスナイパーに転職する方法を聞こう。 スナ"
+        }
+      }
+    },
+    "job.hermit": {
+      "quest/1442": {
+        "ko": {
+          "name": "허밋",
+          "excerpt": "아레크로부터 허밋으로 전직하는 방법을 들어보"
+        },
+        "zhTw": {
+          "name": "暗殺者",
+          "excerpt": "從阿里可裡聽聽有關暗殺者的轉職方法吧。 想要轉職為暗殺"
+        },
+        "zhCn": {
+          "name": "无影人",
+          "excerpt": "去艾瑞克那里听听转职成无影人的方法吧。 听说要转职为无影人"
+        },
+        "en": {
+          "name": "Hermit",
+          "excerpt": "out becoming a Hermit. To become a H"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] ハーミット",
+          "excerpt": "アレクからハーミットに転職する方法を聞いてみよう。"
+        }
+      }
+    },
+    "job.chiefbandit": {
+      "quest/1443": {
+        "ko": {
+          "name": "시프마스터",
+          "excerpt": "아레크로부터 시프마스터로 전직하는 방법에 대해 들"
+        },
+        "zhTw": {
+          "name": "神偷",
+          "excerpt": "從阿里可裡聽聽看有關轉職為神偷的方法。 想要轉職為神偷的話，"
+        },
+        "zhCn": {
+          "name": "独行客",
+          "excerpt": "去艾瑞克那里听听转职成独行客的方法吧。 听说要转职为独行客"
+        },
+        "en": {
+          "name": "Chief Bandit",
+          "excerpt": "out becoming a Chief Bandit. To become a C"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] マスターシーフ",
+          "excerpt": "アレクからマスターシーフに転職する方法について聞いてみ"
+        }
+      }
+    },
+    "job.marauder": {
+      "quest/1445": {
+        "ko": {
+          "name": "버커니어",
+          "excerpt": "페드로로부터 버커니어로 전직하는 방법을 들어보자"
+        },
+        "zhTw": {
+          "name": "格鬥家",
+          "excerpt": "從佩特勞聽聽有關轉職為格鬥家的方法吧。 想要轉職為格鬥家的"
+        },
+        "zhCn": {
+          "name": "斗士",
+          "excerpt": "去费德罗那里听听转职成斗士的方法吧。 听说要转职为斗士，"
+        },
+        "en": {
+          "name": "Marauder",
+          "excerpt": "out becoming a Marauder. To become a M"
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] バッカニア",
+          "excerpt": "ペドロからバッカニアに転職する方法を聞いてみよう。"
+        }
+      }
+    },
+    "job.outlaw": {
+      "quest/1446": {
+        "ko": {
+          "name": "발키리",
+          "excerpt": "페드로로부터 발키리로 전직하는 방법을 들어보자"
+        },
+        "zhTw": {
+          "name": "神槍手",
+          "excerpt": "從佩特勞聽聽有關轉職神槍手的方法吧。 想要轉職為神槍手的"
+        },
+        "zhCn": {
+          "name": "大副",
+          "excerpt": "去费德罗那里听听转职成大副的方法吧。 听说要转职为大副，"
+        },
+        "en": {
+          "name": "Outlaw",
+          "excerpt": "ut becoming an Outlaw. To become an "
+        },
+        "ja": {
+          "name": "[メイプルワールドの冒険者] ヴァイキング",
+          "excerpt": "ペドロからヴァイキングに転職する方法を聞いてみよう。"
+        }
+      }
+    },
     "item.1302012": {
       "item/1302012": {
         "ko": {
