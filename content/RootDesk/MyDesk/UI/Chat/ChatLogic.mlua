@@ -1,16 +1,110 @@
 @Logic
 script ChatLogic extends Logic
-	-- World-wide chat relay: client -> server (validate, speech balloon) -> all clients (chat log).
+	-- World-wide chat relay: client -> server (validate, translate) -> each client in its own language.
+	-- Each client shows the line in its chat log and as the speaker's balloon, so balloons are translated too.
+	-- Translation goes through app/relay. Its address and key live in the server-only dataset RelayConfig.
+	-- When the relay is not configured, unreachable, rate-limited or slow, everyone gets the original line.
 
 	property integer maxLength = 70
 	property string barPath = "/ui/DefaultGroup/BottomBar"
 	property number balloonSeconds = 5
-	property number balloonOffset = -1.5
-	property table balloonTimers = {}
+	property number balloonOffset = 0.35
+	property string balloonModelId = "chatballooncarrier"
+	property table balloonCarriers = {}
+	property table userLangs = {}
+	property string relayUrl = ""
+	property string relayKey = ""
+	property string registeredLocale = ""
+
+	method void OnBeginPlay()
+		-- Server: reads the relay settings. Client: tells the server which chat language this player reads.
+		if self:IsServer() then
+			self:LoadRelayConfig()
+			return
+		end
+		self:CheckLocale()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		-- The locale can be set after begin play or changed from the world settings while playing.
+		self:CheckLocale()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void CheckLocale()
+		-- Registers the chat language again whenever the client locale changes.
+		local locale = tostring(_LocalizationService.CurrentLocaleId)
+		if locale == self.registeredLocale then
+			return
+		end
+		self.registeredLocale = locale
+		self:RegisterLanguage(self:LocalLang(locale), locale)
+	end
+
+	@ExecSpace("ServerOnly")
+	method void LoadRelayConfig()
+		-- Reads url and apiKey rows from RelayConfig (key,value). Missing or empty keeps translation off.
+		local ok, dataset = pcall(function()
+			return _DataService:GetTable("RelayConfig")
+		end)
+		if not ok or dataset == nil then
+			log_warning("[VRF] ChatLogic relay config missing")
+			return
+		end
+		local urlRow = dataset:FindRow("key", "url")
+		local keyRow = dataset:FindRow("key", "apiKey")
+		if urlRow ~= nil then
+			self.relayUrl = urlRow:GetItem("value") or ""
+		end
+		if keyRow ~= nil then
+			self.relayKey = keyRow:GetItem("value") or ""
+		end
+		log("[VRF] ChatLogic relay configured=" .. tostring(self.relayUrl ~= "" and self.relayKey ~= ""))
+	end
+
+	@ExecSpace("ClientOnly")
+	method string LocalLang(string locale)
+		-- Maps a locale id (ko, ko-KR, zh-TW, zh_Hant, zh-CN ...) to a chat language the relay knows.
+		-- Others (ja, es) read English.
+		local id = (string.gsub(string.lower(locale), "_", "-"))
+		if string.sub(id, 1, 2) == "ko" then
+			return "ko"
+		end
+		if string.sub(id, 1, 2) == "zh" then
+			if string.find(id, "tw", 1, true) or string.find(id, "hant", 1, true) or string.find(id, "hk", 1, true) then
+				return "zhTw"
+			end
+			return "zhCn"
+		end
+		return "en"
+	end
+
+	@ExecSpace("Server")
+	method void RegisterLanguage(string lang, string locale)
+		-- Remembers which language this player reads. The relay checks the written language by itself.
+		local known = { ko = true, en = true, zhTw = true, zhCn = true }
+		if not known[lang] then
+			return
+		end
+		self.userLangs[senderUserId] = lang
+		log("[VRF] ChatLogic lang user=" .. tostring(senderUserId) .. " locale=" .. tostring(locale) .. " lang=" .. lang)
+		self:ConfirmLanguage(lang, locale, senderUserId)
+	end
+
+	@ExecSpace("Client")
+	method void ConfirmLanguage(string lang, string locale)
+		-- Tells the player which language their chat is translated into, so a wrong world language setting is visible.
+		local names = { ko = "한국어", en = "English", zhTw = "繁體中文", zhCn = "简体中文" }
+		local bar = _EntityService:GetEntityByPath(self.barPath)
+		if isvalid(bar) and bar.ChatBar ~= nil then
+			bar.ChatBar:AddSystemLine("[알림] 채팅 언어: " .. (names[lang] or lang) .. " (" .. tostring(locale) .. ")")
+		end
+	end
 
 	@ExecSpace("Server")
 	method void SendChat(string message)
-		-- Receives a chat line from a client, shows it as the sender's speech balloon and relays it to everyone.
+		-- Receives a chat line from a client, translates it once and sends every player the line in their language.
 		if message == nil then
 			return
 		end
@@ -32,55 +126,123 @@ script ChatLogic extends Logic
 			name = player.Name
 		end
 
-		local balloon = player.ChatBalloonComponent
-		if balloon ~= nil then
-			self:ShowBalloon(player, senderUserId, text)
+		log(string.format("[VRF] ChatLogic relay name=%s len=%d", name, #text))
+
+		-- Collect the languages the other players read. One relay request covers all of them.
+		local speakerId = senderUserId
+		local src = self.userLangs[speakerId]
+		local users = {}
+		local targets = {}
+		local seen = {}
+		for _, user in ipairs(_UserService.UserEntities.Values) do
+			if isvalid(user) then
+				local userId = user.PlayerComponent.UserId
+				local lang = self.userLangs[userId]
+				table.insert(users, { userId = userId, lang = lang })
+				if userId ~= speakerId and src ~= nil and lang ~= nil and lang ~= src and not seen[lang] then
+					seen[lang] = true
+					table.insert(targets, lang)
+				end
+			end
+		end
+		if #targets == 0 or self.relayUrl == "" then
+			self:BroadcastChat(name, text, speakerId)
+			return
 		end
 
-		log(string.format("[VRF] ChatLogic relay name=%s len=%d balloon=%s", name, #text, tostring(balloon ~= nil)))
-		self:BroadcastChat(name, text)
+		local translations = self:Translate(text, src, targets)
+		for _, user in ipairs(users) do
+			-- The speaker always sees what they typed.
+			local line = text
+			if user.userId ~= speakerId and user.lang ~= nil and translations[user.lang] ~= nil and translations[user.lang] ~= "" then
+				line = translations[user.lang]
+			end
+			self:DeliverChat(name, line, speakerId, user.userId)
+		end
 	end
 
 	@ExecSpace("ServerOnly")
-	method void ShowBalloon(Entity player, string userId, string text)
-		-- Shows text above the player for balloonSeconds. The player balloon only reacts to the engine chat window
-		-- in ChatMode, so it is switched to always-show mode and hidden again by clearing Message on a timer.
-		local balloon = player.ChatBalloonComponent
-		balloon.ChatModeEnabled = false
-		balloon.HideDuration = 0
-		balloon.AutoShowEnabled = true
-		balloon.Offset = self.balloonOffset
-		-- A repeated identical line would not re-sync, so alternate a trailing space.
-		if balloon.Message == text then
-			balloon.Message = text .. " "
-		else
-			balloon.Message = text
+	method table Translate(string text, string src, table targets)
+		-- Asks app/relay for every target language at once. Returns {lang = text}; empty on any failure.
+		-- Failures arrive as an error (rate limit) or "" (bad key, timeout), so both are caught here.
+		local body = _HttpService:JSONEncode({ text = text, lang = src, targets = targets })
+		local headers = {}
+		headers["X-Relay-Key"] = self.relayKey
+		local sentAt = DateTime.UtcNow.Elapsed
+		local ok, response = pcall(function()
+			return _HttpService:PostAndWait(self.relayUrl .. "/translate", body, HttpContentType.ApplicationJson, headers)
+		end)
+		local elapsed = DateTime.UtcNow.Elapsed - sentAt
+		if not ok or response == nil or response == "" then
+			log_warning("[VRF] ChatLogic translate failed ms=" .. tostring(elapsed) .. " error=" .. tostring(response))
+			return {}
 		end
+		local decodedOk, decoded = pcall(function()
+			return _HttpService:JSONDecode(response)
+		end)
+		if not decodedOk or decoded == nil or decoded.translations == nil then
+			log_warning("[VRF] ChatLogic translate bad response ms=" .. tostring(elapsed))
+			return {}
+		end
+		local count = 0
+		for _ in pairs(decoded.translations) do
+			count = count + 1
+		end
+		log(string.format("[VRF] ChatLogic translate %s->%d langs got=%d ms=%d relayMs=%s", src, #targets, count, elapsed, tostring(decoded.ms)))
+		return decoded.translations
+	end
 
-		local oldTimer = self.balloonTimers[userId]
-		if oldTimer ~= nil then
-			_TimerService:ClearTimer(oldTimer)
-		end
-		local clear = function()
-			self.balloonTimers[userId] = nil
-			if isvalid(player) and player.ChatBalloonComponent ~= nil then
-				player.ChatBalloonComponent.Message = ""
-			end
-		end
-		self.balloonTimers[userId] = _TimerService:SetTimerOnce(clear, self.balloonSeconds)
+	@ExecSpace("Client")
+	method void DeliverChat(string name, string text, string speakerId)
+		-- Delivers one chat line, already in this client's language.
+		self:ShowLine(name, text, speakerId)
 	end
 
 	@ExecSpace("Multicast")
-	method void BroadcastChat(string name, string text)
-		-- Delivers a relayed chat line to every client's status bar chat log.
+	method void BroadcastChat(string name, string text, string speakerId)
+		-- Delivers the original line to every client (no translation needed or available).
 		if not self:IsClient() then
 			return
 		end
+		self:ShowLine(name, text, speakerId)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ShowLine(string name, string text, string speakerId)
+		-- Adds the line to this client's chat log and shows it above the speaker.
 		local bar = _EntityService:GetEntityByPath(self.barPath)
-		if not isvalid(bar) or bar.ChatBar == nil then
+		if isvalid(bar) and bar.ChatBar ~= nil then
+			bar.ChatBar:AddChatLine(name, text)
+		else
 			log_warning("[VRF] ChatLogic: ChatBar not found on client")
+		end
+		self:ShowBalloon(speakerId, text)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ShowBalloon(string speakerId, string text)
+		-- Shows text above the speaker for balloonSeconds in this client's language.
+		-- The balloon lives on a ChatBalloonCarrier entity spawned by this client under the speaker. A client-spawned
+		-- entity exists only on that client, so every player can read a different translation. The player's own
+		-- ChatBalloonComponent is not used: a client's change to its own player's balloon is synced to everyone.
+		local player = _UserService:GetUserEntityByUserId(speakerId)
+		if not isvalid(player) then
 			return
 		end
-		bar.ChatBar:AddChatLine(name, text)
+		local old = self.balloonCarriers[speakerId]
+		if old ~= nil and isvalid(old) then
+			old:Destroy()
+		end
+		-- A fresh entity per line shows at once; changing Message on a shown balloon waits for its next cycle.
+		local carrier = _SpawnService:SpawnByModelId(self.balloonModelId, "ChatBalloon", Vector3(0, 0, 0), player)
+		if not isvalid(carrier) or carrier.ChatBalloonComponent == nil then
+			log_warning("[VRF] ChatLogic: balloon spawn failed")
+			return
+		end
+		local balloon = carrier.ChatBalloonComponent
+		balloon.Offset = self.balloonOffset
+		balloon.Message = text
+		self.balloonCarriers[speakerId] = carrier
+		carrier:Destroy(self.balloonSeconds)
 	end
 end

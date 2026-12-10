@@ -1,0 +1,3 @@
+fastapi==0.166.0
+uvicorn==0.56.0
+OpenCC==1.4.2

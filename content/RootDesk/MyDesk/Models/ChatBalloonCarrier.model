@@ -1,0 +1,58 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "model://chatballooncarrier",
+  "ContentType": "x-mod/model",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "26.11.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "Version": 1,
+      "Name": "ChatBalloonCarrier",
+      "BaseModelId": null,
+      "Id": "chatballooncarrier",
+      "Components": [
+        "MOD.Core.TransformComponent",
+        "MOD.Core.ChatBalloonComponent"
+      ],
+      "Properties": [],
+      "Values": [
+        {
+          "TargetType": "MOD.Core.ChatBalloonComponent",
+          "Name": "ChatModeEnabled",
+          "ValueType": {
+            "$type": "MODNativeType",
+            "type": "System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+          },
+          "Value": false
+        },
+        {
+          "TargetType": "MOD.Core.ChatBalloonComponent",
+          "Name": "AutoShowEnabled",
+          "ValueType": {
+            "$type": "MODNativeType",
+            "type": "System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+          },
+          "Value": true
+        },
+        {
+          "TargetType": "MOD.Core.ChatBalloonComponent",
+          "Name": "HideDuration",
+          "ValueType": {
+            "$type": "MODNativeType",
+            "type": "System.Single, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+          },
+          "Value": 0.0
+        }
+      ],
+      "EventLinks": [],
+      "Children": []
+    }
+  }
+}
