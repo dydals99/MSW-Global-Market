@@ -1,6 +1,6 @@
 {
   "api": "https://maplestory.io/api",
-  "fetchedOn": "2026-12-09",
+  "fetchedOn": "2026-12-10",
   "clients": {
     "ko": "KMS 389",
     "zhTw": "TWMS 256",
@@ -246,6 +246,508 @@
         "ja": {
           "name": "港口",
           "excerpt": "リス港口"
+        }
+      }
+    },
+    "job.hero": {
+      "item/2290008": {
+        "ko": {
+          "name": "[마스터리북]어드밴스드콤보 20",
+          "excerpt": "까지 올려준다. 직업 : 히어로 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]進階鬥氣 20",
+          "excerpt": "最高等級提升為20。 職業：英雄 條件：技能等級 5以上"
+        },
+        "zhCn": {
+          "name": "[能手册]进阶斗气 20",
+          "excerpt": "气#的能手级别到20 职业：英雄 条件：技能级别5以上。"
+        },
+        "en": {
+          "name": "[Mastery Book] Advanced Combo Attack",
+          "excerpt": "ce. Class : Hero Condition :"
+        },
+        "ja": {
+          "name": "[マスタリーブック]アドバンスドコンボ 20",
+          "excerpt": "で上げてくれる。 職業 : ヒーロー 条件 : スキルレベル 5"
+        }
+      }
+    },
+    "job.paladin": {
+      "item/2290002": {
+        "ko": {
+          "name": "[마스터리북]아킬레스 20",
+          "excerpt": "까지 올려준다. 직업 : 팔라딘 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]武神防禦 20",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "（作废）[能手册]阿基里斯 20",
+          "excerpt": "斯#的能手级别到20 职业：圣骑士 条件：技能级别5以上。"
+        },
+        "en": {
+          "name": "[Mastery Book] Achilles",
+          "excerpt": "# to 20. Job: Paladin Condition: Sk"
+        },
+        "ja": {
+          "name": "[マスタリーブック]アキレス 20",
+          "excerpt": "0まで上げてくれる。 職業：パラディン 条件：スキルレベル5以上"
+        }
+      },
+      "item/2290012": {
+        "ko": {
+          "name": "[마스터리북]블래스트 20",
+          "excerpt": "까지 올려준다. 직업 : 팔라딘 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]騎士衝擊波 20",
+          "excerpt": "最高等級提升為20。 職業：聖騎士 條件：技能等級 5以上"
+        },
+        "zhCn": {
+          "name": "[能手册]连环环破 20",
+          "excerpt": "破#的能手级别到20 职业：圣骑士 条件：技能级别5以上。"
+        },
+        "en": {
+          "name": "[Mastery Book] Blast",
+          "excerpt": "ce. Class : Paladin Condition :"
+        },
+        "ja": {
+          "name": "[マスタリーブック]ブレスト 20",
+          "excerpt": "で上げてくれる。 職業 : パラディン 条件 : スキルレベル 5"
+        }
+      }
+    },
+    "job.darkknight": {
+      "item/2290022": {
+        "ko": {
+          "name": "[마스터리북]다크포스 20",
+          "excerpt": "까지 올려준다. 직업 : 다크나이트 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]黑暗之力 20",
+          "excerpt": "高等級提升為20級。 職業：黑騎士 條件：技能等級5以上"
+        },
+        "zhCn": {
+          "name": "（作废）[能手册]黑暗力量 20",
+          "excerpt": "最高等级升到20级。 职业：黑骑士 条件：技能等级5以上"
+        },
+        "en": {
+          "name": "[Mastery Book] Berserk",
+          "excerpt": "ce. Class : Dark Knight Condition :"
+        },
+        "ja": {
+          "name": "[マスタリーブック]ダークフォース 20",
+          "excerpt": "で上げてくれる。 職業 : ダークナイト 条件 : スキルレベル5以"
+        }
+      }
+    },
+    "job.archmagefp": {
+      "item/2290030": {
+        "ko": {
+          "name": "[마스터리북]페럴라이즈 20",
+          "excerpt": "까지 올려준다. 직업 : 아크메이지(불,독) 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]劇毒麻痺 20",
+          "excerpt": "最高等級提升為20。 職業：大魔導士(火毒) 條件：技能等級 5以上"
+        },
+        "zhCn": {
+          "name": "[能手册]美杜莎之眼 20",
+          "excerpt": "眼#的能手级别到20 职业：魔导师（火·毒） 条件：技能级别5以上。"
+        },
+        "en": {
+          "name": "[Mastery Book] Paralyze",
+          "excerpt": "hance. Job: Arch Mage (Fire, Poison) Condition: "
+        },
+        "ja": {
+          "name": "[マスタリーブック]ナムネスバインド 20",
+          "excerpt": "で上げてくれる。 職業 : アークメイジ(火、毒) 条件 : スキルレベル 5"
+        }
+      }
+    },
+    "job.archmageil": {
+      "item/2290032": {
+        "ko": {
+          "name": "[마스터리북]체인 라이트닝 20",
+          "excerpt": "까지 올려준다. 직업 : 아크메이지(냉기,번개) 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]閃電連擊 20",
+          "excerpt": "最高等級提升為20。 職業：大魔導士(冰雷) 條件：技能等級 5以上"
+        },
+        "zhCn": {
+          "name": "[能手册]链环闪电 20",
+          "excerpt": "电#的能手级别到20 职业：魔导师（冰·雷） 条件：技能级别5以上。"
+        },
+        "en": {
+          "name": "[Mastery Book] Chain Lightning",
+          "excerpt": "ce. Class : Arch Mage(Ice, Lightning) Condition :"
+        },
+        "ja": {
+          "name": "[マスタリーブック]チェインライトニング 20",
+          "excerpt": "で上げてくれる。 職業:  アークメイジ(氷、雷) 条件 : スキルレベル 5"
+        }
+      }
+    },
+    "job.bishop": {
+      "item/2290026": {
+        "ko": {
+          "name": "[마스터리북]빅뱅 20",
+          "excerpt": "까지 올려준다. 직업 : 비숍 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]核爆術 20",
+          "excerpt": "最高等級提升至20。 職業：主教 條件：技能等級5以上"
+        },
+        "zhCn": {
+          "name": "[能手册]创世之破 20",
+          "excerpt": "高等级提升至20。 职业: 主教 条件: 技能等级5以上"
+        },
+        "en": {
+          "name": "[Mastery Book] Big Bang 20",
+          "excerpt": "# to 20. Job: Bishop Condition: Sk"
+        },
+        "ja": {
+          "name": "[マスタリーブック]クァンタムエクスプロージョン 20",
+          "excerpt": "0まで上げてくれる。 職業：ビショップ 条件：スキルレベル5以上"
+        }
+      }
+    },
+    "job.bowmaster": {
+      "item/2290056": {
+        "ko": {
+          "name": "[마스터리북]보우 엑스퍼트 20",
+          "excerpt": "까지 올려준다. 직업 : 보우마스터 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]弓術精通 20",
+          "excerpt": "最高等級提升為20。 職業：箭神 條件：技能等級 5以上"
+        },
+        "zhCn": {
+          "name": "[能手册]神箭手 20",
+          "excerpt": "手#的能手级别到20 职业：神射手 条件：技能级别5以上。"
+        },
+        "en": {
+          "name": "[Mastery Book] Bow Expert",
+          "excerpt": "ce. Class : Bow Master Condition :"
+        },
+        "ja": {
+          "name": "[マスタリーブック]ボウエキスパート 20",
+          "excerpt": "で上げてくれる。 職業 : ボウマスター 条件 : スキルレベル 5"
+        }
+      }
+    },
+    "job.marksman": {
+      "item/2290070": {
+        "ko": {
+          "name": "[마스터리북]피어싱 20",
+          "excerpt": "까지 올려준다. 직업 : 신궁 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]光速神弩 20",
+          "excerpt": "最高等級提升為20。 職業：神射手 條件：技能等級 5以上"
+        },
+        "zhCn": {
+          "name": "（作废）[能手册]穿透箭 20",
+          "excerpt": "箭#的能手级别到20 职业：箭神 条件：技能级别5以上。"
+        },
+        "en": {
+          "name": "[Mastery Book] Piercing Arrow",
+          "excerpt": "ce. Class : Marksman Condition :"
+        },
+        "ja": {
+          "name": "[マスタリーブック]ピアシング 20",
+          "excerpt": "まで上げてくれる。 職業: クロスボウマスター 条件 : スキルレベル 5"
+        }
+      }
+    },
+    "job.nightlord": {
+      "item/2290084": {
+        "ko": {
+          "name": "[마스터리북]트리플스로우 20",
+          "excerpt": "까지 올려준다. 직업 : 나이트로드 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]三飛閃 20",
+          "excerpt": "最高等級提升為20。 職業：夜使者 條件：技能等級 5以上"
+        },
+        "zhCn": {
+          "name": "（作废）[能手册]三连环光击破 20",
+          "excerpt": "破#的能手级别到20 职业：隐士 条件：技能级别5以上。"
+        },
+        "en": {
+          "name": "[Mastery Book] Triple Throw",
+          "excerpt": "ce. Class : Night Lord Condition :"
+        },
+        "ja": {
+          "name": "[マスタリーブック]トリプルスロー 20",
+          "excerpt": "で上げてくれる。 職業 : ナイトロード 条件 : スキルレベル 5"
+        }
+      }
+    },
+    "job.shadower": {
+      "item/2290090": {
+        "ko": {
+          "name": "[마스터리북]부메랑 스텝 20",
+          "excerpt": "까지 올려준다. 직업 : 섀도어 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]瞬步連擊20",
+          "excerpt": "最高等級提升為20。 職業：暗影神偷 條件：技能等級5以上"
+        },
+        "zhCn": {
+          "name": "[能手册]一出双击20",
+          "excerpt": "高等级提高为20级。 职业：侠盗 条件：技能等级5以上"
+        },
+        "en": {
+          "name": "[Mastery Book] Boomerang Step",
+          "excerpt": "ce. Class : Shadower Condition :"
+        },
+        "ja": {
+          "name": "[マスタリーブック]ブーメランステップ 20",
+          "excerpt": "で上げてくれる。 職業 : シャドー 条件 : スキルレベル 5"
+        }
+      }
+    },
+    "job.dualblade": {
+      "item/2290286": {
+        "ko": {
+          "name": "[이벤트 마스터리북]슬래시 스톰 20",
+          "excerpt": "까지 올려준다. 직업 : 듀얼 블레이드 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[活動百科書]暴風狂斬20",
+          "excerpt": "等級上限提高至20。 職業：影武者 條件：技能等級5以上"
+        },
+        "zhCn": {
+          "name": "[活动能手册]双刀风暴 20",
+          "excerpt": "高等级提高为20级。 职业：暗影双刀 条件：技能等级5以上"
+        },
+        "en": {
+          "name": "[Event Mastery Book] Slash Storm 20",
+          "excerpt": "# to 20. Job: Dual Blade Condition: Sk"
+        },
+        "ja": {
+          "name": "[イベントマスタリーブック]スラッシュストーム 20",
+          "excerpt": "0まで上げてくれる。 職業：デュアルブレイド 条件：スキルレベル5以上"
+        }
+      }
+    },
+    "job.buccaneer": {
+      "item/2290097": {
+        "ko": {
+          "name": "[마스터리북]드래곤 스트라이크 20",
+          "excerpt": "까지 올려준다. 직업 : 바이퍼 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]魔龍降臨 20",
+          "excerpt": "最高等級提升為20。 職業：拳霸 條件：技能等級5以上"
+        },
+        "zhCn": {
+          "name": "[能手册]潜龙出渊 20",
+          "excerpt": "#的等级上升至20。 职业：冲锋队长。 条件：技巧等级5以上。"
+        },
+        "en": {
+          "name": "[Mastery Book] Dragon Strike",
+          "excerpt": " to 20. Job : Buccaneer Requirement :"
+        },
+        "ja": {
+          "name": "[マスタリーブック]ドラゴンストライク 20",
+          "excerpt": "で上げてくれる。 職業 : バイパー 条件 : スキルレベル 5"
+        }
+      }
+    },
+    "job.corsair": {
+      "item/2290112": {
+        "ko": {
+          "name": "[마스터리북]속성강화 20",
+          "excerpt": "까지 올려준다. 직업 : 캡틴 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]瞬‧冰火連擊 20",
+          "excerpt": "最高等級提升為20。 職業：槍神 條件：技能等級5以上"
+        },
+        "zhCn": {
+          "name": "（作废）[能手册]属性强化 20",
+          "excerpt": "化#等级上升至20。 职业：船长。 条件：技巧等级5以上。"
+        },
+        "en": {
+          "name": "[Mastery Book] Elemental Boost",
+          "excerpt": " to 20. Job : Corsair Requirement :"
+        },
+        "ja": {
+          "name": "[マスタリーブック]アットレビュートアップ 20",
+          "excerpt": "で上げてくれる。 職業 : キャプテン 条件 : スキルレベル 5"
+        }
+      }
+    },
+    "job.aran": {
+      "item/2290126": {
+        "ko": {
+          "name": "[마스터리북]오버 스윙 20",
+          "excerpt": "까지 올려준다. 직업 : 아란 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]終極攻擊 20",
+          "excerpt": "最高等級提升為20。 職業：狂狼勇士 條件：技能等級5以上"
+        },
+        "zhCn": {
+          "name": "[能手册]战神之舞 20",
+          "excerpt": "以70%的概率提高#c战神之舞#的能手级别到20。 职"
+        },
+        "en": {
+          "name": "[Mastery Book] Overswing 20",
+          "excerpt": "# to 20. Job: Aran Condition: Mi"
+        },
+        "ja": {
+          "name": "[マスタリーブック]オーバースイング 20",
+          "excerpt": "であげてくれる。 職業 : アラン 条件 : スキルレベル 5"
+        }
+      }
+    },
+    "job.evan": {
+      "item/2290140": {
+        "ko": {
+          "name": "[마스터리북]일루전 20",
+          "excerpt": "까지 올려준다. 직업 : 에반 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]四連殺20",
+          "excerpt": "上限提升至20。 職業 ： 龍魔導士 條件 ： 技能等級 5以上"
+        },
+        "zhCn": {
+          "name": "[能手册]魔龙分身 20",
+          "excerpt": "最高等级提高到20。 职业：龙神 条件：技能等级5以上"
+        },
+        "en": {
+          "name": "[Mastery Book] Illusion 20",
+          "excerpt": "# to 20. Job: Evan Condition: Mi"
+        },
+        "ja": {
+          "name": "[マスタリーブック]イリュージョン 20",
+          "excerpt": "20まで上げる。 職業 : エヴァン 条件 : スキルレベル 5"
+        }
+      }
+    },
+    "job.mercedes": {
+      "item/2290340": {
+        "ko": {
+          "name": "[마스터리북] 이슈타르의 링 20",
+          "excerpt": "까지 올려준다. 직업 : 메르세데스(4차) 조건 : 스킬 레"
+        },
+        "zhTw": {
+          "name": "[技能書] 伊修塔爾之環 20\r",
+          "excerpt": "環提升至等級20。\n職業：精靈遊俠4轉\n技能等級：5以上 "
+        },
+        "zhCn": {
+          "name": "[能手册]伊师塔之环 20",
+          "excerpt": "高等级提高到20级。 职业：双弩精灵（4转） 条件：技能等级5以"
+        },
+        "en": {
+          "name": "[Mastery Book] Ishtar's Ring 20",
+          "excerpt": "# to 20. Job: Mercedes (4th) Conditi"
+        },
+        "ja": {
+          "name": "[マスタリーブック] イシュタルのリング 20",
+          "excerpt": "0まで上げてくれる。 職業：メルセデス（4次） 条件：スキルレベル"
+        }
+      }
+    },
+    "job.battlemage": {
+      "item/2290226": {
+        "ko": {
+          "name": "[마스터리북] 어드밴스드 다크오라 20",
+          "excerpt": "까지 올려준다. 직업 : 배틀메이지 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]進階黑色繩索 20",
+          "excerpt": "高等級提升為20級。 職業：煉獄巫師 條件：技能等級5以上"
+        },
+        "zhCn": {
+          "name": "（作废）[能手册]进阶黑暗灵气 20",
+          "excerpt": "最高等级升到20级。 职业：唤灵斗师 条件：技能等级5以上"
+        },
+        "en": {
+          "name": "[Mastery Book]Advanced Dark Aura 20",
+          "excerpt": "# to 20. Job: Battle Mage Condition: Sk"
+        },
+        "ja": {
+          "name": "[マスタリーブック] アドバンスドダークオーラ 20",
+          "excerpt": "で上げてくれる。 職業 : バトルメイジ 条件 : スキルレベル5以"
+        }
+      }
+    },
+    "job.wildhunter": {
+      "item/2290238": {
+        "ko": {
+          "name": "[마스터리북] 어시스턴트 헌팅 유닛 20",
+          "excerpt": "까지 올려준다. 직업 : 와일드헌터 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書] 連弩陷阱 20",
+          "excerpt": "最高等級到20。 職業 : 狂豹獵人 條件 : 技能等級 5以上"
+        },
+        "zhCn": {
+          "name": "[能手册] 辅助打猎单元 20",
+          "excerpt": "级提高至20级。 职业 : 豹弩游侠(4转) 条件 : 技能等级"
+        },
+        "en": {
+          "name": "[Mastery Book]Exploding Arrows 20",
+          "excerpt": "# to 20. Job: Wild Hunter Condition: Sk"
+        },
+        "ja": {
+          "name": "[マスタリーブック] アシスタントハンティングユニット20",
+          "excerpt": "0まで上げてくれる。 職業：ワイルドハンター 条件：スキルレベル5以上"
+        }
+      }
+    },
+    "job.mechanic": {
+      "item/2290275": {
+        "ko": {
+          "name": "[마스터리북] 워머신 : 타이탄 20",
+          "excerpt": "까지 올려준다. 직업 : 메카닉 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]戰鬥機器：巨人錘 20",
+          "excerpt": "高等級提升為20級。 職業：機甲戰神 條件：技能等級5以上"
+        },
+        "zhCn": {
+          "name": "[能手册]战争机器：泰坦 20",
+          "excerpt": "最高等级升到20级。 职业：机械师 条件：技能等级5以上"
+        },
+        "en": {
+          "name": "[Mastery Book]Giant Robot SG-88 20",
+          "excerpt": "# to 20. Job: Mechanic Condition: Sk"
+        },
+        "ja": {
+          "name": "[マスタリーブック] ウォーマシーン：タイタン20",
+          "excerpt": "0まで上げてくれる。 職業：メカニック 条件：スキルレベル5以上"
+        }
+      }
+    },
+    "job.demonslayer": {
+      "item/2290354": {
+        "ko": {
+          "name": "[마스터리북] 데몬 익스플로젼 20",
+          "excerpt": "까지 올려준다. 직업 : 데몬슬레이어 조건 : 스킬 레벨 5이"
+        },
+        "zhTw": {
+          "name": "[技能書]惡魔末日烈焰20",
+          "excerpt": "製作高等級20. 職業 : 惡魔殺手 條件 :技能等級5以上"
+        },
+        "zhCn": {
+          "name": "[能手册]恶魔爆炸 20",
+          "excerpt": "高等级提高到20级。 职业：恶魔猎手 条件：技能等级5以上"
+        },
+        "en": {
+          "name": "[Mastery Book] Infernal Concussion 20",
+          "excerpt": "# to 20. Job: Demon Slayer Condition: Sk"
+        },
+        "ja": {
+          "name": "[マスタリーブック] デーモンエクスプロージョン 20",
+          "excerpt": "0まで上げてくれる。 職業：デーモンスレイヤー 条件：スキルレベル5以上"
         }
       }
     },

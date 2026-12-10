@@ -9,6 +9,26 @@ town.ellinia,town,엘리니아,魔法森林,魔法密林,Ellinia,エリニア,ma
 town.perion,town,페리온,勇士之村,勇士部落,Perion,ペリオン,map/102000000
 town.kerning,town,커닝시티,墮落城市,废弃都市,Kerning City,カニングシティー,map/103000000
 town.lith,town,리스항구,維多利亞港,明珠港,Lith Harbor,リス港口,map/104000000
+job.hero,job,히어로,英雄,英雄,Hero,ヒーロー,item/2290008
+job.paladin,job,팔라딘,聖騎士,圣骑士,Paladin,パラディン,item/2290002 item/2290012
+job.darkknight,job,다크나이트,黑騎士,黑骑士,Dark Knight,ダークナイト,item/2290022
+job.archmagefp,job,"아크메이지(불,독)",大魔導士(火毒),魔导师（火·毒）,"Arch Mage (Fire, Poison)",アークメイジ(火、毒),item/2290030
+job.archmageil,job,"아크메이지(냉기,번개)",大魔導士(冰雷),魔导师（冰·雷）,"Arch Mage(Ice, Lightning)",アークメイジ(氷、雷),item/2290032
+job.bishop,job,비숍,主教,主教,Bishop,ビショップ,item/2290026
+job.bowmaster,job,보우마스터,箭神,神射手,Bow Master,ボウマスター,item/2290056
+job.marksman,job,신궁,神射手,箭神,Marksman,クロスボウマスター,item/2290070
+job.nightlord,job,나이트로드,夜使者,隐士,Night Lord,ナイトロード,item/2290084
+job.shadower,job,섀도어,暗影神偷,侠盗,Shadower,シャドー,item/2290090
+job.dualblade,job,듀얼 블레이드,影武者,暗影双刀,Dual Blade,デュアルブレイド,item/2290286
+job.buccaneer,job,바이퍼,拳霸,冲锋队长,Buccaneer,バイパー,item/2290097
+job.corsair,job,캡틴,槍神,船长,Corsair,キャプテン,item/2290112
+job.aran,job,아란,狂狼勇士,战神,Aran,アラン,item/2290126
+job.evan,job,에반,龍魔導士,龙神,Evan,エヴァン,item/2290140
+job.mercedes,job,메르세데스,精靈遊俠,双弩精灵,Mercedes,メルセデス,item/2290340
+job.battlemage,job,배틀메이지,煉獄巫師,唤灵斗师,Battle Mage,バトルメイジ,item/2290226
+job.wildhunter,job,와일드헌터,狂豹獵人,豹弩游侠,Wild Hunter,ワイルドハンター,item/2290238
+job.mechanic,job,메카닉,機甲戰神,机械师,Mechanic,メカニック,item/2290275
+job.demonslayer,job,데몬슬레이어,惡魔殺手,恶魔猎手,Demon Slayer,デーモンスレイヤー,item/2290354
 item.1302012,weapon,레드 카타나,火焰刀,火焰刀,Red Katana,妖刀,item/1302012
 item.1302018,weapon,아츠,湯勺,汤勺,Khan,アーツ,item/1302018
 item.1302023,weapon,프라우테,坲羅劍,六脉神剑,Fraute,プラーテ,item/1302023

@@ -1,5 +1,5 @@
 {
-  "judge": "Claude가 번역문을 읽고 판정. o=그 언어 유저가 원래 뜻을 알아볼 수 있음, x=틀림",
+  "judge": "Claude가 번역문을 읽고 판정. o=그 언어 유저가 원래 뜻을 알아볼 수 있음, x=틀림. afterJobs=직업 이름을 공식 명칭 사전에 넣은 뒤",
   "rows": [
     {
       "term": "ㅎㅇ",
@@ -9,7 +9,8 @@
         "zhTw"
       ],
       "before": "oo",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "ㄱㅊ",
@@ -19,7 +20,8 @@
         "zhTw"
       ],
       "before": "oo",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "ㄹㅇ",
@@ -29,7 +31,8 @@
         "zhTw"
       ],
       "before": "oo",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "ㅈㅂ",
@@ -39,7 +42,8 @@
         "zhTw"
       ],
       "before": "oo",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "귓",
@@ -49,7 +53,8 @@
         "zhTw"
       ],
       "before": "oo",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "귓말",
@@ -59,7 +64,8 @@
         "zhTw"
       ],
       "before": "oo",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "길마",
@@ -69,7 +75,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "길모",
@@ -79,7 +86,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "길갑",
@@ -89,7 +97,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "길탈",
@@ -99,7 +108,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "팟격",
@@ -109,7 +119,8 @@
         "zhTw"
       ],
       "before": "oo",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "솔플",
@@ -119,7 +130,8 @@
         "zhTw"
       ],
       "before": "oo",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "격수",
@@ -129,7 +141,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "몹",
@@ -139,7 +152,8 @@
         "zhTw"
       ],
       "before": "oo",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "극딜",
@@ -149,7 +163,8 @@
         "zhTw"
       ],
       "before": "ox",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "노벞",
@@ -159,7 +174,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "맥뎀",
@@ -169,7 +185,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "공속",
@@ -179,7 +196,8 @@
         "zhTw"
       ],
       "before": "oo",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "텔포",
@@ -189,7 +207,8 @@
         "zhTw"
       ],
       "before": "oo",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "메린이",
@@ -199,7 +218,8 @@
         "zhTw"
       ],
       "before": "oo",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "교가",
@@ -209,7 +229,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "교불",
@@ -219,7 +240,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "고확",
@@ -229,7 +251,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "자시",
@@ -239,7 +262,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "노작",
@@ -249,7 +273,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "레전",
@@ -259,7 +284,8 @@
         "zhTw"
       ],
       "before": "oo",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "레어",
@@ -269,7 +295,8 @@
         "zhTw"
       ],
       "before": "oo",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "명큐",
@@ -279,7 +306,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "레큐",
@@ -289,7 +317,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "혼줌",
@@ -299,7 +328,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "가위",
@@ -310,7 +340,8 @@
       ],
       "before": "xx",
       "after": "xx",
-      "note": "뜻이 여러 개(가위바위보)라 사전에 넣지 않음"
+      "note": "뜻이 여러 개(가위바위보)라 사전에 넣지 않음",
+      "afterJobs": "xx"
     },
     {
       "term": "마귀",
@@ -320,7 +351,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "만통",
@@ -330,7 +362,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "거탐",
@@ -341,7 +374,8 @@
       ],
       "before": "xx",
       "after": "ox",
-      "note": "번체가 '騙人器를 검출했다'로 어색함"
+      "note": "번체가 '騙人器를 검출했다'로 어색함",
+      "afterJobs": "ox"
     },
     {
       "term": "고순돌",
@@ -351,7 +385,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "경쿠",
@@ -361,7 +396,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "드랍퍼",
@@ -371,7 +407,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "메획",
@@ -381,7 +418,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "덱",
@@ -391,7 +429,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "럭",
@@ -402,7 +441,8 @@
       ],
       "before": "xx",
       "after": "xx",
-      "note": "럭키와 겹쳐 사전에 넣지 않음"
+      "note": "럭키와 겹쳐 사전에 넣지 않음",
+      "afterJobs": "xx"
     },
     {
       "term": "나로",
@@ -413,7 +453,8 @@
       ],
       "before": "xx",
       "after": "ox",
-      "note": "번체 暗黑騎士는 다른 직업 이름"
+      "note": "번체 暗黑騎士는 다른 직업 이름 → 직업 이름을 넣은 뒤 대만 공식 이름으로 맞음",
+      "afterJobs": "oo"
     },
     {
       "term": "닼나",
@@ -424,7 +465,8 @@
       ],
       "before": "xx",
       "after": "ox",
-      "note": "번체 暗夜騎士는 대만 직업 이름과 다름"
+      "note": "번체 暗夜騎士는 대만 직업 이름과 다름 → 직업 이름을 넣은 뒤 대만 공식 이름으로 맞음",
+      "afterJobs": "oo"
     },
     {
       "term": "보마",
@@ -434,7 +476,9 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "xo",
+      "note": "직업 이름을 넣은 뒤 영어가 'Bow Master has one spot left'로 바뀌어 주어가 어긋남"
     },
     {
       "term": "숍",
@@ -445,7 +489,8 @@
       ],
       "before": "xx",
       "after": "ox",
-      "note": "번체 女祭司(여사제)"
+      "note": "번체 女祭司(여사제) → 직업 이름을 넣은 뒤 대만 공식 이름으로 맞음",
+      "afterJobs": "oo"
     },
     {
       "term": "불독",
@@ -456,7 +501,8 @@
       ],
       "before": "xx",
       "after": "ox",
-      "note": "번체 亞克梅吉는 음역이 깨짐"
+      "note": "번체 亞克梅吉는 음역이 깨짐 → 직업 이름을 넣은 뒤 대만 공식 이름으로 맞음",
+      "afterJobs": "oo"
     },
     {
       "term": "썬콜",
@@ -467,7 +513,8 @@
       ],
       "before": "xx",
       "after": "xx",
-      "note": "번체 칸에 영어가 나오고, 영어도 썬·콜 속성이 빠짐"
+      "note": "번체 칸에 영어가 나오고, 영어도 썬·콜 속성이 빠짐 → 직업 이름을 넣은 뒤 대만 공식 이름으로 맞음",
+      "afterJobs": "oo"
     },
     {
       "term": "혀로",
@@ -477,7 +524,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "팔라",
@@ -487,7 +535,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "듀블",
@@ -497,7 +546,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "메르",
@@ -508,7 +558,8 @@
       ],
       "before": "xx",
       "after": "ox",
-      "note": "번체 梅賽德斯는 음역. 대만 직업 이름과 다름"
+      "note": "번체 梅賽德斯는 음역. 대만 직업 이름과 다름 → 직업 이름을 넣은 뒤 대만 공식 이름으로 맞음",
+      "afterJobs": "oo"
     },
     {
       "term": "쿰",
@@ -518,7 +569,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "파풀",
@@ -528,7 +580,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "매그",
@@ -538,7 +591,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "카쿰",
@@ -548,7 +602,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "노텔",
@@ -558,7 +613,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "핑빈",
@@ -569,7 +625,8 @@
       ],
       "before": "xx",
       "after": "xx",
-      "note": "보스 이름은 맞지만 '핑크빈이 파티를 모집한다'로 주어가 바뀜"
+      "note": "보스 이름은 맞지만 '핑크빈이 파티를 모집한다'로 주어가 바뀜",
+      "afterJobs": "xx"
     },
     {
       "term": "헤네",
@@ -579,7 +636,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "커닝",
@@ -589,7 +647,8 @@
         "zhTw"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "루디",
@@ -600,7 +659,8 @@
       ],
       "before": "xx",
       "after": "ox",
-      "note": "번체 魯迪布里姆은 음역. 대만 마을 이름과 다름"
+      "note": "번체 魯迪布里姆은 음역. 대만 마을 이름과 다름",
+      "afterJobs": "ox"
     },
     {
       "term": "密我",
@@ -611,7 +671,8 @@
       ],
       "before": "xx",
       "after": "xo",
-      "note": "한국어에서 '사고 싶다'가 빠짐(收 + 용어를 풀어 쓴 부분)"
+      "note": "한국어에서 '사고 싶다'가 빠짐(收 + 용어를 풀어 쓴 부분)",
+      "afterJobs": "xo"
     },
     {
       "term": "密我",
@@ -621,7 +682,8 @@
         "en"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "密我",
@@ -631,7 +693,8 @@
         "en"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     },
     {
       "term": "密我",
@@ -641,7 +704,8 @@
         "en"
       ],
       "before": "xx",
-      "after": "oo"
+      "after": "oo",
+      "afterJobs": "oo"
     }
   ]
 }

@@ -6,7 +6,7 @@
 | --- | --- |
 | `terms.json` | 시험한 말과 뜻, 출처, 시험 문장 63개 |
 | `run.py` | 시험 문장을 번역해 `results/`에 저장한다 |
-| `judgments.json` | 사전에 넣기 전(`before`)과 후(`after`)의 판정 |
+| `judgments.json` | 사전에 넣기 전(`before`), 줄임말을 넣은 뒤(`after`), 직업 이름까지 넣은 뒤(`afterJobs`)의 판정 |
 | `results/` | 번역문 전체 |
 
 ## 실행
@@ -14,7 +14,7 @@
 05-vllm의 `glossary.py`와 `bench.py`를 그대로 불러 쓴다. Python 환경은 [02-translate](../02-translate/)의 `.venv`를 썼다. Ollama에 `gemma4:e2b-it-qat`가 켜져 있어야 한다.
 
 ```
-..\02-translate\.venv\Scripts\python run.py after
+..\02-translate\.venv\Scripts\python run.py after-jobs
 ```
 
-`before`는 사전을 고치기 전의 `ChatSlang.csv`와 `glossary.py`로 돌린 결과다.
+지금 사전으로 돌리면 `after-jobs`와 같다. `before`는 사전을 고치기 전, `after`는 직업 이름을 넣기 전의 `GameTerms.csv`, `ChatSlang.csv`, `glossary.py`로 돌린 결과다.

@@ -104,7 +104,8 @@ def check_terms(rows, evidence):
         for lang in langs:
             found = [texts[lang] for texts in evidence.get(row["id"], {}).values()]
             word = row[lang].lower()
-            if row["category"] == "system" or (row["id"], lang) in PARTIAL_NAMES:
+            # 시스템 용어와 직업 이름은 자체 ID가 없어 아이템 설명(직업 : 비숍) 안에 있는지 본다.
+            if row["category"] in ("system", "job") or (row["id"], lang) in PARTIAL_NAMES:
                 ok = any(word in (t["name"] + " " + t["excerpt"]).lower() for t in found)
             else:
                 # 클라이언트 이름 끝에 공백이 붙은 경우가 있어(블랙 비스크 등) 앞뒤 공백은 지우고 비교한다.
