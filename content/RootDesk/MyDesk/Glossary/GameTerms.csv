@@ -9,6 +9,23 @@ town.ellinia,town,엘리니아,魔法森林,魔法密林,Ellinia,エリニア,ma
 town.perion,town,페리온,勇士之村,勇士部落,Perion,ペリオン,map/102000000
 town.kerning,town,커닝시티,墮落城市,废弃都市,Kerning City,カニングシティー,map/103000000
 town.lith,town,리스항구,維多利亞港,明珠港,Lith Harbor,リス港口,map/104000000
+town.sleepywood,town,슬리피우드,奇幻村,林中之城,Sleepywood,スリーピーウッド,map/105000000
+town.nautilus,town,노틸러스,鯨魚號,诺特勒斯,Nautilus,ノーチラス,map/120000000
+town.ereve,town,에레브,耶雷弗,圣地,Ereve,エレヴ,map/130000000
+town.rien,town,리엔,瑞恩村,里恩,Rien,リエン村,map/140000000
+town.orbis,town,오르비스,天空之城,天空之城,Orbis,オルビス,map/200000000
+town.elnath,town,엘나스,冰原雪域,冰峰雪域,El Nath,エルナス,map/211000000
+town.ludibrium,town,루디브리엄,玩具城,玩具城,Ludibrium,ルディブリアム,map/220000000
+town.omega,town,지구방위본부,地球防衛本部,地球防御本部,Omega Sector,地球防衛本部,map/221000000
+town.folktown,town,아랫마을,童話村,童话村,Korean Folk Town,下町,map/222000000
+town.aquarium,town,아쿠아리움,水之都,水下世界,Aquarium,アクアリウム,map/230000000
+town.leafre,town,리프레,神木村,神木村,Leafre,リプレ,map/240000000
+town.mulung,town,무릉,桃花仙境,武陵,Mu Lung,武陵,map/250000000
+town.herbtown,town,백초마을,靈藥幻境,百草堂,Herb Town,白草村,map/251000000
+town.ariant,town,아리안트,納希綠洲城,阿里安特,Ariant,アリアント,map/260000000
+town.magatia,town,마가티아,瑪迦提亞城,玛加提亚,Magatia,マガティア,map/261000000
+town.edelstein,town,에델슈타인,埃德爾斯坦,埃德尔斯坦,Edelstein,エーデルシュタイン,map/310000000
+town.freemarket,town,자유시장,自由市場,自由市场,Free Market,フリーマーケット,map/910000000
 job.hero,job,히어로,英雄,英雄,Hero,ヒーロー,item/2290008
 job.paladin,job,팔라딘,聖騎士,圣骑士,Paladin,パラディン,item/2290002 item/2290012
 job.darkknight,job,다크나이트,黑騎士,黑骑士,Dark Knight,ダークナイト,item/2290022

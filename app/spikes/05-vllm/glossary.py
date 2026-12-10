@@ -86,8 +86,9 @@ class Glossary:
         self.meso, self.terms, self.chat, self.phrase, self.shape, self.units, self.amount = meso, {}, {}, {}, {}, {}, {}
         for lang in LANGS:
             mine = {kind: [(r["text"], r) for r in slang if r["lang"] == lang and r["kind"] == kind]
-                    for kind in ("chat", "term", "phrase", "pattern", "unit")}
-            self.terms[lang] = Table([(r[lang], r) for r in game] + mine["term"], lang)
+                    for kind in ("chat", "term", "phrase", "pattern", "unit", "keep")}
+            # keep은 용어를 품었지만 용어가 아닌 말(리프레시의 리프레)이다. 긴 말부터 찾으므로 용어보다 먼저 잡힌다.
+            self.terms[lang] = Table([(r[lang], r) for r in game] + mine["term"] + mine["keep"], lang)
             self.chat[lang] = Table(mine["chat"], lang)
             self.phrase[lang] = Table(mine["phrase"], lang)
             mark = MARK.format(r"\d+")
@@ -118,7 +119,8 @@ class Glossary:
                 if not re.search(r"\w", sentence):
                     continue
                 term = self.terms[src].regex.fullmatch(sentence)
-                parts.append((self.terms[src].row(term), None) if term else (None, sentence))
+                row = self.terms[src].row(term) if term else None
+                parts.append((row, None) if row and row.get("kind") != "keep" else (None, sentence))
             if match:
                 parts.append((self.chat[src].row(match), None))
                 at = match.end()
@@ -141,7 +143,8 @@ class Glossary:
                 value = self.parse_amount(match["amount"], src)
                 return keep(match[0], {lang: format_amount(value, lang) + (
                     ("" if lang in CHINESE else " ") + self.meso[lang] if match["currency"] else "") for lang in LANGS})
-            return keep(match[0], self.terms[src].row(match))
+            row = self.terms[src].row(match)
+            return match[0] if row.get("kind") == "keep" else keep(match[0], row)
 
         both = re.compile(rf"(?P<amount>{self.amount[src].pattern})|{self.terms[src].source}", re.IGNORECASE)
         return both.sub(replace, text), slots

@@ -249,6 +249,414 @@
         }
       }
     },
+    "town.sleepywood": {
+      "map/105000000": {
+        "ko": {
+          "name": "슬리피우드",
+          "excerpt": "슬리피우드"
+        },
+        "zhTw": {
+          "name": "奇幻村",
+          "excerpt": "奇幻村"
+        },
+        "zhCn": {
+          "name": "林中之城",
+          "excerpt": "林中之城"
+        },
+        "en": {
+          "name": "Sleepywood",
+          "excerpt": "Sleepywood"
+        },
+        "ja": {
+          "name": "スリーピーウッド",
+          "excerpt": "スリーピーウッド"
+        }
+      }
+    },
+    "town.nautilus": {
+      "map/120000000": {
+        "ko": {
+          "name": "노틸러스 선착장",
+          "excerpt": "노틸러스"
+        },
+        "zhTw": {
+          "name": "鯨魚號碼頭",
+          "excerpt": "鯨魚號"
+        },
+        "zhCn": {
+          "name": "诺特勒斯码头",
+          "excerpt": "诺特勒斯"
+        },
+        "en": {
+          "name": "Nautilus Harbor",
+          "excerpt": "Nautilus"
+        },
+        "ja": {
+          "name": "ノーチラス",
+          "excerpt": "ノーチラス"
+        }
+      }
+    },
+    "town.ereve": {
+      "map/130000000": {
+        "ko": {
+          "name": "에레브",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "耶雷弗",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "圣地",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Ereve",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "エレヴ",
+          "excerpt": ""
+        }
+      }
+    },
+    "town.rien": {
+      "map/140000000": {
+        "ko": {
+          "name": "리엔",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "瑞恩村",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "里恩",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Rien",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "リエン村",
+          "excerpt": ""
+        }
+      }
+    },
+    "town.orbis": {
+      "map/200000000": {
+        "ko": {
+          "name": "오르비스",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "天空之城",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "天空之城",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Orbis",
+          "excerpt": "Orbis"
+        },
+        "ja": {
+          "name": "オルビス",
+          "excerpt": "オルビス"
+        }
+      }
+    },
+    "town.elnath": {
+      "map/211000000": {
+        "ko": {
+          "name": "엘나스",
+          "excerpt": "엘나스산맥"
+        },
+        "zhTw": {
+          "name": "冰原雪域",
+          "excerpt": "冰原雪域山脈"
+        },
+        "zhCn": {
+          "name": "冰峰雪域",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "El Nath",
+          "excerpt": "El Nath"
+        },
+        "ja": {
+          "name": "エルナス",
+          "excerpt": "エルナス"
+        }
+      }
+    },
+    "town.ludibrium": {
+      "map/220000000": {
+        "ko": {
+          "name": "루디브리엄",
+          "excerpt": "루디브리엄성"
+        },
+        "zhTw": {
+          "name": "玩具城",
+          "excerpt": "玩具城"
+        },
+        "zhCn": {
+          "name": "玩具城",
+          "excerpt": "玩具城"
+        },
+        "en": {
+          "name": "Ludibrium",
+          "excerpt": "Ludibrium"
+        },
+        "ja": {
+          "name": "ルディブリアム",
+          "excerpt": "ルディブリアム"
+        }
+      }
+    },
+    "town.omega": {
+      "map/221000000": {
+        "ko": {
+          "name": "지구방위본부",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "地球防衛本部",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "地球防御本部",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Omega Sector",
+          "excerpt": "Omega Sector"
+        },
+        "ja": {
+          "name": "地球防衛本部",
+          "excerpt": ""
+        }
+      }
+    },
+    "town.folktown": {
+      "map/222000000": {
+        "ko": {
+          "name": "아랫마을",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "童話村",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "童话村",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Korean Folk Town",
+          "excerpt": "Korean Folk Town"
+        },
+        "ja": {
+          "name": "下町",
+          "excerpt": "下町"
+        }
+      }
+    },
+    "town.aquarium": {
+      "map/230000000": {
+        "ko": {
+          "name": "아쿠아리움",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "水之都",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "水下世界",
+          "excerpt": "水下世界"
+        },
+        "en": {
+          "name": "Aquarium",
+          "excerpt": "Aquarium"
+        },
+        "ja": {
+          "name": "アクアリウム",
+          "excerpt": "アクアリウム"
+        }
+      }
+    },
+    "town.leafre": {
+      "map/240000000": {
+        "ko": {
+          "name": "리프레",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "神木村",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "神木村",
+          "excerpt": "神木村"
+        },
+        "en": {
+          "name": "Leafre",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "リプレ",
+          "excerpt": "リプレ"
+        }
+      }
+    },
+    "town.mulung": {
+      "map/250000000": {
+        "ko": {
+          "name": "무릉",
+          "excerpt": "무릉도원"
+        },
+        "zhTw": {
+          "name": "桃花仙境",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "武陵",
+          "excerpt": "武陵"
+        },
+        "en": {
+          "name": "Mu Lung",
+          "excerpt": "Mu Lung Garden"
+        },
+        "ja": {
+          "name": "武陵",
+          "excerpt": "武陵"
+        }
+      }
+    },
+    "town.herbtown": {
+      "map/251000000": {
+        "ko": {
+          "name": "백초마을",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "靈藥幻境",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "百草堂",
+          "excerpt": "百草堂"
+        },
+        "en": {
+          "name": "Herb Town",
+          "excerpt": "Herb Town"
+        },
+        "ja": {
+          "name": "白草村",
+          "excerpt": "白草村"
+        }
+      }
+    },
+    "town.ariant": {
+      "map/260000000": {
+        "ko": {
+          "name": "아리안트",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "納希綠洲城",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "阿里安特",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Ariant",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "アリアント",
+          "excerpt": ""
+        }
+      }
+    },
+    "town.magatia": {
+      "map/261000000": {
+        "ko": {
+          "name": "마가티아",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "瑪迦提亞城",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "玛加提亚",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Magatia",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "マガティア",
+          "excerpt": ""
+        }
+      }
+    },
+    "town.edelstein": {
+      "map/310000000": {
+        "ko": {
+          "name": "에델슈타인",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "埃德爾斯坦",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "埃德尔斯坦",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Edelstein",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "エーデルシュタイン",
+          "excerpt": ""
+        }
+      }
+    },
+    "town.freemarket": {
+      "map/910000000": {
+        "ko": {
+          "name": "자유시장입구",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "自由市場入口",
+          "excerpt": "自由市場"
+        },
+        "zhCn": {
+          "name": "自由市场入口",
+          "excerpt": "自由市场"
+        },
+        "en": {
+          "name": "Free Market Entrance",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "フリーマーケット入口",
+          "excerpt": ""
+        }
+      }
+    },
     "job.hero": {
       "item/2290008": {
         "ko": {

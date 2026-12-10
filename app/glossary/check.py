@@ -24,10 +24,12 @@ CLIENTS = {"ko": ("KMS", "389"), "zhTw": ("TWMS", "256"), "zhCn": ("CMS", "202")
 LANGS = list(CLIENTS)
 # 채팅 번역은 아직 네 언어만 지원한다. 일본어는 이름에만 있다.
 CHAT_LANGS = ["ko", "zhTw", "zhCn", "en"]
-KINDS = {"chat", "term", "phrase", "pattern", "unit"}
+KINDS = {"chat", "term", "phrase", "pattern", "unit", "keep"}
 # 중국 클라이언트는 수식어가 붙은 이름만 있어(暗黑龙王的灵魂, 时间的宠儿－品克缤) 그 안의 보스 이름만 쓴다.
 # 일본 클라이언트의 리스항구는 맵 이름이 港口뿐이라 지역 이름(リス港口)을 쓴다.
-PARTIAL_NAMES = {("boss.horntail", "zhCn"), ("boss.pinkbean", "zhCn"), ("town.lith", "ja")}
+# 노틸러스(노틸러스 선착장)와 자유시장(자유시장입구)은 맵 이름 중 유저가 부르는 앞부분만 쓴다.
+PARTIAL_NAMES = {("boss.horntail", "zhCn"), ("boss.pinkbean", "zhCn"), ("town.lith", "ja"),
+                 *((f"town.{town}", lang) for town in ("nautilus", "freemarket") for lang in ("ko", "zhTw", "zhCn", "en", "ja"))}
 
 
 def read_csv(name):
@@ -126,7 +128,7 @@ def check_slang(rows):
             errors.append(f"ChatSlang 잘못된 값: {key}")
         elif row["kind"] in ("chat", "term"):
             errors += [f"ChatSlang {key}: {lang} 번역 없음" for lang in CHAT_LANGS if lang != row["lang"] and not row[lang]]
-        elif not row["plain"]:
+        elif row["kind"] != "keep" and not row["plain"]:
             errors.append(f"ChatSlang {key}: plain 없음")
     return errors
 
