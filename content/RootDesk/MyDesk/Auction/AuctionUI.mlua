@@ -1,0 +1,838 @@
+@Component
+script AuctionUI extends Component
+	-- /ui/AuctionGroup/Controller에 붙는다. 경매장 창을 열고 닫고, 탭·필터·결과 목록·상세를 그린다.
+	-- 결과 줄 6개는 미리 만들어 둔 것을 페이지마다 다시 채운다(줄을 새로 만들지 않는다).
+
+	property string base = "/ui/AuctionGroup/"
+	property integer pageSize = 6
+	property table handlers = {}
+	property table rows = {}
+	property table tabs = {}
+	property table headers = {}
+	property string tab = "search"
+	property string category = "armor"
+	property table filter = {}
+	property table results = {}
+	property integer page = 1
+	property string selectedId = ""
+	property table wish = {}
+	property string dropKey = ""
+	property table dropOptions = {}
+	property number lastWidth = 0
+	property string lang = "ko"
+	property any window = nil
+
+	-- 색
+	property Color tealBg = Color(0.082, 0.584, 0.663, 1)
+	property Color tealBorder = Color(0.373, 0.827, 0.886, 1)
+	property Color tabBg = Color(0.188, 0.188, 0.188, 1)
+	property Color tabBorder = Color(0.290, 0.290, 0.290, 1)
+	property Color hdrBg = Color(0.161, 0.259, 0.310, 1)
+	property Color hdrBorder = Color(0.239, 0.376, 0.439, 1)
+	property Color rowBg = Color(0.180, 0.180, 0.180, 1)
+	property Color rowSel = Color(0.200, 0.318, 0.365, 1)
+	property Color dimText = Color(0.42, 0.42, 0.42, 1)
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		-- 엔티티를 찾아 이벤트를 연결하고, 창을 닫은 상태로 시작한다.
+		self.handlers = {}
+		self.wish = {}
+		self.lang = self:LangColumn()
+		self.window = self:Find("Window")
+		self:ResetFilter()
+
+		self.tabs = {
+			{ key = "search", entity = self:Find("Window/TabSearch") },
+			{ key = "price", entity = self:Find("Window/TabPrice") },
+			{ key = "wish", entity = self:Find("Window/TabWish") },
+			{ key = "sell", entity = self:Find("Window/TabSell") },
+			{ key = "done", entity = self:Find("Window/TabDone") },
+		}
+		for _, t in ipairs(self.tabs) do
+			local key = t.key
+			if key == "price" then
+				-- 시세 탭은 화면에만 있고 누를 수 없다.
+				t.entity.ButtonComponent.Enable = false
+				t.entity:GetChildByName("Content"):GetChildByName("Label").TextGUIRendererComponent.FontColor = self.dimText
+				t.entity:GetChildByName("Content"):GetChildByName("Icon").Enable = false
+			else
+				self:OnClick(t.entity, function() self:SelectTab(key) end)
+			end
+		end
+
+		local filterPath = "Window/PageSearch/Filter/"
+		self.headers = {
+			{ key = "armor", entity = self:Find(filterPath .. "HdrArmor") },
+			{ key = "weapon", entity = self:Find(filterPath .. "HdrWeapon") },
+			{ key = "consume", entity = self:Find(filterPath .. "HdrConsume") },
+			{ key = "etc", entity = self:Find(filterPath .. "HdrEtc") },
+		}
+		for _, h in ipairs(self.headers) do
+			local key = h.key
+			if key == "etc" then
+				-- 기타아이템은 화면에만 있고 누를 수 없다.
+				h.entity.ButtonComponent.Enable = false
+				h.entity:GetChildByName("Label").TextGUIRendererComponent.FontColor = self.dimText
+			else
+				self:OnClick(h.entity, function() self:SelectCategory(key) end)
+			end
+		end
+
+		self.rows = {}
+		for i = 0, self.pageSize - 1 do
+			local row = self:Find("Window/PageSearch/Results/Row" .. i)
+			local index = i + 1
+			table.insert(self.rows, row)
+			self:OnClick(row, function() self:SelectRow(index) end)
+			self:OnClick(row:GetChildByName("Star"), function() self:ToggleWish(index) end)
+		end
+
+		self:WireFilters()
+		self:WirePager("Window/PageSearch/Results/", function(kind) self:GoPage(kind) end)
+		self:OnClick(self:Find("Window/PageSearch/Results/Refresh"), function() self:RunSearch(true) end)
+		self:OnClick(self:Find("OpenBtn"), function() self:Open() end)
+		self:OnClick(self:Find("Window/ExitBtn"), function() self:Close() end)
+		self:Find("Window/SlotBtn").ButtonComponent.Enable = false
+		self:Find("Window/PageSearch/Results/SelToggle").ButtonComponent.Enable = false
+
+		local quick = self:Find("Window/QuickInput")
+		local qh = quick:ConnectEvent(TextInputSubmitEvent, function(event) self:QuickSearch(event.Text) end)
+		table.insert(self.handlers, { entity = quick, event = TextInputSubmitEvent, conn = qh })
+		local exact = self:Find("Window/ExactCheck")
+		self:OnClick(exact, function()
+			self.filter.exact = not self.filter.exact
+			self:SetChecked(exact, self.filter.exact)
+		end)
+
+		for i = 0, 3 do
+			local cat = self:Find("Window/PageSell/Cat" .. i)
+			local index = i
+			self:OnClick(cat, function() self:SelectSub("Window/PageSell/Cat", 4, index) end)
+		end
+		local subs = { "SubDone", "SubSellRes", "SubBuyRes" }
+		for i, name in ipairs(subs) do
+			local index = i - 1
+			self:OnClick(self:Find("Window/PageDone/" .. name), function() self:SelectDoneSub(index) end)
+		end
+		self:OnClick(self:Find("Window/PageDone/TakeAll"), function() log("[VRF] AuctionUI take-all (no completed trades)") end)
+		self:OnClick(self:Find("Window/PageDone/Refresh"), function() log("[VRF] AuctionUI done refresh") end)
+		self:WirePager("Window/PageDone/", function(kind) end)
+
+		_AuctionMarket:Load()
+		self:SelectCategory("armor")
+		self:SelectTab("search")
+		self:SelectDoneSub(0)
+		self:Close()
+		log(string.format("[VRF] AuctionUI begin lang=%s rows=%d tabs=%d", self.lang, #self.rows, #self.tabs))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnEndPlay()
+		-- 연결한 이벤트를 모두 끊는다.
+		for _, h in ipairs(self.handlers) do
+			if isvalid(h.entity) then
+				h.entity:DisconnectEvent(h.event, h.conn)
+			end
+		end
+		self.handlers = {}
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		-- 창 너비가 바뀌면 탭 다섯 개의 너비를 다시 나눈다.
+		local window = self.window
+		if window == nil or not isvalid(window) or not window.Enable then
+			return
+		end
+		local width = window.UITransformComponent.RectSize.x
+		if width <= 1 and _UILogic.ScreenHeight > 0 then
+			-- PC에서는 UI 높이가 1080으로 고정이라 화면 비율로 너비를 구한다.
+			width = _UILogic.ScreenWidth * 1080 / _UILogic.ScreenHeight
+		end
+		if width > 1 and math.abs(width - self.lastWidth) >= 0.5 then
+			self.lastWidth = width
+			self:LayoutTabs(width)
+		end
+	end
+
+	-- ===== 공통 =====
+
+	@ExecSpace("ClientOnly")
+	method Entity Find(string path)
+		-- AuctionGroup 아래 경로로 엔티티를 찾는다.
+		local e = _EntityService:GetEntityByPath(self.base .. path)
+		if e == nil then
+			log_warning("[VRF] AuctionUI missing entity " .. path)
+		end
+		return e
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnClick(Entity entity, any fn)
+		-- 버튼 클릭을 연결하고, OnEndPlay에서 끊을 수 있게 적어 둔다.
+		if not isvalid(entity) then
+			return
+		end
+		local h = entity:ConnectEvent(ButtonClickEvent, fn)
+		table.insert(self.handlers, { entity = entity, event = ButtonClickEvent, conn = h })
+	end
+
+	@ExecSpace("ClientOnly")
+	method string LangColumn()
+		-- 언어 코드를 용어 사전의 열 이름으로 바꾼다. 없는 언어는 영어를 쓴다.
+		local columns = { ["ko"] = "ko", ["en"] = "en", ["zh-tw"] = "zhTw", ["zh-cn"] = "zhCn", ["ja"] = "ja" }
+		return columns[string.lower(tostring(_LocalizationService.CurrentLocaleId))] or "en"
+	end
+
+	@ExecSpace("ClientOnly")
+	method string Comma(number n)
+		-- 1234567 → "1,234,567"
+		local s = string.format("%d", math.floor(n))
+		local out = s
+		while true do
+			local next, k = string.gsub(out, "^(-?%d+)(%d%d%d)", "%1,%2")
+			out = next
+			if k == 0 then
+				break
+			end
+		end
+		return out
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SetBoxColor(Entity e, Color border, Color fill)
+		-- 테두리(자기 스프라이트)와 안쪽(Fill)의 색을 바꾼다.
+		e.SpriteGUIRendererComponent.Color = border
+		local f = e:GetChildByName("Fill")
+		if f ~= nil then
+			f.SpriteGUIRendererComponent.Color = fill
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SetChecked(Entity box, boolean on)
+		-- 체크박스의 체크 표시를 켜고 끈다.
+		box:GetChildByName("Mark").Enable = on
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Open()
+		-- 창을 열고 지금 조건으로 검색한다.
+		self:Find("Window").Enable = true
+		self:Find("OpenBtn").Enable = false
+		self.lastWidth = 0
+		self:SelectTab(self.tab)
+		log("[VRF] AuctionUI open")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Close()
+		-- 창을 닫고 열기 버튼을 보인다.
+		self:CloseDrop()
+		self:Find("Window").Enable = false
+		self:Find("OpenBtn").Enable = true
+	end
+
+	@ExecSpace("ClientOnly")
+	method void LayoutTabs(number width)
+		-- 왼쪽·오른쪽 여백 14, 탭 사이 6으로 다섯 칸을 나눈다.
+		local w = (width - 28 - 24) / 5
+		for i, t in ipairs(self.tabs) do
+			local tr = t.entity.UITransformComponent
+			tr.anchoredPosition = Vector2(14 + (i - 1) * (w + 6), -124)
+			tr.RectSize = Vector2(w, 62)
+		end
+		log(string.format("[VRF] AuctionUI tabs width=%.1f tab=%.1f", width, w))
+	end
+
+	-- ===== 탭 =====
+
+	@ExecSpace("ClientOnly")
+	method void SelectTab(string key)
+		-- 탭 하나만 켠다. 찜목록은 검색 결과 목록을 필터 없이 넓혀서 쓴다.
+		self:CloseDrop()
+		self.tab = key
+		for _, t in ipairs(self.tabs) do
+			if t.key ~= "price" then
+				if t.key == key then
+					self:SetBoxColor(t.entity, self.tealBorder, self.tealBg)
+				else
+					self:SetBoxColor(t.entity, self.tabBorder, self.tabBg)
+				end
+			end
+		end
+		local isList = key == "search" or key == "wish"
+		self:Find("Window/PageSearch").Enable = isList
+		self:Find("Window/PageSell").Enable = key == "sell"
+		self:Find("Window/PageDone").Enable = key == "done"
+		if isList then
+			self:Find("Window/PageSearch/Filter").Enable = key == "search"
+			local tr = self:Find("Window/PageSearch/Results").UITransformComponent
+			local left = 452
+			if key == "wish" then
+				left = 14
+			end
+			tr.OffsetMin = Vector2(left, tr.OffsetMin.y)
+			local title = "| 검색결과"
+			if key == "wish" then
+				title = "| 찜목록"
+			end
+			self:Find("Window/PageSearch/Results/Title").TextGUIRendererComponent.Text = title
+			self.selectedId = ""
+			self:RunSearch(true)
+		end
+		log("[VRF] AuctionUI tab=" .. key)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SelectSub(string prefix, integer count, integer index)
+		-- 판매 탭 왼쪽 분류(장비/소비/기타/설치) 중 하나를 고른 모양으로 만든다.
+		for i = 0, count - 1 do
+			local e = self:Find(prefix .. i)
+			local on = i == index
+			local fill = Color(0.173, 0.173, 0.173, 1)
+			local fg = Color(1, 1, 1, 1)
+			if on then
+				fill = Color(0.106, 0.106, 0.106, 1)
+				fg = Color(0.910, 0.957, 0.227, 1)
+			end
+			e:GetChildByName("Fill").SpriteGUIRendererComponent.Color = fill
+			e:GetChildByName("Label").TextGUIRendererComponent.FontColor = fg
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SelectDoneSub(integer index)
+		-- 완료 탭의 완료/판매예약/구매예약 중 하나를 고른 모양으로 만든다. 거래 기록은 아직 없다.
+		local names = { "SubDone", "SubSellRes", "SubBuyRes" }
+		for i, name in ipairs(names) do
+			local e = self:Find("Window/PageDone/" .. name)
+			local on = (i - 1) == index
+			local fill = Color(0.231, 0.231, 0.231, 1)
+			local fg = Color(0.56, 0.56, 0.56, 1)
+			if on then
+				fill = Color(0.106, 0.106, 0.106, 1)
+				fg = Color(1, 1, 1, 1)
+			end
+			e:GetChildByName("Fill").SpriteGUIRendererComponent.Color = fill
+			e:GetChildByName("Label").TextGUIRendererComponent.FontColor = fg
+		end
+	end
+
+	-- ===== 필터 =====
+
+	@ExecSpace("ClientOnly")
+	method void ResetFilter()
+		-- 드롭다운 값과 체크 상태를 처음으로 되돌린다.
+		self.filter = { job = nil, type = nil, grade = nil, addGrade = nil, consumeType = nil,
+			stats = { "", "", "" }, statAnd = true, exact = true }
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SelectCategory(string key)
+		-- 방어구/무기/소비아이템 중 하나를 펼치고 나머지를 접는다.
+		self:CloseDrop()
+		if key ~= self.category then
+			self.filter.type = nil
+			self.filter.consumeType = nil
+		end
+		self.category = key
+		local filterPath = "Window/PageSearch/Filter/"
+		local equip = self:Find(filterPath .. "EquipBody")
+		local consume = self:Find(filterPath .. "ConsumeBody")
+		equip.Enable = key == "armor" or key == "weapon"
+		consume.Enable = key == "consume"
+		local y = 0
+		for _, h in ipairs(self.headers) do
+			h.entity.UITransformComponent.anchoredPosition = Vector2(0, -y)
+			local open = h.key == key
+			if open then
+				self:SetBoxColor(h.entity, self.tealBorder, self.tealBg)
+			else
+				self:SetBoxColor(h.entity, self.hdrBorder, self.hdrBg)
+			end
+			h.entity:GetChildByName("Chevron").Enable = open
+			y = y + 54
+			if open then
+				local body = equip
+				if key == "consume" then
+					body = consume
+				end
+				body.UITransformComponent.anchoredPosition = Vector2(0, -y)
+				y = y + body.UITransformComponent.RectSize.y
+			end
+		end
+		self:RefreshDropLabels()
+		if self.tab == "search" then
+			self.selectedId = ""
+			self:RunSearch(true)
+		end
+		log("[VRF] AuctionUI category=" .. key)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void WireFilters()
+		-- 드롭다운, 체크박스, 검색 버튼을 연결한다.
+		local e = "Window/PageSearch/Filter/EquipBody/"
+		local k = "Window/PageSearch/Filter/ConsumeBody/"
+		local drops = {
+			{ path = e .. "JobDrop", key = "job" }, { path = e .. "TypeDrop", key = "type" },
+			{ path = e .. "PotDrop", key = "grade" }, { path = e .. "AddDrop", key = "addGrade" },
+			{ path = e .. "StatDrop0", key = "stat1" }, { path = e .. "StatDrop1", key = "stat2" },
+			{ path = e .. "StatDrop2", key = "stat3" }, { path = k .. "TypeDrop", key = "consumeType" },
+		}
+		for _, d in ipairs(drops) do
+			local entity = self:Find(d.path)
+			local key = d.key
+			self:OnClick(entity, function() self:ToggleDrop(key, entity) end)
+		end
+		for i = 0, 23 do
+			local index = i + 1
+			self:OnClick(self:Find("Window/PageSearch/Filter/DropList/Scroll/Opt" .. i), function() self:PickOption(index) end)
+		end
+		local andBox = self:Find(e .. "AndCheck")
+		local orBox = self:Find(e .. "OrCheck")
+		self:OnClick(andBox, function()
+			self.filter.statAnd = true
+			self:SetChecked(andBox, true)
+			self:SetChecked(orBox, false)
+		end)
+		self:OnClick(orBox, function()
+			self.filter.statAnd = false
+			self:SetChecked(andBox, false)
+			self:SetChecked(orBox, true)
+		end)
+		self:OnClick(self:Find(e .. "SearchBtn"), function()
+			self.selectedId = ""
+			self:RunSearch(true)
+		end)
+		self:OnClick(self:Find(k .. "SearchBtn"), function()
+			self.selectedId = ""
+			self:RunSearch(true)
+		end)
+	end
+
+	@ExecSpace("ClientOnly")
+	method table OptionsFor(string key)
+		-- 드롭다운마다 고를 수 있는 값. value가 nil이면 조건 없음이다.
+		local grades = { { text = "전체" }, { value = 1, text = "레어" }, { value = 2, text = "에픽" },
+			{ value = 3, text = "유니크" }, { value = 4, text = "레전드리" } }
+		local stats = { { value = "", text = "선택 안 함" }, { value = "str", text = "STR" }, { value = "dex", text = "DEX" },
+			{ value = "int", text = "INT" }, { value = "luk", text = "LUK" }, { value = "maxHp", text = "최대 HP" },
+			{ value = "maxMp", text = "최대 MP" }, { value = "attack", text = "공격력" }, { value = "magicAttack", text = "마력" },
+			{ value = "defense", text = "방어력" } }
+		if key == "job" then
+			return { { text = "전체" }, { value = "warrior", text = "전사" }, { value = "magician", text = "마법사" },
+				{ value = "bowman", text = "궁수" }, { value = "thief", text = "도적" }, { value = "pirate", text = "해적" },
+				{ value = "common", text = "공용" } }
+		elseif key == "type" then
+			if self.category == "armor" then
+				return { { text = "전체" }, { value = "hat", text = "모자" }, { value = "top", text = "상의" },
+					{ value = "bottom", text = "하의" }, { value = "overall", text = "한벌옷" }, { value = "shoes", text = "신발" },
+					{ value = "glove", text = "장갑" }, { value = "cape", text = "망토" } }
+			end
+			return { { text = "전체" }, { value = "oneHandedSword", text = "한손검" }, { value = "oneHandedAxe", text = "한손도끼" },
+				{ value = "oneHandedBlunt", text = "한손둔기" }, { value = "twoHandedSword", text = "두손검" },
+				{ value = "twoHandedAxe", text = "두손도끼" }, { value = "twoHandedBlunt", text = "두손둔기" },
+				{ value = "spear", text = "창" }, { value = "polearm", text = "폴암" }, { value = "wand", text = "완드" },
+				{ value = "staff", text = "스태프" }, { value = "bow", text = "활" }, { value = "crossbow", text = "석궁" },
+				{ value = "claw", text = "아대" }, { value = "dagger", text = "단검" }, { value = "katara", text = "블레이드" },
+				{ value = "knuckle", text = "너클" }, { value = "gun", text = "건" }, { value = "dualBowgun", text = "듀얼 보우건" },
+				{ value = "handCannon", text = "핸드캐논" }, { value = "shield", text = "방패" } }
+		elseif key == "consumeType" then
+			return { { text = "전체" }, { value = "scroll", text = "주문서" }, { value = "cube", text = "큐브" },
+				{ value = "potion", text = "포션" }, { value = "hammer", text = "망치" } }
+		elseif key == "grade" or key == "addGrade" then
+			return grades
+		end
+		return stats
+	end
+
+	@ExecSpace("ClientOnly")
+	method string TypeName(table item)
+		-- 아이템 종류의 이름. 드롭다운에 쓰는 이름과 같다.
+		local saved = self.category
+		local key = "type"
+		if item.tab == "consume" then
+			key = "consumeType"
+		else
+			self.category = item.tab
+		end
+		local name = item.type
+		for _, o in ipairs(self:OptionsFor(key)) do
+			if o.value == item.type then
+				name = o.text
+			end
+		end
+		self.category = saved
+		return name
+	end
+
+	@ExecSpace("ClientOnly")
+	method any CurrentValue(string key)
+		-- 드롭다운 key에 지금 들어 있는 값.
+		if key == "stat1" then
+			return self.filter.stats[1]
+		elseif key == "stat2" then
+			return self.filter.stats[2]
+		elseif key == "stat3" then
+			return self.filter.stats[3]
+		end
+		return self.filter[key]
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SetValue(string key, any value)
+		-- 드롭다운 key에 값을 넣는다.
+		if key == "stat1" then
+			self.filter.stats[1] = value or ""
+		elseif key == "stat2" then
+			self.filter.stats[2] = value or ""
+		elseif key == "stat3" then
+			self.filter.stats[3] = value or ""
+		else
+			self.filter[key] = value
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method string TextOf(string key)
+		-- 드롭다운에 보일 글자.
+		local value = self:CurrentValue(key)
+		for _, o in ipairs(self:OptionsFor(key)) do
+			if o.value == value or (value == "" and o.value == "") then
+				return o.text
+			end
+		end
+		return self:OptionsFor(key)[1].text
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RefreshDropLabels()
+		-- 드롭다운 8개의 글자를 지금 값으로 바꾼다.
+		local e = "Window/PageSearch/Filter/EquipBody/"
+		local map = { job = e .. "JobDrop", type = e .. "TypeDrop", grade = e .. "PotDrop", addGrade = e .. "AddDrop",
+			stat1 = e .. "StatDrop0", stat2 = e .. "StatDrop1", stat3 = e .. "StatDrop2",
+			consumeType = "Window/PageSearch/Filter/ConsumeBody/TypeDrop" }
+		for key, path in pairs(map) do
+			self:Find(path):GetChildByName("Value").TextGUIRendererComponent.Text = self:TextOf(key)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ToggleDrop(string key, Entity dropdown)
+		-- 드롭다운 아래에 목록을 연다. 같은 드롭다운을 다시 누르면 닫는다.
+		local list = self:Find("Window/PageSearch/Filter/DropList")
+		if list.Enable and self.dropKey == key then
+			self:CloseDrop()
+			return
+		end
+		self.dropKey = key
+		self.dropOptions = self:OptionsFor(key)
+		local scroll = list:GetChildByName("Scroll")
+		for i = 0, 23 do
+			local opt = scroll:GetChildByName("Opt" .. i)
+			local o = self.dropOptions[i + 1]
+			opt.Enable = o ~= nil
+			if o ~= nil then
+				opt:GetChildByName("Label").TextGUIRendererComponent.Text = o.text
+				local tr = opt.UITransformComponent
+				tr.RectSize = Vector2(dropdown.UITransformComponent.RectSize.x - 10, 34)
+			end
+		end
+		-- 드롭다운은 EquipBody/ConsumeBody의 자식이라 몸통 위치를 더해 필터 패널 좌표로 바꾼다.
+		local body = dropdown.Parent.UITransformComponent.anchoredPosition
+		local dd = dropdown.UITransformComponent
+		local top = -body.y - dd.anchoredPosition.y + dd.RectSize.y
+		local visible = math.min(#self.dropOptions, 8)
+		local tr = list.UITransformComponent
+		tr.anchoredPosition = Vector2(dd.anchoredPosition.x, -top)
+		tr.RectSize = Vector2(dd.RectSize.x, visible * 34 + 2)
+		list.Enable = true
+		scroll.ScrollLayoutGroupComponent:ResetScrollPosition(UITransformAxis.Vertical)
+		log(string.format("[VRF] AuctionUI drop open key=%s options=%d", key, #self.dropOptions))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void PickOption(integer index)
+		-- 목록에서 고른 값을 넣고 닫는다.
+		local o = self.dropOptions[index]
+		if o == nil then
+			return
+		end
+		self:SetValue(self.dropKey, o.value)
+		log(string.format("[VRF] AuctionUI pick key=%s value=%s", self.dropKey, tostring(o.value)))
+		self:CloseDrop()
+		self:RefreshDropLabels()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void CloseDrop()
+		-- 열린 드롭다운 목록을 닫는다.
+		local list = self:Find("Window/PageSearch/Filter/DropList")
+		if isvalid(list) then
+			list.Enable = false
+		end
+		self.dropKey = ""
+	end
+
+	@ExecSpace("ClientOnly")
+	method any ReadNumber(string path)
+		-- 입력칸의 숫자. 쉼표는 무시하고, 비었거나 숫자가 아니면 nil.
+		local input = self:Find(path)
+		if not isvalid(input) then
+			return nil
+		end
+		local text = string.gsub(input.TextGUIRendererInputComponent.Text or "", "[,%s]", "")
+		return tonumber(text)
+	end
+
+	@ExecSpace("ClientOnly")
+	method table BuildQuery()
+		-- 지금 필터 값으로 검색 조건을 만든다.
+		local q = { lang = self.lang, exact = false }
+		if self.category == "consume" then
+			local k = "Window/PageSearch/Filter/ConsumeBody/"
+			q.tab = "consume"
+			q.type = self.filter.consumeType
+			q.name = self:Find(k .. "NameInput").TextGUIRendererInputComponent.Text
+			return q
+		end
+		local e = "Window/PageSearch/Filter/EquipBody/"
+		q.tab = self.category
+		q.job = self.filter.job
+		q.type = self.filter.type
+		q.grade = self.filter.grade
+		q.addGrade = self.filter.addGrade
+		q.name = self:Find(e .. "NameInput").TextGUIRendererInputComponent.Text
+		q.minLevel = self:ReadNumber(e .. "LevelMin")
+		q.maxLevel = self:ReadNumber(e .. "LevelMax")
+		q.minPrice = self:ReadNumber(e .. "PriceMin")
+		q.maxPrice = self:ReadNumber(e .. "PriceMax")
+		q.statAnd = self.filter.statAnd
+		q.stats = {}
+		for i = 1, 3 do
+			local name = self.filter.stats[i]
+			if name ~= nil and name ~= "" then
+				table.insert(q.stats, { name = name, min = self:ReadNumber(e .. "StatMin" .. (i - 1)) or 1 })
+			end
+		end
+		return q
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RunSearch(boolean resetPage)
+		-- 탭에 맞게 결과를 다시 만든다. 검색 탭은 필터로, 찜목록은 찜한 아이템으로 찾는다.
+		local q = nil
+		if self.tab == "wish" then
+			q = { lang = self.lang, ids = self.wish, keepEmpty = true }
+		else
+			q = self:BuildQuery()
+		end
+		self.results = _AuctionMarket:Search(q)
+		if resetPage then
+			self.page = 1
+		end
+		self:Render()
+		log(string.format("[VRF] AuctionUI search tab=%s category=%s results=%d", self.tab, self.category, #self.results))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void QuickSearch(string text)
+		-- 위쪽 빠른검색: 분류와 상관없이 이름으로 찾는다. 정확히 일치를 켜면 이름 전체가 같아야 한다.
+		self:CloseDrop()
+		self.tab = "search"
+		for _, t in ipairs(self.tabs) do
+			if t.key == "search" then
+				self:SetBoxColor(t.entity, self.tealBorder, self.tealBg)
+			elseif t.key ~= "price" then
+				self:SetBoxColor(t.entity, self.tabBorder, self.tabBg)
+			end
+		end
+		self:Find("Window/PageSearch").Enable = true
+		self:Find("Window/PageSell").Enable = false
+		self:Find("Window/PageDone").Enable = false
+		self:Find("Window/PageSearch/Filter").Enable = true
+		local tr = self:Find("Window/PageSearch/Results").UITransformComponent
+		tr.OffsetMin = Vector2(452, tr.OffsetMin.y)
+		self:Find("Window/PageSearch/Results/Title").TextGUIRendererComponent.Text = "| 검색결과"
+		self.results = _AuctionMarket:Search({ lang = self.lang, name = text, exact = self.filter.exact })
+		self.page = 1
+		self.selectedId = ""
+		self:Render()
+		log(string.format("[VRF] AuctionUI quick text=%s exact=%s results=%d", tostring(text), tostring(self.filter.exact), #self.results))
+	end
+
+	-- ===== 결과 목록 =====
+
+	@ExecSpace("ClientOnly")
+	method integer PageCount()
+		-- 결과가 없어도 1쪽으로 센다.
+		return math.max(1, (#self.results + self.pageSize - 1) // self.pageSize)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void WirePager(string prefix, any fn)
+		-- 처음/이전/다음/마지막 버튼을 연결한다.
+		local kinds = { "First", "Prev", "Next", "Last" }
+		for _, kind in ipairs(kinds) do
+			local k = kind
+			self:OnClick(self:Find(prefix .. kind), function() fn(k) end)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void GoPage(string kind)
+		-- 결과 목록의 쪽을 옮긴다.
+		local last = self:PageCount()
+		if kind == "First" then
+			self.page = 1
+		elseif kind == "Prev" then
+			self.page = math.max(1, self.page - 1)
+		elseif kind == "Next" then
+			self.page = math.min(last, self.page + 1)
+		else
+			self.page = last
+		end
+		self:Render()
+		log(string.format("[VRF] AuctionUI page=%d/%d", self.page, last))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Render()
+		-- 지금 쪽의 결과 6개를 미리 만든 줄에 채운다. 빈 줄은 숨긴다.
+		local r = "Window/PageSearch/Results/"
+		local last = self:PageCount()
+		self.page = math.min(self.page, last)
+		self:Find(r .. "PageText").TextGUIRendererComponent.Text = self.page .. " / " .. last
+		local start = (self.page - 1) * self.pageSize
+		for i, row in ipairs(self.rows) do
+			local entry = self.results[start + i]
+			row.Enable = entry ~= nil
+			if entry ~= nil then
+				local item = entry.item
+				local icon = row:GetChildByName("IconFrame"):GetChildByName("Icon")
+				icon.SpriteGUIRendererComponent.ImageRUID = DataRef(item.icon)
+				row:GetChildByName("Name").TextGUIRendererComponent.Text = _AuctionMarket:NameOf(item, self.lang)
+				if entry.count > 0 then
+					row:GetChildByName("Price").TextGUIRendererComponent.Text = self:Comma(entry.price)
+					row:GetChildByName("Qty").TextGUIRendererComponent.Text = self:Comma(entry.qty)
+				else
+					row:GetChildByName("Price").TextGUIRendererComponent.Text = "-"
+					row:GetChildByName("Qty").TextGUIRendererComponent.Text = "0"
+				end
+				local fill = self.rowBg
+				if item.id == self.selectedId then
+					fill = self.rowSel
+				end
+				row:GetChildByName("Fill").SpriteGUIRendererComponent.Color = fill
+				-- 별 그림은 원래 노란색이다. 찜하지 않은 것은 어둡게 눌러 둔다.
+				local star = row:GetChildByName("Star"):GetChildByName("Icon")
+				if self.wish[item.id] then
+					star.SpriteGUIRendererComponent.Color = Color(1, 1, 1, 1)
+				else
+					star.SpriteGUIRendererComponent.Color = Color(0.35, 0.35, 0.35, 1)
+				end
+			end
+		end
+		local empty = self:Find(r .. "Empty")
+		empty.Enable = #self.results == 0
+		if self.tab == "wish" then
+			empty.TextGUIRendererComponent.Text = "찜한 아이템이 없습니다."
+		else
+			empty.TextGUIRendererComponent.Text = "검색된 아이템이 없습니다."
+		end
+		self:RenderDetail()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SelectRow(integer index)
+		-- 줄을 누르면 그 아이템을 아래 상세 칸에 보인다.
+		local entry = self.results[(self.page - 1) * self.pageSize + index]
+		if entry == nil then
+			return
+		end
+		self.selectedId = entry.item.id
+		self:Render()
+		log("[VRF] AuctionUI select " .. entry.item.id)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ToggleWish(integer index)
+		-- 별을 누르면 찜목록에 넣거나 뺀다(이 접속 동안만 기억한다).
+		local entry = self.results[(self.page - 1) * self.pageSize + index]
+		if entry == nil then
+			return
+		end
+		local id = entry.item.id
+		if self.wish[id] then
+			self.wish[id] = nil
+		else
+			self.wish[id] = true
+		end
+		if self.tab == "wish" then
+			self:RunSearch(false)
+		else
+			self:Render()
+		end
+		log(string.format("[VRF] AuctionUI wish %s=%s", id, tostring(self.wish[id] == true)))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RenderDetail()
+		-- 고른 아이템이 있으면 이름·조건·능력치·설명·시세를, 없으면 안내 문구를 보인다.
+		local d = "Window/PageSearch/Results/Detail/"
+		local entry = nil
+		for _, e in ipairs(self.results) do
+			if e.item.id == self.selectedId then
+				entry = e
+				break
+			end
+		end
+		self:Find(d .. "EmptyState").Enable = entry == nil
+		local info = self:Find(d .. "Info")
+		info.Enable = entry ~= nil
+		if entry == nil then
+			return
+		end
+		local item = entry.item
+		local jobs = { warrior = "전사", magician = "마법사", bowman = "궁수", thief = "도적", pirate = "해적", common = "공용" }
+		local spec = {}
+		if item.tab ~= "consume" then
+			table.insert(spec, "착용 레벨 " .. item.reqLevel)
+			local jobText = {}
+			for j in string.gmatch(item.job or "", "[^|]+") do
+				table.insert(jobText, jobs[j] or j)
+			end
+			table.insert(spec, table.concat(jobText, ", "))
+		end
+		table.insert(spec, self:TypeName(item))
+		local opts = {}
+		for _, o in ipairs(item.options) do
+			local name = tostring(_LocalizationService:GetText("stat_" .. o.name))
+			if name == "" or name == "stat_" .. o.name then
+				name = o.name
+			end
+			local sign = "+"
+			if o.value < 0 then
+				sign = ""
+			end
+			table.insert(opts, name .. " " .. sign .. o.value)
+		end
+		info:GetChildByName("IconFrame"):GetChildByName("Icon").SpriteGUIRendererComponent.ImageRUID = DataRef(item.icon)
+		info:GetChildByName("Name").TextGUIRendererComponent.Text = _AuctionMarket:NameOf(item, self.lang)
+		info:GetChildByName("Spec").TextGUIRendererComponent.Text = table.concat(spec, "  ·  ")
+		info:GetChildByName("Options").TextGUIRendererComponent.Text = table.concat(opts, "   ")
+		local desc = item.desc[self.lang]
+		if desc == nil or desc == "" then
+			desc = item.desc.ko or ""
+		end
+		info:GetChildByName("Desc").TextGUIRendererComponent.Text = desc
+		local market = "매물 없음"
+		if entry.count > 0 then
+			market = "최저가 " .. self:Comma(entry.price) .. " 메소\n매물 " .. self:Comma(entry.count) .. "건 · 수량 " .. self:Comma(entry.qty)
+		end
+		info:GetChildByName("Market").TextGUIRendererComponent.Text = market
+	end
+end

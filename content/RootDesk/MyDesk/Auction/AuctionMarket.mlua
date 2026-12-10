@@ -1,0 +1,225 @@
+@Logic
+script AuctionMarket extends Logic
+	-- 경매장 아이템과 매물을 들고 검색한다.
+	-- 아이템은 ShopItems와 GameTerms에서 읽는다. 매물은 아직 서버 거래가 없어 고정 시드로 만든 시험용 값이다.
+
+	property table items = {}
+	property boolean loaded = false
+	property integer seed = 2011
+	property integer rngState = 0
+	property integer listingCount = 0
+
+	@ExecSpace("ClientOnly")
+	method void Load()
+		-- 데이터셋을 읽고 매물을 만든다. 여러 번 불러도 한 번만 한다.
+		if self.loaded then
+			return
+		end
+		local shop = _DataService:GetTable("ShopItems")
+		local terms = _DataService:GetTable("GameTerms")
+		if shop == nil or terms == nil then
+			log_warning("[VRF] AuctionMarket: dataset missing shop=" .. tostring(shop ~= nil) .. " terms=" .. tostring(terms ~= nil))
+			return
+		end
+
+		local names = {}
+		for _, row in ipairs(terms:GetAllRow()) do
+			names[row:GetItem("id")] = {
+				ko = row:GetItem("ko"), en = row:GetItem("en"), zhTw = row:GetItem("zhTw"),
+				zhCn = row:GetItem("zhCn"), ja = row:GetItem("ja"),
+			}
+		end
+
+		self.items = {}
+		self.rngState = self.seed
+		self.listingCount = 0
+		for _, row in ipairs(shop:GetAllRow()) do
+			local id = row:GetItem("id")
+			local item = {
+				id = id,
+				tab = row:GetItem("tab"),
+				type = row:GetItem("type"),
+				job = row:GetItem("job"),
+				reqLevel = tonumber(row:GetItem("reqLevel")) or 0,
+				options = self:ParseOptions(row:GetItem("options")),
+				icon = row:GetItem("icon"),
+				names = names[id] or {},
+				desc = {
+					ko = row:GetItem("descKo"), en = row:GetItem("descEn"), zhTw = row:GetItem("descZhTw"),
+					zhCn = row:GetItem("descZhCn"), ja = row:GetItem("descJa"),
+				},
+			}
+			item.listings = self:MakeListings(item)
+			self.listingCount = self.listingCount + #item.listings
+			table.insert(self.items, item)
+		end
+		self.loaded = true
+		log(string.format("[VRF] AuctionMarket loaded items=%d listings=%d", #self.items, self.listingCount))
+	end
+
+	@ExecSpace("ClientOnly")
+	method table ParseOptions(string text)
+		-- "attack:83|str:5"를 {{name="attack", value=83}, ...}로 바꾼다.
+		local list = {}
+		if text == nil then
+			return list
+		end
+		for part in string.gmatch(text, "[^|]+") do
+			local name, value = string.match(part, "^(%w+):(-?%d+)$")
+			if name ~= nil then
+				table.insert(list, { name = name, value = tonumber(value) })
+			end
+		end
+		return list
+	end
+
+	@ExecSpace("ClientOnly")
+	method number Random()
+		-- 0 이상 1 미만. 같은 시드면 언제나 같은 매물이 나온다.
+		self.rngState = (self.rngState * 1103515245 + 12345) % 2147483648
+		return self.rngState / 2147483648
+	end
+
+	@ExecSpace("ClientOnly")
+	method integer PickGrade(table weights)
+		-- weights[i]는 등급 i-1(0=없음, 1=레어 … 4=레전드리)의 누적 확률이다.
+		local r = self:Random()
+		for i, w in ipairs(weights) do
+			if r < w then
+				return i - 1
+			end
+		end
+		return #weights
+	end
+
+	@ExecSpace("ClientOnly")
+	method table MakeListings(table item)
+		-- 아이템 하나의 매물 목록을 만든다. 장비는 잠재능력 등급에 따라, 소비 아이템은 종류에 따라 값이 다르다.
+		local list = {}
+		if item.tab == "consume" then
+			local base = { cube = 1200000, potion = 2500, scroll = 450000, hammer = 1800000 }
+			local stack = { cube = 30, potion = 300, scroll = 10, hammer = 5 }
+			local count = 1 + math.floor(self:Random() * 10)
+			for i = 1, count do
+				local unit = (base[item.type] or 10000) * (0.7 + self:Random() * 1.2)
+				table.insert(list, {
+					price = math.floor(unit / 100) * 100,
+					qty = 1 + math.floor(self:Random() * (stack[item.type] or 10)),
+					grade = 0, addGrade = 0,
+				})
+			end
+			return list
+		end
+
+		if self:Random() < 0.1 then
+			return list
+		end
+		local mult = { [0] = 1, [1] = 1.8, [2] = 5, [3] = 18, [4] = 70 }
+		local count = 1 + math.floor(self:Random() * 30)
+		for i = 1, count do
+			local grade = self:PickGrade({ 0.5, 0.82, 0.95, 0.993 })
+			local addGrade = self:PickGrade({ 0.8, 0.95, 0.99, 0.999 })
+			local level = math.max(item.reqLevel, 10)
+			local price = level * level * 3000 * (0.5 + self:Random() * 1.5) * mult[grade] * (1 + addGrade * 0.6)
+			table.insert(list, { price = math.floor(price / 1000) * 1000, qty = 1, grade = grade, addGrade = addGrade })
+		end
+		return list
+	end
+
+	@ExecSpace("ClientOnly")
+	method string NameOf(table item, string lang)
+		-- 지금 언어의 이름. 비어 있으면 영어, 그다음 한국어를 쓴다.
+		local n = item.names[lang]
+		if n == nil or n == "" then
+			n = item.names.en
+		end
+		if n == nil or n == "" then
+			n = item.names.ko or item.id
+		end
+		return n
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean MatchItem(table item, table q)
+		-- 매물과 상관없는 조건(분류, 직업, 종류, 레벨, 이름, 기본 능력치)을 본다.
+		if q.tab ~= nil and item.tab ~= q.tab then
+			return false
+		end
+		if q.job ~= nil then
+			if q.job == "common" then
+				if item.job ~= "common" then
+					return false
+				end
+			elseif string.find("|" .. item.job .. "|", "|" .. q.job .. "|", 1, true) == nil then
+				return false
+			end
+		end
+		if q.type ~= nil and item.type ~= q.type then
+			return false
+		end
+		if q.minLevel ~= nil and item.reqLevel < q.minLevel then
+			return false
+		end
+		if q.maxLevel ~= nil and item.reqLevel > q.maxLevel then
+			return false
+		end
+		if q.name ~= nil and q.name ~= "" then
+			local name = string.lower(self:NameOf(item, q.lang))
+			local needle = string.lower(q.name)
+			if q.exact then
+				if name ~= needle then
+					return false
+				end
+			elseif string.find(name, needle, 1, true) == nil then
+				return false
+			end
+		end
+		if q.stats ~= nil and #q.stats > 0 then
+			local hits = 0
+			for _, s in ipairs(q.stats) do
+				for _, o in ipairs(item.options) do
+					if o.name == s.name and o.value >= s.min then
+						hits = hits + 1
+						break
+					end
+				end
+			end
+			if q.statAnd and hits < #q.stats then
+				return false
+			end
+			if not q.statAnd and hits == 0 then
+				return false
+			end
+		end
+		return true
+	end
+
+	@ExecSpace("ClientOnly")
+	method table Search(table q)
+		-- 조건에 맞는 아이템마다 최저가와 수량을 모은다. 조건에 맞는 매물이 없는 아이템은 빠진다.
+		self:Load()
+		local result = {}
+		for _, item in ipairs(self.items) do
+			if (q.ids == nil or q.ids[item.id]) and self:MatchItem(item, q) then
+				local low = nil
+				local qty = 0
+				local count = 0
+				for _, l in ipairs(item.listings) do
+					local ok = (q.grade == nil or l.grade == q.grade) and (q.addGrade == nil or l.addGrade == q.addGrade)
+						and (q.minPrice == nil or l.price >= q.minPrice) and (q.maxPrice == nil or l.price <= q.maxPrice)
+					if ok then
+						count = count + 1
+						qty = qty + l.qty
+						if low == nil or l.price < low then
+							low = l.price
+						end
+					end
+				end
+				if count > 0 or q.keepEmpty then
+					table.insert(result, { item = item, price = low or 0, qty = qty, count = count })
+				end
+			end
+		end
+		return result
+	end
+end

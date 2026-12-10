@@ -11,6 +11,7 @@
 | `content/RootDesk/MyDesk/Localization/` | 문자열 테이블 `UIText` (MSW LocaleDataSet, 6개 언어). 보스·마을·아이템 이름은 넣지 않는다 |
 | `content/RootDesk/MyDesk/Shop/` | 경매장 아이템 데이터(폴더 이름은 아직 `Shop`). 아이템 이름은 용어 사전에서 `id`로 찾는다 |
 | `app/glossary/` | 데이터 검사. 용어 사전을 고치면 `check.py`, `check_shop.py`, `check_ui_text.py`를, 경매장 아이템 데이터를 고치면 `check_shop.py`를, 문자열 테이블을 고치면 `check_ui_text.py`를 실행한다 |
+| `app/ui_build/` | `.ui`를 만드는 UIBuilder 스크립트 (Node.js). 경매장 UI는 Maker에서 고치지 않고 `build_auction.cjs`를 고쳐 다시 만든다 |
 | `app/relay/` | 번역 중계 서버 (FastAPI + vLLM) |
 | `app/agent/` | UI 검사 에이전트 |
 | `app/spikes/` | 기술 검증 코드. `NN-이름` 폴더 하나가 검증 하나 |
