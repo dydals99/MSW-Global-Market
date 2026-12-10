@@ -1,8 +1,8 @@
 @Component
 script StatusBarScaler extends Component
 	-- Attached to /ui/DefaultGroup/BottomBar (stretch-bottom container).
-	-- Keeps the 1024x85 pre-Big-Bang status bar spanning the full canvas width
-	-- on any PC aspect ratio by scaling the bar uniformly (UIScale).
+	-- Keeps the 1024x85 pre-Big-Bang status bar spanning the full screen width
+	-- on any aspect ratio by scaling the bar uniformly (UIScale), including the phone safe-area strip.
 
 	property Entity bar = "0714cac5-3c74-42f8-8a4b-973d16fed9e6"
 	property number designWidth = 1024
@@ -12,6 +12,7 @@ script StatusBarScaler extends Component
 	property Entity crispInput = "4ff39768-5c19-4325-be28-fe553d7f965c"
 	property Vector2 crispBaseSize = Vector2(420, 17)
 	property number crispBaseFont = 12
+	property boolean fitWarned = false
 
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
@@ -23,8 +24,11 @@ script StatusBarScaler extends Component
 		end
 		self:ApplyScale()
 		local s = self.bar.UITransformComponent.UIScale
-		log(string.format("[VRF] StatusBarScaler begin canvasW=%.1f screen=%dx%d scale=%.4f",
-			self.lastWidth, _UILogic.ScreenWidth, _UILogic.ScreenHeight, s.x))
+		local t = self.Entity.UITransformComponent
+		local left = _UILogic:ScreenToLocalUIPosition(Vector2(0, 0), t).x
+		local right = _UILogic:ScreenToLocalUIPosition(Vector2(_UILogic.ScreenWidth, 0), t).x
+		log(string.format("[VRF] StatusBarScaler begin width=%.1f screen=%dx%d scale=%.4f rect=%.1f screenLeft=%.1f screenRight=%.1f",
+			self.lastWidth, _UILogic.ScreenWidth, _UILogic.ScreenHeight, s.x, t.RectSize.x, left, right))
 	end
 
 	@ExecSpace("ClientOnly")
@@ -47,12 +51,50 @@ script StatusBarScaler extends Component
 	end
 
 	@ExecSpace("ClientOnly")
+	method number FitScreenEdges()
+		-- On phones the UI canvas leaves out the camera cut-out (safe area), so a stretched container stops short
+		-- of one screen edge and the bar looks shifted. Moves the container's left/right edges to the real screen
+		-- edges and returns that width in UI units (0 when the screen cannot be measured).
+		local t = self.Entity.UITransformComponent
+		local sw = _UILogic.ScreenWidth
+		if sw <= 0 then
+			return 0
+		end
+		local left = _UILogic:ScreenToLocalUIPosition(Vector2(0, 0), t).x
+		local right = _UILogic:ScreenToLocalUIPosition(Vector2(sw, 0), t).x
+		local width = right - left
+		if width <= 1 then
+			return 0
+		end
+		local size = t.RectSize
+		local dl = left - (-size.x * t.Pivot.x)
+		local dr = right - size.x * (1 - t.Pivot.x)
+		-- Insets larger than a quarter of the screen mean the measurement is off; keep the canvas width then.
+		if math.abs(dl) > width * 0.25 or math.abs(dr) > width * 0.25 then
+			if not self.fitWarned then
+				self.fitWarned = true
+				log_warning(string.format("[VRF] StatusBarScaler fit skipped left=%.1f right=%.1f size=%.1f", left, right, size.x))
+			end
+			return 0
+		end
+		if math.abs(dl) > 0.5 or math.abs(dr) > 0.5 then
+			t.OffsetMin = Vector2(t.OffsetMin.x + dl, t.OffsetMin.y)
+			t.OffsetMax = Vector2(t.OffsetMax.x + dr, t.OffsetMax.y)
+			log(string.format("[VRF] StatusBarScaler fit screen edges dl=%.1f dr=%.1f width=%.1f", dl, dr, width))
+		end
+		return width
+	end
+
+	@ExecSpace("ClientOnly")
 	method void ApplyScale()
-		-- Scales the bar to canvasWidth / designWidth and resizes the container height to match.
+		-- Scales the bar to screenWidth / designWidth and resizes the container height to match.
 		if not isvalid(self.bar) then
 			return
 		end
-		local width = self:GetCanvasWidth()
+		local width = self:FitScreenEdges()
+		if width <= 1 then
+			width = self:GetCanvasWidth()
+		end
 		if width <= 1 or math.abs(width - self.lastWidth) < 0.5 then
 			return
 		end
@@ -60,7 +102,8 @@ script StatusBarScaler extends Component
 		self.lastWidth = width
 		local s = width / self.designWidth
 		self.bar.UITransformComponent.UIScale = Vector3(s, s, 1)
-		self.Entity.UITransformComponent.OffsetMax = Vector2(0, self.designHeight * s)
+		local container = self.Entity.UITransformComponent
+		container.OffsetMax = Vector2(container.OffsetMax.x, self.designHeight * s)
 		if isvalid(self.crispInput) then
 			-- Same on-screen box as the unscaled design, but drawn at 1:1 so the caret stays thin.
 			local t = self.crispInput.UITransformComponent
