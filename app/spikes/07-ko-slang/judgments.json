@@ -1,0 +1,647 @@
+{
+  "judge": "Claude가 번역문을 읽고 판정. o=그 언어 유저가 원래 뜻을 알아볼 수 있음, x=틀림",
+  "rows": [
+    {
+      "term": "ㅎㅇ",
+      "text": "ㅎㅇ 파티 자리 있어요?",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "oo",
+      "after": "oo"
+    },
+    {
+      "term": "ㄱㅊ",
+      "text": "ㄱㅊ 다음에 또 가요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "oo",
+      "after": "oo"
+    },
+    {
+      "term": "ㄹㅇ",
+      "text": "ㄹㅇ 이 가격이면 싸다",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "oo",
+      "after": "oo"
+    },
+    {
+      "term": "ㅈㅂ",
+      "text": "ㅈㅂ 한 명만 더 와주세요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "oo",
+      "after": "oo"
+    },
+    {
+      "term": "귓",
+      "text": "관심 있으면 귓 주세요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "oo",
+      "after": "oo"
+    },
+    {
+      "term": "귓말",
+      "text": "가격은 귓말로 물어봐 주세요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "oo",
+      "after": "oo"
+    },
+    {
+      "term": "길마",
+      "text": "길마님 오늘 접속하셨나요?",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "길모",
+      "text": "길모 중입니다 30레벨 이상 오세요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "길갑",
+      "text": "길갑하고 싶은데 자리 있나요?",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "길탈",
+      "text": "저 오늘 길탈할게요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "팟격",
+      "text": "자쿰 팟격 하실 분 구해요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "oo",
+      "after": "oo"
+    },
+    {
+      "term": "솔플",
+      "text": "혼테일 솔플 가능하세요?",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "oo",
+      "after": "oo"
+    },
+    {
+      "term": "격수",
+      "text": "자쿰 격수 한 명 구합니다",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "몹",
+      "text": "여기 몹 너무 많아요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "oo",
+      "after": "oo"
+    },
+    {
+      "term": "극딜",
+      "text": "보스 나오면 극딜 넣어 주세요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "ox",
+      "after": "oo"
+    },
+    {
+      "term": "노벞",
+      "text": "노벞으로 데미지 얼마 나와요?",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "맥뎀",
+      "text": "제 맥뎀 50만이에요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "공속",
+      "text": "이 무기 공속 빠른가요?",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "oo",
+      "after": "oo"
+    },
+    {
+      "term": "텔포",
+      "text": "텔포 있는 직업 구해요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "oo",
+      "after": "oo"
+    },
+    {
+      "term": "메린이",
+      "text": "메린이인데 사냥터 추천해 주세요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "oo",
+      "after": "oo"
+    },
+    {
+      "term": "교가",
+      "text": "이 장갑 교가인가요?",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "교불",
+      "text": "그거 교불이라 못 팔아요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "고확",
+      "text": "고확으로 광고했어요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "자시",
+      "text": "자시에서 만나요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "노작",
+      "text": "노작 장갑 얼마에 팔아요?",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "레전",
+      "text": "레전 무기 팝니다",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "oo",
+      "after": "oo"
+    },
+    {
+      "term": "레어",
+      "text": "레어 장갑도 사요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "oo",
+      "after": "oo"
+    },
+    {
+      "term": "명큐",
+      "text": "명큐 10개 팝니다",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "레큐",
+      "text": "레큐 돌리다 망했어요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "혼줌",
+      "text": "혼줌 바르면 대박 아니면 쪽박",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "가위",
+      "text": "가위 쓸 수 있는 아이템인가요?",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "xx",
+      "note": "뜻이 여러 개(가위바위보)라 사전에 넣지 않음"
+    },
+    {
+      "term": "마귀",
+      "text": "마귀 하나만 빌려주세요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "만통",
+      "text": "만통 있으세요?",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "거탐",
+      "text": "사냥하다 거탐 걸렸어요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "ox",
+      "note": "번체가 '騙人器를 검출했다'로 어색함"
+    },
+    {
+      "term": "고순돌",
+      "text": "고순돌 있으면 금방 가요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "경쿠",
+      "text": "경쿠 쓰고 사냥해요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "드랍퍼",
+      "text": "드랍퍼 장비 구해요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "메획",
+      "text": "메획 20% 반지 팝니다",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "덱",
+      "text": "덱 몇이에요?",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "럭",
+      "text": "럭 300 넘었어요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "xx",
+      "note": "럭키와 겹쳐 사전에 넣지 않음"
+    },
+    {
+      "term": "나로",
+      "text": "나로 한 명 구해요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "ox",
+      "note": "번체 暗黑騎士는 다른 직업 이름"
+    },
+    {
+      "term": "닼나",
+      "text": "닼나 있으면 파티 와주세요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "ox",
+      "note": "번체 暗夜騎士는 대만 직업 이름과 다름"
+    },
+    {
+      "term": "보마",
+      "text": "보마 자리 하나 남았어요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "숍",
+      "text": "숍 구합니다 자쿰 가요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "ox",
+      "note": "번체 女祭司(여사제)"
+    },
+    {
+      "term": "불독",
+      "text": "불독 키우는 중이에요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "ox",
+      "note": "번체 亞克梅吉는 음역이 깨짐"
+    },
+    {
+      "term": "썬콜",
+      "text": "썬콜 사냥 잘해요?",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "xx",
+      "note": "번체 칸에 영어가 나오고, 영어도 썬·콜 속성이 빠짐"
+    },
+    {
+      "term": "혀로",
+      "text": "혀로 딜 좋아요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "팔라",
+      "text": "팔라 한 명 와주세요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "듀블",
+      "text": "듀블 무기 팝니다",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "메르",
+      "text": "메르 처음 키워봐요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "ox",
+      "note": "번체 梅賽德斯는 음역. 대만 직업 이름과 다름"
+    },
+    {
+      "term": "쿰",
+      "text": "쿰 가실 분?",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "파풀",
+      "text": "파풀 잡으러 가요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "매그",
+      "text": "매그 파티 구해요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "카쿰",
+      "text": "카쿰 격수 구합니다",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "노텔",
+      "text": "노텔 가실 분 구해요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "핑빈",
+      "text": "핑빈 파티 모집해요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "xx",
+      "note": "보스 이름은 맞지만 '핑크빈이 파티를 모집한다'로 주어가 바뀜"
+    },
+    {
+      "term": "헤네",
+      "text": "헤네에서 기다릴게요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "커닝",
+      "text": "커닝 가는 길 알려주세요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "루디",
+      "text": "루디 퀘스트 같이 해요",
+      "langs": [
+        "en",
+        "zhTw"
+      ],
+      "before": "xx",
+      "after": "ox",
+      "note": "번체 魯迪布里姆은 음역. 대만 마을 이름과 다름"
+    },
+    {
+      "term": "密我",
+      "text": "收 飛鏢 密我",
+      "langs": [
+        "ko",
+        "en"
+      ],
+      "before": "xx",
+      "after": "xo",
+      "note": "한국어에서 '사고 싶다'가 빠짐(收 + 용어를 풀어 쓴 부분)"
+    },
+    {
+      "term": "密我",
+      "text": "有興趣密我",
+      "langs": [
+        "ko",
+        "en"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "密我",
+      "text": "出 飞镖 密我",
+      "langs": [
+        "ko",
+        "en"
+      ],
+      "before": "xx",
+      "after": "oo"
+    },
+    {
+      "term": "密我",
+      "text": "想要的密我",
+      "langs": [
+        "ko",
+        "en"
+      ],
+      "before": "xx",
+      "after": "oo"
+    }
+  ]
+}

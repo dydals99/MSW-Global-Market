@@ -1,0 +1,393 @@
+{
+  "sources": {
+    "inven": "https://www.inven.co.kr/board/maple/2304/12004",
+    "namu": "https://namu.wiki/w/메이플스토리/용어",
+    "migaku": "https://migaku.com/blog/korean/korean-texting-slang",
+    "flexi": "https://flexiclasses.com/korean/texting/",
+    "wiktionary": "https://en.wiktionary.org/wiki/密"
+  },
+  "terms": [
+    {
+      "term": "ㅎㅇ",
+      "meaning": "하이",
+      "source": "flexi",
+      "sentence": "ㅎㅇ 파티 자리 있어요?"
+    },
+    {
+      "term": "ㄱㅊ",
+      "meaning": "괜찮아",
+      "source": "migaku",
+      "sentence": "ㄱㅊ 다음에 또 가요"
+    },
+    {
+      "term": "ㄹㅇ",
+      "meaning": "진짜",
+      "source": "migaku",
+      "sentence": "ㄹㅇ 이 가격이면 싸다"
+    },
+    {
+      "term": "ㅈㅂ",
+      "meaning": "제발",
+      "source": "migaku",
+      "sentence": "ㅈㅂ 한 명만 더 와주세요"
+    },
+    {
+      "term": "귓",
+      "meaning": "귓속말",
+      "source": "inven",
+      "sentence": "관심 있으면 귓 주세요"
+    },
+    {
+      "term": "귓말",
+      "meaning": "귓속말",
+      "source": "inven",
+      "sentence": "가격은 귓말로 물어봐 주세요"
+    },
+    {
+      "term": "길마",
+      "meaning": "길드 마스터",
+      "source": "inven",
+      "sentence": "길마님 오늘 접속하셨나요?"
+    },
+    {
+      "term": "길모",
+      "meaning": "길드원 모집",
+      "source": "inven",
+      "sentence": "길모 중입니다 30레벨 이상 오세요"
+    },
+    {
+      "term": "길갑",
+      "meaning": "길드 가입",
+      "source": "inven",
+      "sentence": "길갑하고 싶은데 자리 있나요?"
+    },
+    {
+      "term": "길탈",
+      "meaning": "길드 탈퇴",
+      "source": "inven",
+      "sentence": "저 오늘 길탈할게요"
+    },
+    {
+      "term": "팟격",
+      "meaning": "파티 격파",
+      "source": "namu",
+      "sentence": "자쿰 팟격 하실 분 구해요"
+    },
+    {
+      "term": "솔플",
+      "meaning": "혼자 플레이",
+      "source": "namu",
+      "sentence": "혼테일 솔플 가능하세요?"
+    },
+    {
+      "term": "격수",
+      "meaning": "보스 파티에서 딜을 맡는 사람",
+      "source": "inven",
+      "sentence": "자쿰 격수 한 명 구합니다"
+    },
+    {
+      "term": "몹",
+      "meaning": "몬스터",
+      "source": "inven",
+      "sentence": "여기 몹 너무 많아요"
+    },
+    {
+      "term": "극딜",
+      "meaning": "짧은 시간에 큰 피해를 주는 공격",
+      "source": "inven",
+      "sentence": "보스 나오면 극딜 넣어 주세요"
+    },
+    {
+      "term": "노벞",
+      "meaning": "버프 없는 상태",
+      "source": "inven",
+      "sentence": "노벞으로 데미지 얼마 나와요?"
+    },
+    {
+      "term": "맥뎀",
+      "meaning": "한 번에 줄 수 있는 최대 데미지",
+      "source": "inven",
+      "sentence": "제 맥뎀 50만이에요"
+    },
+    {
+      "term": "공속",
+      "meaning": "공격 속도",
+      "source": "inven",
+      "sentence": "이 무기 공속 빠른가요?"
+    },
+    {
+      "term": "텔포",
+      "meaning": "순간이동 스킬",
+      "source": "namu",
+      "sentence": "텔포 있는 직업 구해요"
+    },
+    {
+      "term": "메린이",
+      "meaning": "초보 유저",
+      "source": "inven",
+      "sentence": "메린이인데 사냥터 추천해 주세요"
+    },
+    {
+      "term": "교가",
+      "meaning": "교환 가능",
+      "source": "inven",
+      "sentence": "이 장갑 교가인가요?"
+    },
+    {
+      "term": "교불",
+      "meaning": "교환 불가",
+      "source": "inven",
+      "sentence": "그거 교불이라 못 팔아요"
+    },
+    {
+      "term": "고확",
+      "meaning": "고성능 확성기",
+      "source": "inven",
+      "sentence": "고확으로 광고했어요"
+    },
+    {
+      "term": "자시",
+      "meaning": "자유시장",
+      "source": "namu",
+      "sentence": "자시에서 만나요"
+    },
+    {
+      "term": "노작",
+      "meaning": "강화하지 않은 장비",
+      "source": "namu",
+      "sentence": "노작 장갑 얼마에 팔아요?"
+    },
+    {
+      "term": "레전",
+      "meaning": "레전드리 잠재능력",
+      "source": "inven",
+      "sentence": "레전 무기 팝니다"
+    },
+    {
+      "term": "레어",
+      "meaning": "레어 잠재능력",
+      "source": "inven",
+      "sentence": "레어 장갑도 사요"
+    },
+    {
+      "term": "명큐",
+      "meaning": "명장의 큐브",
+      "source": "inven",
+      "sentence": "명큐 10개 팝니다"
+    },
+    {
+      "term": "레큐",
+      "meaning": "레드 큐브",
+      "source": "inven",
+      "sentence": "레큐 돌리다 망했어요"
+    },
+    {
+      "term": "혼줌",
+      "meaning": "혼돈의 주문서",
+      "source": "namu",
+      "sentence": "혼줌 바르면 대박 아니면 쪽박"
+    },
+    {
+      "term": "가위",
+      "meaning": "플래티넘 카르마의 가위",
+      "source": "inven",
+      "sentence": "가위 쓸 수 있는 아이템인가요?"
+    },
+    {
+      "term": "마귀",
+      "meaning": "마을 귀환 주문서",
+      "source": "inven",
+      "sentence": "마귀 하나만 빌려주세요"
+    },
+    {
+      "term": "만통",
+      "meaning": "만병통치약",
+      "source": "inven",
+      "sentence": "만통 있으세요?"
+    },
+    {
+      "term": "거탐",
+      "meaning": "거짓말 탐지기",
+      "source": "inven",
+      "sentence": "사냥하다 거탐 걸렸어요"
+    },
+    {
+      "term": "고순돌",
+      "meaning": "고성능 순간이동의 돌",
+      "source": "inven",
+      "sentence": "고순돌 있으면 금방 가요"
+    },
+    {
+      "term": "경쿠",
+      "meaning": "경험치 쿠폰",
+      "source": "inven",
+      "sentence": "경쿠 쓰고 사냥해요"
+    },
+    {
+      "term": "드랍퍼",
+      "meaning": "아이템 드롭률 증가 옵션",
+      "source": "inven",
+      "sentence": "드랍퍼 장비 구해요"
+    },
+    {
+      "term": "메획",
+      "meaning": "메소 획득량 증가 옵션",
+      "source": "inven",
+      "sentence": "메획 20% 반지 팝니다"
+    },
+    {
+      "term": "덱",
+      "meaning": "DEX",
+      "source": "inven",
+      "sentence": "덱 몇이에요?"
+    },
+    {
+      "term": "럭",
+      "meaning": "LUK",
+      "source": "inven",
+      "sentence": "럭 300 넘었어요"
+    },
+    {
+      "term": "나로",
+      "meaning": "나이트로드",
+      "source": "namu",
+      "sentence": "나로 한 명 구해요"
+    },
+    {
+      "term": "닼나",
+      "meaning": "다크나이트",
+      "source": "namu",
+      "sentence": "닼나 있으면 파티 와주세요"
+    },
+    {
+      "term": "보마",
+      "meaning": "보우마스터",
+      "source": "namu",
+      "sentence": "보마 자리 하나 남았어요"
+    },
+    {
+      "term": "숍",
+      "meaning": "비숍",
+      "source": "namu",
+      "sentence": "숍 구합니다 자쿰 가요"
+    },
+    {
+      "term": "불독",
+      "meaning": "아크메이지(불,독)",
+      "source": "namu",
+      "sentence": "불독 키우는 중이에요"
+    },
+    {
+      "term": "썬콜",
+      "meaning": "아크메이지(썬,콜)",
+      "source": "namu",
+      "sentence": "썬콜 사냥 잘해요?"
+    },
+    {
+      "term": "혀로",
+      "meaning": "히어로",
+      "source": "namu",
+      "sentence": "혀로 딜 좋아요"
+    },
+    {
+      "term": "팔라",
+      "meaning": "팔라딘",
+      "source": "namu",
+      "sentence": "팔라 한 명 와주세요"
+    },
+    {
+      "term": "듀블",
+      "meaning": "듀얼블레이드",
+      "source": "namu",
+      "sentence": "듀블 무기 팝니다"
+    },
+    {
+      "term": "메르",
+      "meaning": "메르세데스",
+      "source": "namu",
+      "sentence": "메르 처음 키워봐요"
+    },
+    {
+      "term": "쿰",
+      "meaning": "자쿰",
+      "source": "namu",
+      "sentence": "쿰 가실 분?"
+    },
+    {
+      "term": "파풀",
+      "meaning": "파풀라투스",
+      "source": "namu",
+      "sentence": "파풀 잡으러 가요"
+    },
+    {
+      "term": "매그",
+      "meaning": "매그너스",
+      "source": "inven",
+      "sentence": "매그 파티 구해요"
+    },
+    {
+      "term": "카쿰",
+      "meaning": "카오스 자쿰",
+      "source": "namu",
+      "sentence": "카쿰 격수 구합니다"
+    },
+    {
+      "term": "노텔",
+      "meaning": "노말 혼테일",
+      "source": "inven",
+      "sentence": "노텔 가실 분 구해요"
+    },
+    {
+      "term": "핑빈",
+      "meaning": "핑크빈",
+      "source": "inven",
+      "sentence": "핑빈 파티 모집해요"
+    },
+    {
+      "term": "헤네",
+      "meaning": "헤네시스",
+      "source": "namu",
+      "sentence": "헤네에서 기다릴게요"
+    },
+    {
+      "term": "커닝",
+      "meaning": "커닝시티",
+      "source": "namu",
+      "sentence": "커닝 가는 길 알려주세요"
+    },
+    {
+      "term": "루디",
+      "meaning": "루디브리엄",
+      "source": "namu",
+      "sentence": "루디 퀘스트 같이 해요"
+    },
+    {
+      "term": "密我",
+      "lang": "zhTw",
+      "meaning": "귓속말 주세요",
+      "source": "wiktionary",
+      "sentence": "收 飛鏢 密我"
+    },
+    {
+      "term": "密我",
+      "lang": "zhTw",
+      "meaning": "귓속말 주세요",
+      "source": "wiktionary",
+      "sentence": "有興趣密我"
+    },
+    {
+      "term": "密我",
+      "lang": "zhCn",
+      "meaning": "귓속말 주세요",
+      "source": "wiktionary",
+      "sentence": "出 飞镖 密我"
+    },
+    {
+      "term": "密我",
+      "lang": "zhCn",
+      "meaning": "귓속말 주세요",
+      "source": "wiktionary",
+      "sentence": "想要的密我"
+    }
+  ]
+}

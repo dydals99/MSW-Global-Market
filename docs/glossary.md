@@ -30,7 +30,7 @@
 | 파일 | 내용 |
 | --- | --- |
 | [GameTerms.csv](../content/RootDesk/MyDesk/Glossary/GameTerms.csv) | 공식 명칭 287개: 보스 5, 마을 5, 경매장 아이템 260(무기 119, 방어구 130, 소비 11), 시스템 용어 17 |
-| [ChatSlang.csv](../content/RootDesk/MyDesk/Glossary/ChatSlang.csv) | 은어·유저 표현 66개: 한국어 17, 번체 17, 간체 15, 영어 17 |
+| [ChatSlang.csv](../content/RootDesk/MyDesk/Glossary/ChatSlang.csv) | 은어·유저 표현 115개: 한국어 64, 번체 18, 간체 16, 영어 17 |
 | [evidence.json](../app/glossary/evidence.json) | 공식 명칭의 근거: 지역별 이름과 해당 설명 일부 |
 | [check.py](../app/glossary/check.py) | 사전과 근거를 대조하는 검사 |
 
@@ -40,9 +40,11 @@ CSV는 MSW 데이터셋 형식이고, 행마다 `#source` 열에 출처를 적�
 | --- | --- | --- |
 | `chat` | 모델 없이 바로 번역 | ㅅㄱ → 辛苦了 |
 | `term` | 용어처럼 고정 번역 | 龍王 → 혼테일 |
-| `phrase` | 모델이 아는 표현으로 풀어 쓴 뒤 번역 | 打王 → 擊敗BOSS |
+| `phrase` | 모델이 아는 표현으로 풀어 쓴 뒤 번역 | 打王 → 擊敗BOSS, 길탈 → 길드 탈퇴, 쿰 → 자쿰 |
 | `pattern` | 용어와 함께 나올 때만 풀어 쓰기 | 收{term} → 我想買{term} |
 | `unit` | 숫자 뒤의 금액 단위 | 500W → 5,000,000 |
+
+한국어 게임 줄임말은 `phrase`로 원래 말로 풀어 쓴다. 풀어 쓴 말이 공식 명칭이면(자쿰, 헤네시스) 공식 번역이 들어간다. 한글은 띄어쓰기로 낱말을 가를 수 없으므로, 앞 글자가 한글 음절이거나(자쿰의 쿰) 이미 원래 말로 쓰였으면(팔라딘의 팔라) 바꾸지 않는다. 고른 방법과 번역 결과는 [07-ko-slang 검증](validation.md#07-ko-slang-한국어-게임-줄임말을-사전으로-풀어-쓰기)에 있다.
 
 88, 666, 233 같은 숫자 은어는 가격이나 수량과 헷갈릴 수 있다. 중계 서버는 앞뒤에 다른 숫자나 단위 없이 홀로 쓰였을 때만 은어로 읽어야 한다.
 
@@ -78,6 +80,10 @@ CSV는 MSW 데이터셋 형식이고, 행마다 `#source` 열에 출처를 적�
 | [Migaku](https://migaku.com/blog/korean/korean-texting-slang), [TheSmartLocal](https://thesmartlocal.com/korea/korean-texting-slang/) (한국어 채팅 줄임말 해설) | ㄱㄱ, ㅇㅈ, ㅇㅋ, ㄴㄴ, ㄱㅅ, ㅈㅅ, ㅊㅋ, ㅂㅂ, ㅋㅋ, ㅎㅎ, ㅅㄱ |
 | [Wiktionary](https://en.wiktionary.org/wiki/安安), [위키낱말사전](https://ko.wiktionary.org/wiki/만렙) | ㄱㄷ, ㅊㅊ, ㅠㅠ, 만렙, 3Q, 886, XD, 安安, thx, gz, lfg, 收, 간체 88, 666, 233, 挂机, W |
 | [Migaku](https://migaku.com/blog/chinese/chinese-texting-slang) (중국어 채팅 줄임말 해설) | 간체 886 |
+| [FlexiClasses](https://flexiclasses.com/korean/texting/) (한국어 채팅 줄임말 해설) | ㅎㅇ |
+| [Wiktionary 密](https://en.wiktionary.org/wiki/密) ("(Internet slang) to DM") | 번체·간체 密我 |
+| [인벤 메이플 용어 정리 글](https://www.inven.co.kr/board/maple/2304/12004) (2019년 수정) | 귓, 귓말, 길마, 길모, 길갑, 길탈, 격수, 극딜, 노벞, 맥뎀, 교가, 교불, 고확, 명큐, 레큐, 마귀, 만통, 거탐, 고순돌, 경쿠, 드랍퍼, 메획, 덱, 덱스, 매그, 노텔, 핑빈 |
+| [나무위키 메이플스토리/용어](https://namu.wiki/w/메이플스토리/용어) (2026-12-02 판) | 자시, 노작, 혼줌, 나로, 닼나, 보마, 숍, 불독, 썬콜, 혀로, 팔라, 듀블, 메르, 쿰, 파풀, 카쿰, 헤네, 커닝, 루디 |
 | [233乐园 冒险岛 용어 글](https://www.233leyuan.com/post-detail/1981809828975916555) (중국 커뮤니티) | PB (핑크빈) |
 | 게임 클라이언트 아이템 5530441, 2430724, 2439141, 1122000 | 滿等, 满级, 猎场, 黑龙 |
 
@@ -114,6 +120,7 @@ CSV는 MSW 데이터셋 형식이고, 행마다 `#source` 열에 출처를 적�
 
 ## 한계
 
+- 직업 이름은 공식 명칭 사전에 없다. 한국어 직업 줄임말(나로, 숍 등)을 풀어 써도 번체에서는 대만 공식 이름이 나오지 않는다. 루디브리엄처럼 경매장 범위 밖의 마을도 같다.
 - 일본어는 공식 명칭만 있고 은어가 없다. 일본어 채팅 번역을 지원하려면 따로 모아야 한다.
 - 은어는 뜻만 확인했다. 번역 표현이 자연스러운지는 대만·중국·영어권 유저의 확인이 필요하다.
 - 대만 은어의 주요 출처가 2012년 글이라 지금은 덜 쓰는 말이 있을 수 있다.

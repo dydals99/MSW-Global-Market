@@ -48,9 +48,13 @@ def fix_josa(term, josa):
     return JOSA[josa][0 if code % 28 else 1] if 0 <= code < 11172 else josa
 
 
-def word_pattern(word, lang):
+def word_pattern(word, lang, row=None):
     """은어와 용어를 찾는 정규식. 영문과 숫자는 다른 글자나 숫자에 붙어 있으면 찾지 않는다."""
     body = REPEATED.get(word, re.escape(word))
+    if lang == "ko" and row and row.get("kind") == "phrase":
+        # 한국어 줄임말은 다른 낱말의 끝(자쿰의 쿰)이나 원래 말 안(팔라딘의 팔라)에서는 풀지 않는다.
+        rest = row["plain"][len(word):] if row["plain"].startswith(word) else ""
+        return rf"(?<![가-힣]){body}" + (rf"(?!{re.escape(rest)})" if rest else "")
     if not word.isascii():
         return body
     if word.isdigit():
@@ -63,9 +67,10 @@ class Table:
     """긴 말부터 찾고, 찾은 자리의 사전 행을 돌려준다."""
 
     def __init__(self, rows, lang):
-        self.rows = [row for _, row in sorted(rows, key=lambda item: -len(item[0]))]
-        words = sorted((word for word, _ in rows), key=lambda word: -len(word))
-        self.source = "|".join(f"(?P<w{i}>{word_pattern(word, lang)})" for i, word in enumerate(words)) or r"(?!)"
+        rows = sorted(rows, key=lambda item: -len(item[0]))
+        self.rows = [row for _, row in rows]
+        self.source = "|".join(f"(?P<w{i}>{word_pattern(word, lang, row)})"
+                               for i, (word, row) in enumerate(rows)) or r"(?!)"
         self.regex = re.compile(self.source, re.IGNORECASE)
 
     def row(self, match):

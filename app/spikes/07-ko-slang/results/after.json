@@ -1,0 +1,569 @@
+[
+  {
+    "term": "ㅎㅇ",
+    "lang": "ko",
+    "text": "ㅎㅇ 파티 자리 있어요?",
+    "modelInput": "ㅎㅇ 파티 자리 있어요?",
+    "zhTw": "嗨，隊伍有空嗎？",
+    "zhCn": "嗨，组队有空吗？",
+    "en": "Hi, is party free?"
+  },
+  {
+    "term": "ㄱㅊ",
+    "lang": "ko",
+    "text": "ㄱㅊ 다음에 또 가요",
+    "modelInput": "ㄱㅊ 다음에 또 가요",
+    "zhTw": "可以，下次再來。",
+    "zhCn": "可以，下次再来。",
+    "en": "Okay, let's go again next time."
+  },
+  {
+    "term": "ㄹㅇ",
+    "lang": "ko",
+    "text": "ㄹㅇ 이 가격이면 싸다",
+    "modelInput": "ㄹㅇ 이 가격이면 싸다",
+    "zhTw": "真的這個價格很便宜",
+    "zhCn": "真的这个价格很便宜",
+    "en": "Seriously, this price is cheap"
+  },
+  {
+    "term": "ㅈㅂ",
+    "lang": "ko",
+    "text": "ㅈㅂ 한 명만 더 와주세요",
+    "modelInput": "ㅈㅂ 한 명만 더 와주세요",
+    "zhTw": "拜託再來一個人",
+    "zhCn": "拜托再来一个人",
+    "en": "Please send one more person"
+  },
+  {
+    "term": "귓",
+    "lang": "ko",
+    "text": "관심 있으면 귓 주세요",
+    "modelInput": "관심 있으면 귓속말 주세요",
+    "zhTw": "有興趣的話私信我",
+    "zhCn": "有兴趣的话私信我",
+    "en": "DM me if you're interested"
+  },
+  {
+    "term": "귓말",
+    "lang": "ko",
+    "text": "가격은 귓말로 물어봐 주세요",
+    "modelInput": "가격은 귓속말로 물어봐 주세요",
+    "zhTw": "價格請私訊我",
+    "zhCn": "价格请私讯我",
+    "en": "Please ask me privately"
+  },
+  {
+    "term": "길마",
+    "lang": "ko",
+    "text": "길마님 오늘 접속하셨나요?",
+    "modelInput": "길드 마스터님 오늘 접속하셨나요?",
+    "zhTw": "公會大師今天登入了嗎？",
+    "zhCn": "家族大师今天登录了吗？",
+    "en": "Guild Master, did you log in today?"
+  },
+  {
+    "term": "길모",
+    "lang": "ko",
+    "text": "길모 중입니다 30레벨 이상 오세요",
+    "modelInput": "길드원 모집 중입니다 30레벨 이상 오세요",
+    "zhTw": "公會正在招募成員，30級以上歡迎加入",
+    "zhCn": "家族正在招募成员，30级以上欢迎加入",
+    "en": "Guild is recruiting. Players level 30 and above are welcome."
+  },
+  {
+    "term": "길갑",
+    "lang": "ko",
+    "text": "길갑하고 싶은데 자리 있나요?",
+    "modelInput": "길드 가입하고 싶은데 자리 있나요?",
+    "zhTw": "我想加入公會，有空位嗎？",
+    "zhCn": "我想加入家族，有空位吗？",
+    "en": "I want to join guild, do you have a spot?"
+  },
+  {
+    "term": "길탈",
+    "lang": "ko",
+    "text": "저 오늘 길탈할게요",
+    "modelInput": "저 오늘 길드 탈퇴할게요",
+    "zhTw": "我今天會退出公會",
+    "zhCn": "我今天会退出家族",
+    "en": "I'm leaving guild today"
+  },
+  {
+    "term": "팟격",
+    "lang": "ko",
+    "text": "자쿰 팟격 하실 분 구해요",
+    "modelInput": "자쿰 팟격 하실 분 구해요",
+    "zhTw": "找人組殘暴炎魔隊",
+    "zhCn": "找人组扎昆队",
+    "en": "Looking for people to form an Zakum party"
+  },
+  {
+    "term": "솔플",
+    "lang": "ko",
+    "text": "혼테일 솔플 가능하세요?",
+    "modelInput": "혼테일 솔플 가능하세요?",
+    "zhTw": "闇黑龍王可以單人玩嗎？",
+    "zhCn": "暗黑龙王可以单人玩吗？",
+    "en": "Can Horntail be played solo?"
+  },
+  {
+    "term": "격수",
+    "lang": "ko",
+    "text": "자쿰 격수 한 명 구합니다",
+    "modelInput": "자쿰 공격 담당 한 명 구합니다",
+    "zhTw": "招募一名負責殘暴炎魔攻擊的人。",
+    "zhCn": "招募一名负责扎昆攻击的人。",
+    "en": "Looking for someone to handle the Zakum attack."
+  },
+  {
+    "term": "몹",
+    "lang": "ko",
+    "text": "여기 몹 너무 많아요",
+    "modelInput": "여기 몹 너무 많아요",
+    "zhTw": "這裡怪物太多了",
+    "zhCn": "这里怪物太多了",
+    "en": "There are too many mobs here"
+  },
+  {
+    "term": "극딜",
+    "lang": "ko",
+    "text": "보스 나오면 극딜 넣어 주세요",
+    "modelInput": "보스 나오면 집중 공격 넣어 주세요",
+    "zhTw": "BOSS出來的時候請集中攻擊",
+    "zhCn": "BOSS出来的时候请集中攻击",
+    "en": "Please focus your attack when boss appears"
+  },
+  {
+    "term": "노벞",
+    "lang": "ko",
+    "text": "노벞으로 데미지 얼마 나와요?",
+    "modelInput": "버프 없는 상태으로 데미지 얼마 나와요?",
+    "zhTw": "沒有增益狀態下傷害會是多少？",
+    "zhCn": "没有增益状态下伤害会是多少？",
+    "en": "How much damage is it without buffs?"
+  },
+  {
+    "term": "맥뎀",
+    "lang": "ko",
+    "text": "제 맥뎀 50만이에요",
+    "modelInput": "제 최대 데미지 50만이에요",
+    "zhTw": "我的最大傷害是50萬",
+    "zhCn": "我的最大伤害是50万",
+    "en": "My maximum damage is 500,000"
+  },
+  {
+    "term": "공속",
+    "lang": "ko",
+    "text": "이 무기 공속 빠른가요?",
+    "modelInput": "이 무기 공속 빠른가요?",
+    "zhTw": "這武器的攻擊速度快嗎？",
+    "zhCn": "这武器的攻击速度快吗？",
+    "en": "Is this weapon's attack speed fast?"
+  },
+  {
+    "term": "텔포",
+    "lang": "ko",
+    "text": "텔포 있는 직업 구해요",
+    "modelInput": "텔포 있는 직업 구해요",
+    "zhTw": "在找會傳送的職業",
+    "zhCn": "在找会发送的职业",
+    "en": "Looking for a job with teleportation"
+  },
+  {
+    "term": "메린이",
+    "lang": "ko",
+    "text": "메린이인데 사냥터 추천해 주세요",
+    "modelInput": "메린이인데 사냥터 추천해 주세요",
+    "zhTw": "我是新手，請推薦一個練功地點。",
+    "zhCn": "我是新手，请推荐一个猎场。",
+    "en": "I'm a newbie, please recommend an hunting ground."
+  },
+  {
+    "term": "교가",
+    "lang": "ko",
+    "text": "이 장갑 교가인가요?",
+    "modelInput": "이 장갑 교환 가능인가요?",
+    "zhTw": "這件手套可以交換嗎？",
+    "zhCn": "这件手套可以交换吗？",
+    "en": "Can I trade this glove?"
+  },
+  {
+    "term": "교불",
+    "lang": "ko",
+    "text": "그거 교불이라 못 팔아요",
+    "modelInput": "그거 교환 불가이라 못 팔아요",
+    "zhTw": "那個不能交換，所以不能賣。",
+    "zhCn": "那个不能交换，所以不能卖。",
+    "en": "That can't be exchanged, so I can't sell it."
+  },
+  {
+    "term": "고확",
+    "lang": "ko",
+    "text": "고확으로 광고했어요",
+    "modelInput": "고성능 확성기으로 광고했어요",
+    "zhTw": "我用的是高效能擴音器廣告的。",
+    "zhCn": "我用的是高性能免提器广告的。",
+    "en": "I advertised it with a high-performance loudspeaker."
+  },
+  {
+    "term": "자시",
+    "lang": "ko",
+    "text": "자시에서 만나요",
+    "modelInput": "자유시장에서 만나요",
+    "zhTw": "在自由市場見面",
+    "zhCn": "在自由市场见面",
+    "en": "Meet at the free market"
+  },
+  {
+    "term": "노작",
+    "lang": "ko",
+    "text": "노작 장갑 얼마에 팔아요?",
+    "modelInput": "강화하지 않은 장갑 얼마에 팔아요?",
+    "zhTw": "未強化的手套賣多少錢？",
+    "zhCn": "未强化的手套卖多少钱？",
+    "en": "How much are the unenhanced gloves selling for?"
+  },
+  {
+    "term": "레전",
+    "lang": "ko",
+    "text": "레전 무기 팝니다",
+    "modelInput": "레전 무기 팝니다",
+    "zhTw": "出售傳奇武器",
+    "zhCn": "出售传奇武器",
+    "en": "Selling legendary weapon"
+  },
+  {
+    "term": "레어",
+    "lang": "ko",
+    "text": "레어 장갑도 사요",
+    "modelInput": "레어 장갑도 사요",
+    "zhTw": "我也要買稀有手套。",
+    "zhCn": "我也要买稀有手套。",
+    "en": "I want to buy rare gloves too."
+  },
+  {
+    "term": "명큐",
+    "lang": "ko",
+    "text": "명큐 10개 팝니다",
+    "modelInput": "명장의 큐브 10개 팝니다",
+    "zhTw": "出售匠人方塊10個",
+    "zhCn": "出售匠人魔方10个",
+    "en": "Selling 10 Master cube"
+  },
+  {
+    "term": "레큐",
+    "lang": "ko",
+    "text": "레큐 돌리다 망했어요",
+    "modelInput": "레드 큐브 돌리다 망했어요",
+    "zhTw": "紅方塊轉了，玩完了。",
+    "zhCn": "红魔方转了，玩完了。",
+    "en": "Red cube spun, I'm ruined."
+  },
+  {
+    "term": "혼줌",
+    "lang": "ko",
+    "text": "혼줌 바르면 대박 아니면 쪽박",
+    "modelInput": "혼돈의 주문서 바르면 대박 아니면 쪽박",
+    "zhTw": "穿混沌的卷軸，要麼大發，要麼一無所有。",
+    "zhCn": "穿混沌的卷轴，要么大发，要么一无所有。",
+    "en": "Wearing the Chaos scroll, either you hit the jackpot or you fail."
+  },
+  {
+    "term": "가위",
+    "lang": "ko",
+    "text": "가위 쓸 수 있는 아이템인가요?",
+    "modelInput": "가위 쓸 수 있는 아이템인가요?",
+    "zhTw": "這是可以拿剪刀的物品嗎？",
+    "zhCn": "这是可以拿剪刀的物品吗？",
+    "en": "Is this an item that can use scissors?"
+  },
+  {
+    "term": "마귀",
+    "lang": "ko",
+    "text": "마귀 하나만 빌려주세요",
+    "modelInput": "마을 귀환 주문서 하나만 빌려주세요",
+    "zhTw": "請借我一個村莊回歸卷軸。",
+    "zhCn": "请借我一个村庄回归卷轴。",
+    "en": "Please lend me one village return scroll."
+  },
+  {
+    "term": "만통",
+    "lang": "ko",
+    "text": "만통 있으세요?",
+    "modelInput": "만병통치약 있으세요?",
+    "zhTw": "有萬能療傷藥嗎？",
+    "zhCn": "有万能疗伤药吗？",
+    "en": "Do you have All Cure Potion?"
+  },
+  {
+    "term": "거탐",
+    "lang": "ko",
+    "text": "사냥하다 거탐 걸렸어요",
+    "modelInput": "사냥하다 거짓말 탐지기 걸렸어요",
+    "zhTw": "在狩獵時被檢測到騙人器了",
+    "zhCn": "在狩猎时被检测到骗人器了",
+    "en": "Got caught by a lie detector while hunting"
+  },
+  {
+    "term": "고순돌",
+    "lang": "ko",
+    "text": "고순돌 있으면 금방 가요",
+    "modelInput": "고성능 순간이동의 돌 있으면 금방 가요",
+    "zhTw": "有高階瞬間移動的石頭的話，很快就能去到那裡。",
+    "zhCn": "有高级瞬间移动的石头的话，很快就能去到那里。",
+    "en": "If you have a high-performance instant teleport stone, you can get there quickly."
+  },
+  {
+    "term": "경쿠",
+    "lang": "ko",
+    "text": "경쿠 쓰고 사냥해요",
+    "modelInput": "경험치 쿠폰 쓰고 사냥해요",
+    "zhTw": "用經驗值券去狩獵吧",
+    "zhCn": "用经验值券去狩猎吧",
+    "en": "Use the EXP coupon and hunt."
+  },
+  {
+    "term": "드랍퍼",
+    "lang": "ko",
+    "text": "드랍퍼 장비 구해요",
+    "modelInput": "아이템 드롭률 장비 구해요",
+    "zhTw": "找裝備掉落率高的裝備",
+    "zhCn": "找装备掉落率高的装备",
+    "en": "Looking for equipment with high item drop rate"
+  },
+  {
+    "term": "메획",
+    "lang": "ko",
+    "text": "메획 20% 반지 팝니다",
+    "modelInput": "메소 획득량 20% 반지 팝니다",
+    "zhTw": "楓幣獲得量20%戒指出售",
+    "zhCn": "金币获得量20%戒指出售",
+    "en": "Selling rings with 20% mesos drop rate"
+  },
+  {
+    "term": "덱",
+    "lang": "ko",
+    "text": "덱 몇이에요?",
+    "modelInput": "DEX 몇이에요?",
+    "zhTw": "DEX是多少？",
+    "zhCn": "DEX是多少？",
+    "en": "What is the DEX?"
+  },
+  {
+    "term": "럭",
+    "lang": "ko",
+    "text": "럭 300 넘었어요",
+    "modelInput": "럭 300 넘었어요",
+    "zhTw": "等級超過300了",
+    "zhCn": "等级超过300了",
+    "en": "Level exceeded 300"
+  },
+  {
+    "term": "나로",
+    "lang": "ko",
+    "text": "나로 한 명 구해요",
+    "modelInput": "나이트로드 한 명 구해요",
+    "zhTw": "招募一個暗黑騎士",
+    "zhCn": "招募一个暗黑骑士",
+    "en": "Looking for a Night Lord."
+  },
+  {
+    "term": "닼나",
+    "lang": "ko",
+    "text": "닼나 있으면 파티 와주세요",
+    "modelInput": "다크나이트 있으면 파티 와주세요",
+    "zhTw": "如果有暗夜騎士，請來隊伍。",
+    "zhCn": "如果有暗夜骑士，请来组队。",
+    "en": "If you have a Dark Knight, please come to party."
+  },
+  {
+    "term": "보마",
+    "lang": "ko",
+    "text": "보마 자리 하나 남았어요",
+    "modelInput": "보우마스터 자리 하나 남았어요",
+    "zhTw": "弓師位還剩一個",
+    "zhCn": "弓师位还剩一个",
+    "en": "There's one Bow Master spot left"
+  },
+  {
+    "term": "숍",
+    "lang": "ko",
+    "text": "숍 구합니다 자쿰 가요",
+    "modelInput": "비숍 구합니다 자쿰 가요",
+    "zhTw": "招募女祭司殘暴炎魔去吧",
+    "zhCn": "招募女祭司扎昆去吧",
+    "en": "Looking for a bishop Zakum let's go"
+  },
+  {
+    "term": "불독",
+    "lang": "ko",
+    "text": "불독 키우는 중이에요",
+    "modelInput": "불·독 아크메이지 키우는 중이에요",
+    "zhTw": "我在養火元素亞克梅吉。",
+    "zhCn": "我在养火元素亚克梅吉。",
+    "en": "I'm raising a Fire Element Archmage."
+  },
+  {
+    "term": "썬콜",
+    "lang": "ko",
+    "text": "썬콜 사냥 잘해요?",
+    "modelInput": "썬·콜 아크메이지 사냥 잘해요?",
+    "zhTw": "Sun-call archmage, do you hunt well?",
+    "zhCn": "Sun-call archmage, do you hunt well?",
+    "en": "Sun-call archmage, do you hunt well?"
+  },
+  {
+    "term": "혀로",
+    "lang": "ko",
+    "text": "혀로 딜 좋아요",
+    "modelInput": "히어로 딜 좋아요",
+    "zhTw": "英雄傷害好",
+    "zhCn": "英雄伤害好",
+    "en": "Hero damage good"
+  },
+  {
+    "term": "팔라",
+    "lang": "ko",
+    "text": "팔라 한 명 와주세요",
+    "modelInput": "팔라딘 한 명 와주세요",
+    "zhTw": "請一位聖騎士來吧",
+    "zhCn": "请一位圣骑士来吧",
+    "en": "Please send a Paladin."
+  },
+  {
+    "term": "듀블",
+    "lang": "ko",
+    "text": "듀블 무기 팝니다",
+    "modelInput": "듀얼블레이드 무기 팝니다",
+    "zhTw": "出售雙刃武器",
+    "zhCn": "出售双刃武器",
+    "en": "Selling dual blades"
+  },
+  {
+    "term": "메르",
+    "lang": "ko",
+    "text": "메르 처음 키워봐요",
+    "modelInput": "메르세데스 처음 키워봐요",
+    "zhTw": "第一次養梅賽德斯",
+    "zhCn": "第一次养梅赛德斯",
+    "en": "Trying out Mercedes for the first time"
+  },
+  {
+    "term": "쿰",
+    "lang": "ko",
+    "text": "쿰 가실 분?",
+    "modelInput": "자쿰 가실 분?",
+    "zhTw": "有誰要去殘暴炎魔？",
+    "zhCn": "有谁要去扎昆？",
+    "en": "Who's going to Zakum?"
+  },
+  {
+    "term": "파풀",
+    "lang": "ko",
+    "text": "파풀 잡으러 가요",
+    "modelInput": "파풀라투스 잡으러 가요",
+    "zhTw": "我們去抓拉圖斯吧",
+    "zhCn": "我们去抓帕普拉图斯吧",
+    "en": "Let's go catch Papulatus"
+  },
+  {
+    "term": "매그",
+    "lang": "ko",
+    "text": "매그 파티 구해요",
+    "modelInput": "매그너스 파티 구해요",
+    "zhTw": "找梅格耐斯隊伍",
+    "zhCn": "找麦格纳斯组队",
+    "en": "Looking for Magnus party"
+  },
+  {
+    "term": "카쿰",
+    "lang": "ko",
+    "text": "카쿰 격수 구합니다",
+    "modelInput": "카오스 자쿰 공격 담당 구합니다",
+    "zhTw": "招募負責混沌殘暴炎魔攻擊的玩家",
+    "zhCn": "招募负责混沌扎昆攻击的玩家",
+    "en": "Looking for someone to handle Chaos Zakum attacks"
+  },
+  {
+    "term": "노텔",
+    "lang": "ko",
+    "text": "노텔 가실 분 구해요",
+    "modelInput": "노말 혼테일 가실 분 구해요",
+    "zhTw": "找人玩普通闇黑龍王",
+    "zhCn": "找人玩普通暗黑龙王",
+    "en": "Looking for people to play normal Horntail"
+  },
+  {
+    "term": "핑빈",
+    "lang": "ko",
+    "text": "핑빈 파티 모집해요",
+    "modelInput": "핑크빈 파티 모집해요",
+    "zhTw": "皮卡啾招募隊伍",
+    "zhCn": "品克缤招募组队",
+    "en": "Pink Bean is recruiting party"
+  },
+  {
+    "term": "헤네",
+    "lang": "ko",
+    "text": "헤네에서 기다릴게요",
+    "modelInput": "헤네시스에서 기다릴게요",
+    "zhTw": "我會在弓箭手村等你",
+    "zhCn": "我会在射手村等你",
+    "en": "I'll wait for you in Henesys"
+  },
+  {
+    "term": "커닝",
+    "lang": "ko",
+    "text": "커닝 가는 길 알려주세요",
+    "modelInput": "커닝시티 가는 길 알려주세요",
+    "zhTw": "請告訴我前往墮落城市的路",
+    "zhCn": "请告诉我前往废弃都市的路",
+    "en": "Please tell me the way to Kerning City"
+  },
+  {
+    "term": "루디",
+    "lang": "ko",
+    "text": "루디 퀘스트 같이 해요",
+    "modelInput": "루디브리엄 퀘스트 같이 해요",
+    "zhTw": "一起做魯迪布里姆任務吧",
+    "zhCn": "一起做鲁迪布里姆任务吧",
+    "en": "Let's do the Ludibrium quest together"
+  },
+  {
+    "term": "密我",
+    "lang": "zhTw",
+    "text": "收 飛鏢 密我",
+    "modelInput": "收 飛鏢 密我",
+    "ko": "표창 귓속말 주세요",
+    "zhCn": "收飞镖密我",
+    "en": "I want to buy throwing star PM me"
+  },
+  {
+    "term": "密我",
+    "lang": "zhTw",
+    "text": "有興趣密我",
+    "modelInput": "有興趣密我",
+    "ko": "관심 있으면 나한테 귓속말 줘",
+    "zhCn": "有兴趣密我",
+    "en": "If you're interested, PM me"
+  },
+  {
+    "term": "密我",
+    "lang": "zhCn",
+    "text": "出 飞镖 密我",
+    "modelInput": "出 飞镖 密我",
+    "ko": "표창 팔게요 귓속말 주세요",
+    "zhTw": "出飛鏢密我",
+    "en": "Selling throwing star PM me"
+  },
+  {
+    "term": "密我",
+    "lang": "zhCn",
+    "text": "想要的密我",
+    "modelInput": "想要的密我",
+    "ko": "원하는 거 귓속말 주세요",
+    "zhTw": "想要的密我",
+    "en": "PM me"
+  }
+]
