@@ -19,6 +19,16 @@ script AuctionUI extends Component
 	property string dropKey = ""
 	property table dropOptions = {}
 	property string lang = "ko"
+	-- 다국어 글자: .ui에 "@키" 또는 "@키|덧붙일 글자"로 적힌 글자 칸과 그 키. 언어가 바뀌면 다시 채운다.
+	property table texts = {}
+	-- 아이콘 + 글자 묶음(탭, 모두 받기). 글자 길이에 맞춰 묶음 가운데를 dx에 둔다.
+	property table iconLabels = {}
+	property string locale = ""
+	-- 글자 길이에 따라 옆으로 미는 칸의 처음 x 위치(빠른 검색 입력칸·정확히 일치, 선택된 아이템 표시·새로고침)
+	property table baseX = {}
+	-- 화면 확인용: 비워 두면 보기 언어를 따르고, 언어 코드(예: "es")를 넣으면 그 언어 글자로 채운다.
+	-- 글자만 바뀌며, 한자 글꼴처럼 보기 언어에 따라 달라지는 모양은 실제 보기 언어를 바꿔서 확인해야 한다.
+	property string previewLocale = ""
 
 	-- 결과 목록 왼쪽 끝(UI 픽셀 = 원작 픽셀). 검색 탭은 필터 오른쪽, 찜목록은 창 왼쪽부터 쓴다.
 	property number resultsLeft = 345
@@ -123,6 +133,20 @@ script AuctionUI extends Component
 		self:WirePager("Window/PageDone/", function(kind) end)
 
 		self:PlaceColumns()
+		self.texts = {}
+		self:CollectTexts(_EntityService:GetEntityByPath("/ui/AuctionGroup"))
+		self.iconLabels = {}
+		for _, t in ipairs(self.tabs) do
+			self:AddIconLabel(t.entity, 4)
+		end
+		self:AddIconLabel(self:Find("Window/PageDone/TakeAll"), 3)
+		self.baseX = {}
+		for _, path in ipairs({ "Window/QuickLabel", "Window/QuickInput", "Window/ExactCheck", "Window/ExactLabel",
+			"Window/PageSearch/Results/SelToggle", "Window/PageSearch/Results/Refresh" }) do
+			local tr = self:Find(path).UITransformComponent
+			self.baseX[path] = { x = tr.anchoredPosition.x, w = tr.RectSize.x }
+		end
+		self:Localize()
 		_AuctionMarket:Load()
 		self:SelectCategory("armor")
 		self:SelectTab("search")
@@ -141,6 +165,160 @@ script AuctionUI extends Component
 			end
 		end
 		self.handlers = {}
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		-- 보기 언어가 바뀌면 글자를 다시 채운다.
+		if self:LocaleId() ~= self.locale then
+			self:Localize()
+		end
+	end
+
+	-- ===== 다국어 =====
+
+	@ExecSpace("ClientOnly")
+	method string LocaleId()
+		-- 글자를 채울 언어. previewLocale이 있으면 그것을 쓴다.
+		if self.previewLocale ~= "" then
+			return self.previewLocale
+		end
+		return tostring(_LocalizationService.CurrentLocaleId)
+	end
+
+	@ExecSpace("ClientOnly")
+	method Translator Tr()
+		-- 글자를 찾을 번역기
+		if self.previewLocale ~= "" then
+			return _LocalizationService:GetTranslatorForLocale(self.previewLocale)
+		end
+		return _LocalizationService.LocalTranslator
+	end
+
+	@ExecSpace("ClientOnly")
+	method string L(string key)
+		-- UIText에서 지금 언어의 글자를 찾는다. 없으면 키를 그대로 보인다(빠진 번역이 눈에 띄게).
+		local s = self:Tr():GetText(key)
+		if s == nil or s == "" then
+			return key
+		end
+		return tostring(s)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void CollectTexts(Entity e)
+		-- e 아래 글자 칸 중 "@키"로 적힌 것을 모은다.
+		if not isvalid(e) then
+			return
+		end
+		local t = e.TextGUIRendererComponent
+		if t ~= nil and string.sub(t.Text, 1, 1) == "@" then
+			local body = string.sub(t.Text, 2)
+			local bar = string.find(body, "|", 1, true)
+			local key = body
+			local suffix = ""
+			if bar ~= nil then
+				key = string.sub(body, 1, bar - 1)
+				suffix = string.sub(body, bar + 1)
+			end
+			table.insert(self.texts, { entity = e, key = key, suffix = suffix })
+		end
+		for _, child in ipairs(e.Children:ToTable()) do
+			self:CollectTexts(child)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void AddIconLabel(Entity parent, number gap)
+		-- parent의 Icon과 Label을 한 묶음으로 기억한다. 빌더가 둘을 dx 양쪽 ±30에 두었으므로 그 가운데가 dx다.
+		if not isvalid(parent) then
+			return
+		end
+		local icon = parent:GetChildByName("Icon")
+		local label = parent:GetChildByName("Label")
+		local dx = (icon.UITransformComponent.anchoredPosition.x + label.UITransformComponent.anchoredPosition.x) / 2
+		table.insert(self.iconLabels, { icon = icon, label = label, dx = dx, gap = gap })
+	end
+
+	@ExecSpace("ClientOnly")
+	method number TextWidth(Entity label)
+		-- 글자의 실제 너비. 칸보다 길면 BestFit이 줄여 칸에 맞추므로 칸 너비를 넘지 않는다.
+		local tc = label.TextGUIRendererComponent
+		local w = tc:GetPreferredWidth(tc.Text)
+		return math.min(w, label.UITransformComponent.RectSize.x)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void PlaceIconLabels()
+		-- 아이콘 + 간격 + 글자 묶음의 가운데를 dx에 둔다. 글자 칸은 왼쪽 맞춤이다.
+		for _, g in ipairs(self.iconLabels) do
+			local itr = g.icon.UITransformComponent
+			local ltr = g.label.UITransformComponent
+			local iw = itr.RectSize.x
+			local total = iw + g.gap + self:TextWidth(g.label)
+			local left = g.dx - total / 2
+			itr.anchoredPosition = Vector2(left + iw / 2, itr.anchoredPosition.y)
+			ltr.anchoredPosition = Vector2(left + iw + g.gap + ltr.RectSize.x / 2, ltr.anchoredPosition.y)
+		end
+		-- 빠른 검색: 글자 칸을 글자 너비만큼 넓히고, 원작 자리(4px 간격)를 넘으면 입력칸과 정확히 일치를 함께 민다.
+		local quick = self:Find("Window/QuickLabel")
+		local qb = self.baseX["Window/QuickLabel"]
+		local qtc = quick.TextGUIRendererComponent
+		local qw = math.min(qtc:GetPreferredWidth(qtc.Text) + 2, 150)
+		local qtr = quick.UITransformComponent
+		qtr.RectSize = Vector2(math.max(qw, qb.w), qtr.RectSize.y)
+		qtr.anchoredPosition = Vector2(qb.x + (qtr.RectSize.x - qb.w) * qtr.Pivot.x, qtr.anchoredPosition.y)
+		local push = math.max(0, qw - qb.w)
+		for _, path in ipairs({ "Window/QuickInput", "Window/ExactCheck", "Window/ExactLabel" }) do
+			local tr = self:Find(path).UITransformComponent
+			tr.anchoredPosition = Vector2(self.baseX[path].x + push, tr.anchoredPosition.y)
+		end
+		-- 선택된 아이템(오른쪽 맞춤): 표시 막대와 새로고침을 글자 왼쪽 끝에서 5px 떨어지게 옮긴다(원작 글자 칸 너비 84 기준).
+		local sel = self:Find("Window/PageSearch/Results/SelLabel")
+		local back = self:TextWidth(sel) + 5 - 84
+		for _, path in ipairs({ "Window/PageSearch/Results/SelToggle", "Window/PageSearch/Results/Refresh" }) do
+			local tr = self:Find(path).UITransformComponent
+			tr.anchoredPosition = Vector2(self.baseX[path].x - back, tr.anchoredPosition.y)
+		end
+		-- 고른 아이템 없음 안내: 상자 아이콘 + 간격 15 + 두 줄 중 긴 줄
+		local es = self:Find("Window/PageSearch/Results/Detail/EmptyState")
+		if isvalid(es) then
+			local icon = es:GetChildByName("Icon").UITransformComponent
+			local l1 = es:GetChildByName("Line1")
+			local l2 = es:GetChildByName("Line2")
+			local tw = math.max(self:TextWidth(l1), self:TextWidth(l2))
+			local left = -(icon.RectSize.x + 15 + tw) / 2
+			icon.anchoredPosition = Vector2(left + icon.RectSize.x / 2, icon.anchoredPosition.y)
+			for _, l in ipairs({ l1, l2 }) do
+				local tr = l.UITransformComponent
+				tr.anchoredPosition = Vector2(left + icon.RectSize.x + 15 + tr.RectSize.x / 2, tr.anchoredPosition.y)
+			end
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Localize()
+		-- 모아 둔 글자 칸을 지금 언어로 채우고, 길이가 바뀐 묶음을 다시 가운데에 둔다.
+		self.locale = self:LocaleId()
+		self.lang = self:LangColumn()
+		local missing = 0
+		for _, t in ipairs(self.texts) do
+			if isvalid(t.entity) then
+				local s = self:L(t.key)
+				if s == t.key then
+					missing = missing + 1
+				end
+				t.entity.TextGUIRendererComponent.Text = s .. t.suffix
+			end
+		end
+		self:PlaceIconLabels()
+		self:RefreshDropLabels()
+		local window = self:Find("Window")
+		if isvalid(window) and window.Enable and (self.tab == "search" or self.tab == "wish") then
+			self:RunSearch(false)
+		end
+		local tabW = self:TextWidth(self.tabs[1].entity:GetChildByName("Label"))
+		log(string.format("[VRF] AuctionUI localize locale=%s texts=%d missing=%d tabSearchW=%.1f", self.locale, #self.texts, missing, tabW))
 	end
 
 	-- ===== 공통 =====
@@ -201,7 +379,7 @@ script AuctionUI extends Component
 	method string LangColumn()
 		-- 언어 코드를 용어 사전의 열 이름으로 바꾼다. 없는 언어는 영어를 쓴다.
 		local columns = { ["ko"] = "ko", ["en"] = "en", ["zh-tw"] = "zhTw", ["zh-cn"] = "zhCn", ["ja"] = "ja" }
-		return columns[string.lower(tostring(_LocalizationService.CurrentLocaleId))] or "en"
+		return columns[string.lower(self:LocaleId())] or "en"
 	end
 
 	@ExecSpace("ClientOnly")
@@ -217,6 +395,15 @@ script AuctionUI extends Component
 			end
 		end
 		return out
+	end
+
+	@ExecSpace("ClientOnly")
+	method DataRef IconRef(string ruid)
+		-- 아이템 아이콘은 썸네일로 그린다. 소비 아이템 스프라이트는 기준점이 가운데가 아니라 칸 밖으로 밀리기 때문이다.
+		if string.sub(ruid, 1, 12) ~= "thumbnail://" then
+			ruid = "thumbnail://" .. ruid
+		end
+		return DataRef(ruid)
 	end
 
 	@ExecSpace("ClientOnly")
@@ -292,7 +479,8 @@ script AuctionUI extends Component
 		for i = 0, count - 1 do
 			local e = self:Find(prefix .. i)
 			local on = i == index
-			local fg = Color(1, 1, 1, 1)
+			-- 원작 글자색: 고른 것은 연두, 나머지는 회색
+			local fg = Color(0.69, 0.69, 0.69, 1)
 			if on then
 				fg = Color(0.910, 0.957, 0.227, 1)
 			end
@@ -400,38 +588,39 @@ script AuctionUI extends Component
 
 	@ExecSpace("ClientOnly")
 	method table OptionsFor(string key)
-		-- 드롭다운마다 고를 수 있는 값. value가 nil이면 조건 없음이다.
-		local grades = { { text = "전체" }, { value = 1, text = "레어" }, { value = 2, text = "에픽" },
-			{ value = 3, text = "유니크" }, { value = 4, text = "레전드리" } }
-		local stats = { { value = "", text = "선택 안 함" }, { value = "str", text = "STR" }, { value = "dex", text = "DEX" },
-			{ value = "int", text = "INT" }, { value = "luk", text = "LUK" }, { value = "maxHp", text = "최대 HP" },
-			{ value = "maxMp", text = "최대 MP" }, { value = "attack", text = "공격력" }, { value = "magicAttack", text = "마력" },
-			{ value = "defense", text = "방어력" } }
+		-- 드롭다운마다 고를 수 있는 값. value가 nil이면 조건 없음이다. 글자는 UIText의 "접두어_값" 키로 찾는다.
 		if key == "job" then
-			return { { text = "전체" }, { value = "warrior", text = "전사" }, { value = "magician", text = "마법사" },
-				{ value = "bowman", text = "궁수" }, { value = "thief", text = "도적" }, { value = "pirate", text = "해적" },
-				{ value = "common", text = "공용" } }
+			return self:MakeOptions("job_", { "warrior", "magician", "bowman", "thief", "pirate", "common" })
 		elseif key == "type" then
 			if self.category == "armor" then
-				return { { text = "전체" }, { value = "hat", text = "모자" }, { value = "top", text = "상의" },
-					{ value = "bottom", text = "하의" }, { value = "overall", text = "한벌옷" }, { value = "shoes", text = "신발" },
-					{ value = "glove", text = "장갑" }, { value = "cape", text = "망토" } }
+				return self:MakeOptions("type_", { "hat", "top", "bottom", "overall", "shoes", "glove", "cape" })
 			end
-			return { { text = "전체" }, { value = "oneHandedSword", text = "한손검" }, { value = "oneHandedAxe", text = "한손도끼" },
-				{ value = "oneHandedBlunt", text = "한손둔기" }, { value = "twoHandedSword", text = "두손검" },
-				{ value = "twoHandedAxe", text = "두손도끼" }, { value = "twoHandedBlunt", text = "두손둔기" },
-				{ value = "spear", text = "창" }, { value = "polearm", text = "폴암" }, { value = "wand", text = "완드" },
-				{ value = "staff", text = "스태프" }, { value = "bow", text = "활" }, { value = "crossbow", text = "석궁" },
-				{ value = "claw", text = "아대" }, { value = "dagger", text = "단검" }, { value = "katara", text = "블레이드" },
-				{ value = "knuckle", text = "너클" }, { value = "gun", text = "건" }, { value = "dualBowgun", text = "듀얼 보우건" },
-				{ value = "handCannon", text = "핸드캐논" }, { value = "shield", text = "방패" } }
+			return self:MakeOptions("type_", { "oneHandedSword", "oneHandedAxe", "oneHandedBlunt", "twoHandedSword",
+				"twoHandedAxe", "twoHandedBlunt", "spear", "polearm", "wand", "staff", "bow", "crossbow", "claw", "dagger",
+				"katara", "knuckle", "gun", "dualBowgun", "handCannon", "shield" })
 		elseif key == "consumeType" then
-			return { { text = "전체" }, { value = "scroll", text = "주문서" }, { value = "cube", text = "큐브" },
-				{ value = "potion", text = "포션" }, { value = "hammer", text = "망치" } }
+			return self:MakeOptions("type_", { "scroll", "cube", "potion", "hammer" })
 		elseif key == "grade" or key == "addGrade" then
+			-- 등급 값은 숫자(1 레어 ~ 4 레전드리)다.
+			local grades = { { text = self:L("auction_all") } }
+			for i, name in ipairs({ "rare", "epic", "unique", "legendary" }) do
+				table.insert(grades, { value = i, text = self:L("grade_" .. name) })
+			end
 			return grades
 		end
+		local stats = self:MakeOptions("stat_", { "str", "dex", "int", "luk", "maxHp", "maxMp", "attack", "magicAttack", "defense" })
+		stats[1] = { value = "", text = self:L("auction_none") }
 		return stats
+	end
+
+	@ExecSpace("ClientOnly")
+	method table MakeOptions(string prefix, table values)
+		-- 맨 앞 "전체"(조건 없음) 뒤에 values를 지금 언어 글자로 붙인다.
+		local list = { { text = self:L("auction_all") } }
+		for _, v in ipairs(values) do
+			table.insert(list, { value = v, text = self:L(prefix .. v) })
+		end
+		return list
 	end
 
 	@ExecSpace("ClientOnly")
@@ -695,7 +884,7 @@ script AuctionUI extends Component
 			if entry ~= nil then
 				local item = entry.item
 				local icon = row:GetChildByName("IconFrame"):GetChildByName("Icon")
-				icon.SpriteGUIRendererComponent.ImageRUID = DataRef(item.icon)
+				icon.SpriteGUIRendererComponent.ImageRUID = self:IconRef(item.icon)
 				row:GetChildByName("Name").TextGUIRendererComponent.Text = _AuctionMarket:NameOf(item, self.lang)
 				if entry.count > 0 then
 					row:GetChildByName("Price").TextGUIRendererComponent.Text = self:Comma(entry.price)
@@ -721,9 +910,9 @@ script AuctionUI extends Component
 		local empty = self:Find(r .. "Empty")
 		empty.Enable = #self.results == 0
 		if self.tab == "wish" then
-			empty.TextGUIRendererComponent.Text = "찜한 아이템이 없습니다."
+			empty.TextGUIRendererComponent.Text = self:L("auction_noWish")
 		else
-			empty.TextGUIRendererComponent.Text = "검색된 아이템이 없습니다."
+			empty.TextGUIRendererComponent.Text = self:L("auction_noResult")
 		end
 		self:RenderDetail()
 	end
@@ -795,21 +984,20 @@ script AuctionUI extends Component
 			return
 		end
 		local item = entry.item
-		local jobs = { warrior = "전사", magician = "마법사", bowman = "궁수", thief = "도적", pirate = "해적", common = "공용" }
 		local spec = {}
 		if item.tab ~= "consume" then
-			table.insert(spec, "착용 레벨 " .. item.reqLevel)
+			table.insert(spec, tostring(self:Tr():GetTextFormat("item_reqLevel", item.reqLevel)))
 			local jobText = {}
 			for j in string.gmatch(item.job or "", "[^|]+") do
-				table.insert(jobText, jobs[j] or j)
+				table.insert(jobText, self:L("job_" .. j))
 			end
 			table.insert(spec, table.concat(jobText, ", "))
 		end
 		table.insert(spec, self:TypeName(item))
 		local opts = {}
 		for _, o in ipairs(item.options) do
-			local name = tostring(_LocalizationService:GetText("stat_" .. o.name))
-			if name == "" or name == "stat_" .. o.name then
+			local name = self:L("stat_" .. o.name)
+			if name == "stat_" .. o.name then
 				name = o.name
 			end
 			local sign = "+"
@@ -818,7 +1006,7 @@ script AuctionUI extends Component
 			end
 			table.insert(opts, name .. " " .. sign .. o.value)
 		end
-		info:GetChildByName("IconFrame"):GetChildByName("Icon").SpriteGUIRendererComponent.ImageRUID = DataRef(item.icon)
+		info:GetChildByName("IconFrame"):GetChildByName("Icon").SpriteGUIRendererComponent.ImageRUID = self:IconRef(item.icon)
 		info:GetChildByName("Name").TextGUIRendererComponent.Text = _AuctionMarket:NameOf(item, self.lang)
 		info:GetChildByName("Spec").TextGUIRendererComponent.Text = table.concat(spec, "  ·  ")
 		info:GetChildByName("Options").TextGUIRendererComponent.Text = table.concat(opts, "   ")
@@ -827,9 +1015,11 @@ script AuctionUI extends Component
 			desc = item.desc.ko or ""
 		end
 		info:GetChildByName("Desc").TextGUIRendererComponent.Text = desc
-		local market = "매물 없음"
+		local market = self:L("auction_noListings")
 		if entry.count > 0 then
-			market = "최저가 " .. self:Comma(entry.price) .. " 메소\n매물 " .. self:Comma(entry.count) .. "건 · 수량 " .. self:Comma(entry.qty)
+			local lowest = self:Tr():GetTextFormat("auction_lowestPrice", self:Comma(entry.price))
+			local listings = self:Tr():GetTextFormat("auction_listings", self:Comma(entry.count), self:Comma(entry.qty))
+			market = tostring(lowest) .. "\n" .. tostring(listings)
 		end
 		info:GetChildByName("Market").TextGUIRendererComponent.Text = market
 	end

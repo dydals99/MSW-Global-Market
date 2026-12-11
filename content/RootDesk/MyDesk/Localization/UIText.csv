@@ -51,3 +51,85 @@ chat_showOriginal,원문 보기,작은 버튼,원문 보기,Show Original,查看
 chat_showTranslation,번역 보기,작은 버튼,번역 보기,Show Translation,查看翻譯,查看翻译,翻訳を表示,Ver traducción
 chat_translating,번역 중…,상태 표시,번역 중…,Translating…,翻譯中…,翻译中…,翻訳中…,Traduciendo…
 chat_translateFailed,번역하지 못해 원문을 표시합니다.,오류 안내,번역하지 못해 원문을 표시합니다.,Translation failed. Showing the original.,翻譯失敗，顯示原文。,翻译失败，显示原文。,翻訳できなかったため、原文を表示します。,No se pudo traducir. Se muestra el original.
+auction_title,메이플 옥션,경매장 로고 왼쪽. 근거 item/5830000,메이플 옥션,Maple Auction,楓之谷拍賣,冒险岛竞拍,メイプルオークション,Subasta Maple
+auction_exit,나가기,경매장 닫기 버튼. 칸 약 80px,나가기,Exit,離開,离开,退出,Salir
+auction_quickSearch,빠른 검색,머리말 라벨,빠른 검색,Quick Search,快速搜尋,快速搜索,クイック検索,Búsqueda rápida
+auction_exactMatch,정확히 일치,체크 상자 라벨,정확히 일치,Exact Match,完全符合,完全匹配,完全一致,Coincidencia exacta
+auction_tabSearch,검색,탭. 근거 item/5830000,검색,Search,搜尋,搜索,検索,Buscar
+auction_tabPrice,시세,탭,시세,Market Price,行情,行情,相場,Precios
+auction_tabWish,찜 목록,탭과 찜 목록 제목,찜 목록,Wish List,收藏清單,收藏列表,お気に入り,Favoritos
+auction_tabSell,판매,탭. 근거 item/5830000,판매,Sell,販售,销售,販売,Vender
+auction_tabDone,완료,탭과 완료 탭의 보조 탭,완료,Completed,已完成,已完成,完了,Completado
+auction_catConsume,소비 아이템,검색 탭 분류. 간체·일본어는 item/2431347과 같은 표기,소비 아이템,Use Items,消耗道具,消耗道具,消費アイテム,Consumibles
+auction_catEtc,기타 아이템,검색 탭 분류. 근거 item/2431347,기타 아이템,ETC Items,其他道具,其他道具,ETCアイテム,Otros objetos
+auction_itemType,아이템 분류,필터 라벨. 칸 약 64px,아이템 분류,Item Type,道具分類,道具分类,アイテム分類,Tipo de objeto
+auction_potential,잠재능력,필터 라벨. 근거 item/1114300,잠재능력,Potential,潛在能力,潜能,潜在能力,Potencial
+auction_addPotential,에디셔널 잠재능력,필터 라벨. 근거 item/1114300,에디셔널 잠재능력,Bonus Potential,附加潛在能力,附加潜能,アディショナル潜在能力,Potencial adicional
+auction_itemName,아이템 이름,필터 라벨과 열 제목. 칸 약 64px,아이템 이름,Item Name,道具名稱,道具名称,アイテム名,Nombre
+auction_levelRange,레벨 범위,필터 라벨. 영어·번체·간체는 item/2434917과 같은 표기(일본어는 뜻이 달라 쓰지 않음),레벨 범위,Level Range,等級範圍,等级范围,レベル範囲,Rango de nivel
+auction_advSearch,세부 검색,필터 라벨. 근거 item/5830000,세부 검색,Advanced Search,詳細搜尋,详细搜索,詳細検索,Búsqueda avanzada
+auction_minValue,최소 수치,필터 라벨,최소 수치,Min. Value,最小數值,最小数值,最小値,Valor mín.
+auction_startSearch,검색 시작,버튼. 칸 111px,검색 시작,Search,開始搜尋,开始搜索,検索開始,Buscar
+auction_all,전체,드롭다운 첫 항목,전체,All,全部,全部,すべて,Todo
+auction_none,선택 안 함,드롭다운 첫 항목,선택 안 함,None,不選擇,不选择,選択しない,Ninguno
+auction_results,검색 결과,목록 제목,검색 결과,Search Results,搜尋結果,搜索结果,検索結果,Resultados
+auction_selectedItems,선택된 아이템,목록 오른쪽 위 라벨,선택된 아이템,Selected Items,已選道具,已选道具,選択中のアイテム,Seleccionados
+auction_colPrice,거래가,열 제목,거래가,Price,成交價,成交价,取引価格,Precio
+auction_colQty,수량,열 제목,수량,Qty,數量,数量,数量,Cant.
+auction_noResult,검색된 아이템이 없습니다.,빈 목록 안내,검색된 아이템이 없습니다.,No items found.,沒有搜尋到的道具。,没有搜索到的道具。,該当するアイテムがありません。,No se encontraron objetos.
+auction_noWish,찜한 아이템이 없습니다.,빈 찜 목록 안내,찜한 아이템이 없습니다.,Your wish list is empty.,沒有收藏的道具。,没有收藏的道具。,お気に入りのアイテムがありません。,No tienes objetos en favoritos.
+auction_noSelection,선택된 아이템이 없습니다.,상세 칸 안내 첫 줄,선택된 아이템이 없습니다.,No item selected.,沒有選擇的道具。,没有选择道具。,アイテムが選択されていません。,No hay ningún objeto seleccionado.
+auction_selectHint,목록에서 아이템을 선택해 주세요.,상세 칸 안내 둘째 줄,목록에서 아이템을 선택해 주세요.,Select an item from the list.,請從清單中選擇道具。,请从列表中选择道具。,リストからアイテムを選択してください。,Selecciona un objeto de la lista.
+auction_lowestPrice,최저가 {0} 메소,상세 칸. {0}은 쉼표를 넣은 금액,최저가 {0} 메소,Lowest {0} mesos,最低價 {0} 楓幣,最低价 {0} 金币,最安値 {0} メル,Mínimo {0} mesos
+auction_listings,매물 {0}건 · 수량 {1},"상세 칸. {0}은 매물 수, {1}은 수량 합계",매물 {0}건 · 수량 {1},{0} listings · Qty {1},{0}筆 · 數量 {1},{0}件 · 数量 {1},出品{0}件 · 数量 {1},{0} anuncios · Cant. {1}
+auction_noListings,매물 없음,상세 칸,매물 없음,No listings,無在售,无在售,出品なし,Sin anuncios
+auction_dropHint,판매하실 아이템을 Drag&Drop 해 주세요.,판매 탭 안내. 두 줄로 줄바꿈,판매하실 아이템을 Drag&Drop 해 주세요.,Drag & drop the item you want to sell.,請將要販售的道具拖放到這裡。,请将要出售的道具拖放到这里。,販売するアイテムをドラッグ＆ドロップしてください。,Arrastra aquí el objeto que quieres vender.
+auction_invEquip,장비,판매 탭 분류. 칸 54px. 근거 item/2430768,장비,Equip,裝備,装备,装備,Equipo
+auction_invSetup,설치,판매 탭 분류. 칸 54px. 근거 item/2430770,설치,Set-up,裝飾,设置,設置,Instal.
+auction_invEtc,기타,판매 탭 분류. 칸 54px. 근거 item/2430771,기타,Etc.,其他,其他,ETC,Otros
+auction_sellReserve,판매 예약,완료 탭의 보조 탭,판매 예약,Pending Sales,預約販售,预约销售,販売予約,Ventas pend.
+auction_buyReserve,구매 예약,완료 탭의 보조 탭,구매 예약,Pending Buys,預約購買,预约购买,購入予約,Compras pend.
+auction_receiveAll,모두 받기,버튼. 칸 약 70px,모두 받기,Receive All,全部領取,全部领取,一括受取,Recibir todo
+auction_colDate,거래 날짜,열 제목,거래 날짜,Date,交易日期,交易日期,取引日,Fecha
+auction_colStatus,상태,열 제목,상태,Status,狀態,状态,状態,Estado
+auction_colAmount,금액,열 제목,금액,Amount,金額,金额,金額,Importe
+auction_colAction,처리,열 제목,처리,Action,處理,处理,処理,Acción
+auction_storageTitle,아이템의 보관 기간은 등록일 또는 완료일로부터 30일입니다.,완료 탭 아래 안내 첫 줄,아이템의 보관 기간은 등록일 또는 완료일로부터 30일입니다.,Items are kept for 30 days from the listing or completion date.,道具的保管期限為自登記日或完成日起30天。,道具的保管期限为自登记日或完成日起30天。,アイテムの保管期間は登録日または完了日から30日です。,Los objetos se guardan 30 días desde la fecha de registro o de finalización.
+auction_storageDetail,"판매/구매 완료된 아이템은 완료일 기준 30일, 미판매/미구매된 아이템은 등록일 기준 30일 동안 보관되며, 기간 내 수령하지 않을 경우 자동으로 삭제됩니다.",완료 탭 아래 안내 둘째 줄. 언어별 길이 차이가 크다,"판매/구매 완료된 아이템은 완료일 기준 30일, 미판매/미구매된 아이템은 등록일 기준 30일 동안 보관되며, 기간 내 수령하지 않을 경우 자동으로 삭제됩니다.","Sold or purchased items are kept for 30 days from completion, and unsold or unpurchased items for 30 days from listing. Unclaimed items are deleted automatically.",販售/購買完成的道具自完成日起保管30天，未售出/未購得的道具自登記日起保管30天，期限內未領取將自動刪除。,出售/购买完成的道具自完成日起保管30天，未售出/未购得的道具自登记日起保管30天，期限内未领取将自动删除。,販売・購入が完了したアイテムは完了日から30日、未販売・未購入のアイテムは登録日から30日保管され、期間内に受け取らない場合は自動で削除されます。,"Los objetos vendidos o comprados se guardan 30 días desde la finalización y los no vendidos o no comprados, 30 días desde el registro. Si no se recogen a tiempo, se eliminan automáticamente."
+job_warrior,전사,직업. 용어 job.warrior,전사,Warrior,劍士,战士,戦士,Guerrero
+job_magician,마법사,직업. 용어 job.magician,마법사,Magician,法師,魔法师,魔法使い,Mago
+job_bowman,궁수,직업. 용어 job.bowman,궁수,Bowman,弓箭手,弓箭手,弓使い,Arquero
+job_thief,도적,직업. 용어 job.thief,도적,Thief,盜賊,飞侠,盗賊,Ladrón
+job_pirate,해적,직업. 용어 job.pirate,해적,Pirate,海盜,海盗,海賊,Pirata
+job_common,공용,직업 제한 없음,공용,Common,共用,通用,共通,Común
+type_hat,모자,방어구 종류,모자,Hat,帽子,帽子,帽子,Sombrero
+type_top,상의,방어구 종류. 근거 item/2040401,상의,Top,上衣,上衣,鎧・上,Parte superior
+type_bottom,하의,방어구 종류. 근거 item/2040601,하의,Bottom,褲、裙,裤/裙,鎧・下,Parte inferior
+type_overall,한벌옷,방어구 종류,한벌옷,Overall,套服,套服,全身鎧,Traje completo
+type_shoes,신발,방어구 종류. 근거 item/2040701,신발,Shoes,鞋子,鞋子,靴,Zapatos
+type_glove,장갑,방어구 종류. 근거 item/2040801,장갑,Gloves,手套,手套,手袋,Guantes
+type_cape,망토,방어구 종류. 근거 item/2041001,망토,Cape,披風,披风,マント,Capa
+type_oneHandedSword,한손검,무기 종류. 근거 item/2043001,한손검,One-Handed Sword,單手劍,单手剑,片手剣,Espada a una mano
+type_oneHandedAxe,한손도끼,무기 종류. 근거 item/2043101,한손도끼,One-Handed Axe,單手斧,单手斧,片手斧,Hacha a una mano
+type_oneHandedBlunt,한손둔기,무기 종류. 근거 item/2043201,한손둔기,One-Handed BW,單手棍,单手钝器,片手鈍器,Maza a una mano
+type_twoHandedSword,두손검,무기 종류. 근거 item/2044001,두손검,Two-Handed Sword,雙手劍,双手剑,両手剣,Espada a dos manos
+type_twoHandedAxe,두손도끼,무기 종류. 근거 item/2044101,두손도끼,Two-Handed Axe,雙手斧,双手斧,両手斧,Hacha a dos manos
+type_twoHandedBlunt,두손둔기,무기 종류. 근거 item/2044201,두손둔기,Two-Handed BW,雙手棍,双手钝器,両手鈍器,Maza a dos manos
+type_spear,창,무기 종류. 근거 item/2044301,창,Spear,槍,枪,槍,Lanza
+type_polearm,폴암,무기 종류. 근거 item/2044401,폴암,Pole Arm,矛,矛,鉾,Arma de asta
+type_wand,완드,무기 종류. 근거 item/2043701,완드,Wand,短杖,短杖,杖,Varita
+type_staff,스태프,무기 종류. 근거 item/2043801,스태프,Staff,長杖,长杖,棒,Báculo
+type_bow,활,무기 종류. 근거 item/2044501,활,Bow,弓,弓,弓,Arco
+type_crossbow,석궁,무기 종류. 근거 item/2044601,석궁,Crossbow,弩,弩,弩,Ballesta
+type_claw,아대,무기 종류. 근거 item/2044701,아대,Claw,拳套,拳套,投擲,Garra
+type_dagger,단검,무기 종류. 근거 item/2043301,단검,Dagger,短劍,短剑,短剣,Daga
+type_katara,블레이드,무기 종류. 근거 item/2043407,블레이드,Katara,雙刀,双刀,ブレイド,Katara
+type_knuckle,너클,무기 종류. 근거 item/2044801,너클,Knuckle,指虎,拳甲,ナックル,Nudillera
+type_gun,건,무기 종류. 근거 item/2044901,건,Gun,火槍,短枪,銃,Pistola
+type_dualBowgun,듀얼 보우건,무기 종류. 근거 item/2045201,듀얼 보우건,Dual Bowgun,雙弩槍,双弩枪,デュアルボウガン,Ballesta doble
+type_handCannon,핸드캐논,무기 종류. 근거 item/2045301,핸드캐논,Hand Cannon,火砲,手炮,ハンドキャノン,Cañón de mano
+type_shield,방패,무기 종류. 근거 item/2040901,방패,Shield,盾牌,盾牌,盾,Escudo
+type_scroll,주문서,소비 종류. 용어 system.scroll,주문서,Scroll,卷軸,卷轴,書,Pergamino
+type_cube,큐브,소비 종류. 용어 system.cube,큐브,Cube,方塊,魔方,キューブ,Cubo
+type_potion,포션,소비 종류. 용어 system.potion,포션,Potion,藥水,药水,薬,Poción
+type_hammer,망치,소비 종류. 번체·간체·일본어는 item/2470000의 이름에서 뗀 표기,망치,Hammer,鐵鎚,锤子,つち,Martillo

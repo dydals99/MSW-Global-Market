@@ -15,13 +15,9 @@ const u = (v) => Math.round(v * S * 10) / 10;
 
 // key: [RUID, 너비, 높이] (너비·높이는 원작 화면 픽셀)
 const RU = {
-  logo: ["00000001b40033008ac76489b4432876", 283, 28],
-  exit: ["00000001b400330006b138b20407bc23", 110, 45],
-  quickLabel: ["00000001b40033006113543661623e1d", 87, 24],
   quickInput: ["00000001b4003300d88718f1b4e8dd16", 281, 23],
   hdrCheckOn: ["00000001b4003300f5668d374dc396ec", 15, 15],
   hdrCheckOff: ["00000001b4003300615cd2e7ef655ec7", 15, 15],
-  exactLabel: ["00000001b4003300d4b63c7bbb4a5d27", 67, 19],
   mesoField: ["00000001b4003300ac817f9683d61ec4", 160, 27],
   coin: ["00000001b40033008441230736982c91", 21, 21],
   slot: ["00000001b4003300324e22f6da294bab", 69, 30],
@@ -29,18 +25,9 @@ const RU = {
   bgTex: ["00000001b400330042574f5719dc361a", 260, 74],
   tabOn: ["00000001b40033009ffb3f8afe7a20fa", 244, 46],
   tabOff: ["00000001b4003300272500fb05fb9170", 244, 46],
-  tabSearch: ["00000001b4003300edf664096c1ccd46", 59, 23],
-  tabPrice: ["00000001b40033003cfd2f0db94ae8a7", 64, 22],
-  tabWish: ["00000001b4003300053fb237c5d91b93", 84, 24],
-  tabSell: ["00000001b4003300740d3a870426f61f", 67, 24],
-  tabDone: ["00000001b4003300638b4534fc54b425", 74, 24],
   catOn: ["00000001b400330076ca2f98107c2e4c", 306, 40],
   catOff: ["00000001b40033004418feb599f83d57", 306, 40],
   catArrow: ["00000001b40033005c39ba4d89d48743", 21, 18],
-  lblArmor: ["00000001b4003300bbfc67967c002e60", 51, 22],
-  lblWeapon: ["00000001b40033001fee7b748ec735f8", 48, 22],
-  lblConsume: ["00000001b4003300d33e7fe54dcda9f9", 90, 23],
-  lblEtc: ["00000001b40033003f4902bef5838ba9", 91, 24],
   filterTex: ["00000001b4003300ff94bdb1a85db058", 266, 232],
   ddMedium: ["00000001b40033002ba24ecf7854640e", 133, 26],
   ddDetail: ["00000001b4003300a6290307dc83b800", 204, 26],
@@ -51,56 +38,47 @@ const RU = {
   rangeSep: ["00000001b400330013ffaf5d75b0d032", 10, 10],
   checkOn: ["00000001b4003300a77ce90afea73b2f", 18, 18],
   checkOff: ["00000001b400330072922fc33517ec08", 18, 18],
-  searchBtn: ["00000001b4003300eaac3533322d70ba", 111, 35],
   dashed: ["00000001b4003300076deae28ce9dcd3", 283, 4],
-  lblCategory: ["00000001b40033005c69b82ec0851c08", 74, 20],
-  lblPotential: ["00000001b40033008978a7fc1d62469c", 61, 21],
-  lblAddPotential: ["00000001b40033007bdb0e29b4a481f2", 127, 21],
-  lblItemName: ["00000001b4003300848617bc45b23c99", 61, 21],
-  lblLevel: ["00000001b4003300ba62b54066a851ed", 62, 18],
-  lblPrice: ["00000001b40033000e37f036c79fcbd8", 37, 19],
-  lblDetail: ["00000001b400330013b3743da7f504c7", 65, 21],
   lblAnd: ["00000001b4003300333d3b21d3852ee5", 38, 18],
   lblOr: ["00000001b40033001db344fc03c8a9f1", 29, 18],
-  lblMinimum: ["00000001b4003300efff546f2bcd164f", 66, 21],
-  resultTitle: ["00000001b4003300fbfd0b54985e01cb", 74, 24],
   pFirstOff: ["00000001b4003300323a87f9c8e56496", 26, 20],
   pPrevOff: ["00000001b40033002da1551e5973aa33", 26, 20],
   pNext: ["00000001b4003300de9ded93e37103df", 27, 20],
   pLast: ["00000001b4003300b7ed3b62ef52b267", 27, 20],
   refresh: ["00000001b4003300fb072072e6e227d8", 29, 27],
   selInd: ["00000001b4003300fc35f0144fe2f618", 27, 14],
-  selLabel: ["00000001b40033002e2ffaa1107b9fe4", 84, 19],
   rcolBlank: ["00000001b4003300561bfae53fa500d7", 907, 34],
   row: ["00000001b4003300a447aed1b9a778cc", 906, 65],
   slotEmpty: ["00000001b4003300ef92855d4ded2127", 54, 54],
   star: ["00000001b4003300b3b13f0c798996a5", 25, 23],
   noticeBlank: ["00000001b40033002b2b06b558b339af", 906, 88],
   container: ["00000001b4003300aeea7896dbbf1d48", 933, 648],
-  rcol0: ["00000001b40033001cbe3a0f9cfad8a3", 80, 21],
-  rcol1: ["00000001b4003300cdce5315f3238eb9", 50, 21],
-  rcol2: ["00000001b4003300e1c5b11dde49adcc", 37, 24],
-  nosel: ["00000001b40033002c6ccbd4e08df332", 320, 50],
   sellCatOn: ["00000001b40033004931726fe96f5ede", 54, 39],
   sellCatOff: ["00000001b4003300a05209900ab256e0", 54, 40],
   invGrid: ["00000001b4003300fe9d90cadb4ef79d", 562, 487],
   dropBlank: ["00000001b4003300cc3de529d082028b", 608, 532],
-  dropText: ["00000001b40033008107dcbdb07ef99c", 213, 123],
-  doneSub: ["00000001b4003300a11b4d58a726aa7f", 93, 29],
-  sellRes: ["00000001b400330023dba5e5f47e17ad", 93, 29],
-  buyRes: ["00000001b400330016e1cb1485de4b0f", 93, 29],
-  receiveAll: ["00000001b4003300a04d28882b435980", 102, 29],
   pNextOff: ["00000001b400330063ea00035632a877", 26, 19],
   pLastOff: ["00000001b4003300f14906685dbfe022", 26, 19],
   dcolBlank: ["00000001b40033007febc593086fa313", 1238, 36],
   storageBlank: ["00000001b400330063a1adcf208b6f0a", 1238, 59],
-  storageText: ["00000001b40033005ed531be70ba119e", 950, 48],
   doneContainer: ["00000001b400330090e3106928a6cf23", 1250, 597],
-  dcol0: ["00000001b4003300b75dbfe7e8db796a", 62, 20],
-  dcol1: ["00000001b4003300e1dd515d7b8c07c8", 76, 21],
-  dcol2: ["00000001b400330035001a8a65dbbbfb", 34, 20],
-  dcol3: ["00000001b40033006a61d7713149681a", 33, 21],
-  dcol4: ["00000001b40033008ca70b5fa45ef2de", 33, 20],
+  // 다국어용: 글자를 지운 배경과 글자 옆 아이콘(원작 그림에서 글자만 지운 것)
+  logoBlank: ["00000001b4003300c5e6a828eb13e8b4", 283, 28], // 왼쪽 x 0..129가 글자 자리, 오른쪽 MAPLE AUCTION은 그대로
+  exitBlank: ["00000001b4003300446ba56522532198", 110, 45],
+  quickIcon: ["00000001b4003300adee3dd84e019073", 22, 24],
+  icoSearch: ["00000001b4003300befabceb1e7641eb", 20, 21],
+  icoPrice: ["00000001b4003300ad52824bad1f5f73", 22, 20],
+  icoWish: ["00000001b400330005d974cbfec2bd32", 19, 19],
+  icoSell: ["00000001b40033009c9ada30ed46ce8a", 19, 20],
+  icoDone: ["00000001b400330016445e6cc183e519", 20, 20],
+  searchBtnBlank: ["00000001b40033000e1525538b157ae9", 111, 35],
+  resultBar: ["00000001b40033009f7cdac76c2408b4", 7, 22],
+  noticeIcon: ["00000001b400330032690928f30e47d9", 51, 46],
+  dropIcon: ["00000001b400330054fb51ac92e45823", 56, 61],
+  doneSubBlank: ["00000001b4003300b4b665e80c7402ce", 93, 29],
+  subOffBlank: ["00000001b40033001873855e7c614565", 93, 29],
+  receiveAllBlank: ["00000001b4003300000b7b94a2ca4ca6", 102, 29],
+  receiveIcon: ["00000001b40033004f75cf30b919e6c4", 17, 19],
 };
 
 const b = new UIBuilder("AuctionGroup", 1, true);
@@ -184,6 +162,27 @@ function checkbox(p, off, on, x, y, checked) {
   img(p + "/Mark", on, TL(0, 0, w, h));
   b.patch(p + "/Mark", { enable: checked });
 }
+// 다국어 글자. Text에 "@키"(뒤에 "|덧붙일 글자"를 둘 수 있다)를 적어 두면 AuctionUI.mlua가 UIText에서 찾아 바꾼다.
+// 글꼴은 기본(Default, 모든 언어 지원). 크기·색은 원작 글자 그림에서 잰 값이고, 모두 굵게 쓴다.
+// 칸보다 긴 번역은 BestFit으로 작게 줄인다(원작 크기보다 커지지는 않는다).
+function tlabel(p, key, opt, o = {}) {
+  const size = u(o.size ?? 14);
+  b.text(p, "@" + key, { ...opt, size, color: o.color ?? "#f0f0f0", bold: true, alignment: o.align ?? 4,
+    overflow: 0, bestfit: true, min_size: o.min ?? Math.max(9, Math.round(size * 0.6)), max_size: size });
+  if (o.shadow !== false) shadow(p, o.shadow ?? "#000000");
+}
+// 원작 글자 아래쪽에 깔린 어두운 그림자
+function shadow(p, hex, a = 0.8) {
+  b.patchComponent(p, "MOD.Core.TextGUIRendererComponent", { Underlay: true, UnderlayColor: rgba(hex, a),
+    UnderlayOffsetX: 0.6, UnderlayOffsetY: -0.6, UnderlayDilate: 0.1, UnderlaySoftness: 0.1 });
+}
+// 아이콘 + 글자 한 줄. 언어마다 글자 길이가 달라 AuctionUI.mlua가 둘을 묶어 (dx, dy) 가운데에 다시 놓는다.
+function iconLabel(p, icon, key, dx, dy, o = {}) {
+  const [, w, h] = RU[icon];
+  img(p + "/Icon", icon, MC(dx - 30, dy, w, h));
+  tlabel(p + "/Label", key, MC(dx + 30, dy, o.width ?? 200, o.height ?? 26), { ...o, align: 3 });
+}
+
 // 드롭다운: 글자 없는 그림 위에 고른 값(Value)을 글자로 쓴다. 화살표는 그림에 들어 있다.
 function dropdown(p, key, x, y, text) {
   const [, w, h] = RU[key];
@@ -193,8 +192,8 @@ function dropdown(p, key, x, y, text) {
 
 // ---------- 열기 버튼(창이 닫혀 있을 때만 보인다) ----------
 imgBtn("OpenBtn", "tabOn", { anchor: "middle-right", pos: [-24, 160], rect_size: [200, 62] }, { sliced: true });
-label("OpenBtn/Label", "메이플옥션", { anchor: "stretch" }, { size: 24, bold: true });
-fit("OpenBtn/Label", 0, 0, 0, 0);
+tlabel("OpenBtn/Label", "auction_title", { anchor: "stretch" }, { size: 24 });
+fit("OpenBtn/Label", 8, 0, 8, 0);
 
 // ---------- 창 ----------
 img("Window", "bgTex", MC(0, 0, WIN_W, WIN_H), { tiled: true, raycast: true });
@@ -211,12 +210,16 @@ img("Window", "bgTex", MC(0, 0, WIN_W, WIN_H), { tiled: true, raycast: true });
 });
 
 // 위쪽 줄: 원작 화면 233728(25번) 기준
-imgAt("Window/Logo", "logo", 16, 15);
-imgBtn("Window/ExitBtn", "exit", TL(315, 4, 110, 45));
-imgAt("Window/QuickLabel", "quickLabel", 16, 56);
+// 글자 크기·색: 로고 노랑 26, 나가기 16, 빠른검색 16, 정확히 일치 회색 13 (원작 글자 그림에서 잰 값)
+imgAt("Window/Logo", "logoBlank", 16, 15);
+tlabel("Window/Logo/Text", "auction_title", TL(0, 0, 129, 28), { size: 26, color: "#e8f514", align: 3, min: 11 });
+imgBtn("Window/ExitBtn", "exitBlank", TL(315, 4, 110, 45));
+tlabel("Window/ExitBtn/Label", "auction_exit| >", TL(8, 0, 94, 45), { size: 16, color: "#e0e0e0" });
+imgAt("Window/QuickIcon", "quickIcon", 16, 56);
+tlabel("Window/QuickLabel", "auction_quickSearch", TL(41, 56, 60, 24), { size: 16, align: 3 });
 input("Window/QuickInput", "quickInput", TL(106, 56, 281, 23), 10);
 checkbox("Window/ExactCheck", "hdrCheckOff", "hdrCheckOn", 397, 61, true);
-imgAt("Window/ExactLabel", "exactLabel", 417, 59);
+tlabel("Window/ExactLabel", "auction_exactMatch", TL(417, 57, 220, 22), { size: 13, color: "#b8b8b8", align: 3 });
 // 오른쪽: 닉네임, 메소, SLOT (오른쪽 끝 시스템 버튼 자리는 비워 둔다)
 label("Window/Nickname", "", TR(389, 55, 200, 28), { size: u(15), color: "#f0c000", bold: true, align: 5, overflow: 1 });
 img("Window/Meso", "mesoField", TR(216, 56, 160, 27));
@@ -225,17 +228,17 @@ label("Window/Meso/Value", "0", TL(28, 0, 127, 27), { size: u(13), bold: true, a
 imgBtn("Window/SlotBtn", "slot", TR(135, 55, 69, 30));
 
 // 탭 다섯 개: 왼쪽 15, 너비 244, 간격 250(사이 6), 높이 46. 원작 25·26번 화면의 선택된 탭에서 잰 값.
-// Label 위치는 원작에서 잰 탭 가운데와 글자 그림 가운데의 차이다.
-const TABS = [["TabSearch", "tabSearch", -4.5, -1.5], ["TabPrice", "tabPrice", -6, -2], ["TabWish", "tabWish", 1, -1],
-  ["TabSell", "tabSell", -0.5, -1], ["TabDone", "tabDone", 0, -1]];
-TABS.forEach(([name, key, dx, dy], i) => {
+// 아이콘+글자 묶음의 가운데는 원작에서 잰 탭 가운데와 글자 그림 가운데의 차이다. 글자는 흰색 17.
+const TABS = [["TabSearch", "icoSearch", "auction_tabSearch", -4.5, -1.5], ["TabPrice", "icoPrice", "auction_tabPrice", -6, -2],
+  ["TabWish", "icoWish", "auction_tabWish", 1, -1], ["TabSell", "icoSell", "auction_tabSell", -0.5, -1],
+  ["TabDone", "icoDone", "auction_tabDone", 0, -1]];
+TABS.forEach(([name, icon, key, dx, dy], i) => {
   const p = "Window/" + name;
   imgBtn(p, "tabOff", TL(15 + i * 250, 92, 244, 46), { sliced: true });
   img(p + "/Sel", "tabOn", { anchor: "stretch" }, { sliced: true });
   fit(p + "/Sel", 0, 0, 0, 0);
   b.patch(p + "/Sel", { enable: i === 0 });
-  const [, w, h] = RU[key];
-  img(p + "/Label", key, MC(dx, dy, w, h));
+  iconLabel(p, icon, key, dx, dy, { size: 17, width: 200 });
 });
 img("Window/HeaderSep", "headerSep", { anchor: "stretch-top" }, { sliced: true });
 fitTop("Window/HeaderSep", 0, 0, 139, 15);
@@ -251,60 +254,67 @@ page("PageSearch");
 const F = "Window/PageSearch/Filter";
 img(F, "filterTex", { anchor: "stretch-left" }, { tiled: true });
 fitLeft(F, 14, 306, 157, 0, u(WIN_H));
-const HDRS = [["HdrArmor", "lblArmor"], ["HdrWeapon", "lblWeapon"], ["HdrConsume", "lblConsume"], ["HdrEtc", "lblEtc"]];
+const HDRS = [["HdrArmor", "tab_armor"], ["HdrWeapon", "tab_weapon"], ["HdrConsume", "auction_catConsume"], ["HdrEtc", "auction_catEtc"]];
 HDRS.forEach(([name, key], i) => {
   const p = `${F}/${name}`;
   imgBtn(p, "catOff", TL(0, i * 40, 306, 40), { sliced: true });
   img(p + "/Sel", "catOn", { anchor: "stretch" }, { sliced: true });
   fit(p + "/Sel", 0, 0, 0, 0);
-  imgAt(p + "/Label", key, 11, 7);
+  tlabel(p + "/Label", key, TL(14, 4, 250, 32), { size: 17, align: 3 });
   imgAt(p + "/Chevron", "catArrow", 274, 10);
 });
+// 필터 이름표: 흰색 14. 너비는 오른쪽 칸이 시작하기 전까지다.
+const FL = (p, key, x, y, w) => tlabel(p, key, TL(x, y, w, 22), { size: 14, align: 3 });
 
 // 장비(방어구, 무기) 필터. 원작 화면 233806에서 잰 몸통 기준 좌표.
 const E = `${F}/EquipBody`;
 b.empty(E, TL(0, 40, 306, 454));
-imgAt(`${E}/CatLabel`, "lblCategory", 12, 11);
-dropdown(`${E}/JobDrop`, "ddMedium", 13, 41, "전체");
-dropdown(`${E}/TypeDrop`, "ddMedium", 158, 41, "전체");
-imgAt(`${E}/PotLabel`, "lblPotential", 12, 78);
-imgAt(`${E}/AddLabel`, "lblAddPotential", 162, 78);
-dropdown(`${E}/PotDrop`, "ddMedium", 13, 103, "전체");
-dropdown(`${E}/AddDrop`, "ddMedium", 158, 103, "전체");
+FL(`${E}/CatLabel`, "auction_itemType", 12, 9, 280);
+dropdown(`${E}/JobDrop`, "ddMedium", 13, 41, "@auction_all");
+dropdown(`${E}/TypeDrop`, "ddMedium", 158, 41, "@auction_all");
+FL(`${E}/PotLabel`, "auction_potential", 12, 76, 142);
+FL(`${E}/AddLabel`, "auction_addPotential", 158, 76, 138);
+dropdown(`${E}/PotDrop`, "ddMedium", 13, 103, "@auction_all");
+dropdown(`${E}/AddDrop`, "ddMedium", 158, 103, "@auction_all");
 imgAt(`${E}/Sep1`, "dashed", 11, 139);
-imgAt(`${E}/NameLabel`, "lblItemName", 12, 154);
+FL(`${E}/NameLabel`, "auction_itemName", 12, 154, 66);
 input(`${E}/NameInput`, "nameInput", TL(80, 153, 214, 25), 22);
-imgAt(`${E}/LevelLabel`, "lblLevel", 12, 187);
+FL(`${E}/LevelLabel`, "auction_levelRange", 12, 185, 66);
 input(`${E}/LevelMin`, "rangeInput", TL(80, 184, 99, 25));
 imgAt(`${E}/LevelDash`, "rangeSep", 182, 191);
 input(`${E}/LevelMax`, "rangeInput", TL(195, 184, 99, 25));
-imgAt(`${E}/PriceLabel`, "lblPrice", 12, 215);
+FL(`${E}/PriceLabel`, "shop_price", 12, 213, 66);
 input(`${E}/PriceMin`, "rangeInput", TL(80, 212, 99, 25));
 imgAt(`${E}/PriceDash`, "rangeSep", 182, 219);
 input(`${E}/PriceMax`, "rangeInput", TL(195, 212, 99, 25));
 imgAt(`${E}/Sep2`, "dashed", 11, 246);
-imgAt(`${E}/DetailLabel`, "lblDetail", 12, 261);
+FL(`${E}/DetailLabel`, "auction_advSearch", 12, 260, 101);
 checkbox(`${E}/AndCheck`, "checkOff", "checkOn", 115, 263, true);
 imgAt(`${E}/AndLabel`, "lblAnd", 134, 262);
 checkbox(`${E}/OrCheck`, "checkOff", "checkOn", 178, 263, false);
 imgAt(`${E}/OrLabel`, "lblOr", 197, 262);
-imgAt(`${E}/MinLabel`, "lblMinimum", 229, 261);
+FL(`${E}/MinLabel`, "auction_minValue", 229, 260, 70);
 [0, 1, 2].forEach((i) => {
-  dropdown(`${E}/StatDrop${i}`, "ddDetail", 13, 288 + i * 37, "선택 안 함");
+  dropdown(`${E}/StatDrop${i}`, "ddDetail", 13, 288 + i * 37, "@auction_none");
   input(`${E}/StatMin${i}`, "minInput", TL(229, 289 + i * 37, 65, 24));
 });
-imgBtn(`${E}/SearchBtn`, "searchBtn", TL(183, 404, 111, 35));
+// 검색 시작: 연두 버튼 위 밝은 글자 16, 올리브색 그림자
+function searchBtn(p, y) {
+  imgBtn(p, "searchBtnBlank", TL(183, y, 111, 35));
+  tlabel(p + "/Label", "auction_startSearch", TL(6, 0, 99, 35), { size: 16, color: "#f4fbe4", shadow: "#4a5a08" });
+}
+searchBtn(`${E}/SearchBtn`, 404);
 
 // 소비 아이템 필터 (30번 화면에서 잰 몸통 기준 좌표)
 const K = `${F}/ConsumeBody`;
 b.empty(K, TL(0, 0, 306, 199));
-imgAt(`${K}/CatLabel`, "lblCategory", 12, 11);
-dropdown(`${K}/TypeDrop`, "ddWide", 13, 40, "전체");
+FL(`${K}/CatLabel`, "auction_itemType", 12, 9, 280);
+dropdown(`${K}/TypeDrop`, "ddWide", 13, 40, "@auction_all");
 imgAt(`${K}/Sep1`, "dashed", 11, 69);
-imgAt(`${K}/NameLabel`, "lblItemName", 12, 98);
+FL(`${K}/NameLabel`, "auction_itemName", 12, 98, 66);
 input(`${K}/NameInput`, "nameInput", TL(80, 97, 214, 25), 22);
 imgAt(`${K}/Sep2`, "dashed", 11, 145);
-imgBtn(`${K}/SearchBtn`, "searchBtn", TL(183, 153, 111, 35));
+searchBtn(`${K}/SearchBtn`, 153);
 
 // 결과 목록(찜목록 탭도 함께 쓴다). 왼쪽 345, 오른쪽 여백 12, 위 153.
 const R = "Window/PageSearch/Results";
@@ -312,8 +322,12 @@ b.empty(R, { anchor: "stretch" });
 fit(R, 345, 153, 12, 0);
 img(`${R}/Container`, "container", { anchor: "stretch" }, { sliced: true });
 fit(`${R}/Container`, -15, 0, -11, 1);
-imgAt(`${R}/Title`, "resultTitle", 1, 7);
-label(`${R}/WishTitle`, "| 찜목록", TL(1, 7, 160, 24), { size: u(15), bold: true, align: 3 });
+// 제목: 세로 막대 그림 + 흰색 16 글자. 검색 탭은 Title, 찜목록 탭은 WishTitle을 켠다.
+[["Title", "auction_results"], ["WishTitle", "auction_tabWish"]].forEach(([name, key]) => {
+  b.empty(`${R}/${name}`, TL(1, 7, 300, 24));
+  imgAt(`${R}/${name}/Bar`, "resultBar", 0, 1);
+  tlabel(`${R}/${name}/Label`, key, TL(11, 0, 280, 24), { size: 16, align: 3 });
+});
 b.patch(`${R}/WishTitle`, { enable: false });
 // 쪽 넘기기: 결과 영역 가운데에서 잰 중심 위치
 [["First", "pFirstOff", -80.5, 26], ["Prev", "pPrevOff", -50.5, 26], ["Next", "pNext", 47, 27], ["Last", "pLast", 77, 27]]
@@ -321,13 +335,15 @@ b.patch(`${R}/WishTitle`, { enable: false });
 label(`${R}/PageText`, "1 / 1", TC(0, 7, 60, 24), { size: u(15), bold: true });
 imgBtn(`${R}/Refresh`, "refresh", TR(122, 6, 29, 27));
 imgBtn(`${R}/SelToggle`, "selInd", TR(89, 13, 27, 14));
-img(`${R}/SelLabel`, "selLabel", TR(2, 8, 84, 19));
+tlabel(`${R}/SelLabel`, "auction_selectedItems", TR(2, 7, 300, 21), { size: 13, color: "#808080", align: 5 });
 
+// 열 제목: 회색 14
 img(`${R}/ColHeader`, "rcolBlank", { anchor: "stretch-top" }, { sliced: true });
 fitTop(`${R}/ColHeader`, 0, 0, 35, 34);
-imgAt(`${R}/ColHeader/Name`, "rcol0", 140, 5);
-img(`${R}/ColHeader/Price`, "rcol1", TC(0, 5, 50, 21));
-img(`${R}/ColHeader/Qty`, "rcol2", TC(0, 5, 37, 24));
+const COL = { size: 14, color: "#a8a8a8" };
+tlabel(`${R}/ColHeader/Name`, "auction_itemName", TL(140, 5, 240, 24), { ...COL, align: 3 });
+tlabel(`${R}/ColHeader/Price`, "auction_colPrice", TC(0, 5, 160, 24), COL);
+tlabel(`${R}/ColHeader/Qty`, "auction_colQty", TC(0, 5, 120, 24), COL);
 
 for (let i = 0; i < 6; i++) {
   const p = `${R}/Row${i}`;
@@ -344,22 +360,28 @@ for (let i = 0; i < 6; i++) {
   label(`${p}/Qty`, "", TC(0, 0, 140, 65), { size: u(14) });
   imgBtn(`${p}/Star`, "star", TR(32, 20, 25, 23));
 }
-label(`${R}/Empty`, "검색된 아이템이 없습니다.", TC(0, 230, 500, 40), { size: u(15) });
+tlabel(`${R}/Empty`, "auction_noResult", TC(0, 230, 700, 40), { size: 15, color: "#ffffff" });
 
 // 선택한 아이템 칸(원작 높이 88)
 const D = `${R}/Detail`;
+// 글자 칸 높이는 글자 크기의 1.6배 이상으로 둔다. 말줄임(overflow 1)은 한 줄이 칸에 다 안 들어가면 글자를 아예 그리지 않는다.
 img(D, "noticeBlank", { anchor: "stretch-top" }, { sliced: true });
 fitTop(D, 0, 1, 474, 88);
-img(`${D}/EmptyState`, "nosel", MC(0, 0, 320, 50));
+// 고른 아이템이 없을 때: 상자 아이콘 + 안내 두 줄(흰색 15). 묶음 가운데 맞춤은 AuctionUI.mlua가 한다.
+b.empty(`${D}/EmptyState`, { anchor: "stretch" });
+fit(`${D}/EmptyState`, 0, 0, 0, 0);
+img(`${D}/EmptyState/Icon`, "noticeIcon", MC(-155, 1, 51, 46));
+tlabel(`${D}/EmptyState/Line1`, "auction_noSelection", MC(0, -12, 600, 24), { size: 15, color: "#e8e8e8", align: 3 });
+tlabel(`${D}/EmptyState/Line2`, "auction_selectHint", MC(0, 13, 600, 24), { size: 15, color: "#e8e8e8", align: 3 });
 b.empty(`${D}/Info`, { anchor: "stretch" });
 fit(`${D}/Info`, 0, 0, 0, 0);
 imgAt(`${D}/Info/IconFrame`, "slotEmpty", 14, 17);
 b.sprite(`${D}/Info/IconFrame/Icon`, { ...MC(0, 0, 44, 44), color: WHITE, sprite_type: 0 });
 b.patchComponent(`${D}/Info/IconFrame/Icon`, "MOD.Core.SpriteGUIRendererComponent", { PreserveSprite: 1 });
-label(`${D}/Info/Name`, "", TL(84, 8, 520, 22), { size: u(15), bold: true, align: 3, overflow: 1 });
-label(`${D}/Info/Spec`, "", TL(84, 31, 520, 17), { size: u(11.5), color: "#cfe3ea", align: 3, overflow: 1 });
-label(`${D}/Info/Options`, "", TL(84, 48, 520, 17), { size: u(11.5), color: "#ffe9a6", align: 3, overflow: 1 });
-label(`${D}/Info/Desc`, "", TL(84, 65, 560, 17), { size: u(11), color: "#b9cdd4", align: 3, overflow: 1 });
+label(`${D}/Info/Name`, "", TL(84, 5, 520, 25), { size: u(15), bold: true, align: 3, overflow: 1 });
+label(`${D}/Info/Spec`, "", TL(84, 29, 520, 19), { size: u(11.5), color: "#cfe3ea", align: 3, overflow: 1 });
+label(`${D}/Info/Options`, "", TL(84, 47, 520, 19), { size: u(11.5), color: "#ffe9a6", align: 3, overflow: 1 });
+label(`${D}/Info/Desc`, "", TL(84, 65, 560, 19), { size: u(11), color: "#b9cdd4", align: 3, overflow: 1 });
 label(`${D}/Info/Market`, "", TR(16, 8, 260, 72), { size: u(13), align: 5 });
 
 // 드롭다운을 열면 나오는 목록. 버튼 24개를 미리 만들어 두고 다시 쓴다.
@@ -378,44 +400,53 @@ b.patch(DL, { enable: false });
 
 // ===== 판매 페이지 (26번 화면) =====
 page("PageSell");
-const SELL_TABS = [["장비", 179, 39], ["소비", 224, 40], ["기타", 270, 40], ["설치", 315, 41]];
-SELL_TABS.forEach(([t, y, h], i) => {
+// 분류 글자 15(원작 글자 26x13px). 색은 AuctionUI.mlua가 고른 것은 연두, 나머지는 회색으로 바꾼다.
+const SELL_TABS = [["auction_invEquip", 179, 39], ["tab_consume", 224, 40], ["auction_invEtc", 270, 40], ["auction_invSetup", 315, 41]];
+SELL_TABS.forEach(([key, y, h], i) => {
   const p = `Window/PageSell/Cat${i}`;
   imgBtn(p, "sellCatOff", TL(14, y, 54, h), { sliced: true });
   img(p + "/Sel", "sellCatOn", { anchor: "stretch" }, { sliced: true });
   fit(p + "/Sel", 0, 0, 0, 0);
-  label(p + "/Label", t, { anchor: "stretch" }, { size: u(15), bold: true }); // 원작 글자 26x13px에 맞춘 크기
-  fit(p + "/Label", 0, 0, 0, 0);
+  tlabel(p + "/Label", key, { anchor: "stretch" }, { size: 15, min: 8 });
+  fit(p + "/Label", 3, 0, 3, 0);
 });
 imgAt("Window/PageSell/Grid", "invGrid", 78, 165);
 const Z = "Window/PageSell/DropZone";
 img(Z, "dropBlank", { anchor: "stretch-top" }, { sliced: true });
 fitTop(Z, 653, 3, 165, 532);
-img(`${Z}/Text`, "dropText", MC(0, -1.5, 213, 123));
+// 내려받기 아이콘 아래 안내(회색 17, 두 줄로 접힌다)
+b.empty(`${Z}/Text`, MC(0, -1.5, 300, 123));
+img(`${Z}/Text/Icon`, "dropIcon", TC(0, 0, 56, 61));
+tlabel(`${Z}/Text/Label`, "auction_dropHint", TC(0, 66, 215, 60), { size: 17, color: "#c4c4c4" });
 
 // ===== 완료 페이지 (27번 화면). 페이지 왼쪽 18, 오른쪽 여백 8 =====
 page("PageDone", 18, 8);
 const DP = "Window/PageDone";
 img(`${DP}/Container`, "doneContainer", { anchor: "stretch" }, { sliced: true });
 fit(`${DP}/Container`, -7, 154, -5, 0);
-imgBtn(`${DP}/SubDone`, "doneSub", TL(0, 162, 93, 29));
-imgBtn(`${DP}/SubSellRes`, "sellRes", TL(96, 162, 93, 29));
-imgBtn(`${DP}/SubBuyRes`, "buyRes", TL(192, 162, 93, 29));
+// 완료/판매 예약/구매 예약: 원작처럼 완료만 켜진 그림(글자 #c8c8c8), 나머지는 흐린 그림(글자 #686868)
+[["SubDone", "doneSubBlank", "auction_tabDone", "#c8c8c8"], ["SubSellRes", "subOffBlank", "auction_sellReserve", "#686868"],
+  ["SubBuyRes", "subOffBlank", "auction_buyReserve", "#686868"]].forEach(([name, key, text, color], i) => {
+  imgBtn(`${DP}/${name}`, key, TL(i * 96, 162, 93, 29));
+  tlabel(`${DP}/${name}/Label`, text, TL(4, 0, 85, 29), { size: 14, color, min: 8 });
+});
 [["First", "pFirstOff", -82], ["Prev", "pPrevOff", -52], ["Next", "pNextOff", 48], ["Last", "pLastOff", 79]]
   .forEach(([name, key, cx]) => imgBtn(`${DP}/${name}`, key, TC(cx, 167, 26, 19)));
 label(`${DP}/PageText`, "1 / 1", TC(0, 164, 60, 24), { size: u(15), bold: true });
-imgBtn(`${DP}/TakeAll`, "receiveAll", TR(37, 162, 102, 29));
+imgBtn(`${DP}/TakeAll`, "receiveAllBlank", TR(37, 162, 102, 29));
+iconLabel(`${DP}/TakeAll`, "receiveIcon", "auction_receiveAll", 0, 0, { size: 14, width: 70, height: 29, min: 8 });
 imgBtn(`${DP}/Refresh`, "refresh", TR(3, 163, 29, 27));
 img(`${DP}/ColHeader`, "dcolBlank", { anchor: "stretch-top" }, { sliced: true });
 fitTop(`${DP}/ColHeader`, 0, 0, 195, 36);
-[7, 6, 7, 6, 7].forEach((y, i) => {
-  const [, w, h] = RU["dcol" + i];
-  img(`${DP}/ColHeader/Col${i}`, "dcol" + i, TC(0, y, w, h));
+["auction_colDate", "auction_itemName", "auction_colStatus", "auction_colAmount", "auction_colAction"].forEach((key, i) => {
+  tlabel(`${DP}/ColHeader/Col${i}`, key, TC(0, 6, 170, 24), { size: 14, color: "#b0b0b0" });
 });
+// 보관 안내 두 줄: 청회색 14·13
 const N = `${DP}/Notice`;
 img(N, "storageBlank", { anchor: "stretch-bottom" }, { sliced: true });
 fitBottom(N, 0, 0, 40, 59);
-img(`${N}/Text`, "storageText", MC(0, 2.5, 950, 48));
+tlabel(`${N}/Line1`, "auction_storageTitle", MC(0, -10, 1200, 22), { size: 14, color: "#a8cccc" });
+tlabel(`${N}/Line2`, "auction_storageDetail", MC(0, 13, 1200, 22), { size: 13, color: "#94b8b8" });
 
 // 컨트롤러 스크립트
 b.script("Controller", "script.AuctionUI", { anchor: "stretch" });

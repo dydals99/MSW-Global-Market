@@ -1,6 +1,6 @@
 {
   "api": "https://maplestory.io/api",
-  "fetchedOn": "2026-12-08",
+  "fetchedOn": "2026-12-11",
   "clients": {
     "ko": "KMS 389",
     "zhTw": "TWMS 256",
@@ -644,6 +644,918 @@
         "ja": {
           "name": "防御の書(兜)60%",
           "excerpt": "ションを追加する。 #c成功率 60% 防御力 +15"
+        }
+      }
+    },
+    "auction_title": {
+      "item/5830000": {
+        "ko": {
+          "name": "메이플 옥션 실버 티켓",
+          "excerpt": "메이플 옥션 실버 티켓을 사용하면 #c"
+        },
+        "zhTw": {
+          "name": "楓之谷拍賣銀券",
+          "excerpt": "使用楓之谷拍賣銀票時，可以在#c1日#內獲得"
+        },
+        "zhCn": {
+          "name": "冒险岛竞拍银券",
+          "excerpt": "冒险岛竞拍银券后，可在#c1天内#获得以"
+        },
+        "en": {
+          "name": "Maple Auction Silver Ticket",
+          "excerpt": "The Maple Auction Silver Ticket "
+        },
+        "ja": {
+          "name": "メイプルオークションシルバーチケット",
+          "excerpt": "メイプルオークションシルバーチケットを使うと #c"
+        }
+      }
+    },
+    "auction_tabSearch": {
+      "item/5830000": {
+        "ko": {
+          "name": "메이플 옥션 실버 티켓",
+          "excerpt": "%에서 #c3%#로 -#c검색 횟수 제한 해제# -#c"
+        },
+        "zhTw": {
+          "name": "楓之谷拍賣銀券",
+          "excerpt": "%下調至 #c3%# -#c搜尋次數限定解除# -#c拍賣場"
+        },
+        "zhCn": {
+          "name": "冒险岛竞拍银券",
+          "excerpt": "从5%变成#c3%# -#c搜索次数限制解除# -#c拍卖场"
+        },
+        "en": {
+          "name": "Maple Auction Silver Ticket",
+          "excerpt": " 3% Unlimited searches Additional "
+        },
+        "ja": {
+          "name": "メイプルオークションシルバーチケット",
+          "excerpt": " ：5%→#c3%# -#c検索回数の制限解除# -#cオー"
+        }
+      }
+    },
+    "auction_tabSell": {
+      "item/5830000": {
+        "ko": {
+          "name": "메이플 옥션 실버 티켓",
+          "excerpt": "옥션 슬롯 추가# : 구매/판매 슬롯 10개씩 추가 -#"
+        },
+        "zhTw": {
+          "name": "楓之谷拍賣銀券",
+          "excerpt": "c拍賣場欄位增加# : 購買/販售欄位增加各10個 -#c可使"
+        },
+        "zhCn": {
+          "name": "冒险岛竞拍银券",
+          "excerpt": "c拍卖场栏位增加# : 购买/销售栏各增加10个 -#c可以使"
+        },
+        "en": {
+          "name": "Maple Auction Silver Ticket",
+          "excerpt": "urchase and 10 sell slots Advance"
+        },
+        "ja": {
+          "name": "メイプルオークションシルバーチケット",
+          "excerpt": "ションスロット追加# ：購入/販売スロット10ずつ追加 -#c"
+        }
+      }
+    },
+    "auction_catConsume": {
+      "item/2431347": {
+        "ko": {
+          "name": "레베카의 비밀상자",
+          "excerpt": "n#c더블 클릭#하면 각종 소비 아이템이나 기타 아이템 중 1종을"
+        },
+        "zhTw": {
+          "name": "里貝卡的秘密箱",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "瑞贝卡的秘密箱",
+          "excerpt": "。 #c双击#后，可以从各种消耗道具和其他道具中获得1种。"
+        },
+        "en": {
+          "name": "Rebecca's Secret Box",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "レベッカの秘密箱",
+          "excerpt": "ダブルクリック#すると、様々な消費アイテム又は、ETCアイテムのうち1つ"
+        }
+      }
+    },
+    "auction_catEtc": {
+      "item/2431347": {
+        "ko": {
+          "name": "레베카의 비밀상자",
+          "excerpt": "하면 각종 소비 아이템이나 기타 아이템 중 1종을 획득할 수 있다"
+        },
+        "zhTw": {
+          "name": "里貝卡的秘密箱",
+          "excerpt": "#c雙擊#後可於各種消費道具或其他道具中獲得1種。"
+        },
+        "zhCn": {
+          "name": "瑞贝卡的秘密箱",
+          "excerpt": "双击#后，可以从各种消耗道具和其他道具中获得1种。"
+        },
+        "en": {
+          "name": "Rebecca's Secret Box",
+          "excerpt": " consumable or ETC items. "
+        },
+        "ja": {
+          "name": "レベッカの秘密箱",
+          "excerpt": "ると、様々な消費アイテム又は、ETCアイテムのうち1つを獲得できる。"
+        }
+      }
+    },
+    "auction_potential": {
+      "item/1114300": {
+        "ko": {
+          "name": "벤젼스 링",
+          "excerpt": "강력해 진다고 한다. 잠재능력 및 에디셔널 잠재능력 부여"
+        },
+        "zhTw": {
+          "name": "復仇戒指",
+          "excerpt": "，力量會變強大。 可賦予潛在能力與附加潛在能力"
+        },
+        "zhCn": {
+          "name": "复仇戒指",
+          "excerpt": "力量会渐渐变强。 可赋予潜能及附加潜能。"
+        },
+        "en": {
+          "name": "Vengeful Ring",
+          "excerpt": ". Can grant Potential and Bonus Pote"
+        },
+        "ja": {
+          "name": "ベンジャンスリング",
+          "excerpt": "増していくと言われる。 潜在能力及びアディショナル潜在能力付与"
+        }
+      }
+    },
+    "auction_addPotential": {
+      "item/1114300": {
+        "ko": {
+          "name": "벤젼스 링",
+          "excerpt": " 한다. 잠재능력 및 에디셔널 잠재능력 부여 가능"
+        },
+        "zhTw": {
+          "name": "復仇戒指",
+          "excerpt": "強大。 可賦予潛在能力與附加潛在能力"
+        },
+        "zhCn": {
+          "name": "复仇戒指",
+          "excerpt": "渐渐变强。 可赋予潜能及附加潜能。"
+        },
+        "en": {
+          "name": "Vengeful Ring",
+          "excerpt": " Potential and Bonus Potential."
+        },
+        "ja": {
+          "name": "ベンジャンスリング",
+          "excerpt": "言われる。 潜在能力及びアディショナル潜在能力付与可能"
+        }
+      }
+    },
+    "auction_levelRange": {
+      "item/2434917": {
+        "ko": {
+          "name": "폴로와 프리토 입장권",
+          "excerpt": "수 있는 특별 입장권이다. 레벨 범위의 필드에서만 사용 가능하며"
+        },
+        "zhTw": {
+          "name": "波羅和普里托入場券",
+          "excerpt": "普里托關卡的特別入場券，只能在等級範圍的地圖上使用，#c點擊#即可使"
+        },
+        "zhCn": {
+          "name": "保罗和普利托入场券",
+          "excerpt": "和普利托关卡的特别入场券。仅在等级范围内区域可用，#c双击#时可以使"
+        },
+        "en": {
+          "name": "Pollo and Fritto Entry Ticket",
+          "excerpt": "ds within your level range. #cDouble-clic"
+        },
+        "ja": {
+          "name": "ポロとプリト入場券",
+          "excerpt": ""
+        }
+      }
+    },
+    "auction_advSearch": {
+      "item/5830000": {
+        "ko": {
+          "name": "메이플 옥션 실버 티켓",
+          "excerpt": "슬롯 10개씩 추가 -#c세부 검색 기능 사용가능# -#c메"
+        },
+        "zhTw": {
+          "name": "楓之谷拍賣銀券",
+          "excerpt": "位增加各10個 -#c可使用詳細搜尋功能# -#c拍賣場可得標時"
+        },
+        "zhCn": {
+          "name": "冒险岛竞拍银券",
+          "excerpt": "各增加10个 -#c可以使用详细搜索功能# -#c拍卖场竞拍时间"
+        },
+        "en": {
+          "name": "Maple Auction Silver Ticket",
+          "excerpt": "10 sell slots Advanced searches Auction bid"
+        },
+        "ja": {
+          "name": "メイプルオークションシルバーチケット",
+          "excerpt": "スロット10ずつ追加 -#c詳細検索機能が使用可能# -#cオー"
+        }
+      }
+    },
+    "auction_invEquip": {
+      "item/2430768": {
+        "ko": {
+          "name": "장비슬롯 8칸 확장권",
+          "excerpt": "아이템을 더블클릭하면 장비 슬롯 8칸이 늘어난다. 최"
+        },
+        "zhTw": {
+          "name": "裝備欄 8格擴充券",
+          "excerpt": "道具點兩下時，可增加8格裝備道具欄位。最多可擴增到128格"
+        },
+        "zhCn": {
+          "name": "装备栏8格扩展券",
+          "excerpt": "双击道具后，装备栏增加8格，最多可以扩展到12"
+        },
+        "en": {
+          "name": "Equip Tab 8-slot Coupon",
+          "excerpt": "to expand your Equip tab by 8 slots"
+        },
+        "ja": {
+          "name": "装備スロット8マス拡張券",
+          "excerpt": "イテムをダブルクリックすると、装備インベントリが8マス増える。最"
+        }
+      }
+    },
+    "auction_invSetup": {
+      "item/2430770": {
+        "ko": {
+          "name": "설치슬롯 8칸 확장권",
+          "excerpt": "아이템을 더블클릭하면 설치 슬롯 8칸이 늘어난다. 최"
+        },
+        "zhTw": {
+          "name": "裝飾欄 8格擴充券",
+          "excerpt": "道具點兩下時，可增加8格裝飾欄位。最多可擴增到128格欄位"
+        },
+        "zhCn": {
+          "name": "设置栏8格扩展券",
+          "excerpt": "双击道具后，设置栏增加8格，最多可以扩展到12"
+        },
+        "en": {
+          "name": "Set-up Tab 8-slot Coupon",
+          "excerpt": "to expand your Set-up tab by 8 slots"
+        },
+        "ja": {
+          "name": "設置スロット8マス拡張券",
+          "excerpt": "イテムをダブルクリックすると、設置インベントリが8マス増える。最"
+        }
+      }
+    },
+    "auction_invEtc": {
+      "item/2430771": {
+        "ko": {
+          "name": "기타슬롯 8칸 확장권",
+          "excerpt": "아이템을 더블클릭하면 기타 슬롯 8칸이 늘어난다. 최"
+        },
+        "zhTw": {
+          "name": "其他欄 8格擴充券",
+          "excerpt": "道具點兩下時，可增加8格其他欄位。最多可擴增到128格欄位"
+        },
+        "zhCn": {
+          "name": "其他栏8格扩展券",
+          "excerpt": "双击道具后，其他栏增加8格，最多可以扩展到12"
+        },
+        "en": {
+          "name": "Etc. Tab 8-slot Coupon",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ETCスロット8マス拡張券",
+          "excerpt": "イテムをダブルクリックすると、ETCインベントリが8マス増える。最"
+        }
+      }
+    },
+    "type_top": {
+      "item/2040401": {
+        "ko": {
+          "name": "상의 방어력 주문서 60%",
+          "excerpt": "상의에 방어력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "上衣防禦卷軸60%",
+          "excerpt": "上衣的附加物理防禦力選項增加  \\"
+        },
+        "zhCn": {
+          "name": "上衣防御卷轴60%",
+          "excerpt": "为上衣增加防御力属性。 #c成"
+        },
+        "en": {
+          "name": "Scroll for Topwear for DEF 60%",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "防御の書(鎧・上)60%",
+          "excerpt": ""
+        }
+      }
+    },
+    "type_bottom": {
+      "item/2040601": {
+        "ko": {
+          "name": "하의 방어력 주문서 60%",
+          "excerpt": "하의에 방어력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "褲、裙防禦卷軸60%",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "裤/裙防御卷轴60%",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Scroll for Bottomwear for DEF 60%",
+          "excerpt": "ves Defense on bottomwear armors.\\"
+        },
+        "ja": {
+          "name": "防御の書(鎧・下)60%",
+          "excerpt": ""
+        }
+      }
+    },
+    "type_shoes": {
+      "item/2040701": {
+        "ko": {
+          "name": "신발 회피 주문서 60%",
+          "excerpt": "신발에 회피 향상 옵션을 추가한"
+        },
+        "zhTw": {
+          "name": "鞋子敏捷卷軸60%",
+          "excerpt": "鞋子敏捷性選項增加   #c"
+        },
+        "zhCn": {
+          "name": "鞋子敏捷度卷轴60%",
+          "excerpt": "为鞋子增加敏捷属性。 #c成功"
+        },
+        "en": {
+          "name": "Scroll for Shoes for Avoidability 60%",
+          "excerpt": "voidability on shoes. #cSuccess "
+        },
+        "ja": {
+          "name": "回避の書(靴)60%",
+          "excerpt": "靴に回避向上オプションを追加する"
+        }
+      }
+    },
+    "type_glove": {
+      "item/2040801": {
+        "ko": {
+          "name": "장갑 민첩 주문서 60%",
+          "excerpt": "장갑에 민첩성 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "手套敏捷卷軸60%",
+          "excerpt": "手套敏捷性選項增加   #c"
+        },
+        "zhCn": {
+          "name": "手套敏捷卷轴60%",
+          "excerpt": "为手套增加敏捷属性。 #c成功"
+        },
+        "en": {
+          "name": "Scroll for Gloves for DEX 60%",
+          "excerpt": "s Dexterity on gloves. #cSuccess "
+        },
+        "ja": {
+          "name": "素早さの書(手袋)60%",
+          "excerpt": "手袋に素早さ向上オプションを追加す"
+        }
+      }
+    },
+    "type_cape": {
+      "item/2041001": {
+        "ko": {
+          "name": "망토 방어력 주문서 60%",
+          "excerpt": "망토에 방어력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "披風防禦力卷軸60%",
+          "excerpt": "於披風上新增防禦力提升屬性。"
+        },
+        "zhCn": {
+          "name": "披风防御力卷轴60%",
+          "excerpt": "对披风添加防御力提升属性。 #"
+        },
+        "en": {
+          "name": "Scroll for Cape for DEF 60%",
+          "excerpt": "mproves DEF on capes. #cSuccess"
+        },
+        "ja": {
+          "name": "防御の書(マント)60%",
+          "excerpt": "マントに防御力向上オプションを追加す"
+        }
+      }
+    },
+    "type_oneHandedSword": {
+      "item/2043001": {
+        "ko": {
+          "name": "한손검 공격력 주문서 60%",
+          "excerpt": "한손검에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "單手劍攻擊卷軸60%",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "单手剑攻击卷轴60%",
+          "excerpt": "为单手剑增加物理攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for One-Handed Sword for ATT 60%",
+          "excerpt": "apon Attack on One-Handed Swords. #cSuccess"
+        },
+        "ja": {
+          "name": "攻撃の書(片手剣)60%",
+          "excerpt": "片手剣に攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_oneHandedAxe": {
+      "item/2043101": {
+        "ko": {
+          "name": "한손도끼 공격력 주문서 60%",
+          "excerpt": "한손도끼에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "單手斧攻擊卷軸60%",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "单手斧攻击卷轴60%",
+          "excerpt": "为单手斧增加物理攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for One-Handed Axe for ATT 60%",
+          "excerpt": "apon Attack on One-Handed Axes. #cSuccess"
+        },
+        "ja": {
+          "name": "攻撃の書(片手斧)60%",
+          "excerpt": "片手斧に攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_oneHandedBlunt": {
+      "item/2043201": {
+        "ko": {
+          "name": "한손둔기 공격력 주문서 60%",
+          "excerpt": "한손둔기에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "單手棍攻擊卷軸60%",
+          "excerpt": "在單手棍附加攻擊力提升屬性。使用商城道"
+        },
+        "zhCn": {
+          "name": "单手钝器攻击卷轴60%",
+          "excerpt": "为单手钝器增加物理攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for One-Handed BW for ATT 60%",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "攻撃の書(片手鈍器)60%",
+          "excerpt": "片手鈍器に攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_twoHandedSword": {
+      "item/2044001": {
+        "ko": {
+          "name": "두손검 공격력 주문서 60%",
+          "excerpt": "두손검에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "雙手劍攻擊卷軸60%",
+          "excerpt": "雙手劍攻擊力選項增加。使用商城道具-"
+        },
+        "zhCn": {
+          "name": "双手剑攻击卷轴60%",
+          "excerpt": "为双手剑增加物理攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for Two-handed Sword for ATT 60%",
+          "excerpt": "apon Attack on Two-handed Swords. #cSuccess"
+        },
+        "ja": {
+          "name": "攻撃の書(両手剣)60%",
+          "excerpt": "両手剣に攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_twoHandedAxe": {
+      "item/2044101": {
+        "ko": {
+          "name": "두손도끼 공격력 주문서 60%",
+          "excerpt": "두손도끼에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "雙手斧攻擊卷軸60%",
+          "excerpt": "雙手斧攻擊力選項增加 。使用商城道具"
+        },
+        "zhCn": {
+          "name": "双手斧攻击卷轴60%",
+          "excerpt": "为双手斧增加物理攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for Two-handed Axe for ATT 60%",
+          "excerpt": "apon Attack on Two-handed Axes. #cSuccess"
+        },
+        "ja": {
+          "name": "攻撃の書(両手斧)60%",
+          "excerpt": "両手斧に攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_twoHandedBlunt": {
+      "item/2044201": {
+        "ko": {
+          "name": "두손둔기 공격력 주문서 60%",
+          "excerpt": "두손둔기에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "雙手棍攻擊卷軸60%",
+          "excerpt": "在雙手棍附加攻擊力提升屬性 使用商城道"
+        },
+        "zhCn": {
+          "name": "双手钝器攻击卷轴60%",
+          "excerpt": "为双手钝器增加物理攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for Two-handed BW for ATT 60%",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "攻撃の書(両手鈍器)60%",
+          "excerpt": "両手鈍器に攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_spear": {
+      "item/2044301": {
+        "ko": {
+          "name": "창 공격력 주문서 60%",
+          "excerpt": "창에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "槍攻擊卷軸60%",
+          "excerpt": "長槍攻擊力選項增加 。使用商城道具"
+        },
+        "zhCn": {
+          "name": "枪攻击卷轴60%",
+          "excerpt": "为枪增加物理攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for Spear for ATT 60%",
+          "excerpt": "apon Attack on Spears. #cSuccess"
+        },
+        "ja": {
+          "name": "攻撃の書(槍)60%",
+          "excerpt": "槍に攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_polearm": {
+      "item/2044401": {
+        "ko": {
+          "name": "폴암 공격력 주문서 60%",
+          "excerpt": "폴암에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "矛攻擊卷軸60%",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "矛攻击卷轴60%",
+          "excerpt": "为矛增加物理攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for Pole Arm for ATT 60%",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "攻撃の書(鉾)60%",
+          "excerpt": "鉾に攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_wand": {
+      "item/2043701": {
+        "ko": {
+          "name": "완드 마력 주문서 60%",
+          "excerpt": "완드에 마력 향상 옵션을 추가한"
+        },
+        "zhTw": {
+          "name": "短杖魔力卷軸60%",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "短杖魔力卷轴60%",
+          "excerpt": "为短杖增加魔法攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for Wand for Magic Attack 60%",
+          "excerpt": "agic Attack on Wands. #cSuccess"
+        },
+        "ja": {
+          "name": "魔力の書(杖)60%",
+          "excerpt": "杖に魔力向上オプションを追加する"
+        }
+      }
+    },
+    "type_staff": {
+      "item/2043801": {
+        "ko": {
+          "name": "스태프 마력 주문서 60%",
+          "excerpt": "스태프에 마력 향상 옵션을 추가한"
+        },
+        "zhTw": {
+          "name": "長杖魔力卷軸60%",
+          "excerpt": "在長杖附加魔力提升屬性。使用商城道具"
+        },
+        "zhCn": {
+          "name": "长杖魔力卷轴60%",
+          "excerpt": "为长杖增加魔法攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for Staff for Magic Attack 60%",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "魔力の書(棒)60%",
+          "excerpt": "棒に魔力向上オプションを追加する"
+        }
+      }
+    },
+    "type_bow": {
+      "item/2044501": {
+        "ko": {
+          "name": "활 공격력 주문서 60%",
+          "excerpt": "활에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "弓攻擊卷軸60%",
+          "excerpt": "弓攻擊力選項增加   #c"
+        },
+        "zhCn": {
+          "name": "弓攻击卷轴60%",
+          "excerpt": "为弓增加物理攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for Bow for ATT 60%",
+          "excerpt": "apon Attack on Bows. #cSuccess"
+        },
+        "ja": {
+          "name": "攻撃の書(弓)60%",
+          "excerpt": "弓に攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_crossbow": {
+      "item/2044601": {
+        "ko": {
+          "name": "석궁 공격력 주문서 60%",
+          "excerpt": "석궁에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "弩攻擊卷軸60%",
+          "excerpt": "弩攻擊力選項增加   #c"
+        },
+        "zhCn": {
+          "name": "弩攻击卷轴60%",
+          "excerpt": "为弩增加物理攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for Crossbow for ATT 60%",
+          "excerpt": "apon Attack on crossbows. #cSuccess"
+        },
+        "ja": {
+          "name": "攻撃の書(弩)60%",
+          "excerpt": "弩に攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_claw": {
+      "item/2044701": {
+        "ko": {
+          "name": "아대 공격력 주문서 60%",
+          "excerpt": "아대에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "拳套攻擊卷軸60%",
+          "excerpt": "拳套攻擊力選項增加   #c"
+        },
+        "zhCn": {
+          "name": "拳套攻击卷轴60%",
+          "excerpt": "为拳套增加物理攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for Claw for ATT 60%",
+          "excerpt": "apon Attack on Claws. #cSuccess"
+        },
+        "ja": {
+          "name": "攻撃の書(投擲)60%",
+          "excerpt": "投擲に攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_dagger": {
+      "item/2043301": {
+        "ko": {
+          "name": "단검 공격력 주문서 60%",
+          "excerpt": "단검에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "短劍攻擊卷軸60%",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "短剑攻击卷轴60%",
+          "excerpt": "为短剑增加物理攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for Dagger for ATT 60%",
+          "excerpt": "apon Attack on Daggers. #cSuccess"
+        },
+        "ja": {
+          "name": "攻撃の書(短剣)60%",
+          "excerpt": "短剣に攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_katara": {
+      "item/2043407": {
+        "ko": {
+          "name": "블레이드 공격력 주문서 60%",
+          "excerpt": "블레이드에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "雙刀攻擊力卷軸60%",
+          "excerpt": "提升雙刀攻擊力的屬性  #c成功"
+        },
+        "zhCn": {
+          "name": "双刀攻击力卷轴 60%",
+          "excerpt": "双刀增加攻击力属性。 #c成"
+        },
+        "en": {
+          "name": "Scroll for Katara for ATT 60%",
+          "excerpt": "apon Attack on Kataras. #cSuccess"
+        },
+        "ja": {
+          "name": "攻撃力の書(ブレイド)60%",
+          "excerpt": "ブレイドに攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_knuckle": {
+      "item/2044801": {
+        "ko": {
+          "name": "너클 공격력 주문서 60%",
+          "excerpt": "너클에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "指虎攻擊卷軸60%",
+          "excerpt": "在指虎中附加攻擊屬性  #c成"
+        },
+        "zhCn": {
+          "name": "拳甲攻击卷轴60%",
+          "excerpt": "增加拳甲物理攻击力。 #c成功率"
+        },
+        "en": {
+          "name": "Scroll for Knuckle for Attack 60%",
+          "excerpt": "apon Attack on Knuckles. #cSuccess"
+        },
+        "ja": {
+          "name": "攻撃の書（ナックル）60%",
+          "excerpt": "ナックルに攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_gun": {
+      "item/2044901": {
+        "ko": {
+          "name": "건 공격력 주문서 60%",
+          "excerpt": "건에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "火槍攻擊卷軸60%",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "短枪攻击卷轴60%",
+          "excerpt": "为短枪增加物理攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for Gun for Attack 60%",
+          "excerpt": "apon Attack on Guns. #cSuccess"
+        },
+        "ja": {
+          "name": "攻撃の書（銃）60%",
+          "excerpt": "銃に攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_dualBowgun": {
+      "item/2045201": {
+        "ko": {
+          "name": "듀얼 보우건 공격력 주문서 60%",
+          "excerpt": "듀얼 보우건에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "雙弩槍攻擊力卷軸60%",
+          "excerpt": "在雙弩槍上 增加提高攻擊力屬性 \\"
+        },
+        "zhCn": {
+          "name": "双弩枪攻击力卷轴",
+          "excerpt": "为双弩枪增加物理攻击力属性。 #"
+        },
+        "en": {
+          "name": "Scroll for Dual Bowgun ATT 60%",
+          "excerpt": "oves Attack on Dual Bowguns. #cSuccess"
+        },
+        "ja": {
+          "name": "攻撃力の書(デュアルボウガン)60%",
+          "excerpt": "デュアルボウガンに攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_handCannon": {
+      "item/2045301": {
+        "ko": {
+          "name": "핸드캐논 공격력 주문서 60%",
+          "excerpt": "핸드캐논에 공격력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "火砲攻擊力卷軸60%",
+          "excerpt": "於火砲上新增提升攻擊力的選項 \\"
+        },
+        "zhCn": {
+          "name": "手炮攻击力卷轴",
+          "excerpt": "提高手炮的物理攻击力属性。 #c"
+        },
+        "en": {
+          "name": "Scroll for Hand Cannon for ATT 60%",
+          "excerpt": "apon Attack on Hand Cannons. #cSuccess"
+        },
+        "ja": {
+          "name": "攻撃力の書(ハンドキャノン)60%",
+          "excerpt": "ハンドキャノンに攻撃力向上オプションを追加す"
+        }
+      }
+    },
+    "type_shield": {
+      "item/2040901": {
+        "ko": {
+          "name": "방패 방어력 주문서 60%",
+          "excerpt": "방패에 방어력 향상 옵션을 추가"
+        },
+        "zhTw": {
+          "name": "盾牌防禦卷軸60%",
+          "excerpt": "盾牌 附加物理防禦力選項增加  \\"
+        },
+        "zhCn": {
+          "name": "盾牌防御卷轴60%",
+          "excerpt": "为盾牌增加防御力属性 #c成功"
+        },
+        "en": {
+          "name": "Scroll for Shield for DEF 60%",
+          "excerpt": "ves Defense on shields. #cSuccess"
+        },
+        "ja": {
+          "name": "防御の書(盾)60%",
+          "excerpt": "盾に防御力向上オプションを追加す"
+        }
+      }
+    },
+    "type_hammer": {
+      "item/2470000": {
+        "ko": {
+          "name": "황금 망치",
+          "excerpt": ""
+        },
+        "zhTw": {
+          "name": "黃金鐵鎚",
+          "excerpt": ""
+        },
+        "zhCn": {
+          "name": "金锤子",
+          "excerpt": ""
+        },
+        "en": {
+          "name": "Golden Hammer",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "黄金つち",
+          "excerpt": ""
         }
       }
     }
