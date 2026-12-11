@@ -18,20 +18,26 @@ script AuctionUI extends Component
 	property table wish = {}
 	property string dropKey = ""
 	property table dropOptions = {}
-	property number lastWidth = 0
 	property string lang = "ko"
-	property any window = nil
 
-	-- 색
-	property Color tealBg = Color(0.082, 0.584, 0.663, 1)
-	property Color tealBorder = Color(0.373, 0.827, 0.886, 1)
-	property Color tabBg = Color(0.188, 0.188, 0.188, 1)
-	property Color tabBorder = Color(0.290, 0.290, 0.290, 1)
-	property Color hdrBg = Color(0.161, 0.259, 0.310, 1)
-	property Color hdrBorder = Color(0.239, 0.376, 0.439, 1)
-	property Color rowBg = Color(0.180, 0.180, 0.180, 1)
-	property Color rowSel = Color(0.200, 0.318, 0.365, 1)
-	property Color dimText = Color(0.42, 0.42, 0.42, 1)
+	-- 결과 목록 왼쪽 끝(UI 픽셀 = 원작 픽셀). 검색 탭은 필터 오른쪽, 찜목록은 창 왼쪽부터 쓴다.
+	property number resultsLeft = 345
+	property number wishLeft = 14
+	-- 드롭다운 목록 한 줄 높이
+	property number optionHeight = 25
+
+	-- 줄 위에 까는 색(고른 줄만 반투명 청록), 찜한 별의 색
+	property Color rowBg = Color(0, 0, 0, 0)
+	property Color rowSel = Color(0.25, 0.8, 0.9, 0.22)
+	property Color starOn = Color(1, 0.82, 0.2, 1)
+
+	-- 쪽 넘기기 그림(원작에서 자른 그룹 리소스). 처음/이전의 켜진 그림은 다음/마지막을 좌우로 뒤집어 쓴다.
+	property string ruidNext = "00000001b4003300de9ded93e37103df"
+	property string ruidLast = "00000001b4003300b7ed3b62ef52b267"
+	property string ruidFirstOff = "00000001b4003300323a87f9c8e56496"
+	property string ruidPrevOff = "00000001b40033002da1551e5973aa33"
+	property string ruidNextOff = "00000001b400330063ea00035632a877"
+	property string ruidLastOff = "00000001b4003300f14906685dbfe022"
 
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
@@ -39,7 +45,6 @@ script AuctionUI extends Component
 		self.handlers = {}
 		self.wish = {}
 		self.lang = self:LangColumn()
-		self.window = self:Find("Window")
 		self:ResetFilter()
 
 		self.tabs = {
@@ -54,8 +59,6 @@ script AuctionUI extends Component
 			if key == "price" then
 				-- 시세 탭은 화면에만 있고 누를 수 없다.
 				t.entity.ButtonComponent.Enable = false
-				t.entity:GetChildByName("Content"):GetChildByName("Label").TextGUIRendererComponent.FontColor = self.dimText
-				t.entity:GetChildByName("Content"):GetChildByName("Icon").Enable = false
 			else
 				self:OnClick(t.entity, function() self:SelectTab(key) end)
 			end
@@ -73,7 +76,6 @@ script AuctionUI extends Component
 			if key == "etc" then
 				-- 기타아이템은 화면에만 있고 누를 수 없다.
 				h.entity.ButtonComponent.Enable = false
-				h.entity:GetChildByName("Label").TextGUIRendererComponent.FontColor = self.dimText
 			else
 				self:OnClick(h.entity, function() self:SelectCategory(key) end)
 			end
@@ -93,7 +95,8 @@ script AuctionUI extends Component
 		self:OnClick(self:Find("Window/PageSearch/Results/Refresh"), function() self:RunSearch(true) end)
 		self:OnClick(self:Find("OpenBtn"), function() self:Open() end)
 		self:OnClick(self:Find("Window/ExitBtn"), function() self:Close() end)
-		self:Find("Window/SlotBtn").ButtonComponent.Enable = false
+		-- SLOT은 원작처럼 밝게 보이되 아직 하는 일이 없다(버튼을 끄면 흐리게 그려진다).
+		self:OnClick(self:Find("Window/SlotBtn"), function() log("[VRF] AuctionUI slot (not used)") end)
 		self:Find("Window/PageSearch/Results/SelToggle").ButtonComponent.Enable = false
 
 		local quick = self:Find("Window/QuickInput")
@@ -119,10 +122,12 @@ script AuctionUI extends Component
 		self:OnClick(self:Find("Window/PageDone/Refresh"), function() log("[VRF] AuctionUI done refresh") end)
 		self:WirePager("Window/PageDone/", function(kind) end)
 
+		self:PlaceColumns()
 		_AuctionMarket:Load()
 		self:SelectCategory("armor")
 		self:SelectTab("search")
 		self:SelectDoneSub(0)
+		self:SelectSub("Window/PageSell/Cat", 4, 0)
 		self:Close()
 		log(string.format("[VRF] AuctionUI begin lang=%s rows=%d tabs=%d", self.lang, #self.rows, #self.tabs))
 	end
@@ -138,24 +143,6 @@ script AuctionUI extends Component
 		self.handlers = {}
 	end
 
-	@ExecSpace("ClientOnly")
-	method void OnUpdate(number delta)
-		-- 창 너비가 바뀌면 탭 다섯 개의 너비를 다시 나눈다.
-		local window = self.window
-		if window == nil or not isvalid(window) or not window.Enable then
-			return
-		end
-		local width = window.UITransformComponent.RectSize.x
-		if width <= 1 and _UILogic.ScreenHeight > 0 then
-			-- PC에서는 UI 높이가 1080으로 고정이라 화면 비율로 너비를 구한다.
-			width = _UILogic.ScreenWidth * 1080 / _UILogic.ScreenHeight
-		end
-		if width > 1 and math.abs(width - self.lastWidth) >= 0.5 then
-			self.lastWidth = width
-			self:LayoutTabs(width)
-		end
-	end
-
 	-- ===== 공통 =====
 
 	@ExecSpace("ClientOnly")
@@ -166,6 +153,38 @@ script AuctionUI extends Component
 			log_warning("[VRF] AuctionUI missing entity " .. path)
 		end
 		return e
+	end
+
+	@ExecSpace("ClientOnly")
+	method void PlaceColumns()
+		-- 가로로 늘어나는 띠 안의 칸을 원작과 같은 비율 위치(중심, 0~1)에 고정한다.
+		-- .ui에 적은 앵커는 불러올 때 정렬 프리셋으로 되돌아가므로 여기서 다시 정한다. 창이 켜질 때 배치가 갱신된다.
+		local r = "Window/PageSearch/Results/"
+		local d = "Window/PageDone/ColHeader/"
+		local cols = {
+			{ r .. "ColHeader/Price", 471 / 907 },
+			{ r .. "ColHeader/Qty", 723.5 / 907 },
+			{ d .. "Col0", 96 / 1238 },
+			{ d .. "Col1", 378 / 1238 },
+			{ d .. "Col2", 753 / 1238 },
+			{ d .. "Col3", 950.5 / 1238 },
+			{ d .. "Col4", 1133.5 / 1238 },
+		}
+		for i = 0, self.pageSize - 1 do
+			table.insert(cols, { r .. "Row" .. i .. "/Price", 0.518 })
+			table.insert(cols, { r .. "Row" .. i .. "/Qty", 0.797 })
+		end
+		for _, c in ipairs(cols) do
+			local e = self:Find(c[1])
+			if isvalid(e) then
+				local tr = e.UITransformComponent
+				local y = tr.anchoredPosition.y
+				tr.AnchorsMin = Vector2(c[2], 1)
+				tr.AnchorsMax = Vector2(c[2], 1)
+				tr.anchoredPosition = Vector2(0, y)
+			end
+		end
+		log("[VRF] AuctionUI columns placed n=" .. #cols)
 	end
 
 	@ExecSpace("ClientOnly")
@@ -201,16 +220,6 @@ script AuctionUI extends Component
 	end
 
 	@ExecSpace("ClientOnly")
-	method void SetBoxColor(Entity e, Color border, Color fill)
-		-- 테두리(자기 스프라이트)와 안쪽(Fill)의 색을 바꾼다.
-		e.SpriteGUIRendererComponent.Color = border
-		local f = e:GetChildByName("Fill")
-		if f ~= nil then
-			f.SpriteGUIRendererComponent.Color = fill
-		end
-	end
-
-	@ExecSpace("ClientOnly")
 	method void SetChecked(Entity box, boolean on)
 		-- 체크박스의 체크 표시를 켜고 끈다.
 		box:GetChildByName("Mark").Enable = on
@@ -221,9 +230,14 @@ script AuctionUI extends Component
 		-- 창을 열고 지금 조건으로 검색한다.
 		self:Find("Window").Enable = true
 		self:Find("OpenBtn").Enable = false
-		self.lastWidth = 0
+		local player = _UserService.LocalPlayer
+		local nickname = ""
+		if isvalid(player) then
+			nickname = player.PlayerComponent.Nickname
+		end
+		self:Find("Window/Nickname").TextGUIRendererComponent.Text = nickname
 		self:SelectTab(self.tab)
-		log("[VRF] AuctionUI open")
+		log("[VRF] AuctionUI open nickname=" .. nickname)
 	end
 
 	@ExecSpace("ClientOnly")
@@ -234,18 +248,6 @@ script AuctionUI extends Component
 		self:Find("OpenBtn").Enable = true
 	end
 
-	@ExecSpace("ClientOnly")
-	method void LayoutTabs(number width)
-		-- 왼쪽·오른쪽 여백 14, 탭 사이 6으로 다섯 칸을 나눈다.
-		local w = (width - 28 - 24) / 5
-		for i, t in ipairs(self.tabs) do
-			local tr = t.entity.UITransformComponent
-			tr.anchoredPosition = Vector2(14 + (i - 1) * (w + 6), -124)
-			tr.RectSize = Vector2(w, 62)
-		end
-		log(string.format("[VRF] AuctionUI tabs width=%.1f tab=%.1f", width, w))
-	end
-
 	-- ===== 탭 =====
 
 	@ExecSpace("ClientOnly")
@@ -254,35 +256,34 @@ script AuctionUI extends Component
 		self:CloseDrop()
 		self.tab = key
 		for _, t in ipairs(self.tabs) do
-			if t.key ~= "price" then
-				if t.key == key then
-					self:SetBoxColor(t.entity, self.tealBorder, self.tealBg)
-				else
-					self:SetBoxColor(t.entity, self.tabBorder, self.tabBg)
-				end
-			end
+			-- 선택된 탭만 청록 배경(Sel)을 켠다.
+			t.entity:GetChildByName("Sel").Enable = t.key == key
 		end
 		local isList = key == "search" or key == "wish"
 		self:Find("Window/PageSearch").Enable = isList
 		self:Find("Window/PageSell").Enable = key == "sell"
 		self:Find("Window/PageDone").Enable = key == "done"
 		if isList then
-			self:Find("Window/PageSearch/Filter").Enable = key == "search"
-			local tr = self:Find("Window/PageSearch/Results").UITransformComponent
-			local left = 452
-			if key == "wish" then
-				left = 14
-			end
-			tr.OffsetMin = Vector2(left, tr.OffsetMin.y)
-			local title = "| 검색결과"
-			if key == "wish" then
-				title = "| 찜목록"
-			end
-			self:Find("Window/PageSearch/Results/Title").TextGUIRendererComponent.Text = title
+			self:ShowResults(key)
 			self.selectedId = ""
 			self:RunSearch(true)
 		end
 		log("[VRF] AuctionUI tab=" .. key)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ShowResults(string key)
+		-- 결과 목록을 검색(필터 오른쪽, 제목 그림) 또는 찜목록(창 왼쪽부터, 제목 글자) 모양으로 둔다.
+		local wish = key == "wish"
+		self:Find("Window/PageSearch/Filter").Enable = not wish
+		local tr = self:Find("Window/PageSearch/Results").UITransformComponent
+		local left = self.resultsLeft
+		if wish then
+			left = self.wishLeft
+		end
+		tr.OffsetMin = Vector2(left, tr.OffsetMin.y)
+		self:Find("Window/PageSearch/Results/Title").Enable = not wish
+		self:Find("Window/PageSearch/Results/WishTitle").Enable = wish
 	end
 
 	@ExecSpace("ClientOnly")
@@ -291,33 +292,19 @@ script AuctionUI extends Component
 		for i = 0, count - 1 do
 			local e = self:Find(prefix .. i)
 			local on = i == index
-			local fill = Color(0.173, 0.173, 0.173, 1)
 			local fg = Color(1, 1, 1, 1)
 			if on then
-				fill = Color(0.106, 0.106, 0.106, 1)
 				fg = Color(0.910, 0.957, 0.227, 1)
 			end
-			e:GetChildByName("Fill").SpriteGUIRendererComponent.Color = fill
+			e:GetChildByName("Sel").Enable = on
 			e:GetChildByName("Label").TextGUIRendererComponent.FontColor = fg
 		end
 	end
 
 	@ExecSpace("ClientOnly")
 	method void SelectDoneSub(integer index)
-		-- 완료 탭의 완료/판매예약/구매예약 중 하나를 고른 모양으로 만든다. 거래 기록은 아직 없다.
-		local names = { "SubDone", "SubSellRes", "SubBuyRes" }
-		for i, name in ipairs(names) do
-			local e = self:Find("Window/PageDone/" .. name)
-			local on = (i - 1) == index
-			local fill = Color(0.231, 0.231, 0.231, 1)
-			local fg = Color(0.56, 0.56, 0.56, 1)
-			if on then
-				fill = Color(0.106, 0.106, 0.106, 1)
-				fg = Color(1, 1, 1, 1)
-			end
-			e:GetChildByName("Fill").SpriteGUIRendererComponent.Color = fill
-			e:GetChildByName("Label").TextGUIRendererComponent.FontColor = fg
-		end
+		-- 완료 탭의 완료/판매예약/구매예약. 원작처럼 완료만 켜진 그림이고, 거래 기록은 아직 없다.
+		log("[VRF] AuctionUI done sub=" .. index)
 	end
 
 	-- ===== 필터 =====
@@ -345,15 +332,13 @@ script AuctionUI extends Component
 		consume.Enable = key == "consume"
 		local y = 0
 		for _, h in ipairs(self.headers) do
-			h.entity.UITransformComponent.anchoredPosition = Vector2(0, -y)
+			local htr = h.entity.UITransformComponent
+			htr.anchoredPosition = Vector2(0, -y)
 			local open = h.key == key
-			if open then
-				self:SetBoxColor(h.entity, self.tealBorder, self.tealBg)
-			else
-				self:SetBoxColor(h.entity, self.hdrBorder, self.hdrBg)
-			end
+			-- 펼친 분류만 청록 그림(Sel)과 펼침 화살표를 보인다.
+			h.entity:GetChildByName("Sel").Enable = open
 			h.entity:GetChildByName("Chevron").Enable = open
-			y = y + 54
+			y = y + htr.RectSize.y
 			if open then
 				local body = equip
 				if key == "consume" then
@@ -538,7 +523,7 @@ script AuctionUI extends Component
 			if o ~= nil then
 				opt:GetChildByName("Label").TextGUIRendererComponent.Text = o.text
 				local tr = opt.UITransformComponent
-				tr.RectSize = Vector2(dropdown.UITransformComponent.RectSize.x - 10, 34)
+				tr.RectSize = Vector2(dropdown.UITransformComponent.RectSize.x - 8, self.optionHeight)
 			end
 		end
 		-- 드롭다운은 EquipBody/ConsumeBody의 자식이라 몸통 위치를 더해 필터 패널 좌표로 바꾼다.
@@ -548,7 +533,7 @@ script AuctionUI extends Component
 		local visible = math.min(#self.dropOptions, 8)
 		local tr = list.UITransformComponent
 		tr.anchoredPosition = Vector2(dd.anchoredPosition.x, -top)
-		tr.RectSize = Vector2(dd.RectSize.x, visible * 34 + 2)
+		tr.RectSize = Vector2(dd.RectSize.x, visible * self.optionHeight + 2)
 		list.Enable = true
 		scroll.ScrollLayoutGroupComponent:ResetScrollPosition(UITransformAxis.Vertical)
 		log(string.format("[VRF] AuctionUI drop open key=%s options=%d", key, #self.dropOptions))
@@ -644,19 +629,12 @@ script AuctionUI extends Component
 		self:CloseDrop()
 		self.tab = "search"
 		for _, t in ipairs(self.tabs) do
-			if t.key == "search" then
-				self:SetBoxColor(t.entity, self.tealBorder, self.tealBg)
-			elseif t.key ~= "price" then
-				self:SetBoxColor(t.entity, self.tabBorder, self.tabBg)
-			end
+			t.entity:GetChildByName("Sel").Enable = t.key == "search"
 		end
 		self:Find("Window/PageSearch").Enable = true
 		self:Find("Window/PageSell").Enable = false
 		self:Find("Window/PageDone").Enable = false
-		self:Find("Window/PageSearch/Filter").Enable = true
-		local tr = self:Find("Window/PageSearch/Results").UITransformComponent
-		tr.OffsetMin = Vector2(452, tr.OffsetMin.y)
-		self:Find("Window/PageSearch/Results/Title").TextGUIRendererComponent.Text = "| 검색결과"
+		self:ShowResults("search")
 		self.results = _AuctionMarket:Search({ lang = self.lang, name = text, exact = self.filter.exact })
 		self.page = 1
 		self.selectedId = ""
@@ -706,6 +684,10 @@ script AuctionUI extends Component
 		local last = self:PageCount()
 		self.page = math.min(self.page, last)
 		self:Find(r .. "PageText").TextGUIRendererComponent.Text = self.page .. " / " .. last
+		self:SetPagerButton(self:Find(r .. "First"), self.page > 1, self.ruidLast, self.ruidFirstOff, true)
+		self:SetPagerButton(self:Find(r .. "Prev"), self.page > 1, self.ruidNext, self.ruidPrevOff, true)
+		self:SetPagerButton(self:Find(r .. "Next"), self.page < last, self.ruidNext, self.ruidNextOff, false)
+		self:SetPagerButton(self:Find(r .. "Last"), self.page < last, self.ruidLast, self.ruidLastOff, false)
 		local start = (self.page - 1) * self.pageSize
 		for i, row in ipairs(self.rows) do
 			local entry = self.results[start + i]
@@ -727,12 +709,12 @@ script AuctionUI extends Component
 					fill = self.rowSel
 				end
 				row:GetChildByName("Fill").SpriteGUIRendererComponent.Color = fill
-				-- 별 그림은 원래 노란색이다. 찜하지 않은 것은 어둡게 눌러 둔다.
-				local star = row:GetChildByName("Star"):GetChildByName("Icon")
+				-- 별 버튼 그림은 흰 별이다. 찜한 것은 노랗게 물들인다.
+				local star = row:GetChildByName("Star")
 				if self.wish[item.id] then
-					star.SpriteGUIRendererComponent.Color = Color(1, 1, 1, 1)
+					star.SpriteGUIRendererComponent.Color = self.starOn
 				else
-					star.SpriteGUIRendererComponent.Color = Color(0.35, 0.35, 0.35, 1)
+					star.SpriteGUIRendererComponent.Color = Color(1, 1, 1, 1)
 				end
 			end
 		end
@@ -744,6 +726,22 @@ script AuctionUI extends Component
 			empty.TextGUIRendererComponent.Text = "검색된 아이템이 없습니다."
 		end
 		self:RenderDetail()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SetPagerButton(Entity e, boolean on, string onRuid, string offRuid, boolean flip)
+		-- 넘길 쪽이 있으면 밝은 그림을, 없으면 흐린 그림을 쓴다.
+		if not isvalid(e) then
+			return
+		end
+		local sr = e.SpriteGUIRendererComponent
+		if on then
+			sr.ImageRUID = DataRef(onRuid)
+			sr.FlipX = flip
+		else
+			sr.ImageRUID = DataRef(offRuid)
+			sr.FlipX = false
+		end
 	end
 
 	@ExecSpace("ClientOnly")
