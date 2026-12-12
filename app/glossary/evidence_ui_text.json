@@ -1,6 +1,6 @@
 {
   "api": "https://maplestory.io/api",
-  "fetchedOn": "2026-12-11",
+  "fetchedOn": "2026-12-12",
   "clients": {
     "ko": "KMS 389",
     "zhTw": "TWMS 256",
@@ -823,7 +823,7 @@
         },
         "zhTw": {
           "name": "波羅和普里托入場券",
-          "excerpt": "普里托關卡的特別入場券，只能在等級範圍的地圖上使用，#c點擊#即可使"
+          "excerpt": "普里托關卡的特別入場券，只能在等級範圍的地圖上使用，#c點擊#即"
         },
         "zhCn": {
           "name": "保罗和普利托入场券",
@@ -1556,6 +1556,124 @@
         "ja": {
           "name": "黄金つち",
           "excerpt": ""
+        }
+      }
+    },
+    "inv_tabEquip": {
+      "item/2430768": {
+        "ko": {
+          "name": "장비슬롯 8칸 확장권",
+          "excerpt": "아이템을 더블클릭하면 장비 슬롯 8칸이 늘어난다. 최"
+        },
+        "zhTw": {
+          "name": "裝備欄 8格擴充券",
+          "excerpt": "道具點兩下時，可增加8格裝備道具欄位。最多可擴增到128格"
+        },
+        "zhCn": {
+          "name": "装备栏8格扩展券",
+          "excerpt": "双击道具后，装备栏增加8格，最多可以扩展到12"
+        },
+        "en": {
+          "name": "Equip Tab 8-slot Coupon",
+          "excerpt": "to expand your Equip tab by 8 slots"
+        },
+        "ja": {
+          "name": "装備スロット8マス拡張券",
+          "excerpt": "イテムをダブルクリックすると、装備インベントリが8マス増える。最"
+        }
+      }
+    },
+    "inv_tabUse": {
+      "item/5530627": {
+        "ko": {
+          "name": "파워 엘릭서 15개 교환권",
+          "excerpt": "하면 파워 엘릭서 15개가 소비창에 획득됩니다."
+        },
+        "zhTw": {
+          "name": "超級藥水(15個)交換券",
+          "excerpt": "#c雙擊#使用時，可於消耗欄獲得超級藥水15個。"
+        },
+        "zhCn": {
+          "name": "超级药水交换券（15个）",
+          "excerpt": "#c双击#使用后消耗栏将获得15个超级药水。"
+        },
+        "en": {
+          "name": "Power Elixir x15 Coupon",
+          "excerpt": "lixirs in your Use tab."
+        },
+        "ja": {
+          "name": "パワーエリクサー15個交換券",
+          "excerpt": ""
+        }
+      },
+      "item/3800283": {
+        "ko": {
+          "name": "강력한 성향 소비아이템",
+          "excerpt": "공하는 6종의 강력한 성향 소비아이템  하나를 랜덤으로 받"
+        },
+        "zhTw": {
+          "name": "功能強大的消耗道具",
+          "excerpt": "遺物大會中提供的6種功能強大的消耗道具中的一種。"
+        },
+        "zhCn": {
+          "name": "强大的倾向消耗道具",
+          "excerpt": "遗物大会所提供的6种强大的倾向消耗道具中，随机获得1种。"
+        },
+        "en": {
+          "name": "Powerful Growth Consumable",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "強力な性向消費アイテム",
+          "excerpt": "強力な性向消費アイテム"
+        }
+      }
+    },
+    "inv_tabEtc": {
+      "item/2430771": {
+        "ko": {
+          "name": "기타슬롯 8칸 확장권",
+          "excerpt": "아이템을 더블클릭하면 기타 슬롯 8칸이 늘어난다. 최"
+        },
+        "zhTw": {
+          "name": "其他欄 8格擴充券",
+          "excerpt": "道具點兩下時，可增加8格其他欄位。最多可擴增到128格欄位"
+        },
+        "zhCn": {
+          "name": "其他栏8格扩展券",
+          "excerpt": "双击道具后，其他栏增加8格，最多可以扩展到12"
+        },
+        "en": {
+          "name": "Etc. Tab 8-slot Coupon",
+          "excerpt": ""
+        },
+        "ja": {
+          "name": "ETCスロット8マス拡張券",
+          "excerpt": "イテムをダブルクリックすると、ETCインベントリが8マス増える。最"
+        }
+      }
+    },
+    "inv_tabSetup": {
+      "item/2430770": {
+        "ko": {
+          "name": "설치슬롯 8칸 확장권",
+          "excerpt": "아이템을 더블클릭하면 설치 슬롯 8칸이 늘어난다. 최"
+        },
+        "zhTw": {
+          "name": "裝飾欄 8格擴充券",
+          "excerpt": "道具點兩下時，可增加8格裝飾欄位。最多可擴增到128格欄位"
+        },
+        "zhCn": {
+          "name": "设置栏8格扩展券",
+          "excerpt": "双击道具后，设置栏增加8格，最多可以扩展到12"
+        },
+        "en": {
+          "name": "Set-up Tab 8-slot Coupon",
+          "excerpt": "to expand your Set-up tab by 8 slots"
+        },
+        "ja": {
+          "name": "設置スロット8マス拡張券",
+          "excerpt": "イテムをダブルクリックすると、設置インベントリが8マス増える。最"
         }
       }
     }

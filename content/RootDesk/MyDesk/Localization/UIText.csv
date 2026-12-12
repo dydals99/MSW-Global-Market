@@ -156,3 +156,10 @@ type_scroll,주문서,소비 종류. 용어 system.scroll,주문서,Scroll,卷�
 type_cube,큐브,소비 종류. 용어 system.cube,큐브,Cube,方塊,魔方,キューブ,Cubo
 type_potion,포션,소비 종류. 용어 system.potion,포션,Potion,藥水,药水,薬,Poción
 type_hammer,망치,소비 종류. 번체·간체·일본어는 item/2470000의 이름에서 뗀 표기,망치,Hammer,鐵鎚,锤子,つち,Martillo
+inv_tabEquip,장비,인벤토리 탭. 칸 28px. 근거 item/2430768,장비,Equip,裝備,装备,装備,Equipo
+inv_tabUse,소비,인벤토리 탭. 칸 28px. 근거 item/5530627 item/3800283,소비,Use,消耗,消耗,消費,Usar
+inv_tabEtc,기타,인벤토리 탭. 칸 28px. 근거 item/2430771,기타,Etc.,其他,其他,ETC,Otros
+inv_tabSetup,설치,인벤토리 탭. 칸 28px. 근거 item/2430770,설치,Set-up,裝飾,设置,設置,Instal.
+inv_tabCash,캐시,인벤토리 탭. 칸 28px. 일본어는 キャッシュ가 6px에서도 넘쳐 반각으로 씀,캐시,Cash,商城,商城,ｷｬｯｼｭ,Cash
+inv_tabDeco,치장,인벤토리 탭(치장 아이템). 칸 28px,치장,Dec.,裝扮,装扮,コーデ,Estilo
+inv_maplePoint,메이플포인트,인벤토리 아래 화폐 이름. 칸 62px. 영어·스페인어는 대문자로 보인다,메이플포인트,Maple Points,楓點,枫点,メイプルポイント,Puntos Maple

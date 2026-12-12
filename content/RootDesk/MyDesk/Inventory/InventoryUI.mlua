@@ -1,0 +1,609 @@
+@Component
+script InventoryUI extends Component
+	-- /ui/InventoryGroup/Controller에 붙는다. 원작 옛 인벤토리 창을 열고 닫고, 탭·칸·스크롤을 그린다.
+	-- 칸 24개(4x6)는 미리 만들어 둔 것을 스크롤할 때마다 다시 채운다.
+	-- 창은 아래 상태 막대와 같은 배율로 키운다(둘 다 원작 1024 화면 기준 그림이다).
+
+	property string base = "/ui/InventoryGroup/"
+	-- 상태 막대(배율을 따라간다)와 채팅 입력칸(입력 중에는 I 키로 열고 닫지 않는다)
+	property Entity bar = "0714cac5-3c74-42f8-8a4b-973d16fed9e6"
+	property TextGUIRendererInputComponent chatInput = "4ff39768-5c19-4325-be28-fe553d7f965c"
+	property string inventoryButtonPath = "/ui/DefaultGroup/BottomBar/Bar/BtnInventory"
+
+	-- 탭마다 칸 수(원작 기본 24칸에 확장권을 쓴 셈 치는 시험용 값)
+	property integer slotCount = 48
+	property integer columns = 4
+	property integer visibleRows = 6
+	-- 시작할 때 넣어 두는 시험용 아이템("아이디:개수"를 쉼표로 잇는다). 거래가 생기면 비운다.
+	property string testItems = "item.1302012:1,item.1002094:1,item.2000005:30,item.2000004:50,item.2049100:2"
+
+	property table handlers = {}
+	-- 탭 6개(장비·소비·기타·설치·캐시·치장)의 칸. bag[탭][칸] = { id, qty } 또는 nil
+	property table bag = {}
+	property table itemById = {}
+	property boolean indexed = false
+	property integer tab = 1
+	property integer topRow = 0
+	property number scale = 0
+	property table texts = {}
+	property string locale = ""
+	-- 화면 확인용: 비워 두면 보기 언어를 따르고, 언어 코드(예: "en")를 넣으면 그 언어 글자로 채운다.
+	property string previewLocale = ""
+	-- 탭 이름과 화폐 이름의 최대 글자 크기(원작 창 픽셀)
+	property number tabFontMax = 11
+	property number footerFontMax = 11
+	property integer toastTimer = 0
+	property any keyHandler = nil
+	property any scrollHandler = nil
+	-- 창 옮기기와 스크롤 손잡이 끌기
+	property Vector2 dragFrom = Vector2(0, 0)
+	property Vector2 dragWindowFrom = Vector2(0, 0)
+	property integer dragCount = 0
+	property number thumbFrom = 0
+	property number thumbOffsetFrom = 0
+
+	-- 스크롤 막대 칸 길이와 손잡이 높이(원작 창 픽셀)
+	property number trackLength = 221
+	property number thumbHeight = 25
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		-- 엔티티를 찾아 이벤트를 연결하고, 시험용 아이템을 넣은 뒤 창을 닫은 상태로 시작한다.
+		self.handlers = {}
+		self.bag = {}
+		for i = 1, 6 do
+			self.bag[i] = {}
+		end
+		for i = 0, 5 do
+			local index = i + 1
+			self:OnClick(self:Find("Window/Tab" .. i), function() self:SelectTab(index) end)
+		end
+		self:OnClick(self:Find("Window/CloseBtn"), function() self:Close() end)
+		self:OnClick(self:Find("Window/ScrollUp"), function() self:ScrollBy(-1) end)
+		self:OnClick(self:Find("Window/ScrollDown"), function() self:ScrollBy(1) end)
+		self:OnClick(self:Find("Window/SmallBtn0"), function() self:ShowToast("small 0") end)
+		self:OnClick(self:Find("Window/SmallBtn1"), function() self:ShowToast("small 1") end)
+		for i = 0, 6 do
+			local index = i
+			self:OnClick(self:Find("Window/ActionBtn" .. i), function() self:ShowToast("action " .. index) end)
+		end
+		self:OnClick(_EntityService:GetEntityByPath(self.inventoryButtonPath), function() self:Toggle() end)
+
+		self:OnTouch(self:Find("Window/DragBar"), UITouchDownEvent, function(event) self:BeginDrag(event.TouchPoint) end)
+		self:OnTouch(self:Find("Window/DragBar"), UITouchDragEvent, function(event) self:DragWindow(event.TouchPoint) end)
+		self:OnTouch(self:Find("Window/DragBar"), UITouchUpEvent, function(event) self:EndDrag() end)
+		self:OnTouch(self:Find("Window/Track"), UITouchDownEvent, function(event) self:ClickTrack(event.TouchPoint) end)
+		local thumb = self:Find("Window/Track/Thumb")
+		self:OnTouch(thumb, UITouchDownEvent, function(event) self:BeginThumb(event.TouchPoint) end)
+		self:OnTouch(thumb, UITouchDragEvent, function(event) self:DragThumb(event.TouchPoint) end)
+
+		self.keyHandler = _InputService:ConnectEvent(KeyDownEvent, self.OnKeyDown)
+		self.scrollHandler = _InputService:ConnectEvent(MouseScrollEvent, self.OnMouseScroll)
+
+		self.texts = {}
+		self:CollectTexts(_EntityService:GetEntityByPath("/ui/InventoryGroup"))
+		self:Localize()
+		self:LoadTestItems()
+		self:ApplyScale()
+		self:PlaceDefault()
+		self:SelectTab(1)
+		self:Close()
+		log(string.format("[VRF] InventoryUI begin texts=%d slots=%d scale=%.4f", #self.texts, self.slotCount, self.scale))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnEndPlay()
+		-- 연결한 이벤트와 타이머를 모두 끊는다.
+		for _, h in ipairs(self.handlers) do
+			if isvalid(h.entity) then
+				h.entity:DisconnectEvent(h.event, h.conn)
+			end
+		end
+		self.handlers = {}
+		if self.keyHandler ~= nil then
+			_InputService:DisconnectEvent(KeyDownEvent, self.keyHandler)
+			self.keyHandler = nil
+		end
+		if self.scrollHandler ~= nil then
+			_InputService:DisconnectEvent(MouseScrollEvent, self.scrollHandler)
+			self.scrollHandler = nil
+		end
+		if self.toastTimer ~= 0 then
+			_TimerService:ClearTimer(self.toastTimer)
+			self.toastTimer = 0
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		-- 보기 언어가 바뀌면 글자를 다시 채우고, 상태 막대 배율이 바뀌면 창도 따라 키운다.
+		if self:LocaleId() ~= self.locale then
+			self:Localize()
+		end
+		self:ApplyScale()
+	end
+
+	-- ===== 공통 =====
+
+	@ExecSpace("ClientOnly")
+	method Entity Find(string path)
+		-- InventoryGroup 아래 경로로 엔티티를 찾는다.
+		local e = _EntityService:GetEntityByPath(self.base .. path)
+		if e == nil then
+			log_warning("[VRF] InventoryUI missing entity " .. path)
+		end
+		return e
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnClick(Entity entity, any fn)
+		-- 버튼 클릭을 연결하고, OnEndPlay에서 끊을 수 있게 적어 둔다.
+		if not isvalid(entity) then
+			log_warning("[VRF] InventoryUI click target missing")
+			return
+		end
+		local h = entity:ConnectEvent(ButtonClickEvent, fn)
+		table.insert(self.handlers, { entity = entity, event = ButtonClickEvent, conn = h })
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnTouch(Entity entity, any eventType, any fn)
+		-- 터치 이벤트를 연결하고 적어 둔다.
+		if not isvalid(entity) then
+			return
+		end
+		local h = entity:ConnectEvent(eventType, fn)
+		table.insert(self.handlers, { entity = entity, event = eventType, conn = h })
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ShowToast(string what)
+		-- 창 가운데에 "준비중입니다."를 1.5초 보인다.
+		local toast = self:Find("Window/Toast")
+		toast.Enable = true
+		if self.toastTimer ~= 0 then
+			_TimerService:ClearTimer(self.toastTimer)
+		end
+		self.toastTimer = _TimerService:SetTimerOnce(function()
+			self.toastTimer = 0
+			if isvalid(toast) then
+				toast.Enable = false
+			end
+		end, 1.5)
+		log("[VRF] InventoryUI preparing " .. what)
+	end
+
+	-- ===== 다국어 =====
+
+	@ExecSpace("ClientOnly")
+	method string LocaleId()
+		-- 글자를 채울 언어. previewLocale이 있으면 그것을 쓴다.
+		if self.previewLocale ~= "" then
+			return self.previewLocale
+		end
+		return tostring(_LocalizationService.CurrentLocaleId)
+	end
+
+	@ExecSpace("ClientOnly")
+	method Translator Tr()
+		-- 글자를 찾을 번역기
+		if self.previewLocale ~= "" then
+			return _LocalizationService:GetTranslatorForLocale(self.previewLocale)
+		end
+		return _LocalizationService.LocalTranslator
+	end
+
+	@ExecSpace("ClientOnly")
+	method void CollectTexts(Entity e)
+		-- e 아래 글자 칸 중 "@키"로 적힌 것을 모은다.
+		if not isvalid(e) then
+			return
+		end
+		local t = e.TextGUIRendererComponent
+		if t ~= nil and string.sub(t.Text, 1, 1) == "@" then
+			table.insert(self.texts, { entity = e, key = string.sub(t.Text, 2) })
+		end
+		for _, child in ipairs(e.Children:ToTable()) do
+			self:CollectTexts(child)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean IsCaption(Entity e)
+		-- 탭 이름과 화폐 이름(원작 글로벌 화면처럼 영어·스페인어는 대문자로 쓴다)
+		return e.Name == "Label" or e.Name == "MesoLabel" or e.Name == "PointLabel"
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Localize()
+		-- 모아 둔 글자 칸을 지금 언어로 채운다. 번역이 없으면 키를 그대로 보인다(빠진 번역이 눈에 띄게).
+		self.locale = self:LocaleId()
+		local lang = string.lower(self.locale)
+		local upper = lang == "en" or lang == "es"
+		local tr = self:Tr()
+		local missing = 0
+		for _, t in ipairs(self.texts) do
+			if isvalid(t.entity) then
+				local s = tr:GetText(t.key)
+				if s == nil or s == "" then
+					s = t.key
+					missing = missing + 1
+				end
+				s = tostring(s)
+				if upper and self:IsCaption(t.entity) then
+					s = string.upper(s)
+				end
+				t.entity.TextGUIRendererComponent.Text = s
+			end
+		end
+		local tabs = {}
+		for i = 0, 5 do
+			table.insert(tabs, self:Find("Window/Tab" .. i .. "/Label"))
+		end
+		local tabSize = self:FitGroup(tabs, self.tabFontMax)
+		local footerSize = self:FitGroup({ self:Find("Window/MesoLabel"), self:Find("Window/PointLabel") }, self.footerFontMax)
+		log(string.format("[VRF] InventoryUI localize locale=%s texts=%d missing=%d tabFont=%.1f footerFont=%.1f",
+			self.locale, #self.texts, missing, tabSize, footerSize))
+	end
+
+	@ExecSpace("ClientOnly")
+	method number FitGroup(table labels, number maxSize)
+		-- 묶음의 글자 칸 모두에 같은 글자 크기를 준다. 가장 긴 말이 칸에 들어가는 크기(최대 maxSize, 0.5 단위)다.
+		-- 칸마다 따로 줄이면 영어처럼 길이가 제각각인 말에서 탭마다 글자 크기가 달라 보인다.
+		local size = maxSize
+		for _, e in ipairs(labels) do
+			local tc = e.TextGUIRendererComponent
+			tc.FontSize = maxSize
+			local w = tc:GetPreferredWidth(tc.Text)
+			local room = e.UITransformComponent.RectSize.x - 1
+			if w > room and w > 0 then
+				size = math.min(size, maxSize * room / w)
+			end
+		end
+		size = math.max(6, math.floor(size * 2) / 2)
+		for _, e in ipairs(labels) do
+			e.TextGUIRendererComponent.FontSize = size
+		end
+		return size
+	end
+
+	-- ===== 아이템 =====
+
+	@ExecSpace("ClientOnly")
+	method table FindItem(string id)
+		-- 경매장 아이템 데이터에서 아이디로 찾는다.
+		if not self.indexed then
+			self.indexed = true
+			_AuctionMarket:Load()
+			local items = _AuctionMarket.items
+			for i = 1, #items do
+				self.itemById[items[i].id] = items[i]
+			end
+		end
+		return self.itemById[id]
+	end
+
+	@ExecSpace("ClientOnly")
+	method integer TabOf(table item)
+		-- 아이템이 들어갈 탭: 무기·방어구는 장비(1), 소비는 소비(2), 나머지는 기타(3)
+		if item.tab == "weapon" or item.tab == "armor" then
+			return 1
+		end
+		if item.tab == "consume" then
+			return 2
+		end
+		return 3
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean AddItem(string id, integer qty)
+		-- 알맞은 탭의 첫 빈칸에 넣는다. 소비 아이템은 같은 아이템 칸에 개수를 더한다. 자리가 없으면 false.
+		local item = self:FindItem(id)
+		if item == nil then
+			log_warning("[VRF] InventoryUI unknown item " .. id)
+			return false
+		end
+		local t = self:TabOf(item)
+		local slots = self.bag[t]
+		if t ~= 1 then
+			for i = 1, self.slotCount do
+				if slots[i] ~= nil and slots[i].id == id then
+					slots[i].qty = slots[i].qty + qty
+					self:Refresh()
+					return true
+				end
+			end
+		end
+		for i = 1, self.slotCount do
+			if slots[i] == nil then
+				slots[i] = { id = id, qty = qty }
+				self:Refresh()
+				return true
+			end
+		end
+		return false
+	end
+
+	@ExecSpace("ClientOnly")
+	method void LoadTestItems()
+		-- testItems에 적은 시험용 아이템을 넣는다.
+		local added = 0
+		for entry in string.gmatch(self.testItems, "[^,]+") do
+			local id, qty = string.match(entry, "^%s*([^:]+):(%d+)%s*$")
+			if id ~= nil and self:AddItem(id, math.tointeger(tonumber(qty)) or 1) then
+				added = added + 1
+			end
+		end
+		log("[VRF] InventoryUI test items=" .. added)
+	end
+
+	-- ===== 탭·칸·스크롤 =====
+
+	@ExecSpace("ClientOnly")
+	method void SelectTab(integer index)
+		-- 탭 하나만 켜고 맨 위부터 보인다.
+		self.tab = index
+		for i = 0, 5 do
+			self:Find("Window/Tab" .. i .. "/Sel").Enable = (i + 1 == index)
+		end
+		self.topRow = 0
+		self:Refresh()
+	end
+
+	@ExecSpace("ClientOnly")
+	method integer MaxTopRow()
+		-- 맨 아래까지 내렸을 때 맨 위 줄 번호
+		local rows = (self.slotCount + self.columns - 1) // self.columns
+		return math.max(0, rows - self.visibleRows)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ScrollBy(integer rows)
+		-- 줄 단위로 스크롤한다.
+		self:ScrollTo(self.topRow + rows)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ScrollTo(integer row)
+		-- 맨 위 줄을 정하고 칸을 다시 채운다.
+		local r = math.max(0, math.min(self:MaxTopRow(), row))
+		if r ~= self.topRow then
+			self.topRow = r
+			self:Refresh()
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Refresh()
+		-- 보이는 칸 24개를 지금 탭과 스크롤 위치로 채우고 손잡이를 옮긴다.
+		local slots = self.bag[self.tab]
+		local shown = 0
+		for v = 0, self.columns * self.visibleRows - 1 do
+			local slot = self:Find("Window/Slots/S" .. v)
+			local index = self.topRow * self.columns + v + 1
+			local icon = slot:GetChildByName("Icon")
+			local count = slot:GetChildByName("Count")
+			slot.Enable = index <= self.slotCount
+			local entry = slots[index]
+			local item = nil
+			if entry ~= nil then
+				item = self:FindItem(entry.id)
+			end
+			if item ~= nil then
+				icon.SpriteGUIRendererComponent.ImageRUID = self:IconRef(item.icon)
+				icon.Enable = true
+				-- 원작처럼 장비가 아닌 아이템만 개수를 쓴다.
+				if self.tab ~= 1 then
+					count.TextGUIRendererComponent.Text = tostring(entry.qty)
+				else
+					count.TextGUIRendererComponent.Text = ""
+				end
+				shown = shown + 1
+			else
+				icon.Enable = false
+				count.TextGUIRendererComponent.Text = ""
+			end
+		end
+		local maxTop = self:MaxTopRow()
+		local offset = 0
+		if maxTop > 0 then
+			offset = (self.trackLength - self.thumbHeight) * self.topRow / maxTop
+		end
+		local thumb = self:Find("Window/Track/Thumb").UITransformComponent
+		thumb.anchoredPosition = Vector2(thumb.anchoredPosition.x, -offset)
+		log(string.format("[VRF] InventoryUI refresh tab=%d top=%d shown=%d", self.tab, self.topRow, shown))
+	end
+
+	@ExecSpace("ClientOnly")
+	method DataRef IconRef(string ruid)
+		-- 아이템 아이콘은 썸네일로 그린다(경매장과 같다).
+		if string.sub(ruid, 1, 12) ~= "thumbnail://" then
+			ruid = "thumbnail://" .. ruid
+		end
+		return DataRef(ruid)
+	end
+
+	@ExecSpace("ClientOnly")
+	method number TrackY(Vector2 screenPoint)
+		-- 화면 좌표를 스크롤 막대 칸 위끝에서 아래로 잰 거리(원작 창 픽셀)로 바꾼다.
+		-- ScreenToLocalUIPosition은 대상 자신의 UIScale만 되돌리고 부모(창)의 UIScale은 되돌리지 않는다(Maker에서 잰 결과).
+		-- 막대 칸은 배율을 키운 창의 자식이므로 창 배율로 한 번 더 나눈다.
+		local track = self:Find("Window/Track").UITransformComponent
+		local p = _UILogic:ScreenToLocalUIPosition(screenPoint, track)
+		return track.RectSize.y * (1 - track.Pivot.y) - p.y / math.max(self.scale, 0.0001)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ClickTrack(Vector2 screenPoint)
+		-- 손잡이 위·아래 빈 곳을 누르면 한 화면(6줄)씩 넘긴다.
+		local y = self:TrackY(screenPoint)
+		local offset = -self:Find("Window/Track/Thumb").UITransformComponent.anchoredPosition.y
+		if y < offset then
+			self:ScrollBy(-self.visibleRows)
+		elseif y > offset + self.thumbHeight then
+			self:ScrollBy(self.visibleRows)
+		end
+		log(string.format("[VRF] InventoryUI track y=%.1f thumb=%.1f top=%d", y, offset, self.topRow))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void BeginThumb(Vector2 screenPoint)
+		-- 손잡이를 잡은 곳과 그때 손잡이 위치를 기억한다.
+		self.thumbFrom = self:TrackY(screenPoint)
+		self.thumbOffsetFrom = -self:Find("Window/Track/Thumb").UITransformComponent.anchoredPosition.y
+	end
+
+	@ExecSpace("ClientOnly")
+	method void DragThumb(Vector2 screenPoint)
+		-- 손잡이를 끈 만큼 가장 가까운 줄로 스크롤한다.
+		local maxTop = self:MaxTopRow()
+		local room = self.trackLength - self.thumbHeight
+		if maxTop <= 0 or room <= 0 then
+			return
+		end
+		local offset = self.thumbOffsetFrom + self:TrackY(screenPoint) - self.thumbFrom
+		self:ScrollTo(math.floor(offset / room * maxTop + 0.5))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnMouseScroll(MouseScrollEvent event)
+		-- 창이 열려 있고 마우스가 창 위에 있으면 휠로 한 줄씩 스크롤한다(휠 위 = 위로).
+		if not self:IsOpen() or not self:IsCursorOver() then
+			return
+		end
+		if event.ScrollDelta > 0 then
+			self:ScrollBy(-1)
+		elseif event.ScrollDelta < 0 then
+			self:ScrollBy(1)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean IsCursorOver()
+		-- 마우스 커서가 창 안에 있는지
+		local window = self:Find("Window").UITransformComponent
+		local p = _UILogic:ScreenToLocalUIPosition(_InputService:GetCursorPosition(), window)
+		return math.abs(p.x) <= window.RectSize.x / 2 and math.abs(p.y) <= window.RectSize.y / 2
+	end
+
+	-- ===== 열고 닫기 =====
+
+	@ExecSpace("ClientOnly")
+	method boolean IsOpen()
+		-- 창이 열려 있는지
+		return self:Find("Window").Enable
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Open()
+		-- 창을 연다.
+		self:Find("Window").Enable = true
+		self:Refresh()
+		log("[VRF] InventoryUI open")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Close()
+		-- 창을 닫는다.
+		self:Find("Window").Enable = false
+		self:Find("Window/Toast").Enable = false
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Toggle()
+		-- 열려 있으면 닫고, 닫혀 있으면 연다.
+		if self:IsOpen() then
+			self:Close()
+		else
+			self:Open()
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnKeyDown(KeyDownEvent event)
+		-- I 키로 열고 닫는다(원작 단축키). 채팅을 입력하는 중에는 무시한다.
+		if event.key ~= KeyboardKey.I then
+			return
+		end
+		if isvalid(self.chatInput) and self.chatInput.IsFocused then
+			return
+		end
+		self:Toggle()
+	end
+
+	-- ===== 배율과 위치 =====
+
+	@ExecSpace("ClientOnly")
+	method void ApplyScale()
+		-- 상태 막대와 같은 배율로 창을 키운다. 배율이 바뀌면 창이 화면 밖으로 나가지 않게 다시 놓는다.
+		if not isvalid(self.bar) then
+			return
+		end
+		local s = self.bar.UITransformComponent.UIScale.x
+		if s <= 0 or math.abs(s - self.scale) < 0.001 then
+			return
+		end
+		local first = self.scale == 0
+		self.scale = s
+		self:Find("Window").UITransformComponent.UIScale = Vector3(s, s, 1)
+		if not first then
+			self:PlaceDefault()
+			log(string.format("[VRF] InventoryUI rescale %.4f", s))
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method number ScreenUIWidth()
+		-- UI 가로 폭(UI 세로는 1080 기준)
+		if _UILogic.ScreenHeight > 0 then
+			return 1080 * _UILogic.ScreenWidth / _UILogic.ScreenHeight
+		end
+		return 1920
+	end
+
+	@ExecSpace("ClientOnly")
+	method void PlaceDefault()
+		-- 화면 오른쪽, 상태 막대 위 빈 곳의 세로 가운데에 둔다.
+		local tr = self:Find("Window").UITransformComponent
+		local s = math.max(self.scale, 1)
+		local halfW = tr.RectSize.x * s / 2
+		local barH = 85 * s
+		local x = self:ScreenUIWidth() / 2 - halfW - 60
+		tr.anchoredPosition = Vector2(x, barH / 2)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void BeginDrag(Vector2 screenPoint)
+		-- 머리 부분을 누른 곳과 지금 창 위치를 기억한다.
+		self.dragFrom = _UILogic:ScreenToUIPosition(screenPoint)
+		self.dragWindowFrom = self:Find("Window").UITransformComponent.anchoredPosition
+		self.dragCount = 0
+	end
+
+	@ExecSpace("ClientOnly")
+	method void DragWindow(Vector2 screenPoint)
+		-- 누른 곳에서 움직인 만큼 창을 옮긴다. 머리 부분이 화면 밖으로 나가지 않게 막는다.
+		local now = _UILogic:ScreenToUIPosition(screenPoint)
+		local tr = self:Find("Window").UITransformComponent
+		local s = math.max(self.scale, 1)
+		local halfW = tr.RectSize.x * s / 2
+		local halfH = tr.RectSize.y * s / 2
+		local screenW = self:ScreenUIWidth()
+		local screenH = 1080
+		local keep = 60 * s
+		local maxX = screenW / 2 + halfW - keep
+		local x = math.max(-maxX, math.min(maxX, self.dragWindowFrom.x + now.x - self.dragFrom.x))
+		local maxY = screenH / 2 - halfH
+		local minY = -screenH / 2 - halfH + 22 * s
+		local y = math.max(minY, math.min(maxY, self.dragWindowFrom.y + now.y - self.dragFrom.y))
+		tr.anchoredPosition = Vector2(x, y)
+		self.dragCount = self.dragCount + 1
+	end
+
+	@ExecSpace("ClientOnly")
+	method void EndDrag()
+		-- 끌기를 마친 위치를 남긴다.
+		local p = self:Find("Window").UITransformComponent.anchoredPosition
+		log(string.format("[VRF] InventoryUI drag end steps=%d pos=(%.0f, %.0f)", self.dragCount, p.x, p.y))
+	end
+end
