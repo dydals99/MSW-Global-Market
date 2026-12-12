@@ -4,6 +4,7 @@ python check_shop.py            저장해 둔 근거(evidence_shop.json)와 대�
 python check_shop.py --fetch    게임 데이터를 다시 조회해 근거를 새로 만든 뒤 대조
 
 아이템마다 한 줄이고, 가격·잠재능력처럼 매물마다 다른 값은 넣지 않는다.
+공식 설명이 없는 칸은 한국어 설명을 직역해 넣고 descTranslated에 그 언어를 적는다(스페인어는 공식 데이터가 없어 모두 직역).
 """
 
 import argparse
@@ -21,7 +22,7 @@ from check import API, CLIENTS, LANGS, get_json, read_csv
 HERE = Path(__file__).resolve().parent
 SHOP = HERE.parents[1] / "content" / "RootDesk" / "MyDesk" / "Shop" / "ShopItems.csv"
 EVIDENCE = HERE / "evidence_shop.json"
-DESC = {"ko": "descKo", "zhTw": "descZhTw", "zhCn": "descZhCn", "en": "descEn", "ja": "descJa"}
+DESC = {"ko": "descKo", "zhTw": "descZhTw", "zhCn": "descZhCn", "en": "descEn", "ja": "descJa", "es": "descEs"}
 # 잠재능력 등급과, 매물의 잠재능력에 쓸 능력치. 문자열 테이블에 이름이 있어야 한다.
 GRADES = {"normal", "rare", "epic", "unique", "legendary"}
 BONUS_STATS = {"critRate", "critDamage", "allStat", "damage", "maxHp", "attack", "magicAttack", "str", "dex", "int", "luk"}
@@ -105,11 +106,27 @@ def check(rows, terms, evidence):
         mine = (int(row["reqLevel"]), int(row["upgradeSlots"]), parse_options(row["options"]), row["equipTradeBlock"] == "true")
         if mine != (found["reqLevel"], found["upgradeSlots"], found["options"], found["equipTradeBlock"]):
             errors.append(f"{row['id']}: 레벨, 업그레이드 횟수, 능력치, 장착 시 교환 불가 중 클라이언트와 다른 값이 있음")
-        errors += [f"{row['id']} {lang}: 설명이 클라이언트와 다름" for lang in LANGS if row[DESC[lang]] != found["desc"][lang]]
+        errors += check_desc(row, found)
         # 장비는 아바타 아이템 썸네일, 소비 아이템은 스프라이트를 아이콘으로 쓴다.
         icon = "thumbnail://[0-9a-f]{32}" if row["tab"] != "consume" else "[0-9a-f]{32}"
         if not re.fullmatch(icon, row["icon"]):
             errors.append(f"{row['id']}: 아이콘 RUID 형식이 맞지 않음 {row['icon']!r}")
+    return errors
+
+
+def check_desc(row, found):
+    """공식 설명은 클라이언트와 같아야 하고, 직역은 공식 설명이 없는 칸에만 넣는다."""
+    errors = []
+    translated = set(filter(None, row["descTranslated"].split("|")))
+    if not translated <= set(DESC) - {"ko"}:
+        errors.append(f"{row['id']}: descTranslated에 알 수 없는 언어 {sorted(translated)}")
+    for lang in LANGS:
+        if lang not in translated and row[DESC[lang]] != found["desc"][lang]:
+            errors.append(f"{row['id']} {lang}: 설명이 클라이언트와 다름")
+        if lang in translated and (found["desc"][lang] or not row["descKo"] or not row[DESC[lang]]):
+            errors.append(f"{row['id']} {lang}: 공식 설명이 있거나 한국어 원문이 없는데 직역으로 표시됨")
+    if bool(row["descEs"]) != bool(row["descKo"]) or bool(row["descEs"]) != ("es" in translated):
+        errors.append(f"{row['id']} es: 스페인어 직역은 한국어 설명이 있는 아이템에만 넣고 descTranslated에 es를 적음")
     return errors
 
 
@@ -120,15 +137,17 @@ def summary(rows, terms):
              f"종류별: {dict(Counter(r['type'] for r in rows))}",
              f"직업별(장비): {dict(Counter(r['job'] for r in rows if r['job']))}"]
     lines += [f"가장 긴 이름 {lang}: {max((names[r['id']][lang] for r in rows), key=len)}" for lang in LANGS]
-    lines += [f"가장 긴 설명 {lang}: {max(len(r[DESC[lang]]) for r in rows)}자" for lang in LANGS]
+    lines += [f"가장 긴 설명 {lang}: {max(len(r[DESC[lang]]) for r in rows)}자" for lang in DESC]
     count = {r["id"]: len(parse_options(r["options"])) for r in rows}
     item = max(count, key=count.get)
     lines.append(f"능력치 최대: {names[item]['ko']} {count[item]}줄")
     lines.append(f"능력치 없음: {sum(not c for c in count.values())}개")
     lines.append(f"장착 시 교환 불가: {sum(r['equipTradeBlock'] == 'true' for r in rows)}개")
-    for lang in LANGS:
+    for lang in DESC:
         lines.append(f"설명 없음 {lang}: {sum(not r[DESC[lang]] for r in rows)}개")
-    partial = [names[r["id"]]["ko"] for r in rows if 0 < sum(bool(r[DESC[lang]]) for lang in LANGS) < len(LANGS)]
+    for lang in DESC:
+        lines.append(f"직역한 설명 {lang}: {sum(lang in r['descTranslated'].split('|') for r in rows)}개")
+    partial = [names[r["id"]]["ko"] for r in rows if 0 < sum(bool(r[DESC[lang]]) for lang in DESC) < len(DESC)]
     lines.append(f"일부 언어에만 설명 있음: {partial}")
     return lines
 

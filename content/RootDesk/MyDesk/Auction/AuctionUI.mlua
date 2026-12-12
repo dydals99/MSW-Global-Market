@@ -1010,9 +1010,15 @@ script AuctionUI extends Component
 		info:GetChildByName("Name").TextGUIRendererComponent.Text = _AuctionMarket:NameOf(item, self.lang)
 		info:GetChildByName("Spec").TextGUIRendererComponent.Text = table.concat(spec, "  ·  ")
 		info:GetChildByName("Options").TextGUIRendererComponent.Text = table.concat(opts, "   ")
-		local desc = item.desc[self.lang]
-		if desc == nil or desc == "" then
-			desc = item.desc.ko or ""
+		-- 설명은 그 언어 것만 보인다(없으면 비운다). 아이템 이름은 스페인어가 없어 영어를 쓰지만 설명은 스페인어 열이 있다.
+		local descLang = self.lang
+		if string.lower(self:LocaleId()) == "es" then
+			descLang = "es"
+		end
+		local desc = item.desc[descLang] or ""
+		if desc ~= "" and string.find(item.descTranslated, "|" .. descLang .. "|", 1, true) ~= nil then
+			-- 설명 칸이 한 줄(넘치면 …)이라 번역 표시는 앞에 붙인다.
+			desc = self:L("auction_descTranslated") .. " " .. desc
 		end
 		info:GetChildByName("Desc").TextGUIRendererComponent.Text = desc
 		local market = self:L("auction_noListings")

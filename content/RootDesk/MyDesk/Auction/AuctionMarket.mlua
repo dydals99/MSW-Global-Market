@@ -46,8 +46,10 @@ script AuctionMarket extends Logic
 				names = names[id] or {},
 				desc = {
 					ko = row:GetItem("descKo"), en = row:GetItem("descEn"), zhTw = row:GetItem("descZhTw"),
-					zhCn = row:GetItem("descZhCn"), ja = row:GetItem("descJa"),
+					zhCn = row:GetItem("descZhCn"), ja = row:GetItem("descJa"), es = row:GetItem("descEs"),
 				},
+				-- 공식 설명이 없어 직역해 넣은 언어들("ja|es")
+				descTranslated = "|" .. row:GetItem("descTranslated") .. "|",
 			}
 			item.listings = self:MakeListings(item)
 			self.listingCount = self.listingCount + #item.listings
