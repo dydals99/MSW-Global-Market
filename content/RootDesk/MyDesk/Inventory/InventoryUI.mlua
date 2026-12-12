@@ -9,6 +9,10 @@ script InventoryUI extends Component
 	property Entity bar = "0714cac5-3c74-42f8-8a4b-973d16fed9e6"
 	property TextGUIRendererInputComponent chatInput = "4ff39768-5c19-4325-be28-fe553d7f965c"
 	property string inventoryButtonPath = "/ui/DefaultGroup/BottomBar/Bar/BtnInventory"
+	-- 칸에 마우스를 올리면 경매장과 같은 설명 창을 띄운다(창과 채우는 코드는 AuctionUI에 있다).
+	property string auctionPath = "/ui/AuctionGroup/Controller"
+	-- 설명 창을 띄운 칸 번호(0~23). 없으면 -1
+	property integer tipSlot = -1
 
 	-- 탭마다 칸 수(원작 기본 24칸에 확장권을 쓴 셈 치는 시험용 값)
 	property integer slotCount = 48
@@ -18,7 +22,8 @@ script InventoryUI extends Component
 	property string testItems = "item.1302012:1,item.1002094:1,item.2000005:30,item.2000004:50,item.2049100:2"
 
 	property table handlers = {}
-	-- 탭 6개(장비·소비·기타·설치·캐시·치장)의 칸. bag[탭][칸] = { id, qty } 또는 nil
+	-- 탭 6개(장비·소비·기타·설치·캐시·치장)의 칸. bag[탭][칸] = { id, qty, listing } 또는 nil
+	-- listing은 경매장 매물의 잠재능력(grade, potential, addGrade, addPotential). 없으면 잠재능력 없는 아이템으로 본다.
 	property table bag = {}
 	property table itemById = {}
 	property boolean indexed = false
@@ -76,6 +81,12 @@ script InventoryUI extends Component
 		local thumb = self:Find("Window/Track/Thumb")
 		self:OnTouch(thumb, UITouchDownEvent, function(event) self:BeginThumb(event.TouchPoint) end)
 		self:OnTouch(thumb, UITouchDragEvent, function(event) self:DragThumb(event.TouchPoint) end)
+		for v = 0, self.columns * self.visibleRows - 1 do
+			local slotIndex = v
+			local slot = self:Find("Window/Slots/S" .. v)
+			self:OnTouch(slot, UITouchEnterEvent, function(event) self:ShowSlotTip(slotIndex) end)
+			self:OnTouch(slot, UITouchExitEvent, function(event) self:HideSlotTip(slotIndex) end)
+		end
 
 		self.keyHandler = _InputService:ConnectEvent(KeyDownEvent, self.OnKeyDown)
 		self.scrollHandler = _InputService:ConnectEvent(MouseScrollEvent, self.OnMouseScroll)
@@ -411,7 +422,72 @@ script InventoryUI extends Component
 		end
 		local thumb = self:Find("Window/Track/Thumb").UITransformComponent
 		thumb.anchoredPosition = Vector2(thumb.anchoredPosition.x, -offset)
+		if self.tipSlot >= 0 then
+			-- 탭이나 스크롤로 칸 내용이 바뀌었으니 떠 있는 설명 창을 다시 채운다(빈칸이면 닫힌다).
+			self:ShowSlotTip(self.tipSlot)
+		end
 		log(string.format("[VRF] InventoryUI refresh tab=%d top=%d shown=%d", self.tab, self.topRow, shown))
+	end
+
+	-- ===== 설명 창 =====
+
+	@ExecSpace("ClientOnly")
+	method AuctionUI Auction()
+		-- 설명 창을 가진 경매장 스크립트. 없으면 nil
+		local e = _EntityService:GetEntityByPath(self.auctionPath)
+		if e == nil then
+			return nil
+		end
+		---@type AuctionUI
+		local auction = e:GetComponent("script.AuctionUI")
+		return auction
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ShowSlotTip(integer v)
+		-- 보이는 칸 v(0~23)의 아이템 설명 창을 칸 옆에 띄운다. 빈칸이면 닫는다.
+		local entry = self.bag[self.tab][self.topRow * self.columns + v + 1]
+		local item = nil
+		if entry ~= nil then
+			item = self:FindItem(entry.id)
+		end
+		if item == nil or not self:IsOpen() then
+			self:HideTip()
+			return
+		end
+		local auction = self:Auction()
+		if auction == nil then
+			return
+		end
+		local listing = entry.listing
+		if listing == nil then
+			listing = { grade = 0, potential = {}, addGrade = 0, addPotential = {} }
+		end
+		self.tipSlot = v
+		local slot = self:Find("Window/Slots/S" .. v).UITransformComponent
+		local at = slot.anchoredPosition
+		auction:ShowItemTip(item, listing, self:Find("Window").UITransformComponent, at.x, -at.y, slot.RectSize.x, slot.RectSize.y)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void HideSlotTip(integer v)
+		-- 칸 v에서 마우스가 벗어나면 그 칸의 설명 창만 닫는다(다른 칸으로 옮겨 간 뒤 늦게 온 벗어남은 무시).
+		if self.tipSlot == v then
+			self:HideTip()
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void HideTip()
+		-- 인벤토리가 띄운 설명 창을 닫는다.
+		if self.tipSlot < 0 then
+			return
+		end
+		self.tipSlot = -1
+		local auction = self:Auction()
+		if auction ~= nil then
+			auction:HideTip()
+		end
 	end
 
 	@ExecSpace("ClientOnly")
@@ -496,7 +572,11 @@ script InventoryUI extends Component
 
 	@ExecSpace("ClientOnly")
 	method void Open()
-		-- 창을 연다.
+		-- 창을 연다. 경매장 화면(열기 버튼 포함)보다 위에 그린다.
+		local auction = self:Auction()
+		if auction ~= nil then
+			auction:BringToFront(_EntityService:GetEntityByPath("/ui/InventoryGroup"))
+		end
 		self:Find("Window").Enable = true
 		self:Refresh()
 		log("[VRF] InventoryUI open")
@@ -505,6 +585,7 @@ script InventoryUI extends Component
 	@ExecSpace("ClientOnly")
 	method void Close()
 		-- 창을 닫는다.
+		self:HideTip()
 		self:Find("Window").Enable = false
 		self:Find("Window/Toast").Enable = false
 	end

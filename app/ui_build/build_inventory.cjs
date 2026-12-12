@@ -12,20 +12,21 @@ const { UIBuilder } = require(path.resolve(".claude/skills/msw-ui-system/scripts
 const WIN_W = 198, WIN_H = 374;
 
 // key: [RUID, 너비, 높이]. 너비·높이는 원작 창 픽셀이다.
-// 그림은 compose_inventory.py가 가장 가까운 픽셀로 2배 키워 올린 것이다. 칸은 원작 크기로 두므로 게임은 2배 그림을
+// 그림은 선명도를 보완한 조각(크기·투명도는 원래 조각과 같음)을 compose_inventory.py가 가장 가까운 픽셀로 2배 키워 올린 것이다. 칸은 원작 크기로 두므로 게임은 2배 그림을
 // 조금 줄여 그린다(창 배율 약 1.875). 1배 그림을 키워 그리면 Bilinear가 픽셀 사이를 섞어 뿌옇게 보였다.
 const RU = {
-  bg: ["00000001b5003300a3993f47157370c1", 198, 374], // 테두리·판·화폐 칸·아래 버튼까지 합친 배경(메소 이름 칸은 56px로 넓힘)
-  slot: ["00000001b5003300a444438ee3682dc2", 33, 33],
-  tabOff: ["00000001b50033003cdb5aba40b0d5b4", 30, 22],
-  tabOn: ["00000001b5003300a70edbf3249eddd9", 30, 22],
-  thumb: ["00000001b5003300f7eec3955bc0a085", 9, 25],
+  bg: ["00000001b500330043618b752b98afe3", 198, 374], // 테두리·판·화폐 칸·아래 버튼까지 합친 배경(메소 이름 칸은 56px로 넓힘)
+  slot: ["00000001b5003300605fc012e2fd0bab", 33, 33],
+  tabOff: ["00000001b5003300a68400963711db9d", 30, 22],
+  tabOn: ["00000001b5003300ca4a5f44b1c59736", 30, 22],
+  thumb: ["00000001b500330022608d9bc415cc19", 9, 25],
   flat: ["00000001b500330088f8eee5cea249e3", 8, 8], // 경매장과 같은 흰 사각형
 };
 
 const b = new UIBuilder("InventoryGroup", 1, true);
-// 경매장(10)보다 아래, 상태 막대가 있는 기본 그룹보다 위
-b.patchComponent("InventoryGroup", "MOD.Core.UIGroupComponent", { GroupOrder: 8 });
+// 경매장(10)보다 위(경매장 열기 버튼이 창을 가리지 않게), 아이템 설명 창(20)보다 아래
+// (Maker가 불러온 순서로 순서를 다시 매기므로 InventoryUI.mlua가 창을 열 때 경매장보다 위로 올린다)
+b.patchComponent("InventoryGroup", "MOD.Core.UIGroupComponent", { GroupOrder: 12 });
 
 const WHITE = { r: 1, g: 1, b: 1, a: 1 };
 const CLEAR = { r: 1, g: 1, b: 1, a: 0 };
@@ -85,6 +86,8 @@ for (let r = 0; r < 6; r++) {
   for (let c = 0; c < 4; c++) {
     const p = `Window/Slots/S${r * 4 + c}`;
     img(p, "slot", TL(10 + c * 42, 54 + r * 42, 33, 33), { raycast: true });
+    // 마우스를 올리면 InventoryUI.mlua가 경매장과 같은 설명 창(ItemTipGroup/Tip)을 칸 옆에 띄운다.
+    b.addComponent(p, "MOD.Core.UITouchReceiveComponent");
     b.sprite(p + "/Icon", { ...MC(0, 0, 32, 32), color: WHITE, sprite_type: 0, raycast: false });
     b.patch(p + "/Icon", { enable: false });
     b.text(p + "/Count", "", { ...TL(0, 19, 31, 14), size: 10, color: "#ffffff", bold: true, alignment: 6, overflow: 0,

@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "ui://672e0688-9059-49ed-ae25-dc7c443cbc81",
+  "EntryKey": "ui://7b6d6b90-a5d6-4b0a-8d15-cc7e8818f5f3",
   "ContentType": "x-mod/ui",
   "Content": "",
   "Usage": 0,
@@ -14,7 +14,7 @@
     "Use": "Binary",
     "Entities": [
       {
-        "id": "672e0688-9059-49ed-ae25-dc7c443cbc81",
+        "id": "7b6d6b90-a5d6-4b0a-8d15-cc7e8818f5f3",
         "path": "/ui/InventoryGroup",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.UIGroupComponent,MOD.Core.CanvasGroupComponent",
         "jsonString": {
@@ -103,7 +103,7 @@
             {
               "@type": "MOD.Core.UIGroupComponent",
               "DefaultShow": true,
-              "GroupOrder": 8,
+              "GroupOrder": 12,
               "GroupType": 1,
               "Enable": true
             },
@@ -119,7 +119,7 @@
         }
       },
       {
-        "id": "e7c8c990-d0e7-46b8-9023-c04eb1a05402",
+        "id": "ea0536ca-3f6e-44bb-a66c-66468c7d5319",
         "path": "/ui/InventoryGroup/Window",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -210,7 +210,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a3993f47157370c1"
+                "DataId": "00000001b500330043618b752b98afe3"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -270,7 +270,7 @@
         }
       },
       {
-        "id": "9a0f4d9c-b294-4515-80fd-80c411fd68f8",
+        "id": "f5f93d8a-ac07-4034-bb95-1687717ea933",
         "path": "/ui/InventoryGroup/Window/DragBar",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -425,7 +425,7 @@
         }
       },
       {
-        "id": "8d70136a-eaa4-4aae-b931-cb1365f35f26",
+        "id": "ac013959-e85e-4839-8b1d-4d80caeeae7b",
         "path": "/ui/InventoryGroup/Window/CloseBtn",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -674,7 +674,7 @@
         }
       },
       {
-        "id": "98aef80a-425e-43fe-aa3e-617c45429a0e",
+        "id": "01914804-00d7-4a13-896a-5784f4366591",
         "path": "/ui/InventoryGroup/Window/Tab0",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -765,7 +765,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b50033003cdb5aba40b0d5b4"
+                "DataId": "00000001b5003300a68400963711db9d"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -923,7 +923,7 @@
         }
       },
       {
-        "id": "05fd965c-e422-45b0-9bd8-da2e9dc2898d",
+        "id": "1971e0e1-3c75-43e9-8e52-1e655c4a85f4",
         "path": "/ui/InventoryGroup/Window/Tab0/Sel",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -1014,7 +1014,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a70edbf3249eddd9"
+                "DataId": "00000001b5003300ca4a5f44b1c59736"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -1074,7 +1074,7 @@
         }
       },
       {
-        "id": "45eb31d1-885b-4b94-9424-80841a34ba4c",
+        "id": "fbd3bee8-f793-4f15-85e7-6fc6564489a7",
         "path": "/ui/InventoryGroup/Window/Tab0/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -1269,7 +1269,7 @@
         }
       },
       {
-        "id": "a811b705-2dd3-4fa9-a6e2-b8ef756f5b94",
+        "id": "b975ffdf-addf-4e76-8910-64ae22b26289",
         "path": "/ui/InventoryGroup/Window/Tab1",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -1360,7 +1360,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b50033003cdb5aba40b0d5b4"
+                "DataId": "00000001b5003300a68400963711db9d"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -1518,7 +1518,7 @@
         }
       },
       {
-        "id": "8c891ff8-d3ef-4151-8699-76bd20db3046",
+        "id": "e4c704bc-0859-4d35-a850-30c281a8ad64",
         "path": "/ui/InventoryGroup/Window/Tab1/Sel",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -1609,7 +1609,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a70edbf3249eddd9"
+                "DataId": "00000001b5003300ca4a5f44b1c59736"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -1669,7 +1669,7 @@
         }
       },
       {
-        "id": "8c1a42df-5bfe-4e8b-99dd-cb0b7e81bc8d",
+        "id": "e15b2eba-6564-4214-a866-2d610ed22baf",
         "path": "/ui/InventoryGroup/Window/Tab1/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -1864,7 +1864,7 @@
         }
       },
       {
-        "id": "58a09b72-fa8d-4845-8400-bf12a123a851",
+        "id": "5a83b68e-a5b3-4ecf-9c7e-344fa97335ff",
         "path": "/ui/InventoryGroup/Window/Tab2",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -1955,7 +1955,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b50033003cdb5aba40b0d5b4"
+                "DataId": "00000001b5003300a68400963711db9d"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -2113,7 +2113,7 @@
         }
       },
       {
-        "id": "082af6ab-7673-4c5d-8a5a-de681d4cacb5",
+        "id": "e038dac1-b5f4-451f-ac23-2552586ab799",
         "path": "/ui/InventoryGroup/Window/Tab2/Sel",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -2204,7 +2204,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a70edbf3249eddd9"
+                "DataId": "00000001b5003300ca4a5f44b1c59736"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -2264,7 +2264,7 @@
         }
       },
       {
-        "id": "b1ebea50-5d18-48c2-997d-5573c02c1402",
+        "id": "c45cd19f-a932-40bf-98d8-21dbd7be97d1",
         "path": "/ui/InventoryGroup/Window/Tab2/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -2459,7 +2459,7 @@
         }
       },
       {
-        "id": "1ac0d923-8a77-4136-8fc6-cd44e28e1103",
+        "id": "aa63d9f3-97fc-4b9f-a8d7-8a0fcde38599",
         "path": "/ui/InventoryGroup/Window/Tab3",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -2550,7 +2550,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b50033003cdb5aba40b0d5b4"
+                "DataId": "00000001b5003300a68400963711db9d"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -2708,7 +2708,7 @@
         }
       },
       {
-        "id": "a345704c-76d7-4c84-afbb-12aa667a1c71",
+        "id": "6b33e277-93e2-4531-9349-99b17c4fdacd",
         "path": "/ui/InventoryGroup/Window/Tab3/Sel",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -2799,7 +2799,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a70edbf3249eddd9"
+                "DataId": "00000001b5003300ca4a5f44b1c59736"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -2859,7 +2859,7 @@
         }
       },
       {
-        "id": "fbd3b0bc-ad73-49dc-9872-839fa1fdf30f",
+        "id": "4dc5acfc-b899-4ce3-b3f5-7ca57ae3fcb9",
         "path": "/ui/InventoryGroup/Window/Tab3/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -3054,7 +3054,7 @@
         }
       },
       {
-        "id": "70e0aa6c-d288-4cb0-98d9-a2ff1c8fa94f",
+        "id": "09a632fb-8de8-4f58-8ab5-66d7da7a6808",
         "path": "/ui/InventoryGroup/Window/Tab4",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -3145,7 +3145,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b50033003cdb5aba40b0d5b4"
+                "DataId": "00000001b5003300a68400963711db9d"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -3303,7 +3303,7 @@
         }
       },
       {
-        "id": "c5e3e13f-db74-407d-b313-cee6945be8d3",
+        "id": "29214fe7-6b11-418f-bb1b-6c1a832632a6",
         "path": "/ui/InventoryGroup/Window/Tab4/Sel",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -3394,7 +3394,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a70edbf3249eddd9"
+                "DataId": "00000001b5003300ca4a5f44b1c59736"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -3454,7 +3454,7 @@
         }
       },
       {
-        "id": "d64aaeaf-21b4-4c91-a8c3-825c58ea46b9",
+        "id": "69e6c1d8-2960-4ac6-bf8e-f2e130061ec2",
         "path": "/ui/InventoryGroup/Window/Tab4/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -3649,7 +3649,7 @@
         }
       },
       {
-        "id": "d0dfe3e3-8fd8-4cca-9228-e489bad812b2",
+        "id": "be127e63-fb3e-4cc9-bab0-a80696726064",
         "path": "/ui/InventoryGroup/Window/Tab5",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -3740,7 +3740,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b50033003cdb5aba40b0d5b4"
+                "DataId": "00000001b5003300a68400963711db9d"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -3898,7 +3898,7 @@
         }
       },
       {
-        "id": "e8c79528-33ec-43f2-b3d8-51a0692f25df",
+        "id": "660f097e-7c6a-4256-b8d2-53a91665409b",
         "path": "/ui/InventoryGroup/Window/Tab5/Sel",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -3989,7 +3989,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a70edbf3249eddd9"
+                "DataId": "00000001b5003300ca4a5f44b1c59736"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -4049,7 +4049,7 @@
         }
       },
       {
-        "id": "9626a853-c31f-41a5-aeb7-9f5e3a899b95",
+        "id": "b154f70d-70bd-4338-9ae7-9fb6ca8d7e94",
         "path": "/ui/InventoryGroup/Window/Tab5/Label",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -4244,7 +4244,7 @@
         }
       },
       {
-        "id": "b9fbca69-d272-4a24-8e26-744c83fbbcfa",
+        "id": "57a3ecdc-ccd8-4c20-87e6-cd6e351b6852",
         "path": "/ui/InventoryGroup/Window/Slots",
         "componentNames": "MOD.Core.UITransformComponent",
         "jsonString": {
@@ -4335,9 +4335,9 @@
         }
       },
       {
-        "id": "5b3267d2-53c2-4574-aeb3-56bb0fbb1b7b",
+        "id": "f6119a20-658c-4adc-a19f-0b10d117b398",
         "path": "/ui/InventoryGroup/Window/Slots/S0",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S0",
           "path": "/ui/InventoryGroup/Window/Slots/S0",
@@ -4426,7 +4426,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -4480,13 +4480,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "cbb6ef20-af88-4a76-9734-7bce53f07c72",
+        "id": "82d0dc7b-3e3b-4a69-be2f-1c5a8af45b67",
         "path": "/ui/InventoryGroup/Window/Slots/S0/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -4637,7 +4641,7 @@
         }
       },
       {
-        "id": "f3f4559f-6e02-43e8-92aa-cc37009ef14b",
+        "id": "256215b0-44ec-4940-af19-261f13d48eac",
         "path": "/ui/InventoryGroup/Window/Slots/S0/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -4832,9 +4836,9 @@
         }
       },
       {
-        "id": "77eddf4b-0f3b-44ec-939e-e64e7140afb3",
+        "id": "60fe687e-8356-451c-b210-825498a3d4a5",
         "path": "/ui/InventoryGroup/Window/Slots/S1",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S1",
           "path": "/ui/InventoryGroup/Window/Slots/S1",
@@ -4923,7 +4927,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -4977,13 +4981,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "6746a05a-33e5-4cca-8b9f-5a138657d84a",
+        "id": "cc5f48bf-b6f9-4567-8fde-c07781bb7313",
         "path": "/ui/InventoryGroup/Window/Slots/S1/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -5134,7 +5142,7 @@
         }
       },
       {
-        "id": "ae1c0258-da40-4769-b00d-09d6423a5e59",
+        "id": "f8dff395-7fe3-472c-af83-2818b5a4e689",
         "path": "/ui/InventoryGroup/Window/Slots/S1/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -5329,9 +5337,9 @@
         }
       },
       {
-        "id": "97837249-b508-419c-8dcd-e0fc45220f5f",
+        "id": "935661b2-bb94-4019-bb47-905de92ca704",
         "path": "/ui/InventoryGroup/Window/Slots/S2",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S2",
           "path": "/ui/InventoryGroup/Window/Slots/S2",
@@ -5420,7 +5428,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -5474,13 +5482,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "f75ebadb-3caa-46d3-998e-663dc23499d9",
+        "id": "3b777d76-3f12-4972-bf02-a03361924643",
         "path": "/ui/InventoryGroup/Window/Slots/S2/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -5631,7 +5643,7 @@
         }
       },
       {
-        "id": "023a8b63-b129-471d-8898-a4937722abb6",
+        "id": "cb262af6-5605-4a48-bb6e-324baa54d578",
         "path": "/ui/InventoryGroup/Window/Slots/S2/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -5826,9 +5838,9 @@
         }
       },
       {
-        "id": "9609677a-32b1-4b77-9c7d-904c7477f2b2",
+        "id": "d53364b1-5df7-4b9a-b144-0c8b22b13c97",
         "path": "/ui/InventoryGroup/Window/Slots/S3",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S3",
           "path": "/ui/InventoryGroup/Window/Slots/S3",
@@ -5917,7 +5929,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -5971,13 +5983,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "bf475476-8dc8-44a6-88d6-605a4e425625",
+        "id": "d0350e71-3f60-4e95-8e1f-e4bc3f8cf295",
         "path": "/ui/InventoryGroup/Window/Slots/S3/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -6128,7 +6144,7 @@
         }
       },
       {
-        "id": "ede17191-bf9a-4388-b4ef-e9863f4a9ad8",
+        "id": "38c58687-ac30-493d-9ff4-32e10389bf88",
         "path": "/ui/InventoryGroup/Window/Slots/S3/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -6323,9 +6339,9 @@
         }
       },
       {
-        "id": "13aed7b6-1860-4d85-a2cf-0afcdd0777ca",
+        "id": "bd2f8f16-7bf1-41bb-9ca3-5e972d0b6047",
         "path": "/ui/InventoryGroup/Window/Slots/S4",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S4",
           "path": "/ui/InventoryGroup/Window/Slots/S4",
@@ -6414,7 +6430,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -6468,13 +6484,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "c9a21d02-cd31-437e-ad17-0d55a0999648",
+        "id": "4b8f0545-9a2d-487c-a95c-7ca59938ad4d",
         "path": "/ui/InventoryGroup/Window/Slots/S4/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -6625,7 +6645,7 @@
         }
       },
       {
-        "id": "9993fd91-bc65-4bf2-893c-cc3e450d6d1b",
+        "id": "5d32d49a-7bdf-4b9c-8fbd-068d7b2690fc",
         "path": "/ui/InventoryGroup/Window/Slots/S4/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -6820,9 +6840,9 @@
         }
       },
       {
-        "id": "b592997a-1aef-4571-8412-4141f64c5b37",
+        "id": "3fbf77d2-3e15-4717-9b83-1ad82a551e0e",
         "path": "/ui/InventoryGroup/Window/Slots/S5",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S5",
           "path": "/ui/InventoryGroup/Window/Slots/S5",
@@ -6911,7 +6931,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -6965,13 +6985,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "1b84be1b-e08d-4eaa-baf2-998ff80fdfc4",
+        "id": "9baf39b1-81f3-4c37-8251-d3f264abd5b5",
         "path": "/ui/InventoryGroup/Window/Slots/S5/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -7122,7 +7146,7 @@
         }
       },
       {
-        "id": "44e5284d-6454-4c8f-bd10-3377a20607bf",
+        "id": "d010919a-ffae-4961-9331-335ce8285d83",
         "path": "/ui/InventoryGroup/Window/Slots/S5/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -7317,9 +7341,9 @@
         }
       },
       {
-        "id": "786af808-2c55-4c0a-abb2-1eda26eed49b",
+        "id": "ea62cb01-e59b-46eb-8818-7e985895bfc9",
         "path": "/ui/InventoryGroup/Window/Slots/S6",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S6",
           "path": "/ui/InventoryGroup/Window/Slots/S6",
@@ -7408,7 +7432,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -7462,13 +7486,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "c000ab0f-98d0-45b1-a506-8277aeed2228",
+        "id": "4359bb2c-8e5c-4323-bdcb-abae3c9ca771",
         "path": "/ui/InventoryGroup/Window/Slots/S6/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -7619,7 +7647,7 @@
         }
       },
       {
-        "id": "233f1e44-47c6-4964-a176-6ffe4944a678",
+        "id": "2290e595-b477-417a-824b-d54facb2a267",
         "path": "/ui/InventoryGroup/Window/Slots/S6/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -7814,9 +7842,9 @@
         }
       },
       {
-        "id": "25c74521-f7e2-444f-833d-9e3d6a1f045d",
+        "id": "35875146-183e-4a84-9e78-0a825420915d",
         "path": "/ui/InventoryGroup/Window/Slots/S7",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S7",
           "path": "/ui/InventoryGroup/Window/Slots/S7",
@@ -7905,7 +7933,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -7959,13 +7987,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "74dcb081-f49a-4925-954c-bad787ed6473",
+        "id": "8391488b-0da6-4211-a3f6-76f5c9eddf8a",
         "path": "/ui/InventoryGroup/Window/Slots/S7/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -8116,7 +8148,7 @@
         }
       },
       {
-        "id": "51de376a-e58e-4213-84eb-a97ac9e60473",
+        "id": "e69a02a2-4a29-4ef2-af11-fa5f90ade71f",
         "path": "/ui/InventoryGroup/Window/Slots/S7/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -8311,9 +8343,9 @@
         }
       },
       {
-        "id": "c0afe32a-1e4c-4d56-9b76-4d016b26e80f",
+        "id": "1574bfcd-2853-47f3-8333-0a9263ba4745",
         "path": "/ui/InventoryGroup/Window/Slots/S8",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S8",
           "path": "/ui/InventoryGroup/Window/Slots/S8",
@@ -8402,7 +8434,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -8456,13 +8488,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "79cc4ee0-145d-47a5-9771-142d674e30d1",
+        "id": "8fcb15c7-ca56-472d-9519-8b6fcbdb4daf",
         "path": "/ui/InventoryGroup/Window/Slots/S8/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -8613,7 +8649,7 @@
         }
       },
       {
-        "id": "7fe1b53c-9822-45e4-b96f-759387ee5d85",
+        "id": "7f418867-64dd-44fc-90cb-ee93f6d4dbd5",
         "path": "/ui/InventoryGroup/Window/Slots/S8/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -8808,9 +8844,9 @@
         }
       },
       {
-        "id": "135fd67a-cc32-4d91-8544-bce31cec6ed0",
+        "id": "82071a06-077d-42ff-a998-ddccaf160bf8",
         "path": "/ui/InventoryGroup/Window/Slots/S9",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S9",
           "path": "/ui/InventoryGroup/Window/Slots/S9",
@@ -8899,7 +8935,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -8953,13 +8989,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "ccc98798-c981-4ef0-b4e8-a68d3be31b87",
+        "id": "698b1765-c3cf-4e05-a5ef-7ad09f13a5cf",
         "path": "/ui/InventoryGroup/Window/Slots/S9/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -9110,7 +9150,7 @@
         }
       },
       {
-        "id": "2f1007c4-d118-4103-a330-d9c9c42bed08",
+        "id": "51f58b9c-2f71-4c59-8e04-de94c19bf513",
         "path": "/ui/InventoryGroup/Window/Slots/S9/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -9305,9 +9345,9 @@
         }
       },
       {
-        "id": "beaaf8b2-afa5-4244-a534-36e339753afd",
+        "id": "b8ac257e-97e0-4738-a7d1-2e9394bea885",
         "path": "/ui/InventoryGroup/Window/Slots/S10",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S10",
           "path": "/ui/InventoryGroup/Window/Slots/S10",
@@ -9396,7 +9436,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -9450,13 +9490,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "9b16f832-1dfc-4e80-a53f-b2f65baddf10",
+        "id": "42b2c910-a9b8-4bda-9380-2ff0ef1d5a57",
         "path": "/ui/InventoryGroup/Window/Slots/S10/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -9607,7 +9651,7 @@
         }
       },
       {
-        "id": "2fa4470f-3d88-43e1-9493-abb6a287dbfa",
+        "id": "dbd81745-29e1-49bd-86ad-7b8d87b7b968",
         "path": "/ui/InventoryGroup/Window/Slots/S10/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -9802,9 +9846,9 @@
         }
       },
       {
-        "id": "9b461d16-2b14-43bc-aaf5-9b7200caaad5",
+        "id": "db102e69-72f4-40de-8512-5002988feeb8",
         "path": "/ui/InventoryGroup/Window/Slots/S11",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S11",
           "path": "/ui/InventoryGroup/Window/Slots/S11",
@@ -9893,7 +9937,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -9947,13 +9991,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "6e9f82dc-23c4-4dbd-a254-593e599107be",
+        "id": "d7743f14-ba35-4dd1-9177-7438fe04fa98",
         "path": "/ui/InventoryGroup/Window/Slots/S11/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -10104,7 +10152,7 @@
         }
       },
       {
-        "id": "e80b0dc0-71a8-405c-a0e9-64d2465bcd9a",
+        "id": "e74c8090-e2ea-4ce1-8e6d-aa6966f01f17",
         "path": "/ui/InventoryGroup/Window/Slots/S11/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -10299,9 +10347,9 @@
         }
       },
       {
-        "id": "c00d00b2-3920-416c-8b13-7e23c36b5435",
+        "id": "a704313b-d239-47b3-8d86-a6b9288894af",
         "path": "/ui/InventoryGroup/Window/Slots/S12",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S12",
           "path": "/ui/InventoryGroup/Window/Slots/S12",
@@ -10390,7 +10438,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -10444,13 +10492,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "3e8c82ca-0752-405f-98cf-dbb8c9912e93",
+        "id": "0a255f44-bd1d-41d6-b25d-80515ca9e6f6",
         "path": "/ui/InventoryGroup/Window/Slots/S12/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -10601,7 +10653,7 @@
         }
       },
       {
-        "id": "9dcf9d88-4602-498f-addc-4833c64aa1c9",
+        "id": "2e9b2bce-1cfb-4547-8a01-5322b4542527",
         "path": "/ui/InventoryGroup/Window/Slots/S12/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -10796,9 +10848,9 @@
         }
       },
       {
-        "id": "74dc3125-5ef9-4fae-9357-6f42c35623eb",
+        "id": "84a77abd-8efc-40bf-a676-55804cf84a54",
         "path": "/ui/InventoryGroup/Window/Slots/S13",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S13",
           "path": "/ui/InventoryGroup/Window/Slots/S13",
@@ -10887,7 +10939,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -10941,13 +10993,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "90fca4d7-b798-4d0c-9808-2951a2e21200",
+        "id": "1b1d1f76-96a0-4466-bf75-6ae556e3be46",
         "path": "/ui/InventoryGroup/Window/Slots/S13/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -11098,7 +11154,7 @@
         }
       },
       {
-        "id": "f5ebfb39-0621-4898-8c82-ae9aa54a56dc",
+        "id": "2d73b74b-c448-4c51-ac70-1d6ae99c5fe8",
         "path": "/ui/InventoryGroup/Window/Slots/S13/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -11293,9 +11349,9 @@
         }
       },
       {
-        "id": "9ef5ab0d-95e0-44fb-8a40-c5df9bf56bda",
+        "id": "978a7872-e7f7-4923-a3e0-72550d8a443d",
         "path": "/ui/InventoryGroup/Window/Slots/S14",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S14",
           "path": "/ui/InventoryGroup/Window/Slots/S14",
@@ -11384,7 +11440,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -11438,13 +11494,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "8f6ef903-d577-404f-b12b-a2daecbc4525",
+        "id": "52658d06-1777-42d6-b621-3fb182ce682b",
         "path": "/ui/InventoryGroup/Window/Slots/S14/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -11595,7 +11655,7 @@
         }
       },
       {
-        "id": "649acb8d-f4aa-4dce-91b6-7d44db697b86",
+        "id": "323e4b5c-bfdd-4017-bfd2-f03fb665f596",
         "path": "/ui/InventoryGroup/Window/Slots/S14/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -11790,9 +11850,9 @@
         }
       },
       {
-        "id": "ee44d426-d90e-4860-86b4-d2250f938b81",
+        "id": "c99a8a11-ecc9-4968-93d1-54a3490a0f66",
         "path": "/ui/InventoryGroup/Window/Slots/S15",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S15",
           "path": "/ui/InventoryGroup/Window/Slots/S15",
@@ -11881,7 +11941,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -11935,13 +11995,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "af6f15bf-bb02-4add-88c3-10d102596c5b",
+        "id": "bb0c85c3-2a0a-4049-a29d-ad7850c586d4",
         "path": "/ui/InventoryGroup/Window/Slots/S15/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -12092,7 +12156,7 @@
         }
       },
       {
-        "id": "88386eba-f341-4b1f-9395-493faed28a7b",
+        "id": "efc464f2-3bf4-430f-a60b-2165aa9bccf3",
         "path": "/ui/InventoryGroup/Window/Slots/S15/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -12287,9 +12351,9 @@
         }
       },
       {
-        "id": "802df438-1680-4dc6-b9e0-079f11b08345",
+        "id": "42c20015-b03a-407f-99c6-b6b0d17ede12",
         "path": "/ui/InventoryGroup/Window/Slots/S16",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S16",
           "path": "/ui/InventoryGroup/Window/Slots/S16",
@@ -12378,7 +12442,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -12432,13 +12496,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "42652754-b50b-4730-8ca0-70f409dcabbd",
+        "id": "19270f6d-da0f-49e2-8747-8f541d7717fb",
         "path": "/ui/InventoryGroup/Window/Slots/S16/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -12589,7 +12657,7 @@
         }
       },
       {
-        "id": "d82b1b18-f568-4c2d-b50f-0db9fe390764",
+        "id": "7ae7b483-9559-407f-a5c1-d899ed69c548",
         "path": "/ui/InventoryGroup/Window/Slots/S16/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -12784,9 +12852,9 @@
         }
       },
       {
-        "id": "0a13b9d8-a4bc-4974-a58c-b08c5bef9441",
+        "id": "ade0658f-8399-4cf5-8768-eb125553d4f9",
         "path": "/ui/InventoryGroup/Window/Slots/S17",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S17",
           "path": "/ui/InventoryGroup/Window/Slots/S17",
@@ -12875,7 +12943,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -12929,13 +12997,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "1227b2d0-ed0a-4902-899b-ab56f6a8518a",
+        "id": "d87ac1be-3937-4d9a-ba6d-7a90d8643687",
         "path": "/ui/InventoryGroup/Window/Slots/S17/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -13086,7 +13158,7 @@
         }
       },
       {
-        "id": "ec1a5e1a-5956-4a89-b695-f0ee4f8c9d31",
+        "id": "3490bd86-a4aa-414d-a49a-39aee0036f32",
         "path": "/ui/InventoryGroup/Window/Slots/S17/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -13281,9 +13353,9 @@
         }
       },
       {
-        "id": "ed028602-69c4-4b5e-ae45-9aa3e1454be9",
+        "id": "aa245636-2d18-4a83-bf20-5ad012fbadbe",
         "path": "/ui/InventoryGroup/Window/Slots/S18",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S18",
           "path": "/ui/InventoryGroup/Window/Slots/S18",
@@ -13372,7 +13444,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -13426,13 +13498,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "88d45037-fc8c-496a-9db9-c2755a1ff231",
+        "id": "51565aec-6909-4908-a2f6-2ead13f440cc",
         "path": "/ui/InventoryGroup/Window/Slots/S18/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -13583,7 +13659,7 @@
         }
       },
       {
-        "id": "882e4f8b-c1cb-43a1-91ef-6433bfc26f24",
+        "id": "8115ccf2-6f64-40a6-be9f-bc5ea13e91f9",
         "path": "/ui/InventoryGroup/Window/Slots/S18/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -13778,9 +13854,9 @@
         }
       },
       {
-        "id": "5da7175a-418f-435e-a779-25510e606325",
+        "id": "86704524-46fb-4a57-8bf9-de53e976de37",
         "path": "/ui/InventoryGroup/Window/Slots/S19",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S19",
           "path": "/ui/InventoryGroup/Window/Slots/S19",
@@ -13869,7 +13945,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -13923,13 +13999,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "f55b0d8f-9e06-479f-9676-27e3d79dccce",
+        "id": "5719e185-912e-4265-8789-fc47972cc87d",
         "path": "/ui/InventoryGroup/Window/Slots/S19/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -14080,7 +14160,7 @@
         }
       },
       {
-        "id": "ca7535ca-3d41-4c7d-aec1-203f00a58e80",
+        "id": "526b3252-7351-4368-8d93-cad570cf1252",
         "path": "/ui/InventoryGroup/Window/Slots/S19/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -14275,9 +14355,9 @@
         }
       },
       {
-        "id": "ae921932-4067-4b0e-b9ce-d80f66fb3ac6",
+        "id": "9e17f99c-5085-41b2-b1e5-e8995e683aaf",
         "path": "/ui/InventoryGroup/Window/Slots/S20",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S20",
           "path": "/ui/InventoryGroup/Window/Slots/S20",
@@ -14366,7 +14446,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -14420,13 +14500,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "2b8ccfc0-fb63-4803-9b57-8e41fb1a4606",
+        "id": "bef89374-da53-433c-b9e1-fe008da12495",
         "path": "/ui/InventoryGroup/Window/Slots/S20/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -14577,7 +14661,7 @@
         }
       },
       {
-        "id": "a6bcd5d3-48dd-41d2-a544-967078af16cc",
+        "id": "1dd40147-3d1e-4995-aac9-9566920b8cc7",
         "path": "/ui/InventoryGroup/Window/Slots/S20/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -14772,9 +14856,9 @@
         }
       },
       {
-        "id": "4003a4d5-f083-46c9-9636-25559e72e89e",
+        "id": "aa86ff62-3768-4819-af00-5b647ea0eeac",
         "path": "/ui/InventoryGroup/Window/Slots/S21",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S21",
           "path": "/ui/InventoryGroup/Window/Slots/S21",
@@ -14863,7 +14947,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -14917,13 +15001,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "2e583859-dcea-48ac-a107-89856c32decd",
+        "id": "158e582f-820f-43ea-9848-a779823dc241",
         "path": "/ui/InventoryGroup/Window/Slots/S21/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -15074,7 +15162,7 @@
         }
       },
       {
-        "id": "1978896f-b5e4-48a3-a9d5-f3e59bf8bba7",
+        "id": "8e41bc3c-bea3-4ed2-bba6-81dc696b9ce6",
         "path": "/ui/InventoryGroup/Window/Slots/S21/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -15269,9 +15357,9 @@
         }
       },
       {
-        "id": "6fd4315d-b78f-4798-952d-8a9402f420cc",
+        "id": "782683ab-f57c-42b3-80a1-5eae01d94e3d",
         "path": "/ui/InventoryGroup/Window/Slots/S22",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S22",
           "path": "/ui/InventoryGroup/Window/Slots/S22",
@@ -15360,7 +15448,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -15414,13 +15502,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "a0ac6d9c-2817-46b4-b339-0f1ce676a602",
+        "id": "e5d59733-59c0-4d54-8d70-7907cfb64de8",
         "path": "/ui/InventoryGroup/Window/Slots/S22/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -15571,7 +15663,7 @@
         }
       },
       {
-        "id": "7cb5638a-e7c3-461c-85ff-d6db6016a6d1",
+        "id": "44767a63-c880-4385-9935-e4e93a5c0d3e",
         "path": "/ui/InventoryGroup/Window/Slots/S22/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -15766,9 +15858,9 @@
         }
       },
       {
-        "id": "13dbcbb4-afba-434b-aa6a-d5dd99a48067",
+        "id": "2c1d24eb-5d72-47e1-8819-25b63fad784c",
         "path": "/ui/InventoryGroup/Window/Slots/S23",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "S23",
           "path": "/ui/InventoryGroup/Window/Slots/S23",
@@ -15857,7 +15949,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300a444438ee3682dc2"
+                "DataId": "00000001b5003300605fc012e2fd0bab"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -15911,13 +16003,17 @@
               "RaycastTarget": true,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "b3eca898-9727-4b13-a3e5-415f5d8e798a",
+        "id": "ca2fa3c6-185a-4387-82b9-e227da9a7f4b",
         "path": "/ui/InventoryGroup/Window/Slots/S23/Icon",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -16068,7 +16164,7 @@
         }
       },
       {
-        "id": "ce401d9c-3770-42bf-9f64-feedd8ff5a96",
+        "id": "bea7eb1e-9efb-4956-bccc-ce1ff3bf3f22",
         "path": "/ui/InventoryGroup/Window/Slots/S23/Count",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -16263,7 +16359,7 @@
         }
       },
       {
-        "id": "5348250b-79c6-4de0-8c48-1007e4884ee7",
+        "id": "fe4175a8-d4aa-4445-8b61-f6a9f0fea733",
         "path": "/ui/InventoryGroup/Window/ScrollUp",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -16512,7 +16608,7 @@
         }
       },
       {
-        "id": "5e6543db-c9bb-4b18-98cd-8eb7c1db02e7",
+        "id": "3def8730-c9d5-4e57-8d77-b8408eeed408",
         "path": "/ui/InventoryGroup/Window/ScrollDown",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -16761,7 +16857,7 @@
         }
       },
       {
-        "id": "abe4ff31-c427-426d-8c6d-6dcd337a1ed8",
+        "id": "ace8aa27-cbc9-40dd-83b1-a99910203f4c",
         "path": "/ui/InventoryGroup/Window/Track",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -16916,7 +17012,7 @@
         }
       },
       {
-        "id": "8f3ece75-91ca-499f-b48a-ad90fdcff54a",
+        "id": "ae210ee2-1e11-4a24-bffb-4ca7d49e693a",
         "path": "/ui/InventoryGroup/Window/Track/Thumb",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -17007,7 +17103,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "00000001b5003300f7eec3955bc0a085"
+                "DataId": "00000001b500330022608d9bc415cc19"
               },
               "IgnoreMapLayerCheck": false,
               "LocalPosition": {
@@ -17071,7 +17167,7 @@
         }
       },
       {
-        "id": "3364c41f-8de6-467a-bb8c-4cb6c1c18b2b",
+        "id": "c7edefa9-8085-469e-a44f-aa9e4dfa88b6",
         "path": "/ui/InventoryGroup/Window/MesoLabel",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -17266,7 +17362,7 @@
         }
       },
       {
-        "id": "fd94206c-62f5-4f55-b147-560d14f37674",
+        "id": "e87f4635-9657-4ee4-b829-573ec01c28d1",
         "path": "/ui/InventoryGroup/Window/MesoValue",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -17461,7 +17557,7 @@
         }
       },
       {
-        "id": "7b00a037-e654-44bb-acff-13dba2a2b050",
+        "id": "275fd900-a7a3-49f2-8bb9-8ac30813fc45",
         "path": "/ui/InventoryGroup/Window/PointLabel",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -17656,7 +17752,7 @@
         }
       },
       {
-        "id": "7498e1bf-f4ca-4172-b6c9-4dc6476317e0",
+        "id": "ce480899-99e5-42ec-9a41-1990fef71ffe",
         "path": "/ui/InventoryGroup/Window/PointValue",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -17851,7 +17947,7 @@
         }
       },
       {
-        "id": "9190d33a-2a8a-4567-86f7-29f76a467880",
+        "id": "40e06274-25d5-4917-86b7-55da79342a8f",
         "path": "/ui/InventoryGroup/Window/SmallBtn0",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -18100,7 +18196,7 @@
         }
       },
       {
-        "id": "e6dfb8cc-940c-4bd0-8ef5-c87a8853600d",
+        "id": "13c3ff63-fd6a-4c88-873d-2f7ad6bd6744",
         "path": "/ui/InventoryGroup/Window/SmallBtn1",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -18349,7 +18445,7 @@
         }
       },
       {
-        "id": "a93cb81f-f3b9-42c9-96d5-a961d41ad46d",
+        "id": "77351c69-6f9c-4e4a-8123-b5fc58e7a31e",
         "path": "/ui/InventoryGroup/Window/ActionBtn0",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -18598,7 +18694,7 @@
         }
       },
       {
-        "id": "6dc7965a-a6ba-4a5e-aed3-c7a58eeaa589",
+        "id": "dc5fa105-5e8c-408f-86cb-550739c1c6c9",
         "path": "/ui/InventoryGroup/Window/ActionBtn1",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -18847,7 +18943,7 @@
         }
       },
       {
-        "id": "96e93a4d-5b95-45ca-9182-7ab265b03d5b",
+        "id": "ffea323e-8c3d-44be-b498-d433c2e8d0b1",
         "path": "/ui/InventoryGroup/Window/ActionBtn2",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -19096,7 +19192,7 @@
         }
       },
       {
-        "id": "589a84aa-06ea-4924-92f3-edaa0d49d2a6",
+        "id": "efe3a312-b88c-4967-a7e8-ff2263ae6693",
         "path": "/ui/InventoryGroup/Window/ActionBtn3",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -19345,7 +19441,7 @@
         }
       },
       {
-        "id": "6e5b2a96-63c5-4cb7-b2e8-5bd6cd070ca2",
+        "id": "f623f1d6-dd45-4ea7-8f4d-35feffe976d5",
         "path": "/ui/InventoryGroup/Window/ActionBtn4",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -19594,7 +19690,7 @@
         }
       },
       {
-        "id": "809fafc0-943c-400e-96df-8f5ef5ca4ed9",
+        "id": "7dbfec65-e981-4507-81c4-41d93f287db2",
         "path": "/ui/InventoryGroup/Window/ActionBtn5",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -19843,7 +19939,7 @@
         }
       },
       {
-        "id": "6c36882f-aaf3-4812-b6a7-d2b54d445997",
+        "id": "39923202-6c7b-4edf-871b-df1734fbe84c",
         "path": "/ui/InventoryGroup/Window/ActionBtn6",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
@@ -20092,7 +20188,7 @@
         }
       },
       {
-        "id": "03c2ad23-65e2-4c0b-a049-42e1c119e965",
+        "id": "9f078e2b-9d35-4099-ad81-bd8994bb185f",
         "path": "/ui/InventoryGroup/Window/Toast",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -20243,7 +20339,7 @@
         }
       },
       {
-        "id": "0425c4c0-6b6f-44c5-99ed-5ff7f9a1a00e",
+        "id": "52cdd227-1d58-4d15-83bd-6d7688e07b4b",
         "path": "/ui/InventoryGroup/Window/Toast/Text",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
@@ -20438,7 +20534,7 @@
         }
       },
       {
-        "id": "10c038c0-edd2-42f4-810e-2bdbb5bedbc7",
+        "id": "05edd4f1-83f3-43d3-8b52-c9a0c0036286",
         "path": "/ui/InventoryGroup/Controller",
         "componentNames": "MOD.Core.UITransformComponent,script.InventoryUI",
         "jsonString": {
