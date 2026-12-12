@@ -238,12 +238,14 @@ tlabel("Window/QuickLabel", "auction_quickSearch", TL(41, 56, 60, 24), { size: 1
 input("Window/QuickInput", "quickInput", TL(106, 56, 281, 23), 10);
 checkbox("Window/ExactCheck", "hdrCheckOff", "hdrCheckOn", 397, 61, true);
 tlabel("Window/ExactLabel", "auction_exactMatch", TL(417, 57, 220, 22), { size: 13, color: "#b8b8b8", align: 3 });
-// 오른쪽: 닉네임, 메소, SLOT (오른쪽 끝 시스템 버튼 자리는 비워 둔다)
-label("Window/Nickname", "", TR(389, 55, 200, 28), { size: u(15), color: "#f0c000", bold: true, align: 5, overflow: 1 });
-img("Window/Meso", "mesoField", TR(216, 56, 160, 27));
+// 오른쪽: 닉네임, 메소, SLOT. 원작은 오른쪽 끝에 시스템 버튼 자리가 있지만, 여기는 창 모드라 그 자리를 두지 않고
+// SLOT 오른쪽 끝을 완료 탭 오른쪽 끝(창 오른쪽에서 5)에 맞춘다. 세 요소 사이 간격은 원작 그대로다.
+const HDR_R = 5;
+label("Window/Nickname", "", TR(HDR_R + 254, 55, 200, 28), { size: u(15), color: "#f0c000", bold: true, align: 5, overflow: 1 });
+img("Window/Meso", "mesoField", TR(HDR_R + 81, 56, 160, 27));
 imgAt("Window/Meso/Coin", "coin", 3, 3);
 label("Window/Meso/Value", "0", TL(28, 0, 127, 27), { size: u(13), bold: true, align: 5 });
-imgBtn("Window/SlotBtn", "slot", TR(135, 55, 69, 30));
+imgBtn("Window/SlotBtn", "slot", TR(HDR_R, 55, 69, 30));
 
 // 탭 다섯 개: 왼쪽 15, 너비 244, 간격 250(사이 6), 높이 46. 원작 25·26번 화면의 선택된 탭에서 잰 값.
 // 아이콘+글자 묶음의 가운데는 원작에서 잰 탭 가운데와 글자 그림 가운데의 차이다. 글자는 흰색 17.
