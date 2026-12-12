@@ -536,7 +536,7 @@ fitLeft(`${TIP}/GradeRight`, TIP_W - GRADE_IN - EDGE, EDGE, GRADE_IN, GRADE_IN, 
   const q = `${TIP}/${name}`;
   b.empty(q, TL(0, 0, TIP_W, 60));
   flat(`${q}/Line`, TL(8, 0, TIP_W - 16, 1.4), WHITE);
-  b.sprite(`${q}/Icon`, { ...TL(8, 6, 17, 17), color: WHITE, sprite_type: 0, raycast: false });
+  b.sprite(`${q}/Icon`, { ...TL(8, 5, 17, 18), color: WHITE, sprite_type: 0, raycast: false });
   b.patch(`${q}/Icon`, { enable: false });
   label(`${q}/Title`, "", TL(29, 5, 300, 19), { size: u(13), bold: true, align: 3 });
   label(`${q}/Lines`, "", TL(10, 26, TIP_W - 20, 16), { size: u(13), align: 0, overflow: 0 });

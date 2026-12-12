@@ -56,10 +56,10 @@ script AuctionUI extends Component
 	property Color gradeUnique = Color(1, 0.8, 0, 1)
 	property Color gradeLegendary = Color(0, 1, 0, 1)
 	-- 잠재옵션 제목 앞 등급 아이콘(R·E·U·L) RUID. 그림을 받으면 채운다. 비어 있으면 아이콘을 끈다.
-	property string iconRare = ""
-	property string iconEpic = ""
-	property string iconUnique = ""
-	property string iconLegendary = ""
+	property string iconRare = "00000001b5003300c06bcb37aa1485b8"
+	property string iconEpic = "00000001b500330010f32c0326256c9c"
+	property string iconUnique = "00000001b5003300f2a20f6c6aebb208"
+	property string iconLegendary = "00000001b50033004a6a3ff525c9432a"
 
 	-- 쪽 넘기기 그림(원작에서 자른 그룹 리소스). 처음/이전의 켜진 그림은 다음/마지막을 좌우로 뒤집어 쓴다.
 	property string ruidNext = "00000001b4003300de9ded93e37103df"
