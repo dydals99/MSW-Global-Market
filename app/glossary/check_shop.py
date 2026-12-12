@@ -4,7 +4,7 @@ python check_shop.py            저장해 둔 근거(evidence_shop.json)와 대�
 python check_shop.py --fetch    게임 데이터를 다시 조회해 근거를 새로 만든 뒤 대조
 
 아이템마다 한 줄이고, 가격·잠재능력처럼 매물마다 다른 값은 넣지 않는다.
-공식 설명이 없는 칸은 한국어 설명을 직역해 넣고 descTranslated에 그 언어를 적는다(스페인어는 공식 데이터가 없어 모두 직역).
+설명의 줄바꿈은 \\n, 주황 글씨는 #c…#로 적는다. 공식 설명이 없는 칸은 한국어 설명을 직역해 넣고 descTranslated에 그 언어를 적는다(스페인어는 공식 데이터가 없어 모두 직역).
 """
 
 import argparse
@@ -32,6 +32,8 @@ STATS = {
     "incPAD": "attack", "incMAD": "magicAttack", "incPDD": "defense", "bdR": "bossDamage", "imdR": "ignoreDefense",
     "success": "successRate", "hp": "hpRecover", "hpR": "hpRecoverRate", "mpR": "mpRecoverRate",
 }
+# 클라이언트의 착용 조건 → ShopItems 열
+REQ_STATS = {"reqSTR": "reqStr", "reqDEX": "reqDex", "reqINT": "reqInt", "reqLUK": "reqLuk", "reqPOP": "reqPop"}
 # 클라이언트의 세부 분류 → 필터에 쓰는 종류
 TYPES = {
     "weapon": {
@@ -54,9 +56,14 @@ JOBS = {1: "warrior", 2: "magician", 4: "bowman", 8: "thief", 16: "pirate"}
 
 
 def clean(text):
-    """색 표시(#c…#)와 줄바꿈 기호를 지워 한 줄로 만든다."""
-    text = re.sub(r"\\r|\\n|[\r\n]", " ", text or "")
-    return re.sub(r"\s+", " ", text.replace("#c", "").replace("#", "")).strip()
+    """줄바꿈은 \\n 두 글자로 적고, 원작에서 주황 글씨로 보이는 부분의 표시(#c…#)는 남긴다.
+    줄 안의 공백은 하나로 줄이고, 닫는 # 앞의 공백과 빈 #c#는 지운다."""
+    text = re.sub(r"\\r\\n|\\n|\\r|\r\n|[\r\n]", "\n", text or "")
+    text = "\n".join(re.sub(r"[ \t]+", " ", line).strip() for line in text.split("\n"))
+    text = re.sub(r"\s+#(?!c)", "#", text)
+    text = re.sub(r"#c#", "", text)
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    return text.replace("\n", "\\n")
 
 
 def job_names(bits):
@@ -77,6 +84,9 @@ def fetch_item(item_id):
         "type": tab_type[1],
         "job": job_names(meta.get("reqJob") or 0) if is_equip else "",
         "reqLevel": meta.get("reqLevel") or 0,
+        # 설명 창의 REQ STR·DEX·INT·LUK·POP(인기도)과 무기의 공격속도(2 빠름 ~ 9 느림). 소비 아이템은 0
+        "reqStats": {name: (meta.get(key) or 0) if is_equip else 0 for key, name in REQ_STATS.items()},
+        "attackSpeed": (meta.get("attackSpeed") or 0) if tab_type[0] == "weapon" else 0,
         "upgradeSlots": meta.get("tuc") or 0,
         "options": {name: values[key] for key, name in STATS.items() if values.get(key)},
         "tradeBlock": bool(meta.get("tradeBlock") or meta.get("accountSharable")),
@@ -106,6 +116,10 @@ def check(rows, terms, evidence):
         mine = (int(row["reqLevel"]), int(row["upgradeSlots"]), parse_options(row["options"]), row["equipTradeBlock"] == "true")
         if mine != (found["reqLevel"], found["upgradeSlots"], found["options"], found["equipTradeBlock"]):
             errors.append(f"{row['id']}: 레벨, 업그레이드 횟수, 능력치, 장착 시 교환 불가 중 클라이언트와 다른 값이 있음")
+        if any(int(row[name] or 0) != found["reqStats"][name] for name in REQ_STATS.values()):
+            errors.append(f"{row['id']}: 요구 능력치가 클라이언트와 다름 {found['reqStats']}")
+        if int(row["attackSpeed"] or 0) != found["attackSpeed"]:
+            errors.append(f"{row['id']}: 공격속도가 클라이언트와 다름 {found['attackSpeed']}")
         errors += check_desc(row, found)
         # 장비는 아바타 아이템 썸네일, 소비 아이템은 스프라이트를 아이콘으로 쓴다.
         icon = "thumbnail://[0-9a-f]{32}" if row["tab"] != "consume" else "[0-9a-f]{32}"
@@ -125,6 +139,10 @@ def check_desc(row, found):
             errors.append(f"{row['id']} {lang}: 설명이 클라이언트와 다름")
         if lang in translated and (found["desc"][lang] or not row["descKo"] or not row[DESC[lang]]):
             errors.append(f"{row['id']} {lang}: 공식 설명이 있거나 한국어 원문이 없는데 직역으로 표시됨")
+    for lang in translated & set(DESC):
+        # 직역도 한국어 원문과 같은 자리에서 줄을 바꾸고 주황 글씨를 쓴다.
+        if any(row[DESC[lang]].count(mark) != row["descKo"].count(mark) for mark in ("\\n", "#c", "#")):
+            errors.append(f"{row['id']} {lang}: 직역의 줄바꿈이나 주황 표시 수가 한국어 원문과 다름")
     if bool(row["descEs"]) != bool(row["descKo"]) or bool(row["descEs"]) != ("es" in translated):
         errors.append(f"{row['id']} es: 스페인어 직역은 한국어 설명이 있는 아이템에만 넣고 descTranslated에 es를 적음")
     return errors

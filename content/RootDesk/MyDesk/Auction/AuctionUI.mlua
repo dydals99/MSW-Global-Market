@@ -33,6 +33,9 @@ script AuctionUI extends Component
 	property Vector2 dragFrom = Vector2(0, 0)
 	property Vector2 dragWindowFrom = Vector2(0, 0)
 	property integer dragCount = 0
+	-- 설명 창을 띄운 결과 줄 번호(1~6, 없으면 0)와 "준비중입니다." 안내를 닫을 타이머
+	property integer tipIndex = 0
+	property integer toastTimer = 0
 
 	-- 결과 목록 왼쪽 끝(UI 픽셀 = 원작 픽셀). 검색 탭은 필터 오른쪽, 찜목록은 창 왼쪽부터 쓴다.
 	property number resultsLeft = 345
@@ -44,6 +47,9 @@ script AuctionUI extends Component
 	property Color rowBg = Color(0, 0, 0, 0)
 	property Color rowSel = Color(0.25, 0.8, 0.9, 0.22)
 	property Color starOn = Color(1, 0.82, 0.2, 1)
+	-- 아이템 설명 창: 착용할 수 없는 직업(원작 #ff0000), 성장 아이템 줄(ITEM LEV·EXP)
+	property Color tipRed = Color(1, 0, 0, 1)
+	property Color tipGray = Color(0.55, 0.6, 0.65, 1)
 
 	-- 쪽 넘기기 그림(원작에서 자른 그룹 리소스). 처음/이전의 켜진 그림은 다음/마지막을 좌우로 뒤집어 쓴다.
 	property string ruidNext = "00000001b4003300de9ded93e37103df"
@@ -71,8 +77,8 @@ script AuctionUI extends Component
 		for _, t in ipairs(self.tabs) do
 			local key = t.key
 			if key == "price" then
-				-- 시세 탭은 화면에만 있고 누를 수 없다.
-				t.entity.ButtonComponent.Enable = false
+				-- 시세 탭은 아직 없다. 누르면 탭을 바꾸지 않고 "준비중입니다."만 보인다.
+				self:OnClick(t.entity, function() self:ShowToast("price tab") end)
 			else
 				self:OnClick(t.entity, function() self:SelectTab(key) end)
 			end
@@ -101,8 +107,22 @@ script AuctionUI extends Component
 			local index = i + 1
 			table.insert(self.rows, row)
 			self:OnClick(row, function() self:SelectRow(index) end)
-			self:OnClick(row:GetChildByName("Star"), function() self:ToggleWish(index) end)
+			self:OnClick(row:GetChildByName("Star"), function() self:ToggleWishAt(index) end)
+			-- 아이콘에 마우스를 올리면 설명 창을 띄우고, 벗어나면 닫는다.
+			local frame = row:GetChildByName("IconFrame")
+			local enterConn = frame:ConnectEvent(UITouchEnterEvent, function(event) self:ShowTip(index) end)
+			table.insert(self.handlers, { entity = frame, event = UITouchEnterEvent, conn = enterConn })
+			local exitConn = frame:ConnectEvent(UITouchExitEvent, function(event) self:HideTip() end)
+			table.insert(self.handlers, { entity = frame, event = UITouchExitEvent, conn = exitConn })
+			-- 아이콘은 터치를 받는 틀이라 줄 버튼까지 누름이 가지 않을 수 있다. 아이콘을 눌러도 줄을 고른다.
+			local downConn = frame:ConnectEvent(UITouchDownEvent, function(event) self:SelectRow(index) end)
+			table.insert(self.handlers, { entity = frame, event = UITouchDownEvent, conn = downConn })
 		end
+		local actions = "Window/PageSearch/Results/Detail/Actions/"
+		self:OnClick(self:Find(actions .. "WishBtn"), function() self:ToggleWish(self.selectedId) end)
+		self:OnClick(self:Find(actions .. "PriceBtn"), function() self:ShowToast("price search") end)
+		-- 구매는 아직 없다.
+		self:OnClick(self:Find(actions .. "BuyBtn"), function() self:ShowToast("buy") end)
 
 		self:WireFilters()
 		self:WirePager("Window/PageSearch/Results/", function(kind) self:GoPage(kind) end)
@@ -176,6 +196,10 @@ script AuctionUI extends Component
 			end
 		end
 		self.handlers = {}
+		if self.toastTimer ~= 0 then
+			_TimerService:ClearTimer(self.toastTimer)
+			self.toastTimer = 0
+		end
 	end
 
 	@ExecSpace("ClientOnly")
@@ -442,6 +466,7 @@ script AuctionUI extends Component
 	method void Close()
 		-- 창을 닫고 열기 버튼을 보인다.
 		self:CloseDrop()
+		self:HideTip()
 		self:Find("Window").Enable = false
 		self:Find("OpenBtn").Enable = true
 	end
@@ -973,6 +998,10 @@ script AuctionUI extends Component
 			empty.TextGUIRendererComponent.Text = self:L("auction_noResult")
 		end
 		self:RenderDetail()
+		if self.tipIndex > 0 then
+			-- 줄 내용이 바뀌었을 수 있으니 떠 있는 설명 창을 다시 채운다(빈 줄이면 닫힌다).
+			self:ShowTip(self.tipIndex)
+		end
 	end
 
 	@ExecSpace("ClientOnly")
@@ -1004,13 +1033,20 @@ script AuctionUI extends Component
 	end
 
 	@ExecSpace("ClientOnly")
-	method void ToggleWish(integer index)
-		-- 별을 누르면 찜목록에 넣거나 뺀다(이 접속 동안만 기억한다).
+	method void ToggleWishAt(integer index)
+		-- 줄의 별을 누르면 그 줄 아이템을 찜하거나 뺀다.
 		local entry = self.results[(self.page - 1) * self.pageSize + index]
-		if entry == nil then
+		if entry ~= nil then
+			self:ToggleWish(entry.item.id)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ToggleWish(string id)
+		-- 찜목록에 넣거나 뺀다(이 접속 동안만 기억한다). 상세 칸의 찜하기 버튼도 이것을 쓴다.
+		if id == "" then
 			return
 		end
-		local id = entry.item.id
 		if self.wish[id] then
 			self.wish[id] = nil
 		else
@@ -1026,33 +1062,78 @@ script AuctionUI extends Component
 
 	@ExecSpace("ClientOnly")
 	method void RenderDetail()
-		-- 고른 아이템이 있으면 이름·조건·능력치·설명·시세를, 없으면 안내 문구를 보인다.
+		-- 고른 아이템이 있으면 찜하기·시세검색·구매하기 버튼을, 없으면 안내 문구를 보인다.
 		local d = "Window/PageSearch/Results/Detail/"
-		local entry = nil
+		local found = false
 		for _, e in ipairs(self.results) do
 			if e.item.id == self.selectedId then
-				entry = e
+				found = true
 				break
 			end
 		end
-		self:Find(d .. "EmptyState").Enable = entry == nil
-		local info = self:Find(d .. "Info")
-		info.Enable = entry ~= nil
-		if entry == nil then
-			return
+		self:Find(d .. "EmptyState").Enable = not found
+		self:Find(d .. "Actions").Enable = found
+	end
+
+	-- ===== 아이템 설명 창 =====
+
+	@ExecSpace("ClientOnly")
+	method string RichDesc(string text)
+		-- 데이터의 \n(두 글자)은 줄바꿈으로, 원작에서 주황으로 보이는 #c…# 부분은 주황 글씨로 바꾼다.
+		local s = string.gsub(text, "\\n", "\n")
+		local opens = 0
+		local closes = 0
+		s, opens = string.gsub(s, "#c", "\1")
+		s, closes = string.gsub(s, "#", "</color>")
+		s = string.gsub(s, "\1", "<color=#ff8811>")
+		for i = closes + 1, opens do
+			s = s .. "</color>"
 		end
-		local item = entry.item
-		local spec = {}
-		if item.tab ~= "consume" then
-			table.insert(spec, tostring(self:Tr():GetTextFormat("item_reqLevel", item.reqLevel)))
-			local jobText = {}
-			for j in string.gmatch(item.job or "", "[^|]+") do
-				table.insert(jobText, self:L("job_" .. j))
+		return s
+	end
+
+	@ExecSpace("ClientOnly")
+	method string DescOf(table item)
+		-- 지금 언어의 설명(없으면 빈 글자). 직역한 설명은 앞에 [번역]을 붙인다.
+		-- 아이템 이름은 스페인어가 없어 영어를 쓰지만 설명은 스페인어 열이 있다.
+		local descLang = self.lang
+		if string.lower(self:LocaleId()) == "es" then
+			descLang = "es"
+		end
+		local desc = item.desc[descLang] or ""
+		if desc == "" then
+			return ""
+		end
+		desc = self:RichDesc(desc)
+		if string.find(item.descTranslated, "|" .. descLang .. "|", 1, true) ~= nil then
+			desc = self:L("auction_descTranslated") .. " " .. desc
+		end
+		return desc
+	end
+
+	@ExecSpace("ClientOnly")
+	method string StatLines(table item)
+		-- 장비 설명 창의 글머리표 목록: 분류, 공격속도(무기만), 기본 능력치, 업그레이드 가능 횟수.
+		-- 원작은 블레이드·방패를 무기 탭에 두지만 "장비분류"로 적는다.
+		local lines = {}
+		local kind = "tip_equipType"
+		if item.tab == "weapon" and item.type ~= "katara" and item.type ~= "shield" then
+			kind = "tip_weaponType"
+		end
+		table.insert(lines, self:L(kind) .. " : " .. self:TypeName(item))
+		if item.attackSpeed > 0 then
+			local speed = "speed_verySlow"
+			if item.attackSpeed <= 3 then
+				speed = "speed_veryFast"
+			elseif item.attackSpeed <= 5 then
+				speed = "speed_fast"
+			elseif item.attackSpeed == 6 then
+				speed = "speed_normal"
+			elseif item.attackSpeed <= 8 then
+				speed = "speed_slow"
 			end
-			table.insert(spec, table.concat(jobText, ", "))
+			table.insert(lines, self:L("tip_attackSpeed") .. " : " .. self:L(speed))
 		end
-		table.insert(spec, self:TypeName(item))
-		local opts = {}
 		for _, o in ipairs(item.options) do
 			local name = self:L("stat_" .. o.name)
 			if name == "stat_" .. o.name then
@@ -1062,29 +1143,163 @@ script AuctionUI extends Component
 			if o.value < 0 then
 				sign = ""
 			end
-			table.insert(opts, name .. " " .. sign .. o.value)
+			table.insert(lines, name .. " : " .. sign .. o.value)
 		end
-		info:GetChildByName("IconFrame"):GetChildByName("Icon").SpriteGUIRendererComponent.ImageRUID = self:IconRef(item.icon)
-		info:GetChildByName("Name").TextGUIRendererComponent.Text = _AuctionMarket:NameOf(item, self.lang)
-		info:GetChildByName("Spec").TextGUIRendererComponent.Text = table.concat(spec, "  ·  ")
-		info:GetChildByName("Options").TextGUIRendererComponent.Text = table.concat(opts, "   ")
-		-- 설명은 그 언어 것만 보인다(없으면 비운다). 아이템 이름은 스페인어가 없어 영어를 쓰지만 설명은 스페인어 열이 있다.
-		local descLang = self.lang
-		if string.lower(self:LocaleId()) == "es" then
-			descLang = "es"
+		table.insert(lines, self:L("tip_upgradeSlots") .. " : " .. item.upgradeSlots)
+		return "• " .. table.concat(lines, "\n• ")
+	end
+
+	@ExecSpace("ClientOnly")
+	method number PlaceText(Entity e, string text, number x, number y, number w)
+		-- 글자 칸을 (x, y)에 너비 w로 두고 글자 길이만큼 세로로 늘린다. 늘린 높이를 돌려준다.
+		local tr = e.UITransformComponent
+		local h = e.TextGUIRendererComponent:GetPreferredHeight(text, w) + 2
+		e.TextGUIRendererComponent.Text = text
+		tr.RectSize = Vector2(w, h)
+		tr.anchoredPosition = Vector2(x, -y)
+		return h
+	end
+
+	@ExecSpace("ClientOnly")
+	method void FillEquipTip(Entity tip, table item)
+		-- 장비: REQ 8줄, 직업 줄, 흰 선 아래 글머리표 목록. 설명이 있으면 흰 선을 하나 더 긋고 아래에 둔다.
+		local white = Color(1, 1, 1, 1)
+		local req = tip:GetChildByName("Req")
+		local pop = "-"
+		if item.req.pop > 0 then
+			pop = tostring(item.req.pop)
 		end
-		local desc = item.desc[descLang] or ""
-		if desc ~= "" and string.find(item.descTranslated, "|" .. descLang .. "|", 1, true) ~= nil then
-			-- 설명 칸이 한 줄(넘치면 …)이라 번역 표시는 앞에 붙인다.
-			desc = self:L("auction_descTranslated") .. " " .. desc
+		-- 성장 아이템의 ITEM LEV·EXP는 데이터에 없어 원작의 빈 표시(-)로 둔다. 캐릭터 능력치가 없어 REQ는 모두 흰색이다.
+		local values = {
+			{ "tip_reqLev", tostring(item.reqLevel) }, { "tip_reqStr", tostring(item.req.str) },
+			{ "tip_reqDex", tostring(item.req.dex) }, { "tip_reqInt", tostring(item.req.int) },
+			{ "tip_reqLuk", tostring(item.req.luk) }, { "tip_reqPop", pop },
+			{ "tip_itemLev", "-" }, { "tip_itemExp", "-" },
+		}
+		for i, v in ipairs(values) do
+			local t = req:GetChildByName("L" .. i).TextGUIRendererComponent
+			t.Text = self:L(v[1]) .. " : " .. v[2]
+			if i >= 7 then
+				t.FontColor = self.tipGray
+			else
+				t.FontColor = white
+			end
 		end
-		info:GetChildByName("Desc").TextGUIRendererComponent.Text = desc
-		local market = self:L("auction_noListings")
-		if entry.count > 0 then
-			local lowest = self:Tr():GetTextFormat("auction_lowestPrice", self:Comma(entry.price))
-			local listings = self:Tr():GetTextFormat("auction_listings", self:Comma(entry.count), self:Comma(entry.qty))
-			market = tostring(lowest) .. "\n" .. tostring(listings)
+		-- 착용할 수 있는 직업은 흰색, 아닌 직업은 빨강. 공용 장비는 초보자까지 모두 흰색이다.
+		local jobs = { "beginner", "warrior", "magician", "bowman", "thief", "pirate" }
+		local all = item.job == "common" or item.job == ""
+		local jobRow = tip:GetChildByName("Jobs")
+		for i, j in ipairs(jobs) do
+			local ok = all or string.find("|" .. item.job .. "|", "|" .. j .. "|", 1, true) ~= nil
+			local t = jobRow:GetChildByName("J" .. i).TextGUIRendererComponent
+			if ok then
+				t.FontColor = white
+			else
+				t.FontColor = self.tipRed
+			end
 		end
-		info:GetChildByName("Market").TextGUIRendererComponent.Text = market
+		local y = 186
+		y = y + self:PlaceText(tip:GetChildByName("Stats"), self:StatLines(item), 10, y, 330) + 6
+		local descText = self:DescOf(item)
+		local line2 = tip:GetChildByName("Line2")
+		local desc = tip:GetChildByName("Desc")
+		line2.Enable = descText ~= ""
+		desc.Enable = descText ~= ""
+		if descText ~= "" then
+			line2.UITransformComponent.anchoredPosition = Vector2(8, -y)
+			y = y + 6
+			y = y + self:PlaceText(desc, descText, 10, y, 330) + 4
+		end
+		self:SetTipHeight(tip, y + 4)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void FillConsumeTip(Entity tip, table item)
+		-- 소비: 아이콘 상자 오른쪽에 설명만 둔다(흰 글씨, 원작 #c…# 부분은 주황).
+		local descText = self:DescOf(item)
+		local desc = tip:GetChildByName("Desc")
+		desc.Enable = descText ~= ""
+		local dh = 0
+		if descText ~= "" then
+			dh = self:PlaceText(desc, descText, 84, 30, 258)
+		end
+		self:SetTipHeight(tip, 30 + math.max(68, dh) + 10)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SetTipHeight(Entity tip, number h)
+		-- 설명 창 높이를 바꾼다. 왼쪽·오른쪽 테두리는 창 높이를 따라 늘어난다.
+		local tr = tip.UITransformComponent
+		tr.RectSize = Vector2(tr.RectSize.x, h)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ShowTip(integer index)
+		-- index번째 줄 아이콘 오른쪽 아래에 설명 창을 띄운다. 창 아래로 넘치면 위로 올린다.
+		local entry = self.results[(self.page - 1) * self.pageSize + index]
+		local row = self.rows[index]
+		if entry == nil or not isvalid(row) or not row.Enable then
+			self:HideTip()
+			return
+		end
+		self.tipIndex = index
+		local item = entry.item
+		local equip = item.tab ~= "consume"
+		local tip = self:Find("Window/Tip")
+		tip:GetChildByName("Name").TextGUIRendererComponent.Text = _AuctionMarket:NameOf(item, self.lang)
+		-- 아이콘 상자는 원작 화면에서 잰 크기: 장비 80, 소비 68
+		local box = tip:GetChildByName("IconBox")
+		local boxSize = 68
+		if equip then
+			boxSize = 80
+		end
+		box.UITransformComponent.RectSize = Vector2(boxSize, boxSize)
+		box:GetChildByName("Icon").SpriteGUIRendererComponent.ImageRUID = self:IconRef(item.icon)
+		for _, name in ipairs({ "Req", "Jobs", "Line1", "Stats", "Line2" }) do
+			tip:GetChildByName(name).Enable = equip
+		end
+		if equip then
+			self:FillEquipTip(tip, item)
+		else
+			self:FillConsumeTip(tip, item)
+		end
+		local ttr = tip.UITransformComponent
+		local h = ttr.RectSize.y
+		local left = self.resultsLeft
+		if self.tab == "wish" then
+			left = self.wishLeft
+		end
+		local winH = self:Find("Window").UITransformComponent.RectSize.y
+		local y = 153 + 74 + (index - 1) * 66.6 + 30
+		y = math.max(6, math.min(y, winH - 6 - h))
+		ttr.anchoredPosition = Vector2(left + 66, -y)
+		tip.Enable = true
+		log(string.format("[VRF] AuctionUI tip row=%d id=%s equip=%s h=%.0f", index, item.id, tostring(equip), h))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void HideTip()
+		-- 설명 창을 닫는다.
+		self.tipIndex = 0
+		self:Find("Window/Tip").Enable = false
+	end
+
+	-- ===== 준비 중 안내 =====
+
+	@ExecSpace("ClientOnly")
+	method void ShowToast(string what)
+		-- 창 가운데에 "준비중입니다."를 1.5초 보인다. 다시 누르면 시간을 처음부터 잰다.
+		local toast = self:Find("Window/Toast")
+		toast.Enable = true
+		if self.toastTimer ~= 0 then
+			_TimerService:ClearTimer(self.toastTimer)
+		end
+		self.toastTimer = _TimerService:SetTimerOnce(function()
+			self.toastTimer = 0
+			if isvalid(toast) then
+				toast.Enable = false
+			end
+		end, 1.5)
+		log("[VRF] AuctionUI preparing " .. what)
 	end
 end

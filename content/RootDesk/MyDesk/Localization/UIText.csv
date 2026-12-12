@@ -80,10 +80,28 @@ auction_noResult,검색된 아이템이 없습니다.,빈 목록 안내,검색�
 auction_noWish,찜한 아이템이 없습니다.,빈 찜 목록 안내,찜한 아이템이 없습니다.,Your wish list is empty.,沒有收藏的道具。,没有收藏的道具。,お気に入りのアイテムがありません。,No tienes objetos en favoritos.
 auction_noSelection,선택된 아이템이 없습니다.,상세 칸 안내 첫 줄,선택된 아이템이 없습니다.,No item selected.,沒有選擇的道具。,没有选择道具。,アイテムが選択されていません。,No hay ningún objeto seleccionado.
 auction_selectHint,목록에서 아이템을 선택해 주세요.,상세 칸 안내 둘째 줄,목록에서 아이템을 선택해 주세요.,Select an item from the list.,請從清單中選擇道具。,请从列表中选择道具。,リストからアイテムを選択してください。,Selecciona un objeto de la lista.
-auction_lowestPrice,최저가 {0} 메소,상세 칸. {0}은 쉼표를 넣은 금액,최저가 {0} 메소,Lowest {0} mesos,最低價 {0} 楓幣,最低价 {0} 金币,最安値 {0} メル,Mínimo {0} mesos
-auction_listings,매물 {0}건 · 수량 {1},"상세 칸. {0}은 매물 수, {1}은 수량 합계",매물 {0}건 · 수량 {1},{0} listings · Qty {1},{0}筆 · 數量 {1},{0}件 · 数量 {1},出品{0}件 · 数量 {1},{0} anuncios · Cant. {1}
-auction_noListings,매물 없음,상세 칸,매물 없음,No listings,無在售,无在售,出品なし,Sin anuncios
-auction_descTranslated,[번역],상세 칸. 공식 설명이 없어 직역한 설명 앞에 붙임(ShopItems descTranslated). 설명 칸이 한 줄이라 짧게,[번역],[Translated],[翻譯],[翻译],[翻訳],[Traducción]
+auction_descTranslated,[번역],아이템 설명 창. 공식 설명이 없어 직역한 설명 앞에 붙임(ShopItems descTranslated),[번역],[Translated],[翻譯],[翻译],[翻訳],[Traducción]
+auction_btnWish,찜하기,상세 칸 버튼,찜하기,Wish,收藏,收藏,お気に入り,Favorito
+auction_btnPriceSearch,시세검색,상세 칸 버튼. 누르면 준비 중 안내,시세검색,Price Check,行情查詢,行情查询,相場検索,Ver precios
+auction_btnBuy,구매하기,상세 칸 버튼. 구매는 아직 없어 준비 중 안내,구매하기,Buy,購買,购买,購入,Comprar
+auction_preparing,준비중입니다.,아직 없는 기능을 누르면 잠깐 보이는 안내,준비중입니다.,Coming soon.,準備中。,准备中。,準備中です。,Próximamente.
+tip_reqLev,REQ LEV,아이템 설명 창 착용 조건. 원작 한국·글로벌 화면은 언어와 관계없이 영문 그림 글자,REQ LEV,REQ LEV,REQ LEV,REQ LEV,REQ LEV,REQ LEV
+tip_reqStr,REQ STR,아이템 설명 창 착용 조건. 원작 한국·글로벌 화면은 언어와 관계없이 영문 그림 글자,REQ STR,REQ STR,REQ STR,REQ STR,REQ STR,REQ STR
+tip_reqDex,REQ DEX,아이템 설명 창 착용 조건. 원작 한국·글로벌 화면은 언어와 관계없이 영문 그림 글자,REQ DEX,REQ DEX,REQ DEX,REQ DEX,REQ DEX,REQ DEX
+tip_reqInt,REQ INT,아이템 설명 창 착용 조건. 원작 한국·글로벌 화면은 언어와 관계없이 영문 그림 글자,REQ INT,REQ INT,REQ INT,REQ INT,REQ INT,REQ INT
+tip_reqLuk,REQ LUK,아이템 설명 창 착용 조건. 원작 한국·글로벌 화면은 언어와 관계없이 영문 그림 글자,REQ LUK,REQ LUK,REQ LUK,REQ LUK,REQ LUK,REQ LUK
+tip_reqPop,REQ POP,아이템 설명 창 착용 조건(인기도). 원작 한국·글로벌 화면은 언어와 관계없이 영문 그림 글자,REQ POP,REQ POP,REQ POP,REQ POP,REQ POP,REQ POP
+tip_itemLev,ITEM LEV,아이템 설명 창 성장 아이템 레벨. 원작 한국·글로벌 화면은 언어와 관계없이 영문 그림 글자,ITEM LEV,ITEM LEV,ITEM LEV,ITEM LEV,ITEM LEV,ITEM LEV
+tip_itemExp,ITEM EXP,아이템 설명 창 성장 아이템 경험치. 원작 한국·글로벌 화면은 언어와 관계없이 영문 그림 글자,ITEM EXP,ITEM EXP,ITEM EXP,ITEM EXP,ITEM EXP,ITEM EXP
+tip_weaponType,무기분류,아이템 설명 창. 무기(블레이드·방패 제외) 종류 앞,무기분류,Weapon Type,武器分類,武器分类,武器分類,Tipo de arma
+tip_equipType,장비분류,아이템 설명 창. 방어구·블레이드·방패 종류 앞,장비분류,Equipment Type,裝備分類,装备分类,装備分類,Tipo de equipo
+tip_attackSpeed,공격속도,아이템 설명 창. 무기만,공격속도,Attack Speed,攻擊速度,攻击速度,攻撃速度,Vel. de ataque
+tip_upgradeSlots,업그레이드 가능 횟수,아이템 설명 창. ShopItems upgradeSlots,업그레이드 가능 횟수,Upgrades Available,可升級次數,可升级次数,アップグレード可能回数,Mejoras disponibles
+speed_veryFast,매우 빠름,공격속도 2~3,매우 빠름,Very Fast,非常快,非常快,とても速い,Muy rápida
+speed_fast,빠름,공격속도 4~5. 원작 화면에서 4(단검) 확인,빠름,Fast,快,快,速い,Rápida
+speed_normal,보통,공격속도 6,보통,Normal,普通,普通,普通,Normal
+speed_slow,느림,공격속도 7~8. 원작 화면에서 8(스태프) 확인,느림,Slow,慢,慢,遅い,Lenta
+speed_verySlow,매우 느림,공격속도 9,매우 느림,Very Slow,非常慢,非常慢,とても遅い,Muy lenta
 auction_dropHint,판매하실 아이템을 Drag&Drop 해 주세요.,판매 탭 안내. 두 줄로 줄바꿈,판매하실 아이템을 Drag&Drop 해 주세요.,Drag & drop the item you want to sell.,請將要販售的道具拖放到這裡。,请将要出售的道具拖放到这里。,販売するアイテムをドラッグ＆ドロップしてください。,Arrastra aquí el objeto que quieres vender.
 auction_invEquip,장비,판매 탭 분류. 칸 54px. 근거 item/2430768,장비,Equip,裝備,装备,装備,Equipo
 auction_invSetup,설치,판매 탭 분류. 칸 54px. 근거 item/2430770,설치,Set-up,裝飾,设置,設置,Instal.
@@ -97,6 +115,7 @@ auction_colAmount,금액,열 제목,금액,Amount,金額,金额,金額,Importe
 auction_colAction,처리,열 제목,처리,Action,處理,处理,処理,Acción
 auction_storageTitle,아이템의 보관 기간은 등록일 또는 완료일로부터 30일입니다.,완료 탭 아래 안내 첫 줄,아이템의 보관 기간은 등록일 또는 완료일로부터 30일입니다.,Items are kept for 30 days from the listing or completion date.,道具的保管期限為自登記日或完成日起30天。,道具的保管期限为自登记日或完成日起30天。,アイテムの保管期間は登録日または完了日から30日です。,Los objetos se guardan 30 días desde la fecha de registro o de finalización.
 auction_storageDetail,"판매/구매 완료된 아이템은 완료일 기준 30일, 미판매/미구매된 아이템은 등록일 기준 30일 동안 보관되며, 기간 내 수령하지 않을 경우 자동으로 삭제됩니다.",완료 탭 아래 안내 둘째 줄. 언어별 길이 차이가 크다,"판매/구매 완료된 아이템은 완료일 기준 30일, 미판매/미구매된 아이템은 등록일 기준 30일 동안 보관되며, 기간 내 수령하지 않을 경우 자동으로 삭제됩니다.","Sold or purchased items are kept for 30 days from completion, and unsold or unpurchased items for 30 days from listing. Unclaimed items are deleted automatically.",販售/購買完成的道具自完成日起保管30天，未售出/未購得的道具自登記日起保管30天，期限內未領取將自動刪除。,出售/购买完成的道具自完成日起保管30天，未售出/未购得的道具自登记日起保管30天，期限内未领取将自动删除。,販売・購入が完了したアイテムは完了日から30日、未販売・未購入のアイテムは登録日から30日保管され、期間内に受け取らない場合は自動で削除されます。,"Los objetos vendidos o comprados se guardan 30 días desde la finalización y los no vendidos o no comprados, 30 días desde el registro. Si no se recogen a tiempo, se eliminan automáticamente."
+job_beginner,초보자,직업. 아이템 설명 창의 직업 줄,초보자,Beginner,初心者,新手,初心者,Principiante
 job_warrior,전사,직업. 용어 job.warrior,전사,Warrior,劍士,战士,戦士,Guerrero
 job_magician,마법사,직업. 용어 job.magician,마법사,Magician,法師,魔法师,魔法使い,Mago
 job_bowman,궁수,직업. 용어 job.bowman,궁수,Bowman,弓箭手,弓箭手,弓使い,Arquero

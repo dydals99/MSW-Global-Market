@@ -41,6 +41,14 @@ script AuctionMarket extends Logic
 				type = row:GetItem("type"),
 				job = row:GetItem("job"),
 				reqLevel = tonumber(row:GetItem("reqLevel")) or 0,
+				-- 설명 창의 REQ 줄(소비 아이템은 빈칸)과 무기의 공격속도(2 빠름 ~ 9 느림, 0은 없음)
+				req = {
+					str = tonumber(row:GetItem("reqStr")) or 0, dex = tonumber(row:GetItem("reqDex")) or 0,
+					int = tonumber(row:GetItem("reqInt")) or 0, luk = tonumber(row:GetItem("reqLuk")) or 0,
+					pop = tonumber(row:GetItem("reqPop")) or 0,
+				},
+				attackSpeed = tonumber(row:GetItem("attackSpeed")) or 0,
+				upgradeSlots = tonumber(row:GetItem("upgradeSlots")) or 0,
 				options = self:ParseOptions(row:GetItem("options")),
 				icon = row:GetItem("icon"),
 				names = names[id] or {},

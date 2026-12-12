@@ -1,6 +1,6 @@
 {
   "api": "https://maplestory.io/api",
-  "fetchedOn": "2026-12-09",
+  "fetchedOn": "2026-12-12",
   "clients": {
     "ko": "KMS 389",
     "zhTw": "TWMS 256",
@@ -14,6 +14,14 @@
       "type": "oneHandedSword",
       "job": "warrior",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 200,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 4,
       "upgradeSlots": 7,
       "options": {
         "attack": 83
@@ -33,6 +41,14 @@
       "type": "oneHandedSword",
       "job": "warrior",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 230,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 7,
       "options": {
         "attack": 88
@@ -52,6 +68,14 @@
       "type": "oneHandedSword",
       "job": "warrior",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 250,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 7,
       "options": {
         "attack": 93
@@ -71,6 +95,14 @@
       "type": "oneHandedSword",
       "job": "warrior",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 280,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 7,
       "options": {
         "attack": 98
@@ -90,6 +122,14 @@
       "type": "oneHandedSword",
       "job": "warrior",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 310,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 7,
       "options": {
         "attack": 103
@@ -109,6 +149,14 @@
       "type": "oneHandedSword",
       "job": "warrior",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 340,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 8,
       "options": {
         "attack": 110
@@ -128,6 +176,14 @@
       "type": "oneHandedAxe",
       "job": "warrior",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 200,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 83
@@ -147,6 +203,14 @@
       "type": "oneHandedAxe",
       "job": "warrior",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 230,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 88
@@ -166,6 +230,14 @@
       "type": "oneHandedAxe",
       "job": "warrior",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 260,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 93
@@ -185,6 +257,14 @@
       "type": "oneHandedAxe",
       "job": "warrior",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 290,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 98
@@ -204,6 +284,14 @@
       "type": "oneHandedAxe",
       "job": "warrior",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 320,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 103
@@ -223,6 +311,14 @@
       "type": "oneHandedAxe",
       "job": "warrior",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 340,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 8,
       "options": {
         "attack": 110
@@ -242,6 +338,14 @@
       "type": "oneHandedBlunt",
       "job": "warrior",
       "reqLevel": 75,
+      "reqStats": {
+        "reqStr": 215,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 85
@@ -261,6 +365,14 @@
       "type": "oneHandedBlunt",
       "job": "warrior",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 230,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 88
@@ -280,6 +392,14 @@
       "type": "oneHandedBlunt",
       "job": "warrior",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 245,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 93
@@ -299,6 +419,14 @@
       "type": "oneHandedBlunt",
       "job": "warrior",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 260,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 98
@@ -318,6 +446,14 @@
       "type": "oneHandedBlunt",
       "job": "warrior",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 275,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 103
@@ -337,6 +473,14 @@
       "type": "oneHandedBlunt",
       "job": "warrior",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 340,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 8,
       "options": {
         "attack": 110
@@ -356,6 +500,14 @@
       "type": "twoHandedSword",
       "job": "warrior",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 220,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 85
@@ -375,6 +527,14 @@
       "type": "twoHandedSword",
       "job": "warrior",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 250,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 90
@@ -394,6 +554,14 @@
       "type": "twoHandedSword",
       "job": "warrior",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 280,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 95
@@ -413,6 +581,14 @@
       "type": "twoHandedSword",
       "job": "warrior",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 310,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 7,
       "upgradeSlots": 7,
       "options": {
         "attack": 100
@@ -432,6 +608,14 @@
       "type": "twoHandedSword",
       "job": "warrior",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 340,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 105
@@ -451,6 +635,14 @@
       "type": "twoHandedSword",
       "job": "warrior",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 370,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 8,
       "options": {
         "attack": 116
@@ -470,6 +662,14 @@
       "type": "twoHandedAxe",
       "job": "warrior",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 220,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 7,
       "upgradeSlots": 7,
       "options": {
         "attack": 87
@@ -489,6 +689,14 @@
       "type": "twoHandedAxe",
       "job": "warrior",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 250,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 92
@@ -508,6 +716,14 @@
       "type": "twoHandedAxe",
       "job": "warrior",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 280,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 97
@@ -527,6 +743,14 @@
       "type": "twoHandedAxe",
       "job": "warrior",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 310,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 7,
       "upgradeSlots": 7,
       "options": {
         "attack": 102
@@ -546,6 +770,14 @@
       "type": "twoHandedAxe",
       "job": "warrior",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 340,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 7,
       "upgradeSlots": 7,
       "options": {
         "attack": 107
@@ -565,6 +797,14 @@
       "type": "twoHandedAxe",
       "job": "warrior",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 370,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 114
@@ -584,6 +824,14 @@
       "type": "twoHandedBlunt",
       "job": "warrior",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 220,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 7,
       "upgradeSlots": 7,
       "options": {
         "attack": 87
@@ -603,6 +851,14 @@
       "type": "twoHandedBlunt",
       "job": "warrior",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 250,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 92
@@ -622,6 +878,14 @@
       "type": "twoHandedBlunt",
       "job": "warrior",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 280,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 7,
       "upgradeSlots": 7,
       "options": {
         "attack": 97
@@ -641,6 +905,14 @@
       "type": "twoHandedBlunt",
       "job": "warrior",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 310,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 7,
       "upgradeSlots": 7,
       "options": {
         "attack": 102
@@ -660,6 +932,14 @@
       "type": "twoHandedBlunt",
       "job": "warrior",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 340,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 7,
       "upgradeSlots": 7,
       "options": {
         "attack": 107
@@ -679,6 +959,14 @@
       "type": "twoHandedBlunt",
       "job": "warrior",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 370,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 7,
       "upgradeSlots": 7,
       "options": {
         "attack": 114
@@ -698,6 +986,14 @@
       "type": "spear",
       "job": "warrior",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 220,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 87
@@ -717,6 +1013,14 @@
       "type": "spear",
       "job": "warrior",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 250,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 92
@@ -736,6 +1040,14 @@
       "type": "spear",
       "job": "warrior",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 280,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 97
@@ -755,6 +1067,14 @@
       "type": "spear",
       "job": "warrior",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 310,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 102
@@ -774,6 +1094,14 @@
       "type": "spear",
       "job": "warrior",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 340,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 107
@@ -793,6 +1121,14 @@
       "type": "spear",
       "job": "warrior",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 370,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 8,
       "options": {
         "attack": 114
@@ -812,6 +1148,14 @@
       "type": "polearm",
       "job": "warrior",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 220,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 7,
       "options": {
         "attack": 87
@@ -831,6 +1175,14 @@
       "type": "polearm",
       "job": "warrior",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 250,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 7,
       "upgradeSlots": 7,
       "options": {
         "attack": 92
@@ -850,6 +1202,14 @@
       "type": "polearm",
       "job": "warrior",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 280,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 7,
       "options": {
         "attack": 97
@@ -869,6 +1229,14 @@
       "type": "polearm",
       "job": "warrior",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 310,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 7,
       "options": {
         "attack": 102
@@ -888,6 +1256,14 @@
       "type": "polearm",
       "job": "warrior",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 340,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 7,
       "options": {
         "attack": 107
@@ -907,6 +1283,14 @@
       "type": "polearm",
       "job": "warrior",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 370,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 8,
       "options": {
         "attack": 117
@@ -926,6 +1310,14 @@
       "type": "wand",
       "job": "magician",
       "reqLevel": 78,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 235,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 57,
@@ -946,6 +1338,14 @@
       "type": "wand",
       "job": "magician",
       "reqLevel": 88,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 265,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "int": 1,
@@ -967,6 +1367,14 @@
       "type": "wand",
       "job": "magician",
       "reqLevel": 98,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 295,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 69,
@@ -987,6 +1395,14 @@
       "type": "wand",
       "job": "magician",
       "reqLevel": 108,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 325,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 75,
@@ -1007,6 +1423,14 @@
       "type": "wand",
       "job": "magician",
       "reqLevel": 118,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 355,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 82,
@@ -1027,6 +1451,14 @@
       "type": "wand",
       "job": "magician",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 355,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 8,
       "options": {
         "attack": 85,
@@ -1047,6 +1479,14 @@
       "type": "staff",
       "job": "magician",
       "reqLevel": 75,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 228,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 7,
       "options": {
         "attack": 59,
@@ -1067,6 +1507,14 @@
       "type": "staff",
       "job": "magician",
       "reqLevel": 85,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 258,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 7,
       "options": {
         "attack": 65,
@@ -1087,6 +1535,14 @@
       "type": "staff",
       "job": "magician",
       "reqLevel": 95,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 288,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 7,
       "options": {
         "attack": 71,
@@ -1107,6 +1563,14 @@
       "type": "staff",
       "job": "magician",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 333,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 7,
       "options": {
         "attack": 80,
@@ -1127,6 +1591,14 @@
       "type": "staff",
       "job": "magician",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 363,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 8,
       "options": {
         "attack": 85,
@@ -1147,6 +1619,14 @@
       "type": "bow",
       "job": "bowman",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 205,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 80
@@ -1166,6 +1646,14 @@
       "type": "bow",
       "job": "bowman",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 225,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 85
@@ -1185,6 +1673,14 @@
       "type": "bow",
       "job": "bowman",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 245,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 7,
       "options": {
         "dex": 2,
@@ -1205,6 +1701,14 @@
       "type": "bow",
       "job": "bowman",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 265,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 95
@@ -1224,6 +1728,14 @@
       "type": "bow",
       "job": "bowman",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 285,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 100
@@ -1243,6 +1755,14 @@
       "type": "bow",
       "job": "bowman",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 305,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 8,
       "options": {
         "attack": 109
@@ -1262,6 +1782,14 @@
       "type": "crossbow",
       "job": "bowman",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 210,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 83
@@ -1281,6 +1809,14 @@
       "type": "crossbow",
       "job": "bowman",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 240,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 88
@@ -1300,6 +1836,14 @@
       "type": "crossbow",
       "job": "bowman",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 255,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 93
@@ -1319,6 +1863,14 @@
       "type": "crossbow",
       "job": "bowman",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 270,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 98
@@ -1338,6 +1890,14 @@
       "type": "crossbow",
       "job": "bowman",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 300,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 103
@@ -1357,6 +1917,14 @@
       "type": "crossbow",
       "job": "bowman",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 330,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 8,
       "options": {
         "attack": 112
@@ -1376,6 +1944,14 @@
       "type": "claw",
       "job": "thief",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 200,
+        "reqPop": 0
+      },
+      "attackSpeed": 4,
       "upgradeSlots": 7,
       "options": {
         "luk": 4,
@@ -1397,6 +1973,14 @@
       "type": "claw",
       "job": "thief",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 230,
+        "reqPop": 0
+      },
+      "attackSpeed": 4,
       "upgradeSlots": 7,
       "options": {
         "dex": 5,
@@ -1418,6 +2002,14 @@
       "type": "claw",
       "job": "thief",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 260,
+        "reqPop": 0
+      },
+      "attackSpeed": 4,
       "upgradeSlots": 7,
       "options": {
         "dex": 6,
@@ -1439,6 +2031,14 @@
       "type": "claw",
       "job": "thief",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 290,
+        "reqPop": 0
+      },
+      "attackSpeed": 4,
       "upgradeSlots": 7,
       "options": {
         "luk": 6,
@@ -1460,6 +2060,14 @@
       "type": "claw",
       "job": "thief",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 320,
+        "reqPop": 0
+      },
+      "attackSpeed": 4,
       "upgradeSlots": 7,
       "options": {
         "dex": 7,
@@ -1480,6 +2088,14 @@
       "type": "claw",
       "job": "thief",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 350,
+        "reqPop": 0
+      },
+      "attackSpeed": 4,
       "upgradeSlots": 8,
       "options": {
         "attack": 58
@@ -1499,6 +2115,14 @@
       "type": "dagger",
       "job": "thief",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 190,
+        "reqPop": 0
+      },
+      "attackSpeed": 4,
       "upgradeSlots": 7,
       "options": {
         "attack": 77
@@ -1518,6 +2142,14 @@
       "type": "dagger",
       "job": "warrior|thief",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 4,
       "upgradeSlots": 7,
       "options": {
         "attack": 85
@@ -1537,6 +2169,14 @@
       "type": "dagger",
       "job": "warrior|thief",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 4,
       "upgradeSlots": 7,
       "options": {
         "attack": 90
@@ -1556,6 +2196,14 @@
       "type": "dagger",
       "job": "warrior|thief",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 4,
       "upgradeSlots": 7,
       "options": {
         "attack": 95
@@ -1575,6 +2223,14 @@
       "type": "dagger",
       "job": "thief",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 270,
+        "reqPop": 0
+      },
+      "attackSpeed": 4,
       "upgradeSlots": 7,
       "options": {
         "attack": 98
@@ -1594,6 +2250,14 @@
       "type": "dagger",
       "job": "thief",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 290,
+        "reqPop": 0
+      },
+      "attackSpeed": 4,
       "upgradeSlots": 8,
       "options": {
         "attack": 109
@@ -1613,6 +2277,14 @@
       "type": "katara",
       "job": "thief",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 190,
+        "reqPop": 0
+      },
+      "attackSpeed": 3,
       "upgradeSlots": 7,
       "options": {
         "maxHp": 280,
@@ -1633,6 +2305,14 @@
       "type": "katara",
       "job": "thief",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 210,
+        "reqPop": 0
+      },
+      "attackSpeed": 3,
       "upgradeSlots": 7,
       "options": {
         "maxHp": 310,
@@ -1653,6 +2333,14 @@
       "type": "katara",
       "job": "thief",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 230,
+        "reqPop": 0
+      },
+      "attackSpeed": 3,
       "upgradeSlots": 7,
       "options": {
         "maxHp": 340,
@@ -1673,6 +2361,14 @@
       "type": "katara",
       "job": "thief",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 250,
+        "reqPop": 0
+      },
+      "attackSpeed": 3,
       "upgradeSlots": 7,
       "options": {
         "maxHp": 370,
@@ -1693,6 +2389,14 @@
       "type": "katara",
       "job": "thief",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 270,
+        "reqPop": 0
+      },
+      "attackSpeed": 3,
       "upgradeSlots": 7,
       "options": {
         "maxHp": 400,
@@ -1713,6 +2417,14 @@
       "type": "katara",
       "job": "thief",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 290,
+        "reqPop": 0
+      },
+      "attackSpeed": 3,
       "upgradeSlots": 7,
       "options": {
         "attack": 58
@@ -1732,6 +2444,14 @@
       "type": "knuckle",
       "job": "pirate",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 7,
       "options": {
         "attack": 62
@@ -1751,6 +2471,14 @@
       "type": "knuckle",
       "job": "pirate",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 7,
       "options": {
         "attack": 66
@@ -1770,6 +2498,14 @@
       "type": "knuckle",
       "job": "pirate",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 7,
       "options": {
         "attack": 70
@@ -1789,6 +2525,14 @@
       "type": "knuckle",
       "job": "pirate",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 7,
       "options": {
         "attack": 74
@@ -1808,6 +2552,14 @@
       "type": "knuckle",
       "job": "pirate",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 7,
       "options": {
         "attack": 78
@@ -1827,6 +2579,14 @@
       "type": "knuckle",
       "job": "pirate",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 8,
       "options": {
         "attack": 88
@@ -1846,6 +2606,14 @@
       "type": "gun",
       "job": "pirate",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 7,
       "options": {
         "attack": 62
@@ -1865,6 +2633,14 @@
       "type": "gun",
       "job": "pirate",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 7,
       "options": {
         "attack": 66
@@ -1884,6 +2660,14 @@
       "type": "gun",
       "job": "pirate",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 7,
       "options": {
         "attack": 70
@@ -1903,6 +2687,14 @@
       "type": "gun",
       "job": "pirate",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 7,
       "options": {
         "attack": 74
@@ -1922,6 +2714,14 @@
       "type": "gun",
       "job": "pirate",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 7,
       "options": {
         "attack": 78
@@ -1941,6 +2741,14 @@
       "type": "gun",
       "job": "pirate",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 5,
       "upgradeSlots": 8,
       "options": {
         "attack": 86
@@ -1960,6 +2768,14 @@
       "type": "dualBowgun",
       "job": "bowman",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 205,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 80
@@ -1979,6 +2795,14 @@
       "type": "dualBowgun",
       "job": "bowman",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 225,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 85
@@ -1998,6 +2822,14 @@
       "type": "dualBowgun",
       "job": "bowman",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 245,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 90
@@ -2017,6 +2849,14 @@
       "type": "dualBowgun",
       "job": "bowman",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 265,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 95
@@ -2036,6 +2876,14 @@
       "type": "dualBowgun",
       "job": "bowman",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 285,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 7,
       "options": {
         "attack": 100
@@ -2055,6 +2903,14 @@
       "type": "dualBowgun",
       "job": "bowman",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 305,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 6,
       "upgradeSlots": 8,
       "options": {
         "dex": 5,
@@ -2075,6 +2931,14 @@
       "type": "handCannon",
       "job": "pirate",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 7,
       "options": {
         "attack": 87,
@@ -2095,6 +2959,14 @@
       "type": "handCannon",
       "job": "pirate",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 7,
       "options": {
         "attack": 92,
@@ -2115,6 +2987,14 @@
       "type": "handCannon",
       "job": "pirate",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 7,
       "options": {
         "attack": 97,
@@ -2135,6 +3015,14 @@
       "type": "handCannon",
       "job": "pirate",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 7,
       "options": {
         "attack": 102,
@@ -2155,6 +3043,14 @@
       "type": "handCannon",
       "job": "pirate",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 7,
       "options": {
         "attack": 107,
@@ -2175,6 +3071,14 @@
       "type": "handCannon",
       "job": "pirate",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 8,
       "upgradeSlots": 8,
       "options": {
         "attack": 117,
@@ -2195,6 +3099,14 @@
       "type": "shield",
       "job": "warrior",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 220,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "defense": 56
@@ -2214,6 +3126,14 @@
       "type": "shield",
       "job": "warrior",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 250,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "defense": 60
@@ -2233,6 +3153,14 @@
       "type": "shield",
       "job": "warrior",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 280,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "dex": 2,
@@ -2253,6 +3181,14 @@
       "type": "shield",
       "job": "warrior",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 0,
       "options": {
         "str": 12,
@@ -2276,6 +3212,14 @@
       "type": "shield",
       "job": "warrior",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 340,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 7,
@@ -2297,6 +3241,14 @@
       "type": "shield",
       "job": "warrior",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 370,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 7,
@@ -2318,6 +3270,14 @@
       "type": "cape",
       "job": "common",
       "reqLevel": 75,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "defense": 25
@@ -2337,6 +3297,14 @@
       "type": "cape",
       "job": "common",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "maxMp": 15,
@@ -2357,6 +3325,14 @@
       "type": "cape",
       "job": "common",
       "reqLevel": 95,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "defense": 37
@@ -2376,6 +3352,14 @@
       "type": "cape",
       "job": "common",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "defense": 55
@@ -2395,6 +3379,14 @@
       "type": "hat",
       "job": "bowman",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 220,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 2,
@@ -2417,6 +3409,14 @@
       "type": "hat",
       "job": "bowman",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 250,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 3,
@@ -2438,6 +3438,14 @@
       "type": "hat",
       "job": "bowman",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 280,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 1,
@@ -2459,6 +3467,14 @@
       "type": "hat",
       "job": "bowman",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 310,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 2,
@@ -2481,6 +3497,14 @@
       "type": "hat",
       "job": "bowman",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 340,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 2,
@@ -2503,6 +3527,14 @@
       "type": "hat",
       "job": "bowman",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 370,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 3,
@@ -2525,6 +3557,14 @@
       "type": "overall",
       "job": "bowman",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 220,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 5,
@@ -2547,6 +3587,14 @@
       "type": "overall",
       "job": "bowman",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 250,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 6,
@@ -2569,6 +3617,14 @@
       "type": "overall",
       "job": "bowman",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 280,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 6,
@@ -2590,6 +3646,14 @@
       "type": "overall",
       "job": "bowman",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 310,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 6,
@@ -2611,6 +3675,14 @@
       "type": "overall",
       "job": "bowman",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 340,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 6,
@@ -2632,6 +3704,14 @@
       "type": "overall",
       "job": "bowman",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 370,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 6,
@@ -2653,6 +3733,14 @@
       "type": "shoes",
       "job": "bowman",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 220,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 2,
@@ -2674,6 +3762,14 @@
       "type": "shoes",
       "job": "bowman",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 250,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 3,
@@ -2695,6 +3791,14 @@
       "type": "shoes",
       "job": "bowman",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 280,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 2,
@@ -2716,6 +3820,14 @@
       "type": "shoes",
       "job": "bowman",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 310,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 2,
@@ -2737,6 +3849,14 @@
       "type": "shoes",
       "job": "bowman",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 340,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 2,
@@ -2758,6 +3878,14 @@
       "type": "shoes",
       "job": "bowman",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 370,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 3,
@@ -2779,6 +3907,14 @@
       "type": "glove",
       "job": "bowman",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 215,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "dex": 3,
@@ -2799,6 +3935,14 @@
       "type": "glove",
       "job": "bowman",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 240,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 1,
@@ -2821,6 +3965,14 @@
       "type": "glove",
       "job": "bowman",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 265,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 1,
@@ -2842,6 +3994,14 @@
       "type": "glove",
       "job": "bowman",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 290,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 2,
@@ -2864,6 +4024,14 @@
       "type": "glove",
       "job": "bowman",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 315,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 4,
@@ -2886,6 +4054,14 @@
       "type": "glove",
       "job": "bowman",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 340,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 5,
@@ -2908,6 +4084,14 @@
       "type": "hat",
       "job": "thief",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 200,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "dex": 2,
@@ -2930,6 +4114,14 @@
       "type": "hat",
       "job": "thief",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 220,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 3,
@@ -2951,6 +4143,14 @@
       "type": "hat",
       "job": "thief",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 240,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "dex": 3,
@@ -2972,6 +4172,14 @@
       "type": "hat",
       "job": "thief",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 260,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 3,
@@ -2993,6 +4201,14 @@
       "type": "hat",
       "job": "thief",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 280,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "dex": 3,
@@ -3015,6 +4231,14 @@
       "type": "hat",
       "job": "thief",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 300,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "dex": 4,
@@ -3037,6 +4261,14 @@
       "type": "top",
       "job": "thief",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 200,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "dex": 4,
@@ -3059,6 +4291,14 @@
       "type": "top",
       "job": "thief",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 220,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "dex": 5,
@@ -3081,6 +4321,14 @@
       "type": "top",
       "job": "thief",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 240,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "dex": 5,
@@ -3103,6 +4351,14 @@
       "type": "bottom",
       "job": "thief",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 200,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 2,
@@ -3123,6 +4379,14 @@
       "type": "bottom",
       "job": "thief",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 220,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "dex": 3,
@@ -3144,6 +4408,14 @@
       "type": "bottom",
       "job": "thief",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 240,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "dex": 3,
@@ -3165,6 +4437,14 @@
       "type": "overall",
       "job": "thief",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 260,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 7,
@@ -3186,6 +4466,14 @@
       "type": "overall",
       "job": "thief",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 280,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "dex": 4,
@@ -3207,6 +4495,14 @@
       "type": "overall",
       "job": "thief",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 300,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "dex": 5,
@@ -3228,6 +4524,14 @@
       "type": "shoes",
       "job": "thief",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 200,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 3,
@@ -3249,6 +4553,14 @@
       "type": "shoes",
       "job": "thief",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 220,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 3,
@@ -3270,6 +4582,14 @@
       "type": "shoes",
       "job": "thief",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 240,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "dex": 3,
@@ -3291,6 +4611,14 @@
       "type": "shoes",
       "job": "thief",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 260,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 4,
@@ -3312,6 +4640,14 @@
       "type": "shoes",
       "job": "thief",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 280,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "dex": 3,
@@ -3333,6 +4669,14 @@
       "type": "shoes",
       "job": "thief",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 300,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "dex": 4,
@@ -3354,6 +4698,14 @@
       "type": "glove",
       "job": "thief",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 200,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "luk": 2,
@@ -3374,6 +4726,14 @@
       "type": "glove",
       "job": "thief",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 220,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "dex": 2,
@@ -3396,6 +4756,14 @@
       "type": "glove",
       "job": "thief",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 240,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 3,
@@ -3417,6 +4785,14 @@
       "type": "glove",
       "job": "thief",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 260,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "dex": 4,
@@ -3438,6 +4814,14 @@
       "type": "glove",
       "job": "thief",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 280,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "dex": 5,
@@ -3459,6 +4843,14 @@
       "type": "glove",
       "job": "thief",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 300,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "dex": 6,
@@ -3481,6 +4873,14 @@
       "type": "hat",
       "job": "magician",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 218,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "int": 3,
@@ -3503,6 +4903,14 @@
       "type": "hat",
       "job": "magician",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 248,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "int": 2,
@@ -3524,6 +4932,14 @@
       "type": "hat",
       "job": "magician",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 278,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "int": 2,
@@ -3546,6 +4962,14 @@
       "type": "hat",
       "job": "magician",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 308,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "int": 3,
@@ -3567,6 +4991,14 @@
       "type": "hat",
       "job": "magician",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 338,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "int": 5,
@@ -3589,6 +5021,14 @@
       "type": "hat",
       "job": "magician",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 368,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "int": 7,
@@ -3611,6 +5051,14 @@
       "type": "overall",
       "job": "magician",
       "reqLevel": 78,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 235,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "int": 2,
@@ -3633,6 +5081,14 @@
       "type": "overall",
       "job": "magician",
       "reqLevel": 88,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 265,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "int": 3,
@@ -3655,6 +5111,14 @@
       "type": "overall",
       "job": "magician",
       "reqLevel": 98,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 295,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "int": 4,
@@ -3677,6 +5141,14 @@
       "type": "overall",
       "job": "magician",
       "reqLevel": 108,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 325,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "int": 8,
@@ -3699,6 +5171,14 @@
       "type": "overall",
       "job": "magician",
       "reqLevel": 118,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 355,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "int": 9,
@@ -3721,6 +5201,14 @@
       "type": "shoes",
       "job": "magician",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 218,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "int": 3,
@@ -3743,6 +5231,14 @@
       "type": "shoes",
       "job": "magician",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 248,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "int": 2,
@@ -3764,6 +5260,14 @@
       "type": "shoes",
       "job": "magician",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 278,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "int": 2,
@@ -3786,6 +5290,14 @@
       "type": "shoes",
       "job": "magician",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 308,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "int": 3,
@@ -3807,6 +5319,14 @@
       "type": "shoes",
       "job": "magician",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 338,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "int": 4,
@@ -3829,6 +5349,14 @@
       "type": "shoes",
       "job": "magician",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 368,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "int": 5,
@@ -3851,6 +5379,14 @@
       "type": "glove",
       "job": "magician",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 218,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "int": 2,
@@ -3871,6 +5407,14 @@
       "type": "glove",
       "job": "magician",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 248,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "int": 2,
@@ -3893,6 +5437,14 @@
       "type": "glove",
       "job": "magician",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 278,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "int": 3,
@@ -3914,6 +5466,14 @@
       "type": "glove",
       "job": "magician",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 308,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "int": 3,
@@ -3935,6 +5495,14 @@
       "type": "glove",
       "job": "magician",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 338,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "int": 5,
@@ -3956,6 +5524,14 @@
       "type": "glove",
       "job": "magician",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 368,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "int": 6,
@@ -3978,6 +5554,14 @@
       "type": "hat",
       "job": "warrior",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 180,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "defense": 70
@@ -3997,6 +5581,14 @@
       "type": "hat",
       "job": "warrior",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 210,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "dex": 2,
@@ -4017,6 +5609,14 @@
       "type": "hat",
       "job": "warrior",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 240,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 3,
@@ -4037,6 +5637,14 @@
       "type": "hat",
       "job": "warrior",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 270,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 2,
@@ -4057,6 +5665,14 @@
       "type": "hat",
       "job": "warrior",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 300,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 5,
@@ -4077,6 +5693,14 @@
       "type": "hat",
       "job": "warrior",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 330,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 7,
@@ -4097,6 +5721,14 @@
       "type": "top",
       "job": "warrior",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 240,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 4,
@@ -4119,6 +5751,14 @@
       "type": "top",
       "job": "warrior",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 300,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 2,
@@ -4141,6 +5781,14 @@
       "type": "top",
       "job": "warrior",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 330,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 2,
@@ -4162,6 +5810,14 @@
       "type": "bottom",
       "job": "warrior",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 240,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 2,
@@ -4182,6 +5838,14 @@
       "type": "bottom",
       "job": "warrior",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 300,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 3,
@@ -4204,6 +5868,14 @@
       "type": "bottom",
       "job": "warrior",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 330,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 3,
@@ -4226,6 +5898,14 @@
       "type": "overall",
       "job": "warrior",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 270,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 4,
@@ -4247,6 +5927,14 @@
       "type": "overall",
       "job": "warrior",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 340,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 8,
@@ -4268,6 +5956,14 @@
       "type": "overall",
       "job": "warrior",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 370,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 9,
@@ -4289,6 +5985,14 @@
       "type": "shoes",
       "job": "warrior",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 220,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 2,
@@ -4310,6 +6014,14 @@
       "type": "shoes",
       "job": "warrior",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 270,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 2,
@@ -4331,6 +6043,14 @@
       "type": "shoes",
       "job": "warrior",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 300,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 3,
@@ -4352,6 +6072,14 @@
       "type": "shoes",
       "job": "warrior",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 330,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 2,
@@ -4373,6 +6101,14 @@
       "type": "shoes",
       "job": "warrior",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 360,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 5,
@@ -4394,6 +6130,14 @@
       "type": "shoes",
       "job": "warrior",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 390,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 6,
@@ -4415,6 +6159,14 @@
       "type": "glove",
       "job": "warrior",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 240,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 2,
@@ -4435,6 +6187,14 @@
       "type": "glove",
       "job": "warrior",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 270,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 2,
@@ -4457,6 +6217,14 @@
       "type": "glove",
       "job": "warrior",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 300,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 4,
@@ -4478,6 +6246,14 @@
       "type": "glove",
       "job": "warrior",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 330,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 5,
@@ -4500,6 +6276,14 @@
       "type": "glove",
       "job": "warrior",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 360,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 6,
@@ -4522,6 +6306,14 @@
       "type": "glove",
       "job": "warrior",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 390,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 7,
@@ -4544,6 +6336,14 @@
       "type": "cape",
       "job": "warrior",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 1,
@@ -4567,6 +6367,14 @@
       "type": "hat",
       "job": "pirate",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 3,
@@ -4588,6 +6396,14 @@
       "type": "hat",
       "job": "pirate",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 3,
@@ -4609,6 +6425,14 @@
       "type": "hat",
       "job": "pirate",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 3,
@@ -4630,6 +6454,14 @@
       "type": "hat",
       "job": "pirate",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 4,
@@ -4651,6 +6483,14 @@
       "type": "hat",
       "job": "pirate",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 4,
@@ -4672,6 +6512,14 @@
       "type": "hat",
       "job": "pirate",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 7,
       "options": {
         "str": 6,
@@ -4693,6 +6541,14 @@
       "type": "overall",
       "job": "pirate",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 5,
@@ -4715,6 +6571,14 @@
       "type": "overall",
       "job": "pirate",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 6,
@@ -4737,6 +6601,14 @@
       "type": "overall",
       "job": "pirate",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 6,
@@ -4758,6 +6630,14 @@
       "type": "overall",
       "job": "pirate",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 7,
@@ -4779,6 +6659,14 @@
       "type": "overall",
       "job": "pirate",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 7,
@@ -4801,6 +6689,14 @@
       "type": "overall",
       "job": "pirate",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 10,
       "options": {
         "str": 8,
@@ -4823,6 +6719,14 @@
       "type": "shoes",
       "job": "pirate",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 3,
@@ -4844,6 +6748,14 @@
       "type": "shoes",
       "job": "pirate",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 3,
@@ -4865,6 +6777,14 @@
       "type": "shoes",
       "job": "pirate",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 5,
@@ -4885,6 +6805,14 @@
       "type": "shoes",
       "job": "pirate",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 6,
@@ -4905,6 +6833,14 @@
       "type": "shoes",
       "job": "pirate",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 4,
@@ -4926,6 +6862,14 @@
       "type": "shoes",
       "job": "pirate",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 5,
@@ -4947,6 +6891,14 @@
       "type": "glove",
       "job": "pirate",
       "reqLevel": 70,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 1,
@@ -4968,6 +6920,14 @@
       "type": "glove",
       "job": "pirate",
       "reqLevel": 80,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 2,
@@ -4990,6 +6950,14 @@
       "type": "glove",
       "job": "pirate",
       "reqLevel": 90,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 2,
@@ -5011,6 +6979,14 @@
       "type": "glove",
       "job": "pirate",
       "reqLevel": 100,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 3,
@@ -5032,6 +7008,14 @@
       "type": "glove",
       "job": "pirate",
       "reqLevel": 110,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 5,
@@ -5054,6 +7038,14 @@
       "type": "glove",
       "job": "pirate",
       "reqLevel": 120,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 5,
       "options": {
         "str": 6,
@@ -5076,16 +7068,24 @@
       "type": "cube",
       "job": "",
       "reqLevel": 0,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 0,
       "options": {},
       "tradeBlock": false,
       "equipTradeBlock": false,
       "desc": {
-        "ko": "장비 아이템의 잠재능력을 새롭게 설정시켜 주는 미라클 큐브지만 왠지 어둠의 기운이 느껴진다. 레어 등급 이상부터 에픽 등급까지의 아이템에만 사용 가능 결과물 최고 등급: 에픽 잠재능력을 새롭게 설정",
-        "zhTw": "重新設定裝備潛能的奇幻方塊，不知道為什麼有種黑暗的氣息。 只能在特殊等級以上至稀有等級的道具使用 結果最高等級：稀有 重新設定潛在能力",
-        "zhCn": "可以刷新装备道具潜能的神奇魔方，但是可以感觉到黑暗的气息。 只能用于B级到A级的道具 产物最高等级：A级 重新设置潜能",
-        "en": "This Miracle Cube supposedly brings out the hidden potential in equipment, but it reeks of dark energy. Can only be used on items from Rare to Epic Max Result: Epic Resets existing potentials.",
-        "ja": "装備アイテムの潜在能力を自動的に再設定する神秘的なキューブだが、何だか闇のオーラが感じられる。 ※レアからエピック等級の装備に使用可 ※結果物の最高等級：エピック ※次の場合はこのキューブを使用できません。 ・「封印の錠」を使用した装備 ・潜在能力を覚醒していない装備 潜在能力を新たに設定"
+        "ko": "장비 아이템의 잠재능력을 새롭게 설정시켜 주는 미라클 큐브지만 왠지 어둠의 기운이 느껴진다.\\n#c레어 등급 이상부터 에픽 등급까지의 아이템에만 사용 가능#\\n#c결과물 최고 등급: 에픽#\\n#c잠재능력을 새롭게 설정#",
+        "zhTw": "重新設定裝備潛能的奇幻方塊，不知道為什麼有種黑暗的氣息。\\n#c只能在特殊等級以上至稀有等級的道具使用#\\n#c結果最高等級：稀有#\\n#c重新設定潛在能力#",
+        "zhCn": "可以刷新装备道具潜能的神奇魔方，但是可以感觉到黑暗的气息。\\n#c只能用于B级到A级的道具#\\n#c产物最高等级：A级#\\n#c重新设置潜能#",
+        "en": "This Miracle Cube supposedly brings out the hidden potential in equipment, but it reeks of dark energy.\\n#cCan only be used on items from Rare to Epic#\\n#cMax Result: Epic#\\n#cResets existing potentials.#",
+        "ja": "装備アイテムの潜在能力を自動的に再設定する神秘的なキューブだが、何だか闇のオーラが感じられる。\\n#c※レアからエピック等級の装備に使用可\\n※結果物の最高等級：エピック\\n※次の場合はこのキューブを使用できません。\\n・「封印の錠」を使用した装備\\n・潜在能力を覚醒していない装備#\\n#c潜在能力を新たに設定#"
       }
     },
     "item.2049700": {
@@ -5093,6 +7093,14 @@
       "type": "scroll",
       "job": "",
       "reqLevel": 0,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 0,
       "options": {
         "successRate": 100
@@ -5100,11 +7108,11 @@
       "tradeBlock": false,
       "equipTradeBlock": false,
       "desc": {
-        "ko": "레어 등급 이하의 아이템에 사용하면 아이템에 에픽 레벨 잠재능력을 부여한다. 잠재능력 부여 후 돋보기를 통해 봉인된 잠재능력을 확인 할 수 있다. 성공률 100% 잠재 등급이 낮은 아이템의 잠재 등급을 업그레이드 잠재능력 3종 부여 (25%) 잠재능력 2종 부여 (75%) 단, 이미 잠재능력이 부여된 장비에 사용하는 경우에는 기존에 부여된 개수만큼 부여된다.",
-        "zhTw": "使用在特殊等級以下的道具上可以賦予稀有等級的潛在能力。 成功率100% 潛在等級低的道具的潛在等級上升 成功率100% 將潛在等級低的道具升級潛在等級 賦予潛在能力3種(25%) 賦予潛在能力2種(75%) 但，使用於已經賦予潛在能力的裝備時，將賦予和原本一樣的賦予個數。",
-        "zhCn": "用于B级以下的物品，可以在该物品上附加A级潜能。附加潜能后，可以通过放大镜查看封印的潜能。 成功率100% 提升潜能等级较低的道具的潜能等级 赋予2~3种潜能 不过，用在已经被赋予了潜能的装备上时，仅赋予已有个数的潜能。",
-        "en": "Grants Epic Potential to items that are ranked Rare or below. Success Rate: 100% Increases the potential rank of low-ranked potential items.",
-        "ja": "レア等級以下のアイテムに使用すると、エピック等級の潜在能力を付与できる。潜在能力を自動的に再設定する。 成功率100% 潜在等級の低いアイテムの潜在等級をアップグレード"
+        "ko": "레어 등급 이하의 아이템에 사용하면 아이템에 에픽 레벨 잠재능력을 부여한다. 잠재능력 부여 후 돋보기를 통해 봉인된 잠재능력을 확인 할 수 있다.\\n#c성공률 100%\\n잠재 등급이 낮은 아이템의 잠재 등급을 업그레이드\\n잠재능력 3종 부여 (25%)\\n잠재능력 2종 부여 (75%)\\n단, 이미 잠재능력이 부여된 장비에 사용하는 경우에는 기존에 부여된 개수만큼 부여된다.#",
+        "zhTw": "使用在特殊等級以下的道具上可以賦予稀有等級的潛在能力。\\n#c成功率100%\\n潛在等級低的道具的潛在等級上升#\\n#c成功率100%\\n將潛在等級低的道具升級潛在等級\\n賦予潛在能力3種(25%)\\n賦予潛在能力2種(75%)\\n但，使用於已經賦予潛在能力的裝備時，將賦予和原本一樣的賦予個數。#",
+        "zhCn": "用于B级以下的物品，可以在该物品上附加A级潜能。附加潜能后，可以通过放大镜查看封印的潜能。\\n#c成功率100%\\n提升潜能等级较低的道具的潜能等级\\n赋予2~3种潜能\\n不过，用在已经被赋予了潜能的装备上时，仅赋予已有个数的潜能。#",
+        "en": "Grants Epic Potential to items that are ranked Rare or below.\\n#cSuccess Rate: 100%\\nIncreases the potential rank of low-ranked potential items.#",
+        "ja": "レア等級以下のアイテムに使用すると、エピック等級の潜在能力を付与できる。潜在能力を自動的に再設定する。\\n#c成功率100%\\n潜在等級の低いアイテムの潜在等級をアップグレード#"
       }
     },
     "item.2000004": {
@@ -5112,6 +7120,14 @@
       "type": "potion",
       "job": "",
       "reqLevel": 0,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 0,
       "options": {
         "hpRecoverRate": 50,
@@ -5120,11 +7136,11 @@
       "tradeBlock": false,
       "equipTradeBlock": false,
       "desc": {
-        "ko": "전설의 비약이다. HP, MP를 약 50% 회복시킨다. 단, 최대 HP, MP가 999,999를 초과할 경우는 HP, MP를 499,999 회복한다.",
-        "zhTw": "傳說中的秘藥。 約可恢復HP與MP 50%。但是，當最大HP與MP超過999,999時，只能恢復HP與MP 499,999。",
-        "zhCn": "传说中的秘药。 使血量、魔量恢复约50%。但最大血量、魔量超过999,999时，血量、魔量恢复499,999。",
-        "en": "This potion is truly legendary. Recovers 50% of Max HP and MP, with a limit of 499,999 HP and MP if your Max HP and MP is over 999,999.",
-        "ja": "伝説の秘薬。 HP、MPを50%回復させる。ただし、最大HP、MPが999,999を超過した場合はHP、MPを499,999回復させる。"
+        "ko": "전설의 비약이다.\\nHP, MP를 약 50% 회복시킨다. 단, 최대 HP, MP가 999,999를 초과할 경우는 HP, MP를 499,999 회복한다.",
+        "zhTw": "傳說中的秘藥。\\n約可恢復HP與MP 50%。但是，當最大HP與MP超過999,999時，只能恢復HP與MP 499,999。",
+        "zhCn": "传说中的秘药。\\n使血量、魔量恢复约50%。但最大血量、魔量超过999,999时，血量、魔量恢复499,999。",
+        "en": "This potion is truly legendary.\\nRecovers 50% of Max HP and MP, with a limit of 499,999 HP and MP if your Max HP and MP is over 999,999.",
+        "ja": "伝説の秘薬。\\nHP、MPを50%回復させる。ただし、最大HP、MPが999,999を超過した場合はHP、MPを499,999回復させる。"
       }
     },
     "item.2000005": {
@@ -5132,6 +7148,14 @@
       "type": "potion",
       "job": "",
       "reqLevel": 0,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 0,
       "options": {
         "hpRecoverRate": 100,
@@ -5140,11 +7164,11 @@
       "tradeBlock": false,
       "equipTradeBlock": false,
       "desc": {
-        "ko": "전설의 비약이다. HP, MP를 모두 회복시킨다. 단, 최대 HP, MP가 999,999를 초과할 경우는 HP, MP를 999,999 회복한다.",
-        "zhTw": "傳說中的秘藥。 可恢復所有HP與MP。但是，當最大HP與MP超過999,999時，只能恢復HP與MP 999,999。",
-        "zhCn": "传说中的秘药. 使血量、魔量全部恢复.但最大血量、魔量超过999,999时，血量、魔量恢复999,999.",
-        "en": "This potion is truly legendary. Recovers all Max HP and MP, with a limit of 999,999 HP and MP if your Max HP and MP is over 999,999.",
-        "ja": "伝説の秘薬。 HP、MPをすべて回復させる。ただし、最大HP、MPが999,999を超過した場合はHP、MPを999,999回復させる。"
+        "ko": "전설의 비약이다.\\nHP, MP를 모두 회복시킨다. 단, 최대 HP, MP가 999,999를 초과할 경우는 HP, MP를 999,999 회복한다.",
+        "zhTw": "傳說中的秘藥。\\n可恢復所有HP與MP。但是，當最大HP與MP超過999,999時，只能恢復HP與MP 999,999。",
+        "zhCn": "传说中的秘药.\\n使血量、魔量全部恢复.但最大血量、魔量超过999,999时，血量、魔量恢复999,999.",
+        "en": "This potion is truly legendary.\\nRecovers all Max HP and MP, with a limit of 999,999 HP and MP if your Max HP and MP is over 999,999.",
+        "ja": "伝説の秘薬。\\nHP、MPをすべて回復させる。ただし、最大HP、MPが999,999を超過した場合はHP、MPを999,999回復させる。"
       }
     },
     "item.2050004": {
@@ -5152,16 +7176,24 @@
       "type": "potion",
       "job": "",
       "reqLevel": 0,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 0,
       "options": {},
       "tradeBlock": false,
       "equipTradeBlock": false,
       "desc": {
-        "ko": "아래 상태이상을 회복할 수 있다. 중독 봉인 빗나감 허약 저주",
-        "zhTw": "以下的狀態異常，皆可恢復。 中毒 封印 黑暗狀態 虛弱 詛咒",
-        "zhCn": "可以恢复以下状态异常。 中毒 封印 打偏 虚弱 诅咒",
-        "en": "Cures the following Abnormal Statuses: Poison Seal Miss Weakness Curse",
-        "ja": "次の状態異常を回復できる。 中毒 封印 的外し 虚弱 呪い"
+        "ko": "아래 상태이상을 회복할 수 있다.\\n#c중독\\n봉인\\n빗나감\\n허약\\n저주#",
+        "zhTw": "以下的狀態異常，皆可恢復。\\n#c中毒\\n封印\\n黑暗狀態\\n虛弱\\n詛咒#",
+        "zhCn": "可以恢复以下状态异常。\\n#c中毒\\n封印\\n打偏\\n虚弱\\n诅咒#",
+        "en": "Cures the following Abnormal Statuses:\\n#cPoison\\nSeal\\nMiss\\nWeakness\\nCurse#",
+        "ja": "次の状態異常を回復できる。\\n#c中毒\\n封印\\n的外し\\n虚弱\\n呪い#"
       }
     },
     "item.2049100": {
@@ -5169,6 +7201,14 @@
       "type": "scroll",
       "job": "",
       "reqLevel": 0,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 0,
       "options": {
         "successRate": 60
@@ -5176,11 +7216,11 @@
       "tradeBlock": false,
       "equipTradeBlock": false,
       "desc": {
-        "ko": "장비의 현재 옵션을 더 좋거나 나쁘게 조정한다. 장비가 가지고 있는 공격력/마력/STR/DEX/INT/LUK/방어력/이동속도/점프력/최대 HP/최대 MP가 각각 정해진 확률에 따라 상승, 유지, 하락 한다. 단, 옵션은 0보다 낮게 설정될 순 없다. 캐시아이템에는 사용 할 수 없다. 성공률 60% +5 (0.99%) +4 (1.98%) +3 (10.21%) +2 (15.87%) +1 (19.31%) +0 (18.38%) -1 (13.7%) -2 (8.0%) -3 (3.65%) -4 (2.97%) -5 (4.94%) 최대 HP,MP는 10씩 변화한다.",
-        "zhTw": "將裝備目前屬性調整得更好或更壞。 裝備所具有的攻擊力/魔力/STR/DEX/INT/LUK/防禦力/移動速度/跳躍力/最大HP/最大MP都根據各自的機率上升、維持、下降。 但是，屬性設定不能低於0。 不可用於現金道具。 成功率60% +5 (0.99%) +4 (1.98%) +3 (10.21%) +2 (15.87%) +1 (19.31%) +0 (18.38%) -1 (13.7%) -2 (8.0%) -3 (3.65%) -4 (2.97%) -5 (4.94%) 最大HP、MP各改變10。",
-        "zhCn": "将装备的现有属性调整得更好或更差。装备拥有的攻击力/魔力/力量/敏捷/智力/运气/防御力/移动速度/跳跃力/最大血量/最大魔量各自按照固定的概率提升、保持或下降。不过，属性不能低于0。 无法用于现金道具。 成功率60% 属性值-5~+5 最大血量、魔量数值各变化10。",
-        "en": "Alters equipment for better or worse. Some stats are not affected. Cannot be used on Cash items. Success Rate: 60% Reconfigures equipment stats",
-        "ja": "装備の現在オプションをより良くまたは悪く調整する。一部のオプションは影響を受けなくてポイントアイテムには使用できない。 成功率60% 装備のオプションを任意調整"
+        "ko": "장비의 현재 옵션을 더 좋거나 나쁘게 조정한다. 장비가 가지고 있는 공격력/마력/STR/DEX/INT/LUK/방어력/이동속도/점프력/최대 HP/최대 MP가 각각 정해진 확률에 따라 상승, 유지, 하락 한다. 단, 옵션은 0보다 낮게 설정될 순 없다.\\n캐시아이템에는 사용 할 수 없다.\\n#c성공률 60%\\n+5 (0.99%)\\n+4 (1.98%)\\n+3 (10.21%)\\n+2 (15.87%)\\n+1 (19.31%)\\n+0 (18.38%)\\n-1 (13.7%)\\n-2 (8.0%)\\n-3 (3.65%)\\n-4 (2.97%)\\n-5 (4.94%)\\n최대 HP,MP는 10씩 변화한다.#",
+        "zhTw": "將裝備目前屬性調整得更好或更壞。 裝備所具有的攻擊力/魔力/STR/DEX/INT/LUK/防禦力/移動速度/跳躍力/最大HP/最大MP都根據各自的機率上升、維持、下降。 但是，屬性設定不能低於0。\\n不可用於現金道具。\\n#c成功率60%\\n+5 (0.99%)\\n+4 (1.98%)\\n+3 (10.21%)\\n+2 (15.87%)\\n+1 (19.31%)\\n+0 (18.38%)\\n-1 (13.7%)\\n-2 (8.0%)\\n-3 (3.65%)\\n-4 (2.97%)\\n-5 (4.94%)\\n最大HP、MP各改變10。#",
+        "zhCn": "将装备的现有属性调整得更好或更差。装备拥有的攻击力/魔力/力量/敏捷/智力/运气/防御力/移动速度/跳跃力/最大血量/最大魔量各自按照固定的概率提升、保持或下降。不过，属性不能低于0。\\n无法用于现金道具。\\n#c成功率60%\\n属性值-5~+5\\n最大血量、魔量数值各变化10。#",
+        "en": "Alters equipment for better or worse. Some stats are not affected. Cannot be used on Cash items.\\n#cSuccess Rate: 60%\\nReconfigures equipment stats#",
+        "ja": "装備の現在オプションをより良くまたは悪く調整する。一部のオプションは影響を受けなくてポイントアイテムには使用できない。\\n#c成功率60%\\n装備のオプションを任意調整#"
       }
     },
     "item.2049116": {
@@ -5188,6 +7228,14 @@
       "type": "scroll",
       "job": "",
       "reqLevel": 0,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 0,
       "options": {
         "successRate": 60
@@ -5195,11 +7243,11 @@
       "tradeBlock": false,
       "equipTradeBlock": false,
       "desc": {
-        "ko": "장비의 현재 옵션을 혼돈의 주문서보다 더 좋거나 나쁘게 조정한다. 장비가 가지고 있는 공격력/마력/STR/DEX/INT/LUK/방어력/이동속도/점프력/최대 HP/최대 MP가 각각 정해진 확률에 따라 상승, 유지, 하락 한다. 단, 옵션은 0보다 낮게 설정될 순 없다. 캐시아이템에는 사용 할 수 없다. 성공률 60% +6 (0.99%) +4 (1.98%) +3 (10.21%) +2 (15.87%) +1 (19.31%) +0 (18.38%) -1 (13.7%) -2 (8.0%) -3 (3.65%) -4 (2.97%) -6 (4.94%) 최대 HP,MP는 10씩 변화한다.",
-        "zhTw": "將設備目前的屬性調整成比混沌卷軸更好或更差的。 裝備所具有的攻擊力/魔力/STR/DEX/INT/LUK/防禦力/移動速度/跳躍力/最大HP/最大MP根據各自機率上升、維持、下降。 但是，屬性設定不能低於0。 不可用於現金道具。 成功率60% +6 (0.99%) +4 (1.98%) +3 (10.21%) +2 (15.87%) +1 (19.31%) +0 (18.38%) -1 (13.7%) -2 (8.0%) -3 (3.65%) -4 (2.97%) -6 (4.94%) 最大HP、MP各改變10。",
-        "zhCn": "和混沌卷轴相比，可以将装备的当前属性变得更好或更差。装备拥有的攻击力/魔力/力量/敏捷/智力/运气/防御力/移动速度/跳跃力/最大血量/最大魔量各自按照固定的概率提升、保持或下降。不过，属性不能低于0。 无法用于现金道具。 成功率60% 属性值 -6~+6 最大血量、魔量数值各变化10。",
-        "en": "Alters equipment for better or worse stats than the Chaos Scroll. Some stats are not affected. Success Rate: 60% Reconfigures equipment stats",
-        "ja": "装備の現在オプションを混沌の書より良く、または悪く調整する。一部のオプションは影響を受けない。 成功率60% 装備のオプションを任意調整"
+        "ko": "장비의 현재 옵션을 혼돈의 주문서보다 더 좋거나 나쁘게 조정한다. 장비가 가지고 있는 공격력/마력/STR/DEX/INT/LUK/방어력/이동속도/점프력/최대 HP/최대 MP가 각각 정해진 확률에 따라 상승, 유지, 하락 한다. 단, 옵션은 0보다 낮게 설정될 순 없다.\\n캐시아이템에는 사용 할 수 없다.\\n#c성공률 60%\\n+6 (0.99%)\\n+4 (1.98%)\\n+3 (10.21%)\\n+2 (15.87%)\\n+1 (19.31%)\\n+0 (18.38%)\\n-1 (13.7%)\\n-2 (8.0%)\\n-3 (3.65%)\\n-4 (2.97%)\\n-6 (4.94%)\\n최대 HP,MP는 10씩 변화한다.#",
+        "zhTw": "將設備目前的屬性調整成比混沌卷軸更好或更差的。 裝備所具有的攻擊力/魔力/STR/DEX/INT/LUK/防禦力/移動速度/跳躍力/最大HP/最大MP根據各自機率上升、維持、下降。 但是，屬性設定不能低於0。\\n不可用於現金道具。\\n#c成功率60%\\n+6 (0.99%)\\n+4 (1.98%)\\n+3 (10.21%)\\n+2 (15.87%)\\n+1 (19.31%)\\n+0 (18.38%)\\n-1 (13.7%)\\n-2 (8.0%)\\n-3 (3.65%)\\n-4 (2.97%)\\n-6 (4.94%)\\n最大HP、MP各改變10。#",
+        "zhCn": "和混沌卷轴相比，可以将装备的当前属性变得更好或更差。装备拥有的攻击力/魔力/力量/敏捷/智力/运气/防御力/移动速度/跳跃力/最大血量/最大魔量各自按照固定的概率提升、保持或下降。不过，属性不能低于0。\\n无法用于现金道具。\\n#c成功率60%\\n属性值 -6~+6\\n最大血量、魔量数值各变化10。#",
+        "en": "Alters equipment for better or worse stats than the Chaos Scroll. Some stats are not affected.\\n#cSuccess Rate: 60%\\nReconfigures equipment stats#",
+        "ja": "装備の現在オプションを混沌の書より良く、または悪く調整する。一部のオプションは影響を受けない。\\n#c成功率60%\\n装備のオプションを任意調整#"
       }
     },
     "item.2049400": {
@@ -5207,16 +7255,24 @@
       "type": "scroll",
       "job": "",
       "reqLevel": 0,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 0,
       "options": {},
       "tradeBlock": false,
       "equipTradeBlock": false,
       "desc": {
-        "ko": "업그레이드 가능 횟수의 차감 없이 일반등급 장비 아이템에 잠재능력을 부여한다. 일반등급 아이템에만 사용 가능 성공률 90% 일반 등급 장비 아이템에 잠재능력 부여 잠재능력 3개 부여 (25%) 잠재능력 2개 부여 (75%)",
-        "zhTw": "在不扣除可升級次數的狀態下，賦予一般裝備道具潛在能力。 只限使用於一般等級的道具 成功率90% 在一般等級裝備道具中賦予潛在能力 賦予潛在能力3個(25%) 賦予潛在能力2個(75%)",
-        "zhCn": "可以在不扣减升级次数的情况下，在C级装备道具上赋予潜能。 只可用于C级道具 成功率90% 赋予普通等级装备道具潜能 赋予2~3种潜能",
-        "en": "Provides Potential for regular equipment items without exhausting scroll uses. Can only be used on regular items. Success Rate: 90% Gives potential to regular equipment.",
-        "ja": "呪文書強化可能回数の差し引きはなく一般等級の装備アイテムに眠っている力を覚醒させる書。 潜在能力を自動的に設定する。 一般等級アイテムにのみ使用可能 成功率90% 一般等級の装備アイテムに潜在能力付与"
+        "ko": "업그레이드 가능 횟수의 차감 없이 일반등급 장비 아이템에 잠재능력을 부여한다.\\n#c일반등급 아이템에만 사용 가능\\n성공률 90%#\\n#c일반 등급 장비 아이템에 잠재능력 부여\\n잠재능력 3개 부여 (25%)\\n잠재능력 2개 부여 (75%)#",
+        "zhTw": "在不扣除可升級次數的狀態下，賦予一般裝備道具潛在能力。\\n#c只限使用於一般等級的道具\\n成功率90%#\\n#c在一般等級裝備道具中賦予潛在能力\\n賦予潛在能力3個(25%)\\n賦予潛在能力2個(75%)#",
+        "zhCn": "可以在不扣减升级次数的情况下，在C级装备道具上赋予潜能。\\n#c只可用于C级道具\\n成功率90%#\\n#c赋予普通等级装备道具潜能\\n赋予2~3种潜能#",
+        "en": "Provides Potential for regular equipment items without exhausting scroll uses.\\n#cCan only be used on regular items.\\nSuccess Rate: 90%#\\n#cGives potential to regular equipment.#",
+        "ja": "呪文書強化可能回数の差し引きはなく一般等級の装備アイテムに眠っている力を覚醒させる書。\\n潜在能力を自動的に設定する。\\n#c一般等級アイテムにのみ使用可能\\n成功率90%#\\n#c一般等級の装備アイテムに潜在能力付与#"
       }
     },
     "item.2470001": {
@@ -5224,6 +7280,14 @@
       "type": "hammer",
       "job": "",
       "reqLevel": 0,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 0,
       "options": {
         "successRate": 50
@@ -5234,8 +7298,8 @@
         "ko": "장비 아이템에 업그레이드 가능 횟수를 50%의 확률로 1회 추가해 준다. 아이템 당 1회만 사용할 수 있고 실패했을 경우 차감된 업그레이드 가능 횟수를 회복시켜주는 아이템을 사용하여 회복시킬 수 있다.",
         "zhTw": "有50%機率可以讓裝備的卷軸使用次數增加1次。每個道具只能使用1次。失敗的情況，可以透過能恢復被扣除卷軸次數的道具來進行恢復。",
         "zhCn": "有50%的概率给装备道具增加1次可升级次数。每个道具只能使用1次，失败时，可以使用道具恢复扣除的可升级次数。",
-        "en": "This item is no longer in use. Rumors say that it was lost by a wandering blacksmith from somewhere...? Use to obtain Spell Trace x12,000",
-        "ja": "噂によると、流離いの鍛冶屋が失くした物らしいが…。 使用時、ビシャスのハンマー50%を1個獲得"
+        "en": "This item is no longer in use.\\nRumors say that it was lost by a wandering blacksmith from somewhere...?\\n\\n#cUse to obtain Spell Trace x12,000#",
+        "ja": "噂によると、流離いの鍛冶屋が失くした物らしいが…。\\n\\n#c使用時、ビシャスのハンマー50%を1個獲得#"
       }
     },
     "item.2531000": {
@@ -5243,6 +7307,14 @@
       "type": "scroll",
       "job": "",
       "reqLevel": 0,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 0,
       "options": {
         "successRate": 100
@@ -5250,11 +7322,11 @@
       "tradeBlock": false,
       "equipTradeBlock": false,
       "desc": {
-        "ko": "장비 아이템에 사용하면 이후 1회에 한하여 주문서 사용 실패 시 장비 아이템이 파괴되는 것을 막아주는 프로텍트 실드입니다. 단, 파괴확률이 있는 주문서 사용에 성공해도 프로텍트 실드 효과는 사라집니다.",
-        "zhTw": "使用於裝備道具時，僅限1次，防止卷軸使用失敗時裝備道具破壞的裝備保護卷軸。 但是，如果卷軸使用成功，裝備保護效果也會消失。",
-        "zhCn": "保护之盾，用于装备道具后，仅有1次机会在卷轴使用失败时防止装备道具被破坏。 但即便成功使用有破坏率的卷轴，保护之盾效果也会消失。",
-        "en": "A Shielding Ward that protects a piece of equipment from vanishing due to a failed scroll 1 time when used on it. The Shielding Ward effect will disappear even after a successful use of a scroll with a destruction chance. <Unusable Items> - Equipment that uses only exclusive enhancement scrolls - Fully enhanced equipment - Equipment successfully enhanced 12 or more times - Superior equipment - Pet equipment Success Rate: 100% Safeguards your item against destruction 1 time.",
-        "ja": "装備アイテムに使用すると1回に限り、呪文書使用に失敗した場合、装備アイテムが消滅するのを防いでくれるプロテクトシールド。 ただし、消滅確率がある呪文書の使用に成功してもプロテクトシールド効果は消える。 <使用不可アイテム> - 専用の強化の書のみ使用可能な装備 - 最大強化数値に達している装備 - 強化段階12星以上の装備 - シュペリアル装備 - ペット装備"
+        "ko": "장비 아이템에 사용하면 이후 #c1회#에 한하여 주문서 사용 실패 시 #c장비 아이템이 파괴되는 것을 막아주는# 프로텍트 실드입니다.\\n단, 파괴확률이 있는 주문서 사용에 성공해도 프로텍트 실드 효과는 사라집니다.",
+        "zhTw": "使用於裝備道具時，#c僅限1次#，防止卷軸使用失敗時#c裝備道具破壞的#裝備保護卷軸。\\n但是，如果卷軸使用成功，裝備保護效果也會消失。",
+        "zhCn": "保护之盾，用于装备道具后，#c仅有1次机会#在卷轴使用失败时#c防止装备道具被破坏#。\\n但即便成功使用有破坏率的卷轴，保护之盾效果也会消失。",
+        "en": "A Shielding Ward that #cprotects a piece of equipment from vanishing# due to a failed scroll #c1 time# when used on it.\\nThe Shielding Ward effect will disappear even after a successful use of a scroll with a destruction chance.\\n\\n<Unusable Items>\\n- Equipment that uses only exclusive enhancement scrolls\\n- Fully enhanced equipment\\n- Equipment successfully enhanced 12 or more times\\n- Superior equipment\\n- Pet equipment\\n#cSuccess Rate: 100%\\nSafeguards your item against destruction 1 time.#",
+        "ja": "装備アイテムに使用すると#c1回#に限り、呪文書使用に失敗した場合、#c装備アイテムが消滅するのを防いでくれる#プロテクトシールド。\\nただし、消滅確率がある呪文書の使用に成功してもプロテクトシールド効果は消える。\\n\\n<使用不可アイテム>\\n- 専用の強化の書のみ使用可能な装備\\n- 最大強化数値に達している装備\\n- 強化段階12星以上の装備\\n- シュペリアル装備\\n- ペット装備"
       }
     },
     "item.2048310": {
@@ -5262,6 +7334,14 @@
       "type": "scroll",
       "job": "",
       "reqLevel": 0,
+      "reqStats": {
+        "reqStr": 0,
+        "reqDex": 0,
+        "reqInt": 0,
+        "reqLuk": 0,
+        "reqPop": 0
+      },
+      "attackSpeed": 0,
       "upgradeSlots": 0,
       "options": {
         "successRate": 60
@@ -5269,11 +7349,11 @@
       "tradeBlock": false,
       "equipTradeBlock": false,
       "desc": {
-        "ko": "업그레이드 가능 횟수의 차감 없이 장비 아이템에 에디셔널 잠재능력을 부여한다. 잠재능력이 부여되어있고 에디셔널 잠재옵션이 부여되지 않은 아이템에만 사용 가능 성공률 60% 에디셔널 잠재능력 3종 부여 (25%) 에디셔널 잠재능력 2종 부여 (75%)",
-        "zhTw": "在不扣除可升級次數的狀態下，賦予裝備附加潛在能力。 只限使用在已賦予潛在能力，但並未賦予附加潛在能力的道具上 成功率60% 賦予附加潛在能力3種(25%) 賦予附加潛在能力2種(75%)",
-        "zhCn": "可以在不扣减升级次数的情况下，在装备道具上赋予附加潜能。 只可用于赋予了潜在能力，但没有赋予附加潜在属性的道具 成功率60% 赋予2~3种附加潜能",
-        "en": "Adds Bonus Potential to equipment that does not have Bonus Potential. Does not exhaust a scroll use. Can only be used on Potential items that do not have Bonus Potential. Success Rate: 60%",
-        "ja": "呪文書強化可能回数の差引なしで装備アイテムにアディショナル潜在能力を付与する。 潜在能力は付与されているが、アディショナル潜在オプションが付与されていないアイテムにのみ使用可能 成功率60%"
+        "ko": "업그레이드 가능 횟수의 차감 없이 장비 아이템에 에디셔널 잠재능력을 부여한다.\\n#c잠재능력이 부여되어있고 에디셔널 잠재옵션이 부여되지 않은 아이템에만 사용 가능#\\n#c성공률 60%\\n에디셔널 잠재능력 3종 부여 (25%)\\n에디셔널 잠재능력 2종 부여 (75%)#",
+        "zhTw": "在不扣除可升級次數的狀態下，賦予裝備附加潛在能力。\\n#c只限使用在已賦予潛在能力，但並未賦予附加潛在能力的道具上#\\n#c成功率60%\\n賦予附加潛在能力3種(25%)\\n賦予附加潛在能力2種(75%)#",
+        "zhCn": "可以在不扣减升级次数的情况下，在装备道具上赋予附加潜能。\\n#c只可用于赋予了潜在能力，但没有赋予附加潜在属性的道具#\\n#c成功率60%\\n赋予2~3种附加潜能#",
+        "en": "Adds Bonus Potential to equipment that does not have Bonus Potential. Does not exhaust a scroll use.\\n#cCan only be used on Potential items that do not have Bonus Potential.#\\n#cSuccess Rate: 60%#",
+        "ja": "呪文書強化可能回数の差引なしで装備アイテムにアディショナル潜在能力を付与する。\\n#c潜在能力は付与されているが、アディショナル潜在オプションが付与されていないアイテムにのみ使用可能#\\n#c成功率60%#"
       }
     }
   }

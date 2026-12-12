@@ -80,8 +80,13 @@ const RU = {
   receiveAllBlank: ["00000001b4003300000b7b94a2ca4ca6", 102, 29],
   receiveIcon: ["00000001b40033004f75cf30b919e6c4", 17, 19],
   flat: ["00000001b500330088f8eee5cea249e3", 8, 8], // 흰 사각형. 색을 입혀 모서리 없는 면·선으로 쓴다
+  // 상세 칸 버튼: 원작 화면(약 0.82배로 찍힌 것)에서 글자를 지우고 그대로 자른 110x51 그림.
+  // 칸은 원작 픽셀(134x62)이라 9-slice(네 변 4px)로 늘린다.
+  btnWish: ["00000001b50033001e0eb3ffc6f22662", 110, 51],
+  btnPriceSearch: ["00000001b5003300e9c64676b8618e38", 110, 51],
+  btnBuy: ["00000001b5003300a12ca72e66d0deb2", 110, 51],
 };
-// tabOn·tabOff·ddMedium·ddDetail·ddWide는 filter_mode=Bilinear로 다시 올린 리소스다.
+// tabOn·tabOff·ddMedium·ddDetail·ddWide와 상세 칸 버튼 셋은 filter_mode=Bilinear로 다시 올린 리소스다.
 // 기본(Point)은 게임 화면이 1920x1080보다 작아 UI가 줄어들 때 픽셀 줄을 통째로 빼서
 // 탭 왼쪽 모서리와 드롭다운 윗줄이 깨져 보였다.
 
@@ -361,8 +366,11 @@ for (let i = 0; i < 6; i++) {
   // 고른 줄은 Fill에 반투명 청록을 깐다(스크립트가 색을 바꾼다).
   b.sprite(`${p}/Fill`, { anchor: "stretch", color: CLEAR, raycast: false });
   fit(`${p}/Fill`, 1, 1, 1, 1);
-  imgAt(`${p}/IconFrame`, "slotEmpty", 6, 5);
-  b.sprite(`${p}/IconFrame/Icon`, { ...MC(0, 0, 44, 44), color: WHITE, sprite_type: 0 });
+  // 아이콘에 마우스를 올리면 AuctionUI.mlua가 아이템 설명(Window/Tip)을 띄운다.
+  imgAt(`${p}/IconFrame`, "slotEmpty", 6, 5, { raycast: true });
+  b.addComponent(`${p}/IconFrame`, "MOD.Core.UITouchReceiveComponent");
+  // 아이콘 그림이 터치를 가져가면 틀(IconFrame)에 마우스 올림·누름이 오지 않는다.
+  b.sprite(`${p}/IconFrame/Icon`, { ...MC(0, 0, 44, 44), color: WHITE, sprite_type: 0, raycast: false });
   b.patchComponent(`${p}/IconFrame/Icon`, "MOD.Core.SpriteGUIRendererComponent", { PreserveSprite: 1 });
   label(`${p}/Name`, "", TL(77, 0, 360, 65), { size: u(14), align: 3, overflow: 1 });
   label(`${p}/Price`, "", TC(0, 0, 200, 65), { size: u(14) });
@@ -382,16 +390,17 @@ fit(`${D}/EmptyState`, 0, 0, 0, 0);
 img(`${D}/EmptyState/Icon`, "noticeIcon", MC(-155, 1, 51, 46));
 tlabel(`${D}/EmptyState/Line1`, "auction_noSelection", MC(0, -12, 600, 24), { size: 15, color: "#e8e8e8", align: 3 });
 tlabel(`${D}/EmptyState/Line2`, "auction_selectHint", MC(0, 13, 600, 24), { size: 15, color: "#e8e8e8", align: 3 });
-b.empty(`${D}/Info`, { anchor: "stretch" });
-fit(`${D}/Info`, 0, 0, 0, 0);
-imgAt(`${D}/Info/IconFrame`, "slotEmpty", 14, 17);
-b.sprite(`${D}/Info/IconFrame/Icon`, { ...MC(0, 0, 44, 44), color: WHITE, sprite_type: 0 });
-b.patchComponent(`${D}/Info/IconFrame/Icon`, "MOD.Core.SpriteGUIRendererComponent", { PreserveSprite: 1 });
-label(`${D}/Info/Name`, "", TL(84, 5, 520, 25), { size: u(15), bold: true, align: 3, overflow: 1 });
-label(`${D}/Info/Spec`, "", TL(84, 29, 520, 19), { size: u(11.5), color: "#cfe3ea", align: 3, overflow: 1 });
-label(`${D}/Info/Options`, "", TL(84, 47, 520, 19), { size: u(11.5), color: "#ffe9a6", align: 3, overflow: 1 });
-label(`${D}/Info/Desc`, "", TL(84, 65, 560, 19), { size: u(11), color: "#b9cdd4", align: 3, overflow: 1 });
-label(`${D}/Info/Market`, "", TR(16, 8, 260, 72), { size: u(13), align: 5 });
+// 고른 아이템이 있을 때: 오른쪽에 찜하기·시세검색(청록), 구매하기(초록) 버튼. 원작 칸(높이 86)에서 위 12, 사이 8로 잰 위치.
+// 아이템 이름과 설명은 줄의 아이콘에 마우스를 올리면 나오는 설명 창(Window/Tip)에 보인다.
+b.empty(`${D}/Actions`, { anchor: "stretch" });
+fit(`${D}/Actions`, 0, 0, 0, 0);
+[["WishBtn", "btnWish", "auction_btnWish", 294], ["PriceBtn", "btnPriceSearch", "auction_btnPriceSearch", 152],
+  ["BuyBtn", "btnBuy", "auction_btnBuy", 11]].forEach(([name, key, text, r]) => {
+  const p = `${D}/Actions/${name}`;
+  imgBtn(p, key, TR(r, 13, 134, 62), { sliced: true });
+  tlabel(p + "/Label", text, { anchor: "stretch" }, { size: 20, color: "#ffffff", min: 11 });
+  fit(p + "/Label", 10, 0, 10, 0);
+});
 
 // 드롭다운을 열면 나오는 목록. 버튼 24개를 미리 만들어 두고 다시 쓴다.
 // 모서리 없는 면(flat)으로 그린다: 바깥 1px 테두리색 위에 항목이 목록 바탕과 같은 색으로 깔리고,
@@ -478,6 +487,52 @@ img(N, "storageBlank", { anchor: "stretch-bottom" }, { sliced: true });
 fitBottom(N, 0, 0, 40, 59);
 tlabel(`${N}/Line1`, "auction_storageTitle", MC(0, -10, 1200, 22), { size: 14, color: "#a8cccc" });
 tlabel(`${N}/Line2`, "auction_storageDetail", MC(0, 13, 1200, 22), { size: 13, color: "#94b8b8" });
+
+// ===== 창 맨 위에 뜨는 것 (다른 칸보다 나중에 만들어 위에 그려진다) =====
+// 아이템 설명 창: 결과 줄의 아이콘에 마우스를 올리면 나온다(원작 화면 너비 350).
+// 남색 반투명 바탕에 이름띠 없이 이름을 가운데 위에 둔다. 줄 간격·색은 원작 화면에서 잰 값이다.
+//   장비: 이름 / 회색 아이콘 상자 + REQ 8줄 / 직업 줄 / 흰 선 / • 분류·공격속도·능력치·업그레이드 가능 횟수 / (설명이 있으면) 흰 선 + 설명
+//   소비: 이름 / 아이콘 상자 + 오른쪽 설명(흰 글씨, 원작 #c…# 부분은 주황)
+// 칸을 쓸지와 위치, 높이는 AuctionUI.mlua의 ShowTip이 아이템에 맞춰 정한다.
+const TIP = "Window/Tip";
+const TIP_W = 350;
+const TIP_LINE = rgba("#99bbcc");
+flat(TIP, TL(0, 0, TIP_W, 200), rgba("#1b3653", 0.93));
+label(`${TIP}/Name`, "", TL(8, 6, TIP_W - 16, 20), { size: u(15), bold: true });
+b.patchComponent(`${TIP}/Name`, "MOD.Core.TextGUIRendererComponent", { BestFit: true, MinSize: 10, MaxSize: u(15) });
+shadow(`${TIP}/Name`, "#000000");
+flat(`${TIP}/IconBox`, TL(8, 30, 80, 80), rgba("#a5abb3"));
+b.sprite(`${TIP}/IconBox/Icon`, { ...MC(0, 0, 64, 64), color: WHITE, sprite_type: 0, raycast: false });
+b.patchComponent(`${TIP}/IconBox/Icon`, "MOD.Core.SpriteGUIRendererComponent", { PreserveSprite: 1 });
+// REQ 8줄: 원작은 언어와 관계없이 영문 그림 글자. 줄 간격 15.5
+b.empty(`${TIP}/Req`, TL(99, 30, 240, 124));
+for (let i = 0; i < 8; i++) {
+  // 줄 칸이 글자 줄 높이보다 낮으면 말줄임(Ellipsis) 설정에서 줄 전체가 사라져, 높이 18에 넘침 허용으로 둔다.
+  label(`${TIP}/Req/L${i + 1}`, "", TL(0, i * 15.5, 240, 18), { size: u(12), bold: true, align: 3, overflow: 0 });
+}
+// 직업 줄: 착용할 수 있는 직업은 흰색, 아닌 직업은 빨강(AuctionUI.mlua가 칠한다). 가운데 위치는 원작 화면에서 잰 값
+b.empty(`${TIP}/Jobs`, TL(0, 156, TIP_W, 18));
+[["beginner", 46], ["warrior", 90], ["magician", 138], ["bowman", 188], ["thief", 236], ["pirate", 286]].forEach(([job, cx], i) => {
+  b.text(`${TIP}/Jobs/J${i + 1}`, "@job_" + job, { ...TL(cx - 25, 0, 50, 18), size: u(13), color: "#ffffff", bold: false,
+    alignment: 4, overflow: 0, bestfit: true, min_size: 8, max_size: u(13) });
+});
+// 구역을 나누는 흰 선(두께 1.4는 드롭다운 선과 같은 이유)
+["Line1", "Line2"].forEach((name) => flat(`${TIP}/${name}`, TL(8, 180, TIP_W - 16, 1.4), WHITE));
+// 글머리표 목록과 설명. 둘 다 높이는 글자 길이만큼 AuctionUI.mlua가 늘린다.
+label(`${TIP}/Stats`, "", TL(10, 186, TIP_W - 20, 16), { size: u(13), align: 0, overflow: 0 });
+label(`${TIP}/Desc`, "", TL(84, 30, TIP_W - 92, 68), { size: u(13), align: 0, overflow: 0 });
+flat(`${TIP}/Top`, { anchor: "stretch-top" }, TIP_LINE); fitTop(`${TIP}/Top`, 0, 0, 0, EDGE);
+flat(`${TIP}/Bottom`, { anchor: "stretch-bottom" }, TIP_LINE); fitBottom(`${TIP}/Bottom`, 0, 0, 0, EDGE);
+flat(`${TIP}/Left`, { anchor: "stretch-left" }, TIP_LINE); fitLeft(`${TIP}/Left`, 0, EDGE, 0, 0, 200);
+flat(`${TIP}/Right`, { anchor: "stretch-left" }, TIP_LINE); fitLeft(`${TIP}/Right`, TIP_W - EDGE, EDGE, 0, 0, 200);
+b.patch(TIP, { enable: false });
+
+// 아직 없는 기능(시세 탭, 시세검색, 구매하기)을 누르면 잠깐 보이는 안내
+const TOAST = "Window/Toast";
+flat(TOAST, MC(0, 0, 420, 60), rgba("#000000", 0.78));
+tlabel(`${TOAST}/Text`, "auction_preparing", { anchor: "stretch" }, { size: 18, color: "#ffffff" });
+fit(`${TOAST}/Text`, 12, 0, 12, 0);
+b.patch(TOAST, { enable: false });
 
 // 컨트롤러 스크립트
 b.script("Controller", "script.AuctionUI", { anchor: "stretch" });
