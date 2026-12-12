@@ -521,6 +521,26 @@ b.empty(`${TIP}/Jobs`, TL(0, 156, TIP_W, 18));
 // 글머리표 목록과 설명. 둘 다 높이는 글자 길이만큼 AuctionUI.mlua가 늘린다.
 label(`${TIP}/Stats`, "", TL(10, 186, TIP_W - 20, 16), { size: u(13), align: 0, overflow: 0 });
 label(`${TIP}/Desc`, "", TL(84, 30, TIP_W - 92, 68), { size: u(13), align: 0, overflow: 0 });
+// 잠재능력 등급이 있는 매물: 이름 아래 "(레어 아이템)" 줄과, 바깥에서 4px 안쪽에 등급색 선(원작 화면에서 잰 위치).
+// 레어 #55aaff, 에픽 #f066ff, 유니크 #ffcc00, 레전드리 #00ff00은 AuctionUI.mlua가 칠한다.
+label(`${TIP}/Grade`, "", TL(8, 25, TIP_W - 16, 18), { size: u(13) });
+const GRADE_IN = 4;
+flat(`${TIP}/GradeTop`, { anchor: "stretch-top" }, WHITE); fitTop(`${TIP}/GradeTop`, GRADE_IN, GRADE_IN, GRADE_IN, EDGE);
+flat(`${TIP}/GradeBottom`, { anchor: "stretch-bottom" }, WHITE); fitBottom(`${TIP}/GradeBottom`, GRADE_IN, GRADE_IN, GRADE_IN, EDGE);
+flat(`${TIP}/GradeLeft`, { anchor: "stretch-left" }, WHITE); fitLeft(`${TIP}/GradeLeft`, GRADE_IN, EDGE, GRADE_IN, GRADE_IN, 200);
+flat(`${TIP}/GradeRight`, { anchor: "stretch-left" }, WHITE);
+fitLeft(`${TIP}/GradeRight`, TIP_W - GRADE_IN - EDGE, EDGE, GRADE_IN, GRADE_IN, 200);
+// 잠재옵션·에디셔널 잠재옵션 구역: 흰 선, 등급 아이콘(R·E·U·L), 등급색 제목, 글머리표 옵션 줄.
+// 구역의 세로 위치와 옵션 줄 높이는 AuctionUI.mlua가 정한다. 아이콘 그림이 없으면 아이콘은 꺼 둔다.
+["Pot", "AddPot"].forEach((name) => {
+  const q = `${TIP}/${name}`;
+  b.empty(q, TL(0, 0, TIP_W, 60));
+  flat(`${q}/Line`, TL(8, 0, TIP_W - 16, 1.4), WHITE);
+  b.sprite(`${q}/Icon`, { ...TL(8, 6, 17, 17), color: WHITE, sprite_type: 0, raycast: false });
+  b.patch(`${q}/Icon`, { enable: false });
+  label(`${q}/Title`, "", TL(29, 5, 300, 19), { size: u(13), bold: true, align: 3 });
+  label(`${q}/Lines`, "", TL(10, 26, TIP_W - 20, 16), { size: u(13), align: 0, overflow: 0 });
+});
 flat(`${TIP}/Top`, { anchor: "stretch-top" }, TIP_LINE); fitTop(`${TIP}/Top`, 0, 0, 0, EDGE);
 flat(`${TIP}/Bottom`, { anchor: "stretch-bottom" }, TIP_LINE); fitBottom(`${TIP}/Bottom`, 0, 0, 0, EDGE);
 flat(`${TIP}/Left`, { anchor: "stretch-left" }, TIP_LINE); fitLeft(`${TIP}/Left`, 0, EDGE, 0, 0, 200);

@@ -104,7 +104,8 @@ script AuctionMarket extends Logic
 
 	@ExecSpace("ClientOnly")
 	method table MakeListings(table item)
-		-- 아이템 하나의 매물 목록을 만든다. 장비는 잠재능력 등급에 따라, 소비 아이템은 종류에 따라 값이 다르다.
+		-- 아이템 하나의 매물 목록을 만든다. 장비는 잠재·에디셔널 잠재능력 등급과 옵션 줄을, 소비 아이템은 묶음 수량을 정한다.
+		-- 매물마다 id("아이템id/번호")가 있어 목록 한 줄, 선택, 찜이 매물 단위로 움직인다. 같은 아이템 안에서는 싼 순서다.
 		local list = {}
 		if item.tab == "consume" then
 			local base = { cube = 1200000, potion = 2500, scroll = 450000, hammer = 1800000 }
@@ -115,25 +116,98 @@ script AuctionMarket extends Logic
 				table.insert(list, {
 					price = math.floor(unit / 100) * 100,
 					qty = 1 + math.floor(self:Random() * (stack[item.type] or 10)),
-					grade = 0, addGrade = 0,
+					grade = 0, addGrade = 0, potential = {}, addPotential = {},
 				})
 			end
-			return list
+		elseif self:Random() >= 0.1 then
+			local mult = { [0] = 1, [1] = 1.8, [2] = 5, [3] = 18, [4] = 70 }
+			local count = 1 + math.floor(self:Random() * 30)
+			for i = 1, count do
+				local grade = self:PickGrade({ 0.5, 0.82, 0.95, 0.993 })
+				local addGrade = self:PickGrade({ 0.8, 0.95, 0.99, 0.999 })
+				local level = math.max(item.reqLevel, 10)
+				local price = level * level * 3000 * (0.5 + self:Random() * 1.5) * mult[grade] * (1 + addGrade * 0.6)
+				table.insert(list, {
+					price = math.floor(price / 1000) * 1000, qty = 1, grade = grade, addGrade = addGrade,
+					potential = self:MakePotential(item, grade, false),
+					addPotential = self:MakePotential(item, addGrade, true),
+				})
+			end
 		end
-
-		if self:Random() < 0.1 then
-			return list
-		end
-		local mult = { [0] = 1, [1] = 1.8, [2] = 5, [3] = 18, [4] = 70 }
-		local count = 1 + math.floor(self:Random() * 30)
-		for i = 1, count do
-			local grade = self:PickGrade({ 0.5, 0.82, 0.95, 0.993 })
-			local addGrade = self:PickGrade({ 0.8, 0.95, 0.99, 0.999 })
-			local level = math.max(item.reqLevel, 10)
-			local price = level * level * 3000 * (0.5 + self:Random() * 1.5) * mult[grade] * (1 + addGrade * 0.6)
-			table.insert(list, { price = math.floor(price / 1000) * 1000, qty = 1, grade = grade, addGrade = addGrade })
+		table.sort(list, function(x, y) return x.price < y.price end)
+		for i, l in ipairs(list) do
+			l.id = item.id .. "/" .. i
 		end
 		return list
+	end
+
+	@ExecSpace("ClientOnly")
+	method table PotentialPool(table item, boolean bonus)
+		-- 잠재옵션 후보: {능력치, 등급별 값(레어·에픽·유니크·레전드리, 0은 그 등급에 없음), %인지}.
+		-- 원작의 잠재능력 표를 옮긴 것이 아니라, 등급이 오를수록 커지게 정한 시험용 값이다.
+		-- 능력치 이름은 문자열 테이블의 stat_ 키다. 마법사 장비는 공격력 대신 마력을 쓴다.
+		local atk = "attack"
+		if item.job == "magician" then
+			atk = "magicAttack"
+		end
+		local stats = { "str", "dex", "int", "luk" }
+		local pool = {}
+		if item.tab == "weapon" and item.type ~= "shield" then
+			if bonus then
+				table.insert(pool, { atk, { 6, 10, 12, 14 }, false })
+				table.insert(pool, { atk, { 0, 3, 6, 9 }, true })
+				table.insert(pool, { "damage", { 0, 0, 3, 6 }, true })
+			else
+				table.insert(pool, { atk, { 3, 6, 9, 12 }, true })
+				table.insert(pool, { "damage", { 3, 6, 9, 12 }, true })
+				table.insert(pool, { "bossDamage", { 0, 0, 30, 40 }, true })
+				table.insert(pool, { "ignoreDefense", { 0, 0, 30, 35 }, true })
+				table.insert(pool, { "critRate", { 0, 4, 8, 12 }, true })
+			end
+		end
+		for _, s in ipairs(stats) do
+			if bonus then
+				table.insert(pool, { s, { 6, 10, 14, 18 }, false })
+			else
+				table.insert(pool, { s, { 3, 6, 9, 12 }, true })
+			end
+		end
+		if bonus then
+			table.insert(pool, { "maxHp", { 60, 120, 180, 240 }, false })
+		else
+			table.insert(pool, { "maxHp", { 3, 6, 9, 12 }, true })
+			table.insert(pool, { "allStat", { 0, 3, 6, 9 }, true })
+		end
+		return pool
+	end
+
+	@ExecSpace("ClientOnly")
+	method table MakePotential(table item, integer grade, boolean bonus)
+		-- 잠재옵션 줄을 만든다. 2줄(75%) 또는 3줄(25%). 첫 줄은 그 등급, 둘째 줄부터는 70% 확률로 한 등급 아래 값이다.
+		local lines = {}
+		if grade <= 0 then
+			return lines
+		end
+		local pool = self:PotentialPool(item, bonus)
+		local count = 2
+		if self:Random() < 0.25 then
+			count = 3
+		end
+		for i = 1, count do
+			local g = grade
+			if i > 1 and grade > 1 and self:Random() < 0.7 then
+				g = grade - 1
+			end
+			local usable = {}
+			for _, p in ipairs(pool) do
+				if p[2][g] > 0 then
+					table.insert(usable, p)
+				end
+			end
+			local pick = usable[1 + math.floor(self:Random() * #usable)]
+			table.insert(lines, { name = pick[1], value = pick[2][g], percent = pick[3] })
+		end
+		return lines
 	end
 
 	@ExecSpace("ClientOnly")
@@ -206,27 +280,19 @@ script AuctionMarket extends Logic
 
 	@ExecSpace("ClientOnly")
 	method table Search(table q)
-		-- 조건에 맞는 아이템마다 최저가와 수량을 모은다. 조건에 맞는 매물이 없는 아이템은 빠진다.
+		-- 조건에 맞는 매물을 한 줄씩 돌려준다({item, listing, id, price, qty}). 아이템 순서 안에서 싼 매물이 먼저다.
+		-- q.ids가 있으면(찜목록) 그 매물 id만 본다.
 		self:Load()
 		local result = {}
 		for _, item in ipairs(self.items) do
-			if (q.ids == nil or q.ids[item.id]) and self:MatchItem(item, q) then
-				local low = nil
-				local qty = 0
-				local count = 0
+			if self:MatchItem(item, q) then
 				for _, l in ipairs(item.listings) do
-					local ok = (q.grade == nil or l.grade == q.grade) and (q.addGrade == nil or l.addGrade == q.addGrade)
+					local ok = (q.ids == nil or q.ids[l.id] == true)
+						and (q.grade == nil or l.grade == q.grade) and (q.addGrade == nil or l.addGrade == q.addGrade)
 						and (q.minPrice == nil or l.price >= q.minPrice) and (q.maxPrice == nil or l.price <= q.maxPrice)
 					if ok then
-						count = count + 1
-						qty = qty + l.qty
-						if low == nil or l.price < low then
-							low = l.price
-						end
+						table.insert(result, { item = item, listing = l, id = l.id, price = l.price, qty = l.qty })
 					end
-				end
-				if count > 0 or q.keepEmpty then
-					table.insert(result, { item = item, price = low or 0, qty = qty, count = count })
 				end
 			end
 		end

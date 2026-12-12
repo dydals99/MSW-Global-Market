@@ -50,6 +50,16 @@ script AuctionUI extends Component
 	-- 아이템 설명 창: 착용할 수 없는 직업(원작 #ff0000), 성장 아이템 줄(ITEM LEV·EXP)
 	property Color tipRed = Color(1, 0, 0, 1)
 	property Color tipGray = Color(0.55, 0.6, 0.65, 1)
+	-- 잠재능력 등급색(원작 화면에서 잰 값): 레어 #55aaff, 에픽 #f066ff, 유니크 #ffcc00, 레전드리 #00ff00
+	property Color gradeRare = Color(0.333, 0.667, 1, 1)
+	property Color gradeEpic = Color(0.941, 0.4, 1, 1)
+	property Color gradeUnique = Color(1, 0.8, 0, 1)
+	property Color gradeLegendary = Color(0, 1, 0, 1)
+	-- 잠재옵션 제목 앞 등급 아이콘(R·E·U·L) RUID. 그림을 받으면 채운다. 비어 있으면 아이콘을 끈다.
+	property string iconRare = ""
+	property string iconEpic = ""
+	property string iconUnique = ""
+	property string iconLegendary = ""
 
 	-- 쪽 넘기기 그림(원작에서 자른 그룹 리소스). 처음/이전의 켜진 그림은 다음/마지막을 좌우로 뒤집어 쓴다.
 	property string ruidNext = "00000001b4003300de9ded93e37103df"
@@ -880,10 +890,10 @@ script AuctionUI extends Component
 
 	@ExecSpace("ClientOnly")
 	method void RunSearch(boolean resetPage)
-		-- 탭에 맞게 결과를 다시 만든다. 검색 탭은 필터로, 찜목록은 찜한 아이템으로 찾는다.
+		-- 탭에 맞게 결과를 다시 만든다. 검색 탭은 필터로, 찜목록은 찜한 매물로 찾는다.
 		local q = nil
 		if self.tab == "wish" then
-			q = { lang = self.lang, ids = self.wish, keepEmpty = true }
+			q = { lang = self.lang, ids = self.wish }
 		else
 			q = self:BuildQuery()
 		end
@@ -969,21 +979,16 @@ script AuctionUI extends Component
 				local icon = row:GetChildByName("IconFrame"):GetChildByName("Icon")
 				icon.SpriteGUIRendererComponent.ImageRUID = self:IconRef(item.icon)
 				row:GetChildByName("Name").TextGUIRendererComponent.Text = _AuctionMarket:NameOf(item, self.lang)
-				if entry.count > 0 then
-					row:GetChildByName("Price").TextGUIRendererComponent.Text = self:Comma(entry.price)
-					row:GetChildByName("Qty").TextGUIRendererComponent.Text = self:Comma(entry.qty)
-				else
-					row:GetChildByName("Price").TextGUIRendererComponent.Text = "-"
-					row:GetChildByName("Qty").TextGUIRendererComponent.Text = "0"
-				end
+				row:GetChildByName("Price").TextGUIRendererComponent.Text = self:Comma(entry.price)
+				row:GetChildByName("Qty").TextGUIRendererComponent.Text = self:Comma(entry.qty)
 				local fill = self.rowBg
-				if item.id == self.selectedId then
+				if entry.id == self.selectedId then
 					fill = self.rowSel
 				end
 				row:GetChildByName("Fill").SpriteGUIRendererComponent.Color = fill
 				-- 별 버튼 그림은 흰 별이다. 찜한 것은 노랗게 물들인다.
 				local star = row:GetChildByName("Star")
-				if self.wish[item.id] then
+				if self.wish[entry.id] then
 					star.SpriteGUIRendererComponent.Color = self.starOn
 				else
 					star.SpriteGUIRendererComponent.Color = Color(1, 1, 1, 1)
@@ -1027,23 +1032,23 @@ script AuctionUI extends Component
 		if entry == nil then
 			return
 		end
-		self.selectedId = entry.item.id
+		self.selectedId = entry.id
 		self:Render()
-		log("[VRF] AuctionUI select " .. entry.item.id)
+		log("[VRF] AuctionUI select " .. entry.id)
 	end
 
 	@ExecSpace("ClientOnly")
 	method void ToggleWishAt(integer index)
-		-- 줄의 별을 누르면 그 줄 아이템을 찜하거나 뺀다.
+		-- 줄의 별을 누르면 그 줄 매물을 찜하거나 뺀다.
 		local entry = self.results[(self.page - 1) * self.pageSize + index]
 		if entry ~= nil then
-			self:ToggleWish(entry.item.id)
+			self:ToggleWish(entry.id)
 		end
 	end
 
 	@ExecSpace("ClientOnly")
 	method void ToggleWish(string id)
-		-- 찜목록에 넣거나 뺀다(이 접속 동안만 기억한다). 상세 칸의 찜하기 버튼도 이것을 쓴다.
+		-- 매물(id "아이템id/번호")을 찜목록에 넣거나 뺀다(이 접속 동안만 기억한다). 상세 칸의 찜하기 버튼도 이것을 쓴다.
 		if id == "" then
 			return
 		end
@@ -1066,7 +1071,7 @@ script AuctionUI extends Component
 		local d = "Window/PageSearch/Results/Detail/"
 		local found = false
 		for _, e in ipairs(self.results) do
-			if e.item.id == self.selectedId then
+			if e.id == self.selectedId then
 				found = true
 				break
 			end
@@ -1161,10 +1166,20 @@ script AuctionUI extends Component
 	end
 
 	@ExecSpace("ClientOnly")
-	method void FillEquipTip(Entity tip, table item)
+	method void FillEquipTip(Entity tip, table item, table listing)
 		-- 장비: REQ 8줄, 직업 줄, 흰 선 아래 글머리표 목록. 설명이 있으면 흰 선을 하나 더 긋고 아래에 둔다.
+		-- 매물에 잠재·에디셔널 잠재능력이 있으면 그 아래에 구역을 하나씩 붙인다.
+		-- 잠재 등급이 있으면 이름 아래 등급 줄 높이(17)만큼 아래 칸을 모두 내린다(원작 화면에서 잰 차이).
 		local white = Color(1, 1, 1, 1)
+		local off = 0
+		if listing.grade > 0 then
+			off = 17
+		end
 		local req = tip:GetChildByName("Req")
+		req.UITransformComponent.anchoredPosition = Vector2(99, -(30 + off))
+		tip:GetChildByName("IconBox").UITransformComponent.anchoredPosition = Vector2(8, -(30 + off))
+		tip:GetChildByName("Jobs").UITransformComponent.anchoredPosition = Vector2(0, -(156 + off))
+		tip:GetChildByName("Line1").UITransformComponent.anchoredPosition = Vector2(8, -(180 + off))
 		local pop = "-"
 		if item.req.pop > 0 then
 			pop = tostring(item.req.pop)
@@ -1198,7 +1213,7 @@ script AuctionUI extends Component
 				t.FontColor = self.tipRed
 			end
 		end
-		local y = 186
+		local y = 186 + off
 		y = y + self:PlaceText(tip:GetChildByName("Stats"), self:StatLines(item), 10, y, 330) + 6
 		local descText = self:DescOf(item)
 		local line2 = tip:GetChildByName("Line2")
@@ -1210,7 +1225,73 @@ script AuctionUI extends Component
 			y = y + 6
 			y = y + self:PlaceText(desc, descText, 10, y, 330) + 4
 		end
+		y = self:PlacePotential(tip:GetChildByName("Pot"), listing.grade, listing.potential, "tip_potential", y)
+		y = self:PlacePotential(tip:GetChildByName("AddPot"), listing.addGrade, listing.addPotential, "tip_addPotential", y)
 		self:SetTipHeight(tip, y + 4)
+	end
+
+	@ExecSpace("ClientOnly")
+	method number PlacePotential(Entity sec, integer grade, table lines, string titleKey, number y)
+		-- 잠재옵션 구역 하나를 y에 둔다: 흰 선, 등급 아이콘, 등급색 제목, 옵션 줄. 등급이 없으면 숨긴다. 다음 y를 돌려준다.
+		if grade <= 0 or lines == nil or #lines == 0 then
+			sec.Enable = false
+			return y
+		end
+		sec.Enable = true
+		sec.UITransformComponent.anchoredPosition = Vector2(0, -y)
+		local title = sec:GetChildByName("Title").TextGUIRendererComponent
+		title.Text = self:L(titleKey)
+		title.FontColor = self:GradeColor(grade)
+		local icon = sec:GetChildByName("Icon")
+		local ruid = self:GradeIcon(grade)
+		icon.Enable = ruid ~= ""
+		if ruid ~= "" then
+			icon.SpriteGUIRendererComponent.ImageRUID = DataRef(ruid)
+		end
+		local text = {}
+		for _, o in ipairs(lines) do
+			local name = self:L("stat_" .. o.name)
+			local unit = ""
+			if o.percent then
+				unit = "%"
+			end
+			table.insert(text, name .. " : +" .. o.value .. unit)
+		end
+		local h = self:PlaceText(sec:GetChildByName("Lines"), "• " .. table.concat(text, "\n• "), 10, 26, 330)
+		return y + 26 + h + 4
+	end
+
+	@ExecSpace("ClientOnly")
+	method Color GradeColor(integer grade)
+		-- 잠재능력 등급색(원작 화면에서 잰 값): 1 레어, 2 에픽, 3 유니크, 4 레전드리
+		if grade == 1 then
+			return self.gradeRare
+		elseif grade == 2 then
+			return self.gradeEpic
+		elseif grade == 3 then
+			return self.gradeUnique
+		end
+		return self.gradeLegendary
+	end
+
+	@ExecSpace("ClientOnly")
+	method string GradeIcon(integer grade)
+		-- 잠재옵션 제목 앞 등급 아이콘(R·E·U·L)의 RUID. 아직 그림이 없으면 빈 글자다.
+		if grade == 1 then
+			return self.iconRare
+		elseif grade == 2 then
+			return self.iconEpic
+		elseif grade == 3 then
+			return self.iconUnique
+		end
+		return self.iconLegendary
+	end
+
+	@ExecSpace("ClientOnly")
+	method string GradeKey(integer grade)
+		-- 등급 번호 → 문자열 테이블의 grade_ 키 이름
+		local keys = { "rare", "epic", "unique", "legendary" }
+		return keys[grade] or "normal"
 	end
 
 	@ExecSpace("ClientOnly")
@@ -1255,11 +1336,26 @@ script AuctionUI extends Component
 		end
 		box.UITransformComponent.RectSize = Vector2(boxSize, boxSize)
 		box:GetChildByName("Icon").SpriteGUIRendererComponent.ImageRUID = self:IconRef(item.icon)
-		for _, name in ipairs({ "Req", "Jobs", "Line1", "Stats", "Line2" }) do
+		for _, name in ipairs({ "Req", "Jobs", "Line1", "Stats", "Line2", "Pot", "AddPot" }) do
 			tip:GetChildByName(name).Enable = equip
 		end
+		-- 잠재능력 등급 줄과 등급색 테두리(등급 없는 매물과 소비 아이템은 숨긴다)
+		local grade = entry.listing.grade
+		local gradeLine = tip:GetChildByName("Grade")
+		gradeLine.Enable = grade > 0
+		if grade > 0 then
+			local gradeName = self:L("grade_" .. self:GradeKey(grade))
+			gradeLine.TextGUIRendererComponent.Text = tostring(self:Tr():GetTextFormat("tip_gradeItem", gradeName))
+		end
+		for _, name in ipairs({ "GradeTop", "GradeBottom", "GradeLeft", "GradeRight" }) do
+			local e = tip:GetChildByName(name)
+			e.Enable = grade > 0
+			if grade > 0 then
+				e.SpriteGUIRendererComponent.Color = self:GradeColor(grade)
+			end
+		end
 		if equip then
-			self:FillEquipTip(tip, item)
+			self:FillEquipTip(tip, item, entry.listing)
 		else
 			self:FillConsumeTip(tip, item)
 		end
@@ -1274,7 +1370,7 @@ script AuctionUI extends Component
 		y = math.max(6, math.min(y, winH - 6 - h))
 		ttr.anchoredPosition = Vector2(left + 66, -y)
 		tip.Enable = true
-		log(string.format("[VRF] AuctionUI tip row=%d id=%s equip=%s h=%.0f", index, item.id, tostring(equip), h))
+		log(string.format("[VRF] AuctionUI tip row=%d id=%s grade=%d/%d h=%.0f", index, entry.id, grade, entry.listing.addGrade, h))
 	end
 
 	@ExecSpace("ClientOnly")

@@ -97,6 +97,9 @@ tip_weaponType,무기분류,아이템 설명 창. 무기(블레이드·방패 �
 tip_equipType,장비분류,아이템 설명 창. 방어구·블레이드·방패 종류 앞,장비분류,Equipment Type,裝備分類,装备分类,装備分類,Tipo de equipo
 tip_attackSpeed,공격속도,아이템 설명 창. 무기만,공격속도,Attack Speed,攻擊速度,攻击速度,攻撃速度,Vel. de ataque
 tip_upgradeSlots,업그레이드 가능 횟수,아이템 설명 창. ShopItems upgradeSlots,업그레이드 가능 횟수,Upgrades Available,可升級次數,可升级次数,アップグレード可能回数,Mejoras disponibles
+tip_gradeItem,({0} 아이템),아이템 설명 창 이름 아래 등급 줄. {0}은 grade_ 이름,({0} 아이템),({0} Item),({0}道具),({0}道具),({0}アイテム),(Objeto {0})
+tip_potential,잠재옵션,아이템 설명 창 잠재 구역 제목. 다른 언어는 auction_potential과 같은 표기,잠재옵션,Potential,潛在能力,潜能,潜在能力,Potencial
+tip_addPotential,에디셔널 잠재옵션,아이템 설명 창 에디셔널 구역 제목. 다른 언어는 auction_addPotential과 같은 표기,에디셔널 잠재옵션,Bonus Potential,附加潛在能力,附加潜能,アディショナル潜在能力,Potencial adicional
 speed_veryFast,매우 빠름,공격속도 2~3,매우 빠름,Very Fast,非常快,非常快,とても速い,Muy rápida
 speed_fast,빠름,공격속도 4~5. 원작 화면에서 4(단검) 확인,빠름,Fast,快,快,速い,Rápida
 speed_normal,보통,공격속도 6,보통,Normal,普通,普通,普通,Normal
