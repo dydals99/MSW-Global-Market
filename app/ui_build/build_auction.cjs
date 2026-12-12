@@ -159,6 +159,10 @@ function label(p, s, opt, o = {}) {
   b.text(p, s, { ...opt, size: o.size ?? u(14), color: o.color ?? "#ffffff", bold: o.bold ?? false,
     alignment: o.align ?? 4, overflow: o.overflow ?? 0 });
 }
+function pageText(p, opt) {
+  b.text(p, "1 / 1", { ...opt, size: u(15), color: "#ffffff", bold: true, alignment: 4,
+    overflow: 0, bestfit: true, min_size: u(12), max_size: u(15) });
+}
 function input(p, key, opt, padLeft = 6) {
   b.textInput(p, { ...opt, placeholder: "", font_size: u(13), color: "#111111", bg_color: WHITE,
     image_ruid: RU[key][0], sprite_type: 0, content_type: 0 });
@@ -346,7 +350,8 @@ b.patch(`${R}/WishTitle`, { enable: false });
 // 쪽 넘기기: 결과 영역 가운데에서 잰 중심 위치
 [["First", "pFirstOff", -80.5, 26], ["Prev", "pPrevOff", -50.5, 26], ["Next", "pNext", 47, 27], ["Last", "pLast", 77, 27]]
   .forEach(([name, key, cx, w]) => imgBtn(`${R}/${name}`, key, TC(cx, 9, w, 20)));
-label(`${R}/PageText`, "1 / 1", TC(0, 7, 60, 24), { size: u(15), bold: true });
+// 쪽 번호는 이전·다음 버튼 사이(70px)를 다 쓴다. "310 / 310"처럼 길면 두 줄로 꺾이지 않게 줄인다.
+pageText(`${R}/PageText`, TC(-2, 7, 70, 24));
 imgBtn(`${R}/Refresh`, "refresh", TR(122, 6, 29, 27));
 imgBtn(`${R}/SelToggle`, "selInd", TR(89, 13, 27, 14));
 tlabel(`${R}/SelLabel`, "auction_selectedItems", TR(2, 7, 300, 21), { size: 13, color: "#808080", align: 5 });
@@ -472,7 +477,7 @@ fit(`${DP}/Container`, -7, 154, -5, 0);
 });
 [["First", "pFirstOff", -82], ["Prev", "pPrevOff", -52], ["Next", "pNextOff", 48], ["Last", "pLastOff", 79]]
   .forEach(([name, key, cx]) => imgBtn(`${DP}/${name}`, key, TC(cx, 167, 26, 19)));
-label(`${DP}/PageText`, "1 / 1", TC(0, 164, 60, 24), { size: u(15), bold: true });
+pageText(`${DP}/PageText`, TC(-2, 164, 72, 24));
 imgBtn(`${DP}/TakeAll`, "receiveAllBlank", TR(37, 162, 102, 29));
 iconLabel(`${DP}/TakeAll`, "receiveIcon", "auction_receiveAll", 0, 0, { size: 14, width: 70, height: 29, min: 8 });
 imgBtn(`${DP}/Refresh`, "refresh", TR(3, 163, 29, 27));
