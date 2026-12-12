@@ -23,15 +23,15 @@ const RU = {
   slot: ["00000001b4003300324e22f6da294bab", 69, 30],
   headerSep: ["00000001b4003300929feb196bf5c09d", 1264, 15], // 왼쪽 끝에 섞여 있던 필터 패널 윗선을 지운 그림
   bgTex: ["00000001b400330042574f5719dc361a", 260, 74],
-  tabOn: ["00000001b40033009ffb3f8afe7a20fa", 244, 46],
-  tabOff: ["00000001b4003300272500fb05fb9170", 244, 46],
+  tabOn: ["00000001b5003300bf30b984a5d491b9", 244, 46],
+  tabOff: ["00000001b5003300aaa7cdf5b64a0db6", 244, 46],
   catOn: ["00000001b400330076ca2f98107c2e4c", 306, 40],
   catOff: ["00000001b40033004418feb599f83d57", 306, 40],
   catArrow: ["00000001b40033005c39ba4d89d48743", 21, 18],
   filterTex: ["00000001b4003300ff94bdb1a85db058", 266, 232],
-  ddMedium: ["00000001b40033002ba24ecf7854640e", 133, 26],
-  ddDetail: ["00000001b4003300a6290307dc83b800", 204, 26],
-  ddWide: ["00000001b400330055edee4deb556d76", 284, 27],
+  ddMedium: ["00000001b50033007fe9b205af277ba5", 133, 26],
+  ddDetail: ["00000001b5003300bb1d5ae79f882a98", 204, 26],
+  ddWide: ["00000001b50033009a37abe8c1e23d0a", 284, 27],
   nameInput: ["00000001b400330032ec8b24297fa701", 214, 25],
   rangeInput: ["00000001b4003300dce50ddfe6397456", 99, 25],
   minInput: ["00000001b40033008cd85a4a24e8ed6a", 65, 24],
@@ -79,7 +79,11 @@ const RU = {
   subOffBlank: ["00000001b40033001873855e7c614565", 93, 29],
   receiveAllBlank: ["00000001b4003300000b7b94a2ca4ca6", 102, 29],
   receiveIcon: ["00000001b40033004f75cf30b919e6c4", 17, 19],
+  flat: ["00000001b500330088f8eee5cea249e3", 8, 8], // 흰 사각형. 색을 입혀 모서리 없는 면·선으로 쓴다
 };
+// tabOn·tabOff·ddMedium·ddDetail·ddWide는 filter_mode=Bilinear로 다시 올린 리소스다.
+// 기본(Point)은 게임 화면이 1920x1080보다 작아 UI가 줄어들 때 픽셀 줄을 통째로 빼서
+// 탭 왼쪽 모서리와 드롭다운 윗줄이 깨져 보였다.
 
 const b = new UIBuilder("AuctionGroup", 1, true);
 b.patchComponent("AuctionGroup", "MOD.Core.UIGroupComponent", { GroupOrder: 10 });
@@ -208,6 +212,11 @@ img("Window", "bgTex", MC(0, 0, WIN_W, WIN_H), { tiled: true, raycast: true });
   line("Left", "stretch-left"); fitLeft(`${p}/Left`, -d, 1, -d, -d, WIN_H);
   line("Right", "stretch-left"); fitLeft(`${p}/Right`, WIN_W + d - 1, 1, -d, -d, WIN_H);
 });
+
+// 창 옮기기: 탭 위쪽 머리 부분을 끌면 AuctionUI.mlua가 창을 옮긴다.
+// 다른 칸보다 먼저 만들어 뒤에 깔리므로 로고·입력칸·버튼은 그대로 눌린다.
+b.sprite("Window/DragBar", { ...TL(0, 0, WIN_W, 88), color: CLEAR, raycast: true });
+b.addComponent("Window/DragBar", "MOD.Core.UITouchReceiveComponent");
 
 // 위쪽 줄: 원작 화면 233728(25번) 기준
 // 글자 크기·색: 로고 노랑 26, 나가기 16, 빠른검색 16, 정확히 일치 회색 13 (원작 글자 그림에서 잰 값)
@@ -385,17 +394,39 @@ label(`${D}/Info/Desc`, "", TL(84, 65, 560, 19), { size: u(11), color: "#b9cdd4"
 label(`${D}/Info/Market`, "", TR(16, 8, 260, 72), { size: u(13), align: 5 });
 
 // 드롭다운을 열면 나오는 목록. 버튼 24개를 미리 만들어 두고 다시 쓴다.
+// 모서리 없는 면(flat)으로 그린다: 바깥 1px 테두리색 위에 항목이 목록 바탕과 같은 색으로 깔리고,
+// 항목 사이는 아래쪽 1px 선으로만 나눈다.
 const DL = `${F}/DropList`;
-b.sprite(DL, { ...TL(13, 67, 204, 220), color: rgba("#0f0f0f") });
+const DROP_BG = rgba("#1e1e1e"), DROP_LINE = rgba("#3a3a3a");
+// 마우스를 올리면 경매장 청록빛이 도는 밝은 면, 누르면 조금 어둡게. 고른 뒤 남는 Selected는 평소색으로 둔다.
+const DROP_COLORS = { NormalColor: DROP_BG, HighlightedColor: rgba("#2f5560"), PressedColor: rgba("#24434b"),
+  SelectedColor: DROP_BG, DisabledColor: rgba("#1e1e1e", 0.5), ColorMultiplier: 1.0, FadeDuration: 0.08 };
+const flat = (p, opt, color) => b.sprite(p, { ...opt, image_ruid: RU.flat[0], sprite_type: 0, color, raycast: false });
+flat(DL, TL(13, 67, 204, 220), DROP_BG); // 스크롤 막대 자리까지 바탕색으로 채운다
 b.scrollLayout(`${DL}/Scroll`, { anchor: "stretch", layout_type: 1, spacing: 0, padding: [1, 1, 1, 1], scroll_bar_visible: 1,
-  scroll_bar_thickness: u(6), v_scroll_dir: 3, scroll_bar_handle_color: rgba("#777777"), scroll_bar_bg_color: rgba("#1a1a1a") });
+  scroll_bar_thickness: u(6), v_scroll_dir: 3, scroll_bar_handle_color: rgba("#777777"), scroll_bar_bg_color: DROP_BG,
+  scroll_bar_bg_ruid: RU.flat[0], scroll_bar_handle_ruid: RU.flat[0] });
 fit(`${DL}/Scroll`, 0, 0, 0, 0);
 for (let i = 0; i < 24; i++) {
   const p = `${DL}/Scroll/Opt${i}`;
-  b.button(p, "", { anchor: "top-left", pos: [0, 0], rect_size: [u(200), u(25)], bg_color: rgba("#2c2c2c") });
+  // 흰 면에 버튼 상태색을 그대로 입힌다(바탕색에 곱하면 마우스를 올려도 거의 달라지지 않는다).
+  b.button(p, "", { anchor: "top-left", pos: [0, 0], rect_size: [u(200), u(25)], bg_color: WHITE,
+    image_ruid: RU.flat[0], sprite_type: 0 });
+  b.patchComponent(p, "MOD.Core.ButtonComponent", { Colors: DROP_COLORS });
   b.text(`${p}/Label`, "", { anchor: "top-left", pos: [u(7), 0], rect_size: [u(186), u(25)], size: u(13), color: "#ffffff",
     alignment: 3, overflow: 1 });
+  // 선 두께 1.4: 1배에서는 1px로 그려지고, 게임 화면이 줄어(약 0.8배) 1px 아래가 되어도 줄이 빠지지 않는다.
+  flat(`${p}/Line`, { anchor: "stretch-bottom" }, DROP_LINE);
+  fitBottom(`${p}/Line`, 0, 0, 0, 1.4);
 }
+// 바깥 테두리는 항목 위에 덧그린다(두께 1.4는 항목 사이 선과 같은 이유).
+const EDGE = 1.4;
+flat(`${DL}/Top`, { anchor: "stretch-top" }, DROP_LINE); fitTop(`${DL}/Top`, 0, 0, 0, EDGE);
+flat(`${DL}/Bottom`, { anchor: "stretch-bottom" }, DROP_LINE); fitBottom(`${DL}/Bottom`, 0, 0, 0, EDGE);
+flat(`${DL}/Left`, { anchor: "stretch-left" }, DROP_LINE); fitLeft(`${DL}/Left`, 0, EDGE, 0, 0, 220);
+flat(`${DL}/Right`, { anchor: "stretch-right" }, DROP_LINE);
+b.patchComponent(`${DL}/Right`, T, { AnchorsMin: { x: 1, y: 0 }, AnchorsMax: { x: 1, y: 1 }, Pivot: { x: 1, y: 0.5 },
+  anchoredPosition: { x: 0, y: 0 }, RectSize: { x: EDGE, y: 220 }, OffsetMin: { x: -EDGE, y: 0 }, OffsetMax: { x: 0, y: 0 } });
 b.patch(DL, { enable: false });
 
 // ===== 판매 페이지 (26번 화면) =====

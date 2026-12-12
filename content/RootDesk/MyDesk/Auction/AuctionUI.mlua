@@ -29,6 +29,10 @@ script AuctionUI extends Component
 	-- 화면 확인용: 비워 두면 보기 언어를 따르고, 언어 코드(예: "es")를 넣으면 그 언어 글자로 채운다.
 	-- 글자만 바뀌며, 한자 글꼴처럼 보기 언어에 따라 달라지는 모양은 실제 보기 언어를 바꿔서 확인해야 한다.
 	property string previewLocale = ""
+	-- 창 옮기기: 끌기 시작한 터치 위치(UI 좌표)와 그때의 창 위치
+	property Vector2 dragFrom = Vector2(0, 0)
+	property Vector2 dragWindowFrom = Vector2(0, 0)
+	property integer dragCount = 0
 
 	-- 결과 목록 왼쪽 끝(UI 픽셀 = 원작 픽셀). 검색 탭은 필터 오른쪽, 찜목록은 창 왼쪽부터 쓴다.
 	property number resultsLeft = 345
@@ -105,6 +109,13 @@ script AuctionUI extends Component
 		self:OnClick(self:Find("Window/PageSearch/Results/Refresh"), function() self:RunSearch(true) end)
 		self:OnClick(self:Find("OpenBtn"), function() self:Open() end)
 		self:OnClick(self:Find("Window/ExitBtn"), function() self:Close() end)
+		local bar = self:Find("Window/DragBar")
+		local downConn = bar:ConnectEvent(UITouchDownEvent, function(event) self:BeginDrag(event.TouchPoint) end)
+		table.insert(self.handlers, { entity = bar, event = UITouchDownEvent, conn = downConn })
+		local dragConn = bar:ConnectEvent(UITouchDragEvent, function(event) self:DragWindow(event.TouchPoint) end)
+		table.insert(self.handlers, { entity = bar, event = UITouchDragEvent, conn = dragConn })
+		local upConn = bar:ConnectEvent(UITouchUpEvent, function(event) self:EndDrag() end)
+		table.insert(self.handlers, { entity = bar, event = UITouchUpEvent, conn = upConn })
 		-- SLOT은 원작처럼 밝게 보이되 아직 하는 일이 없다(버튼을 끄면 흐리게 그려진다).
 		self:OnClick(self:Find("Window/SlotBtn"), function() log("[VRF] AuctionUI slot (not used)") end)
 		self:Find("Window/PageSearch/Results/SelToggle").ButtonComponent.Enable = false
@@ -435,6 +446,48 @@ script AuctionUI extends Component
 		self:Find("OpenBtn").Enable = true
 	end
 
+	-- ===== 창 옮기기 =====
+
+	@ExecSpace("ClientOnly")
+	method void BeginDrag(Vector2 screenPoint)
+		-- 머리 부분을 누른 곳과 지금 창 위치를 기억한다. 열린 드롭다운 목록은 닫는다.
+		self:CloseDrop()
+		self.dragFrom = _UILogic:ScreenToUIPosition(screenPoint)
+		self.dragWindowFrom = self:Find("Window").UITransformComponent.anchoredPosition
+		self.dragCount = 0
+	end
+
+	@ExecSpace("ClientOnly")
+	method void DragWindow(Vector2 screenPoint)
+		-- 누른 곳에서 움직인 만큼 창을 옮긴다. 머리 부분이 화면 밖으로 나가지 않게 막는다.
+		local now = _UILogic:ScreenToUIPosition(screenPoint)
+		local tr = self:Find("Window").UITransformComponent
+		local halfW = tr.RectSize.x / 2
+		local halfH = tr.RectSize.y / 2
+		local screenW = 1920
+		local screenH = 1080
+		if _UILogic.ScreenHeight > 0 then
+			-- 화면 비율이 16:9가 아니면 UI 가로 폭이 달라진다(UI 세로는 1080 기준).
+			screenW = 1080 * _UILogic.ScreenWidth / _UILogic.ScreenHeight
+		end
+		local keep = 120 -- 창이 화면 안에 남는 최소 폭(머리 부분을 다시 잡을 수 있게)
+		local maxX = screenW / 2 + halfW - keep
+		local x = math.max(-maxX, math.min(maxX, self.dragWindowFrom.x + now.x - self.dragFrom.x))
+		-- 창 위쪽 끝(y + halfH)은 화면 위를 넘지 않고, 화면 아래쪽에서도 머리 부분(88px)이 보이게 둔다.
+		local maxY = screenH / 2 - halfH
+		local minY = -screenH / 2 - halfH + 88
+		local y = math.max(minY, math.min(maxY, self.dragWindowFrom.y + now.y - self.dragFrom.y))
+		tr.anchoredPosition = Vector2(x, y)
+		self.dragCount = self.dragCount + 1
+	end
+
+	@ExecSpace("ClientOnly")
+	method void EndDrag()
+		-- 끌기를 마친 위치를 남긴다.
+		local p = self:Find("Window").UITransformComponent.anchoredPosition
+		log(string.format("[VRF] AuctionUI drag end steps=%d pos=(%.0f, %.0f)", self.dragCount, p.x, p.y))
+	end
+
 	-- ===== 탭 =====
 
 	@ExecSpace("ClientOnly")
@@ -705,6 +758,11 @@ script AuctionUI extends Component
 		self.dropKey = key
 		self.dropOptions = self:OptionsFor(key)
 		local scroll = list:GetChildByName("Scroll")
+		-- 8개가 넘어 스크롤 막대가 생길 때만 그 자리(6px)를 비운다. 아니면 테두리(1px) 안쪽을 꽉 채운다.
+		local optionW = dropdown.UITransformComponent.RectSize.x - 2
+		if #self.dropOptions > 8 then
+			optionW = dropdown.UITransformComponent.RectSize.x - 8
+		end
 		for i = 0, 23 do
 			local opt = scroll:GetChildByName("Opt" .. i)
 			local o = self.dropOptions[i + 1]
@@ -712,7 +770,7 @@ script AuctionUI extends Component
 			if o ~= nil then
 				opt:GetChildByName("Label").TextGUIRendererComponent.Text = o.text
 				local tr = opt.UITransformComponent
-				tr.RectSize = Vector2(dropdown.UITransformComponent.RectSize.x - 8, self.optionHeight)
+				tr.RectSize = Vector2(optionW, self.optionHeight)
 			end
 		end
 		-- 드롭다운은 EquipBody/ConsumeBody의 자식이라 몸통 위치를 더해 필터 패널 좌표로 바꾼다.
