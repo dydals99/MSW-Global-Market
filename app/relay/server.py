@@ -93,15 +93,15 @@ async def translate_chat(request: TranslateRequest, x_relay_key: str = Header(de
     started = time.perf_counter()
     src = detect_src(request.text, request.lang)
     try:
-        outputs, routes = await asyncio.wait_for(
+        outputs, routes, calls = await asyncio.wait_for(
             run_in_threadpool(translate, engine, glossary, request.text, src, request.targets),
             TIMEOUT_SECONDS)
     except asyncio.TimeoutError:
-        outputs, routes = {}, {"all": "timeout"}
+        outputs, routes, calls = {}, {"all": "timeout"}, []
     except Exception as error:  # 모델 서버가 꺼져 있는 경우 등. MSW는 원문을 보여 준다.
         log.warning("translate failed: %r", error)
-        outputs, routes = {}, {"all": "error"}
+        outputs, routes, calls = {}, {"all": "error"}, []
     ms = round((time.perf_counter() - started) * 1000)
-    # 채팅 내용은 남기지 않는다.
-    log.info("translate %s(set %s) -> %s %dms chars=%d", src, request.lang, routes, ms, len(request.text))
+    # 채팅 내용은 남기지 않는다. calls는 모델 호출마다 걸린 ms다(두 번이면 사전 용어를 처음에 지키지 못한 줄).
+    log.info("translate %s(set %s) -> %s calls=%s %dms chars=%d", src, request.lang, routes, calls, ms, len(request.text))
     return {"translations": outputs, "ms": ms}

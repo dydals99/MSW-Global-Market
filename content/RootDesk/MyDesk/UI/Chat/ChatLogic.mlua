@@ -150,11 +150,22 @@ script ChatLogic extends Logic
 			return
 		end
 
-		local translations = self:Translate(text, src, targets)
+		-- The speaker and players who read the same language get the original now, without waiting for the relay.
+		local waiting = {}
 		for _, user in ipairs(users) do
-			-- The speaker always sees what they typed.
+			if user.userId == speakerId or user.lang == nil or user.lang == src then
+				self:DeliverChat(name, text, speakerId, user.userId)
+			else
+				table.insert(waiting, user)
+			end
+		end
+		log(string.format("[VRF] ChatLogic original now=%d waiting=%d", #users - #waiting, #waiting))
+
+		local translations = self:Translate(text, src, targets)
+		for _, user in ipairs(waiting) do
+			-- A language the relay could not translate falls back to the original.
 			local line = text
-			if user.userId ~= speakerId and user.lang ~= nil and translations[user.lang] ~= nil and translations[user.lang] ~= "" then
+			if translations[user.lang] ~= nil and translations[user.lang] ~= "" then
 				line = translations[user.lang]
 			end
 			self:DeliverChat(name, line, speakerId, user.userId)

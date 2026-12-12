@@ -8,6 +8,7 @@ import http.client
 import json
 import re
 import threading
+import time
 
 from glossary import CHINESE, CONVERT, LANGS, MARK
 
@@ -91,7 +92,19 @@ class Llm:
         return {tgt: outputs.get(tgt) or "" for tgt in targets}
 
     def translate(self, glossary, parts, src, targets):
-        """기호가 사라지면 기호 없이 고정 번역만 알려 주고 한 번 더 번역한다."""
+        """기호가 사라지면 기호 없이 고정 번역만 알려 주고 한 번 더 번역한다.
+
+        조각들과 함께 모델 호출 기록 [호출마다 걸린 ms]을 돌려준다. 두 번 부른 줄은 시간이 두 배 가까이 든다.
+        """
+        calls = []
+
+        def timed_ask(*args):
+            started = time.perf_counter()
+            try:
+                return self.ask(*args)
+            finally:
+                calls.append(round((time.perf_counter() - started) * 1000))
+
         text = glossary.expand(" ".join(sentence or fixed[src] or fixed["text"] for fixed, sentence in parts), src)
         chat = [fixed for fixed, _ in parts if fixed and fixed.get("kind") == "chat"]
         slang = ["Slang meanings:"] + [
@@ -100,17 +113,17 @@ class Llm:
         marks = ["Copy each placeholder exactly once into every translation:"] + [
             f"- {MARK.format(i)} stands for {slot['word']}" for i, slot in enumerate(slots)] if slots else []
         reshaped = glossary.reshape(masked, src)
-        answers = {tgt: [raw] for tgt, raw in self.ask(reshaped, src, marks + slang, targets).items()}
+        answers = {tgt: [raw] for tgt, raw in timed_ask(reshaped, src, marks + slang, targets).items()}
         if any(not raw[0] or glossary.unmask(raw[0], slots, tgt) is None for tgt, raw in answers.items()):
             plain = reshaped
             for i, slot in enumerate(slots):
                 plain = plain.replace(MARK.format(i), slot["word"])
             fixed = ["Fixed translations:"] + [
                 f"- {slot['word']} = " + ", ".join(f"{t}: {slot['values'][t]}" for t in targets) for slot in slots]
-            for tgt, raw in self.ask(plain, src, (fixed if slots else []) + slang, targets).items():
+            for tgt, raw in timed_ask(plain, src, (fixed if slots else []) + slang, targets).items():
                 if not answers[tgt][0] or glossary.unmask(answers[tgt][0], slots, tgt) is None:
                     answers[tgt].append(raw)
-        return [(None, slots, answers)]
+        return [(None, slots, answers)], calls
 
 
 def finish(glossary, pieces, tgt):
@@ -146,13 +159,17 @@ def finish(glossary, pieces, tgt):
 
 
 def translate(engine, glossary, text, src, targets):
-    """한 줄을 targets 언어들로 옮긴다. {언어: 번역문}과 {언어: 경로}를 돌려준다. 실패한 언어는 빠진다."""
+    """한 줄을 targets 언어들로 옮긴다. {언어: 번역문}, {언어: 경로}, [모델 호출마다 걸린 ms]를 돌려준다.
+
+    실패한 언어는 번역문에서 빠진다. 모델을 부르지 않았으면 호출 기록은 빈 목록이다.
+    """
     targets = [tgt for tgt in dict.fromkeys(targets) if tgt in LANGS and tgt != src]
     parts = glossary.split(text, src)
     needs_model = any(sentence for _, sentence in parts)
     asked = model_targets(src, targets)
+    calls = []
     if needs_model and asked:
-        pieces = engine.translate(glossary, parts, src, asked)
+        pieces, calls = engine.translate(glossary, parts, src, asked)
     else:
         pieces = [(fixed, None, None) for fixed, _ in parts]
     outputs, routes = {}, {}
@@ -165,4 +182,4 @@ def translate(engine, glossary, text, src, targets):
         routes[tgt] = route
         if output:
             outputs[tgt] = output
-    return outputs, routes
+    return outputs, routes, calls
