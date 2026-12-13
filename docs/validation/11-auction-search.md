@@ -23,7 +23,7 @@
 
 - 2026-12-13, Windows Node.js 24.22.2와 기존 WSL PostgreSQL·Redis를 썼다. 조건별로 전용 DB를 만들어 같은 시드로 매물 1만 건 또는 10만 건을 생성했다. 로컬 HTTP로 첫 쪽 6건을 검색했다. 질의마다 10회 예열 후 순차 100회의 응답 시간을 기록했다.
 - 이름 일부는 `글로브`, `glove`, `手套`를 사용했다. 분류 검색은 전사 무기, 요구 레벨 70~110이었다. 찜목록은 100개 매물 번호를 넣은 계정으로 조회했다.
-- 초기 실험에서는 이름 부분 검색용 trigram 인덱스와 판매 중 매물 인덱스 2개를 추가하고, 목록과 건수를 한 SQL 스냅샷에서 읽도록 함께 변경했다. Redis는 동일 질의를 반복한 예열 상태를 측정했다. `app/auction`에서 `node src/verify_search.ts 10000 indexed`, `node src/verify_search.ts 10000 cached`로 실행한다. 10만 건은 첫 인자를 `100000`으로 바꾼다. 아래 표는 커밋 `9dafe00`의 구성에서 측정했다. 현재 코드로 실행하면 후속 검증에서 trigram 인덱스를 제거한 구성을 측정한다.
+- 초기 실험에서는 이름 부분 검색용 trigram 인덱스와 판매 중 매물 인덱스 2개를 추가하고, 목록과 건수를 한 SQL 스냅샷에서 읽도록 함께 변경했다. Redis는 동일 질의를 반복한 예열 상태를 측정했다. `app/auction`에서 `node src/verify_search.ts 10000 indexed`, `node src/verify_search.ts 10000 cached`로 실행한다. 10만 건은 첫 인자를 `100000`으로 바꾼다. 아래 표는 커밋 [`f15720b`](https://github.com/dydals99/MSW-Global-Market/commit/f15720b1e5f574370a827c031e7e2aa8b6595643)의 구성에서 측정했다. 현재 코드로 실행하면 후속 검증에서 trigram 인덱스를 제거한 구성을 측정한다.
 
 ## 결과
 
@@ -52,7 +52,9 @@
 
 ## 후속 검증 — SQL과 인덱스 효과를 분리한 이유
 
-초기 측정은 SQL 변경과 인덱스를 한 번에 적용했다. 그 실험만으로 전체 개선 폭과 Redis 적중 효과는 알 수 있었지만, 매물 쓰기를 느리게 할 수 있는 인덱스를 각각 유지할 근거는 부족했다. 전용 DB의 같은 매물을 사용해 SQL 버전과 인덱스 조합을 바꿔 비교했다. Redis를 끄고, 질의마다 10회 예열 후 순차 50회 로컬 HTTP 요청을 보냈다. 전체 건수와 첫 쪽 매물 번호가 모든 구성에서 같은지도 확인했다. 재현 명령은 `app/auction`에서 `node src/verify_search_indexes.ts 100000`이다.
+초기 측정은 SQL 변경과 인덱스를 한 번에 적용했다. 그 실험만으로 전체 개선 폭과 Redis 적중 효과는 알 수 있었지만, 매물 쓰기를 느리게 할 수 있는 인덱스를 각각 유지할 근거는 부족했다. 전용 DB의 같은 매물을 사용해 SQL 버전과 인덱스 조합을 바꿔 비교했다. Redis를 끄고, 질의마다 10회 예열 후 순차 50회 로컬 HTTP 요청을 보냈다. 전체 건수와 첫 쪽 매물 번호가 모든 구성에서 같은지도 확인했다.
+
+[최적화 전 검색 함수](../../app/auction/src/fixtures/search_before_optimization.ts)를 검증용으로 저장해 Git 이력 없이도 비교할 수 있다. `app/auction`에서 `node src/verify_search_indexes.ts 10000`으로 매물 1만 건을 먼저 확인할 수 있다. 아래 10만 건 측정은 `node src/verify_search_indexes.ts 100000`으로 재현한다.
 
 ### 매물 10만 건 검색 p95 (ms)
 

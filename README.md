@@ -96,7 +96,7 @@ Redis만 중단하면 [상태 확인 API](app/auction/src/monitor.ts)가 `degrad
 
 Claude Code와 Codex를 사용해 구현과 테스트 초안을 작성하고, 직접 검토하면서 UI 동작과 성능 비교 조건을 정했습니다.
 
-- **코드 리뷰와 Git** · 판매 기능을 연결하면서 기존 판매창이 달라진 것을 확인해 8×7 격자와 드래그 동작을 복원했습니다(`d150776`). 첫 검색 최적화(`9dafe00`)에서는 SQL과 인덱스를 함께 바꿔 각각의 효과를 알 수 없었습니다. 검증 도구가 Git에서 변경 전 SQL을 직접 읽도록 만들어 같은 데이터로 비교했고, 불필요한 인덱스를 제거했습니다(`5718a0b`).
+- **코드 리뷰와 Git** · 판매 기능을 연결하면서 기존 판매창이 달라진 것을 확인해 8×7 격자와 드래그 동작을 복원했습니다([`ecdebdd`](https://github.com/dydals99/MSW-Global-Market/commit/ecdebdd9bf9d5e4c53ec08da0d0a6f77529b23e5)). 첫 검색 최적화([`f15720b`](https://github.com/dydals99/MSW-Global-Market/commit/f15720b1e5f574370a827c031e7e2aa8b6595643))에서는 SQL과 인덱스를 함께 바꿔 각각의 효과를 알 수 없었습니다. [최적화 전 검색 함수](app/auction/src/fixtures/search_before_optimization.ts)와 현재 함수를 같은 데이터로 비교해 불필요한 인덱스를 제거했습니다([`8132ba8`](https://github.com/dydals99/MSW-Global-Market/commit/8132ba85911b4bc5e8c817d2ea31a850b9d8130a)).
 - **반복 작업 자동화** · [경매장 UI 빌더](app/ui_build/build_auction.cjs)로 화면을 재생성하고 [Python 검사 도구](app/glossary)로 용어·아이템·다국어 안내를 근거 데이터와 대조합니다. [장애 검증 스크립트](app/auction/src/verify_failure.ts)는 별도 컨테이너 생성부터 장애 주입, 재시작, 장부 대조와 정리까지 수행합니다.
 - **모델 선택** · Claude가 작성한 문장 28개를 각각 세 언어로 번역하고 모델명을 가린 채 Claude로 평가했습니다. [방식별 84건 비교](docs/validation/05-vllm.md)에서 MADLAD-400 3B는 48건, Gemma 4 E2B는 vLLM에서 68건, Ollama에서 72건이 통과했습니다. 공개 월드 테스트에는 Ollama를 사용했습니다.
 
@@ -129,6 +129,8 @@ node src/verify_consistency.ts
 ```
 
 [통합 테스트 15개](docs/auction-incidents.md#통합-테스트-15개)와 [정합성 검사 5개](docs/auction-incidents.md#정합성-검사-5개)가 통과했습니다. 장애 대응 코드를 추가한 뒤 혼합 거래 5,000건을 다시 실행해 모두 성공했고 p95는 23ms였습니다. [전체 기술 검증 기록](docs/validation.md)에서 실험별 환경과 측정 방법을 확인할 수 있습니다.
+
+[검색 SQL과 인덱스 비교](docs/validation/11-auction-search.md)도 같은 창에서 `node src/verify_search_indexes.ts 10000`으로 실행할 수 있습니다. 별도 DB에 매물 1만 건을 만들어 검색 결과와 쓰기 비용을 비교하고 종료 시 DB를 삭제합니다.
 
 ---
 

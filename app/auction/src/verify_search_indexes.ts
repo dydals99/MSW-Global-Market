@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { existsSync, mkdtempSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { performance } from "node:perf_hooks";
-import { fileURLToPath, pathToFileURL } from "node:url";
 import pg from "pg";
 import { config, databaseUrlFor } from "./config.ts";
 import type { SearchQuery } from "./queries.ts";
@@ -32,12 +29,8 @@ try {
     const { buildApp } = await import("./app.ts");
     const { search } = await import("./queries.ts");
     const { audit } = await import("./audit.ts");
-    const folder = mkdtempSync(fileURLToPath(new URL("./.verify-index-", import.meta.url)));
-    const legacyPath = `${folder}/legacy.ts`;
     try {
-      const baseline = execFileSync("git", ["show", "ca91e12:app/auction/src/queries.ts"], { encoding: "utf8" });
-      writeFileSync(legacyPath, baseline.replace('from "./db.ts"', 'from "../db.ts"'));
-      const legacy = (await import(pathToFileURL(legacyPath).href)) as { search: typeof search };
+      const { search: baselineSearch } = await import("./fixtures/search_before_optimization.ts");
 
       await migrate();
       await seed(count);
@@ -73,8 +66,8 @@ try {
         wish: { listingIds: Array.from({ length: 100 }, (_, i) => i * Math.floor(count / 100) + 1) },
       };
       const readModes = [
-        { name: "old-no-index", search: legacy.search, indexes: [] },
-        { name: "old-all-indexes", search: legacy.search, indexes },
+        { name: "old-no-index", search: baselineSearch, indexes: [] },
+        { name: "old-all-indexes", search: baselineSearch, indexes },
         { name: "new-no-index", search, indexes: [] },
         { name: "new-all-indexes", search, indexes },
         ...indexes.map((index) => ({
@@ -196,8 +189,6 @@ try {
       }
     } finally {
       await pool.end();
-      if (existsSync(legacyPath)) unlinkSync(legacyPath);
-      rmdirSync(folder);
     }
   } finally {
     await admin.query(`DROP DATABASE ${dbName}`);
