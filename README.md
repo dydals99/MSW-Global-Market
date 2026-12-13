@@ -4,13 +4,13 @@
 
 **mLua**로 게임 화면과 서버 스크립트를, **Node.js · TypeScript · PostgreSQL · Redis**로 거래 서버를, **Python**으로 채팅 번역과 데이터 검증 도구를 구현했습니다.
 
-| 검증한 상황 | 결과 | 근거 |
+| <sub>검증한 상황</sub> | <sub>결과</sub> | <sub>근거</sub> |
 | --- | --- | --- |
-| 테스트 계정 100개로 같은 매물에 동시 구매 요청 | **1건 결제**, 99건 `SOLD_OUT` | [동시 구매와 장부 대조](docs/validation/10-auction-consistency.md) |
-| 매물 10만 건에서 같은 조건으로 반복 검색 | **p95 1.50~2.28ms** · Redis 적중 시 첫 페이지 | [SQL·인덱스·캐시 비교](docs/validation/11-auction-search.md) |
-| 구매 16건 중 8건이 처리 중일 때 서버 강제 종료 | 재시작 후 16건 모두 재전송해 **중복 차감 0건** | [종료 시점과 복구 기록](docs/auction-incidents.md#3-구매-처리-중-거래-서버-강제-종료) |
+| <sub>테스트 계정 100개로 같은 매물에 동시 구매 요청</sub> | <sub>**1건 결제**, 99건 `SOLD_OUT`</sub> | <sub>[동시 구매와 장부 대조](docs/validation/10-auction-consistency.md)</sub> |
+| <sub>매물 10만 건에서 같은 조건으로 반복 검색</sub> | <sub>**p95 1.50~2.28ms** · Redis 적중 시 첫 페이지</sub> | <sub>[SQL·인덱스·캐시 비교](docs/validation/11-auction-search.md)</sub> |
+| <sub>구매 16건 중 8건이 처리 중일 때 서버 강제 종료</sub> | <sub>재시작 후 16건 모두 재전송해 **중복 차감 0건**</sub> | <sub>[종료 시점과 복구 기록](docs/auction-incidents.md#3-구매-처리-중-거래-서버-강제-종료)</sub> |
 
-위 수치는 로컬 HTTP와 PostgreSQL에서 측정했습니다. 게임 조작은 [Maker Play](docs/validation/msw-auction.md)에서, 두 언어 간 채팅은 [출시한 공개 월드](docs/validation/09-chat-relay.md)에서 확인했습니다. [기능별 검증 바로가기](#기능별-검증-기록)
+<sub>위 수치는 로컬 HTTP와 PostgreSQL에서 측정했습니다. 게임 조작은 [Maker Play](docs/validation/msw-auction.md)에서, 두 언어 간 채팅은 [출시한 공개 월드](docs/validation/09-chat-relay.md)에서 확인했습니다. [기능별 검증 바로가기](#기능별-검증-기록)</sub>
 
 ### 스파타를 Kopis로 검색하면
 
@@ -20,8 +20,8 @@
 
 개발 DB에서 다섯 이름으로 각각 [완전 일치 검색](app/auction/src/queries.ts)을 실행했습니다. 모두 `item.1302056`의 매물 89건이 나왔고 [첫 페이지 6건의 번호와 순서](docs/validation/msw-auction.md#다섯-언어로-같은-매물-찾기)도 일치했습니다.
 
-- **아이템 선정** · 2011년 빅뱅 이후 레전드 업데이트 시기를 기준으로 국내 등장 여부와 교환 가능 여부를 확인해 [무기 119종, 방어구 130종, 소비 11종](docs/shop-data.md)을 골랐습니다. 같은 이름의 주문서도 ID별로 교환 조건을 확인했습니다.
-- **언어 범위** · 화면 안내는 한국어·영어·번체·간체·일본어·스페인어 6개 언어, 아이템 이름 검색은 위 5개 언어, 채팅 번역은 한국어·영어·번체·간체 4개 언어를 지원합니다.
+- <sub>**아이템 선정** · 2011년 빅뱅 이후 레전드 업데이트 시기를 기준으로 국내 등장 여부와 교환 가능 여부를 확인해 [무기 119종, 방어구 130종, 소비 11종](docs/shop-data.md)을 골랐습니다. 같은 이름의 주문서도 ID별로 교환 조건을 확인했습니다.</sub>
+- <sub>**언어 범위** · 화면 안내는 한국어·영어·번체·간체·일본어·스페인어 6개 언어, 아이템 이름 검색은 위 5개 언어, 채팅 번역은 한국어·영어·번체·간체 4개 언어를 지원합니다.</sub>
 
 #### 판매부터 수령까지
 
@@ -29,7 +29,7 @@
 2. 구매자는 이름·직업·레벨·능력치로 매물을 검색하고 찜하거나 구매합니다. 서버가 매물의 단가와 수량으로 결제액을 계산합니다.
 3. 구매자는 완료 탭에서 아이템을, 판매자는 수수료 5%를 뺀 대금을 받습니다. 취소하거나 기간이 지난 매물도 완료 탭에서 돌려받습니다.
 
-Maker에서 판매자가 소비 아이템 30개를 개당 10만 메소에 등록했습니다. [별도 플레이어의 구매 스크립트](app/auction/src/verify_msw_buyer.ts)가 300만 메소를 지불하고 30개를 수령했습니다. 판매자의 완료 탭과 실제 잔액 증가분은 모두 **285만 메소**였습니다.
+<sub>Maker에서 판매자가 소비 아이템 30개를 개당 10만 메소에 등록했습니다. [별도 플레이어의 구매 스크립트](app/auction/src/verify_msw_buyer.ts)가 300만 메소를 지불하고 30개를 수령했습니다. 판매자의 완료 탭과 실제 잔액 증가분은 모두 **285만 메소**였습니다.</sub>
 
 ### 클라이언트와 서버의 역할
 
@@ -48,13 +48,13 @@ flowchart LR
 
 #### 구매 요청이 겹쳐도 한 번만 결제하기
 
-| 실패할 수 있는 상황 | 구현한 처리 |
+| <sub>실패할 수 있는 상황</sub> | <sub>구현한 처리</sub> |
 | --- | --- |
-| 여러 구매자가 같은 매물을 선택 | [구매 트랜잭션](app/auction/src/trade.ts)에서 매물 행을 `FOR UPDATE`로 잠근 뒤 판매 상태와 만료 시각을 검사합니다. 잔액이 충분할 때만 구매자의 메소를 차감합니다. |
-| 결제는 끝났지만 응답이 늦어 재전송 | 요청 ID와 응답, 장부, 소유권을 같은 트랜잭션에 기록합니다. 같은 사용자의 동일 작업이 같은 ID로 다시 오면 저장된 응답을 반환합니다. |
-| 수령·재판매 과정에서 아이템이 중복되거나 사라짐 | [아이템 인스턴스](app/auction/migrations/001_init.sql) 한 행의 상태를 `inventory → listed → pending → inventory`로 바꿉니다. [정합성 검사](app/auction/src/audit.ts)가 유저별 장부와 잔액, 아이템 위치, 마지막 구매자와 소유자를 대조합니다. |
+| <sub>여러 구매자가 같은 매물을 선택</sub> | <sub>[구매 트랜잭션](app/auction/src/trade.ts)에서 매물 행을 `FOR UPDATE`로 잠근 뒤 판매 상태와 만료 시각을 검사합니다. 잔액이 충분할 때만 구매자의 메소를 차감합니다.</sub> |
+| <sub>결제는 끝났지만 응답이 늦어 재전송</sub> | <sub>요청 ID와 응답, 장부, 소유권을 같은 트랜잭션에 기록합니다. 같은 사용자의 동일 작업이 같은 ID로 다시 오면 저장된 응답을 반환합니다.</sub> |
+| <sub>수령·재판매 과정에서 아이템이 중복되거나 사라짐</sub> | <sub>[아이템 인스턴스](app/auction/migrations/001_init.sql) 한 행의 상태를 `inventory → listed → pending → inventory`로 바꿉니다. [정합성 검사](app/auction/src/audit.ts)가 유저별 장부와 잔액, 아이템 위치, 마지막 구매자와 소유자를 대조합니다.</sub> |
 
-Maker에서 첫 구매의 커밋 후 응답만 21초 늦추자 MSW가 **16,001ms 뒤 같은 요청 ID**로 재전송했습니다. 클라이언트는 성공 응답을 받았고 구매 차감 기록은 1건이었습니다. [Maker 로그와 재현 절차](docs/auction-incidents.md#4-구매가-커밋된-뒤-첫-http-응답이-늦어짐)
+<sub>Maker에서 첫 구매의 커밋 후 응답만 21초 늦추자 MSW가 **16,001ms 뒤 같은 요청 ID**로 재전송했습니다. 클라이언트는 성공 응답을 받았고 구매 차감 기록은 1건이었습니다. [Maker 로그와 재현 절차](docs/auction-incidents.md#4-구매가-커밋된-뒤-첫-http-응답이-늦어짐)</sub>
 
 #### 검색 속도와 거래 비용을 함께 측정하기
 
@@ -85,12 +85,12 @@ Claude Code와 Codex를 사용해 구현과 테스트 초안을 작성하고, �
 
 ### 기능별 검증 기록
 
-| 분야 | 실험과 결과 |
+| <sub>분야</sub> | <sub>실험과 결과</sub> |
 | --- | --- |
-| 경매장과 거래 서버 | [Maker 경매장 연동](docs/validation/msw-auction.md) · [동시 구매와 중복 요청](docs/validation/10-auction-consistency.md) · [검색 인덱스와 Redis](docs/validation/11-auction-search.md) · [장애 대응과 복구](docs/validation/12-auction-failure.md) |
-| MSW 통신 | [Maker HTTP 호출](docs/validation/01-http.md) · [공개 월드 호출 제한과 재전송](docs/validation/08-public-http.md) |
-| 다국어 화면과 채팅 | [다국어 UI와 자동 번역](docs/validation/06-autotranslate.md) · [한국어 줄임말과 게임 용어](docs/validation/07-ko-slang.md) · [공개 월드 채팅](docs/validation/09-chat-relay.md) |
-| 번역 모델 선택 | [번역 모델 기초 비교](docs/validation/02-translate.md) · [용어집 적용 효과](docs/validation/03-glossary.md) · [Gemma와 MADLAD 비교](docs/validation/04-gemma4.md) · [실제 사전과 추론 환경 비교](docs/validation/05-vllm.md) |
+| <sub>경매장과 거래 서버</sub> | <sub>[Maker 경매장 연동](docs/validation/msw-auction.md) · [동시 구매와 중복 요청](docs/validation/10-auction-consistency.md) · [검색 인덱스와 Redis](docs/validation/11-auction-search.md) · [장애 대응과 복구](docs/validation/12-auction-failure.md)</sub> |
+| <sub>MSW 통신</sub> | <sub>[Maker HTTP 호출](docs/validation/01-http.md) · [공개 월드 호출 제한과 재전송](docs/validation/08-public-http.md)</sub> |
+| <sub>다국어 화면과 채팅</sub> | <sub>[다국어 UI와 자동 번역](docs/validation/06-autotranslate.md) · [한국어 줄임말과 게임 용어](docs/validation/07-ko-slang.md) · [공개 월드 채팅](docs/validation/09-chat-relay.md)</sub> |
+| <sub>번역 모델 선택</sub> | <sub>[번역 모델 기초 비교](docs/validation/02-translate.md) · [용어집 적용 효과](docs/validation/03-glossary.md) · [Gemma와 MADLAD 비교](docs/validation/04-gemma4.md) · [실제 사전과 추론 환경 비교](docs/validation/05-vllm.md)</sub> |
 
 ### 로컬에서 거래 검증하기
 
@@ -102,7 +102,7 @@ npm.cmd ci
 npm.cmd run db
 ```
 
-DB를 실행한 창을 유지하고 두 번째 PowerShell에서 저장소 루트를 기준으로 실행합니다.
+<sub>DB를 실행한 창을 유지하고 두 번째 PowerShell에서 저장소 루트를 기준으로 실행합니다.</sub>
 
 ```powershell
 cd app/auction
@@ -115,4 +115,4 @@ node src/verify_consistency.ts
 
 ---
 
-메이플스토리 관련 명칭과 권리는 넥슨에 있습니다. 이 저장소는 개인 포트폴리오이며 넥슨의 공식 프로젝트가 아닙니다.
+<sub>메이플스토리 관련 명칭과 권리는 넥슨에 있습니다. 이 저장소는 개인 포트폴리오이며 넥슨의 공식 프로젝트가 아닙니다.</sub>
