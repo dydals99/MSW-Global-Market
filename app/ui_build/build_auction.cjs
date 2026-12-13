@@ -458,31 +458,35 @@ SELL_TABS.forEach(([key, y, h], i) => {
   fit(p + "/Label", 3, 0, 3, 0);
 });
 const SP = "Window/PageSell";
-const BAG = `${SP}/Bag`;
-const SELLING = `${SP}/Selling`;
-img(BAG, "dropBlank", TL(78, 165, 562, 532), { sliced: true });
-img(SELLING, "dropBlank", { anchor: "stretch-top" }, { sliced: true });
-fitTop(SELLING, 653, 3, 165, 532);
-tlabel(`${BAG}/Title`, "auction_pickInventory", TL(12, 8, 540, 33), { size: 16 });
-tlabel(`${SELLING}/Title`, "auction_activeListings", TL(12, 8, 450, 33), { size: 16, align: 3 });
+const BAG = `${SP}/Grid`;
+const Z = `${SP}/DropZone`;
+const SELLING = `${Z}/Selling`;
+const PRICE = `${Z}/PriceForm`;
+imgAt(BAG, "invGrid", 78, 165);
+img(Z, "dropBlank", { anchor: "stretch-top" }, { sliced: true });
+fitTop(Z, 653, 3, 165, 532);
+b.empty(`${Z}/Text`, MC(0, -1.5, 300, 123));
+img(`${Z}/Text/Icon`, "dropIcon", TC(0, 0, 56, 61));
+tlabel(`${Z}/Text/Label`, "auction_dropHint", TC(0, 66, 215, 60), { size: 17, color: "#c4c4c4" });
+b.empty(SELLING, { anchor: "stretch" });
+fit(SELLING, 0, 0, 0, 0);
+tlabel(`${SELLING}/Title`, "auction_activeListings", TL(12, 8, 430, 33), { size: 16, align: 3 });
 imgBtn(`${SELLING}/Refresh`, "refresh", TR(16, 12, 29, 27));
-for (const panel of [BAG, SELLING]) {
-  imgBtn(`${panel}/Prev`, "pPrevOff", TC(-63, 363, 26, 20));
-  pageText(`${panel}/PageText`, TC(0, 361, 84, 24));
-  imgBtn(`${panel}/Next`, "pNextOff", TC(63, 363, 26, 20));
-  tlabel(`${panel}/Empty`, "auction_noResult", TC(0, 155, 430, 40), { size: 15 });
+for (const [panel, y] of [[BAG, 495], [SELLING, 363]]) {
+  imgBtn(`${panel}/Prev`, "pPrevOff", TC(-63, y + 2, 26, 20));
+  pageText(`${panel}/PageText`, TC(0, y, 84, 24));
+  imgBtn(`${panel}/Next`, "pNextOff", TC(63, y + 2, 26, 20));
+}
+tlabel(`${SELLING}/Empty`, "auction_noResult", TC(0, 155, 430, 40), { size: 15 });
+for (let i = 0; i < 56; i++) {
+  const slot = `${BAG}/Item${i}`;
+  b.sprite(slot, { ...TL(24 + (i % 8) * 66, 22 + Math.floor(i / 8) * 66, 40, 40),
+    color: WHITE, preserve_sprite: 1, raycast: false });
+  flat(`${slot}/Fill`, { anchor: "stretch" }, rgba("#3dc8ce", 0.25));
+  b.patch(slot, { enable: false });
 }
 for (let i = 0; i < 6; i++) {
   const y = 45 + i * 51;
-  const slot = `${BAG}/Item${i}`;
-  imgBtn(slot, "row", { anchor: "stretch-top" }, { sliced: true });
-  fitTop(slot, 12, 12, y, 48);
-  flat(`${slot}/Fill`, { anchor: "stretch" }, rgba("#3dc8ce", 0.25));
-  fit(`${slot}/Fill`, 0, 0, 0, 0);
-  b.sprite(`${slot}/Icon`, { ...TL(12, 5, 38, 38), color: WHITE, preserve_sprite: 1, raycast: false });
-  label(`${slot}/Name`, "", TL(61, 0, 430, 48), { align: 3 });
-  b.patch(slot, { enable: false });
-
   const listing = `${SELLING}/Listing${i}`;
   flat(listing, { anchor: "stretch-top" }, rgba("#123237", 0.6));
   fitTop(listing, 12, 12, y, 48);
@@ -492,10 +496,18 @@ for (let i = 0; i < 6; i++) {
   tlabel(`${listing}/Cancel/Label`, "auction_cancelListing", TL(3, 0, 96, 29), { size: 14, min: 8 });
   b.patch(listing, { enable: false });
 }
-tlabel(`${BAG}/PriceLabel`, "auction_unitPrice", TL(14, 411, 220, 32), { size: 15, align: 3 });
-input(`${BAG}/Price`, "nameInput", TL(14, 449, 214, 29));
-imgBtn(`${BAG}/Submit`, "btnBuy", TR(14, 434, 130, 46), { sliced: true });
-tlabel(`${BAG}/Submit/Label`, "auction_listItem", TL(5, 0, 120, 46), { size: 15, min: 8 });
+b.empty(PRICE, MC(0, 0, 350, 145));
+label(`${PRICE}/ItemName`, "", TC(0, 0, 350, 35), { size: 18 });
+tlabel(`${PRICE}/PriceLabel`, "auction_unitPrice", TL(12, 44, 220, 32), { size: 15, align: 3 });
+input(`${PRICE}/Price`, "nameInput", TL(12, 83, 185, 29));
+imgBtn(`${PRICE}/Submit`, "btnBuy", TR(12, 75, 130, 46), { sliced: true });
+tlabel(`${PRICE}/Submit/Label`, "auction_listItem", TL(5, 0, 120, 46), { size: 15, min: 8 });
+imgBtn(`${Z}/ShowSelling`, "receiveAllBlank", TR(12, 487, 165, 29), { sliced: true });
+tlabel(`${Z}/ShowSelling/Label`, "auction_activeListings", TL(3, 0, 159, 29), { size: 14, min: 8 });
+imgBtn(`${SELLING}/Back`, "receiveAllBlank", TR(12, 487, 165, 29), { sliced: true });
+tlabel(`${SELLING}/Back/Label`, "auction_listItem", TL(3, 0, 159, 29), { size: 14, min: 8 });
+b.patch(SELLING, { enable: false });
+b.patch(PRICE, { enable: false });
 
 // ===== 완료 페이지 (27번 화면). 페이지 왼쪽 18, 오른쪽 여백 8 =====
 page("PageDone", 18, 8);

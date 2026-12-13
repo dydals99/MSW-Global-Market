@@ -31,6 +31,12 @@ script AuctionUI extends Component
 	property integer sellingPage = 1
 	property integer sellVersion = 0
 	property integer sellSelection = 0
+	property integer sellGridSize = 56
+	property boolean showSelling = false
+	property any sellTouchDown = nil
+	property any sellTouchUp = nil
+	property integer sellTouchId = -1
+	property integer sellDragRow = 0
 	property integer page = 1
 	property string selectedId = ""
 	property table wish = {}
@@ -232,6 +238,12 @@ script AuctionUI extends Component
 			end
 		end
 		self.handlers = {}
+		if self.sellTouchDown ~= nil then
+			_InputService:DisconnectEvent(ScreenTouchEvent, self.sellTouchDown)
+			_InputService:DisconnectEvent(ScreenTouchReleaseEvent, self.sellTouchUp)
+			self.sellTouchDown = nil
+			self.sellTouchUp = nil
+		end
 		if self.toastTimer ~= 0 then
 			_TimerService:ClearTimer(self.toastTimer)
 			self.toastTimer = 0
@@ -595,6 +607,9 @@ script AuctionUI extends Component
 			self.donePage = 1
 			self:LoadCompleted()
 		elseif key == "sell" and self:Find("Window").Enable then
+			self.showSelling = false
+			self.sellSelection = 0
+			self:RenderSelling()
 			self:LoadSelling()
 		end
 		log("[VRF] AuctionUI tab=" .. key)
@@ -604,17 +619,79 @@ script AuctionUI extends Component
 	method void WireSelling()
 		-- 판매용 인벤토리와 등록 매물의 버튼을 연결한다.
 		local sell = "Window/PageSell/"
-		self:OnClick(self:Find(sell .. "Selling/Refresh"), function() self:LoadSelling() end)
-		self:OnClick(self:Find(sell .. "Bag/Submit"), function() self:CreateListing() end)
-		for _, name in ipairs({ "Bag", "Selling" }) do
+		local drop = sell .. "DropZone/"
+		self:OnClick(self:Find(drop .. "Selling/Refresh"), function() self:LoadSelling() end)
+		self:OnClick(self:Find(drop .. "PriceForm/Submit"), function() self:CreateListing() end)
+		self:OnClick(self:Find(drop .. "ShowSelling"), function() self:SetSellingVisible(true) end)
+		self:OnClick(self:Find(drop .. "Selling/Back"), function() self:SetSellingVisible(false) end)
+		for _, name in ipairs({ "Grid", "DropZone/Selling" }) do
 			local panel = name
 			self:OnClick(self:Find(sell .. panel .. "/Prev"), function() self:MoveSellPage(panel, -1) end)
 			self:OnClick(self:Find(sell .. panel .. "/Next"), function() self:MoveSellPage(panel, 1) end)
 		end
+		self.sellTouchDown = _InputService:ConnectEvent(ScreenTouchEvent, self.BeginSellDrag)
+		self.sellTouchUp = _InputService:ConnectEvent(ScreenTouchReleaseEvent, self.EndSellDrag)
 		for i = 0, self.pageSize - 1 do
 			local row = i + 1
-			self:OnClick(self:Find(sell .. "Bag/Item" .. i), function() self:SelectSellItem(row) end)
-			self:OnClick(self:Find(sell .. "Selling/Listing" .. i .. "/Cancel"), function() self:CancelListing(row) end)
+			self:OnClick(self:Find(drop .. "Selling/Listing" .. i .. "/Cancel"), function() self:CancelListing(row) end)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SetSellingVisible(boolean visible)
+		-- 드롭 영역 안에서 판매 중 목록을 열고 닫는다.
+		self.showSelling = visible
+		self:RenderSelling()
+		if visible then
+			self:LoadSelling()
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void BeginSellDrag(ScreenTouchEvent event)
+		-- 화면 입력을 이용해 빈 칸이나 다른 탭에서 드래그가 시작되지 않게 한다.
+		if self.tab ~= "sell" or not self:Find("Window").Enable or self.trading or self.sellDragRow > 0 then
+			return
+		end
+		local items = self:SellItems()
+		local count = math.min(self.sellGridSize, #items - (self.sellBagPage - 1) * self.sellGridSize)
+		for index = 1, count do
+			local slot = self:Find("Window/PageSell/Grid/Item" .. (index - 1)).UITransformComponent
+			if self:ContainsSellPoint(slot, event.TouchPoint) then
+				self.sellDragRow = index
+				self.sellTouchId = event.TouchId
+				return
+			end
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void EndSellDrag(ScreenTouchReleaseEvent event)
+		-- 드래그를 시작한 포인터가 놓였을 때만 드롭을 처리한다.
+		if self.sellDragRow > 0 and event.TouchId == self.sellTouchId then
+			local row = self.sellDragRow
+			self.sellDragRow = 0
+			self.sellTouchId = -1
+			self:DropSellItem(row, event.TouchPoint)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean ContainsSellPoint(UITransformComponent target, Vector2 screenPoint)
+		-- 화면 좌표를 대상의 피벗을 기준으로 한 사각형과 비교한다.
+		local point = _UILogic:ScreenToLocalUIPosition(screenPoint, target)
+		local size = target.RectSize
+		return point.x >= -size.x * target.Pivot.x and point.x <= size.x * (1 - target.Pivot.x)
+			and point.y >= -size.y * target.Pivot.y and point.y <= size.y * (1 - target.Pivot.y)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void DropSellItem(integer row, Vector2 screenPoint)
+		-- 인벤토리에서 놓은 위치가 기존 드롭 영역 안이면 가격 입력을 연다.
+		local drop = self:Find("Window/PageSell/DropZone").UITransformComponent
+		if self.tab == "sell" and self:Find("Window").Enable and self:ContainsSellPoint(drop, screenPoint) then
+			self:SelectSellItem(row)
+			log("[VRF] AuctionUI sale drop row=" .. row .. " instance=" .. self.sellSelection)
 		end
 	end
 
@@ -698,9 +775,11 @@ script AuctionUI extends Component
 		if self.trading then
 			return
 		end
-		local item = self:SellItems()[(self.sellBagPage - 1) * self.pageSize + row]
+		local item = self:SellItems()[(self.sellBagPage - 1) * self.sellGridSize + row]
 		if item ~= nil then
 			self.sellSelection = item.entry.id
+			self.showSelling = false
+			self:Find("Window/PageSell/DropZone/PriceForm/Price").TextGUIRendererInputComponent.Text = ""
 			self:RenderSelling()
 		end
 	end
@@ -708,7 +787,7 @@ script AuctionUI extends Component
 	@ExecSpace("ClientOnly")
 	method void MoveSellPage(string panel, integer delta)
 		-- 각 목록의 페이지를 독립적으로 이동한다.
-		if panel == "Bag" then
+		if panel == "Grid" then
 			self.sellBagPage = self.sellBagPage + delta
 			self.sellSelection = 0
 		else
@@ -720,20 +799,35 @@ script AuctionUI extends Component
 	@ExecSpace("ClientOnly")
 	method void RenderSelling()
 		-- 인벤토리 선택과 판매 중인 매물의 현재 페이지를 채운다.
-		local bag = "Window/PageSell/Bag/"
-		local sellingPath = "Window/PageSell/Selling/"
+		local bag = "Window/PageSell/Grid/"
+		local drop = "Window/PageSell/DropZone/"
+		local sellingPath = drop .. "Selling/"
 		local items = self:SellItems()
-		self.sellBagPage = self:RenderSellPager(bag, self.sellBagPage, #items)
-		self.sellingPage = self:RenderSellPager(sellingPath, self.sellingPage, #self.selling)
-		for i = 1, self.pageSize do
-			local item = items[(self.sellBagPage - 1) * self.pageSize + i]
+		self.sellBagPage = self:RenderSellPager(bag, self.sellBagPage, #items, self.sellGridSize)
+		self.sellingPage = self:RenderSellPager(sellingPath, self.sellingPage, #self.selling, self.pageSize)
+		self:Find(sellingPath .. "Empty").Enable = #self.selling == 0
+		self:Find(drop .. "Selling").Enable = self.showSelling
+		self:Find(drop .. "ShowSelling").Enable = not self.showSelling
+		local selected = nil
+		for i = 1, self.sellGridSize do
+			local item = items[(self.sellBagPage - 1) * self.sellGridSize + i]
 			local slot = self:Find(bag .. "Item" .. (i - 1))
 			slot.Enable = item ~= nil
 			if item ~= nil then
-				slot:GetChildByName("Icon").SpriteGUIRendererComponent.ImageRUID = self:IconRef(item.item.icon)
-				slot:GetChildByName("Name").TextGUIRendererComponent.Text = _AuctionMarket:NameOf(item.item, self.lang) .. " ×" .. item.entry.qty
+				slot.SpriteGUIRendererComponent.ImageRUID = self:IconRef(item.item.icon)
 				slot:GetChildByName("Fill").Enable = item.entry.id == self.sellSelection
+				if item.entry.id == self.sellSelection then
+					selected = item
+				end
 			end
+		end
+		self:Find(drop .. "Text").Enable = not self.showSelling and selected == nil
+		self:Find(drop .. "PriceForm").Enable = not self.showSelling and selected ~= nil
+		if selected ~= nil then
+			self:Find(drop .. "PriceForm/ItemName").TextGUIRendererComponent.Text =
+				_AuctionMarket:NameOf(selected.item, self.lang) .. " ×" .. selected.entry.qty
+		end
+		for i = 1, self.pageSize do
 			local listing = self.selling[(self.sellingPage - 1) * self.pageSize + i]
 			local row = self:Find(sellingPath .. "Listing" .. (i - 1))
 			row.Enable = listing ~= nil
@@ -750,12 +844,14 @@ script AuctionUI extends Component
 	end
 
 	@ExecSpace("ClientOnly")
-	method integer RenderSellPager(string path, integer page, integer count)
+	method integer RenderSellPager(string path, integer page, integer count, integer size)
 		-- 목록이 비거나 줄어든 경우도 유효한 쪽으로 맞춘다.
-		local last = math.max(1, (count + self.pageSize - 1) // self.pageSize)
+		local last = math.max(1, (count + size - 1) // size)
 		page = math.max(1, math.min(page, last))
 		self:Find(path .. "PageText").TextGUIRendererComponent.Text = page .. " / " .. last
-		self:Find(path .. "Empty").Enable = count == 0
+		self:Find(path .. "PageText").Enable = last > 1
+		self:Find(path .. "Prev").Enable = last > 1
+		self:Find(path .. "Next").Enable = last > 1
 		self:SetPagerButton(self:Find(path .. "Prev"), page > 1, self.ruidNext, self.ruidPrevOff, true)
 		self:SetPagerButton(self:Find(path .. "Next"), page < last, self.ruidNext, self.ruidNextOff, false)
 		return page
@@ -768,7 +864,7 @@ script AuctionUI extends Component
 			self:ShowToast("pickItem")
 			return
 		end
-		local input = self:Find("Window/PageSell/Bag/Price").TextGUIRendererInputComponent
+		local input = self:Find("Window/PageSell/DropZone/PriceForm/Price").TextGUIRendererInputComponent
 		local price = math.tointeger(tonumber(input.Text))
 		if price == nil or price < 1 or price > 9999999999 then
 			self:ShowToast("BAD_PRICE")
