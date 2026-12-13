@@ -160,6 +160,26 @@ describe("판매·구매·수령", () => {
   });
 });
 
+describe("검색", () => {
+  test("부분 검색에서 LIKE 특수 문자를 아이템 이름 그대로 찾는다", async () => {
+    const seller = await newPlayer();
+    const matching = await listOne(seller);
+    const other = await listOne(seller, "item.1002094");
+    await pool.query("UPDATE item_names SET name = 'Literal %_! Name' WHERE item_id = 'item.1302012' AND lang = 'en'");
+    const listingIds = [matching, other];
+    const partial = await call("/v1/search", { query: { name: "%_!", listingIds } });
+    assert.deepEqual(
+      partial.listings.map((listing: Json) => listing.id),
+      [matching],
+    );
+    const exact = await call("/v1/search", { query: { name: "LITERAL %_! NAME", exact: true, listingIds } });
+    assert.deepEqual(
+      exact.listings.map((listing: Json) => listing.id),
+      [matching],
+    );
+  });
+});
+
 describe("동시성과 중복 요청", () => {
   test("20명이 같은 매물을 동시에 사면 한 명만 성공하고 나머지는 SOLD_OUT", async () => {
     const listingId = await listOne(await newPlayer());

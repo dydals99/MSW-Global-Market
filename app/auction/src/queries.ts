@@ -26,6 +26,10 @@ const LISTING_COLUMNS = `
   floor(extract(epoch FROM l.created_at))::bigint AS "listedAt"`;
 
 export async function search(q: SearchQuery) {
+  return (await searchWithExpiry(q)).result;
+}
+
+export async function searchWithExpiry(q: SearchQuery) {
   // 조건을 SQL 매개변수로 쌓는다. 최근 등록순으로, 한 쪽(pageSize)만 돌려준다.
   const where = ["l.status = 'active'", "l.expires_at > now()"];
   const args: unknown[] = [];
@@ -46,8 +50,10 @@ export async function search(q: SearchQuery) {
   if (q.listingIds) where.push(`l.id = ANY (${arg(q.listingIds)}::bigint[])`);
   if (q.name) {
     const name = q.name.toLowerCase();
-    const match = q.exact ? `lower(n.name) = ${arg(name)}` : `strpos(lower(n.name), ${arg(name)}) > 0`;
-    where.push(`EXISTS (SELECT 1 FROM item_names n WHERE n.item_id = l.template_id AND ${match})`);
+    // LIKE의 특수 문자를 이스케이프해 기존의 리터럴 부분 일치 조건을 유지한다.
+    const pattern = name.replace(/[!%_]/g, "!$&");
+    const match = q.exact ? `lower(n.name) = ${arg(name)}` : `lower(n.name) LIKE ${arg(`%${pattern}%`)} ESCAPE '!'`;
+    where.push(`t.id IN (SELECT n.item_id FROM item_names n WHERE ${match})`);
   }
   if (q.stats?.length) {
     // 기본 능력치가 조건 이상인 옵션 수. AND면 전부, OR면 하나 이상
@@ -61,23 +67,28 @@ export async function search(q: SearchQuery) {
   const page = Math.max(q.page ?? 1, 1);
   const filter = where.join(" AND ");
   const n = args.length;
-  const [rows, count] = await Promise.all([
-    pool.query(
-      `SELECT ${LISTING_COLUMNS}
-       FROM listings l
-       JOIN item_templates t ON t.id = l.template_id
+  // 목록과 전체 건수, 만료 시점을 한 SQL 문에서 읽어 같은 스냅샷을 사용한다.
+  const { rows } = await pool.query(
+    `WITH page AS (
+       SELECT ${LISTING_COLUMNS}, l.created_at AS sort_at
+       FROM (
+         SELECT l.* FROM listings l JOIN item_templates t ON t.id = l.template_id
+         WHERE ${filter}
+         ORDER BY l.created_at DESC, l.id DESC LIMIT $${n + 1} OFFSET $${n + 2}
+       ) l
        JOIN item_instances i ON i.id = l.instance_id
        JOIN players p ON p.id = l.seller_id
-       WHERE ${filter}
-       ORDER BY l.created_at DESC, l.id DESC LIMIT $${n + 1} OFFSET $${n + 2}`,
-      [...args, pageSize, (page - 1) * pageSize],
-    ),
-    pool.query(
-      `SELECT count(*)::int AS total FROM listings l JOIN item_templates t ON t.id = l.template_id WHERE ${filter}`,
-      args,
-    ),
-  ]);
-  return { total: count.rows[0].total as number, page, pageSize, listings: rows.rows };
+     )
+     SELECT count(*)::int AS total, min(l.expires_at) AS "expiresAt",
+       (SELECT coalesce(jsonb_agg(to_jsonb(page) - 'sort_at' ORDER BY sort_at DESC, id DESC), '[]') FROM page) AS listings
+     FROM listings l JOIN item_templates t ON t.id = l.template_id WHERE ${filter}`,
+    [...args, pageSize, (page - 1) * pageSize],
+  );
+  const summary = rows[0] as { total: number; expiresAt: Date | null; listings: unknown[] };
+  return {
+    expiresAt: summary.expiresAt?.getTime() ?? null,
+    result: { total: summary.total, page, pageSize, listings: summary.listings },
+  };
 }
 
 export async function inventory(playerId: string) {

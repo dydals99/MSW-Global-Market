@@ -41,7 +41,7 @@ function sameKey(given: string | undefined, expected: string): boolean {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-export function buildApp(apiKey: string, logger: boolean | object = true) {
+export function buildApp(apiKey: string, logger: boolean | object = true, findListings = search) {
   const app = Fastify({ logger, bodyLimit: 16 * 1024 });
 
   app.addHook("onRequest", async (req: FastifyRequest, reply: FastifyReply) => {
@@ -76,7 +76,7 @@ export function buildApp(apiKey: string, logger: boolean | object = true) {
 
   post("/v1/enter", (b) => enter(text(b, "playerId"), text(b, "name", 40)));
   post("/v1/search", async (b) => {
-    const result = await search((b.query ?? {}) as SearchQuery);
+    const result = await findListings((b.query ?? {}) as SearchQuery);
     if (b.includeWishlist !== true) return result;
     return { ...result, listingIds: (await wishIds(text(b, "playerId"))).listingIds };
   });
@@ -93,7 +93,7 @@ export function buildApp(apiKey: string, logger: boolean | object = true) {
     if (b.page == null) return result;
     const page = int(b, "page");
     const pageSize = int(b, "pageSize");
-    return { ...result, ...(await search({ listingIds: result.listingIds, page, pageSize })) };
+    return { ...result, ...(await findListings({ listingIds: result.listingIds, page, pageSize })) };
   });
   post("/v1/wishlist/set", (b) => setWish(text(b, "playerId"), int(b, "listingId"), b.on === true));
   post("/v1/listings/create", async (b) => {
