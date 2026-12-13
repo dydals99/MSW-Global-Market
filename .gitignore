@@ -20,6 +20,9 @@ __pycache__/
 # Codex용 MSW 스킬·훅 (config.toml에 MSW MCP 인증 토큰이 들어 있다)
 content/.agents/
 content/.codex/
+# 루트에서 Codex를 켤 때 쓰는 복사본(MCP 토큰)과 스킬 연결 폴더
+/.codex/
+/.agents/
 
 # Node.js 패키지
 node_modules/
