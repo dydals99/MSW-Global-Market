@@ -44,10 +44,15 @@ export async function audit(): Promise<AuditResult> {
     FROM item_instances i WHERE i.location = 'pending'`);
   checks.pendingItems = { ok: pending.broken === 0, detail: pending };
 
-  // 5. 팔린 매물의 아이템은 구매자 것이다
+  // 5. 같은 인스턴스를 재판매할 수 있으므로 마지막 구매자가 현재 주인이다.
   const sold = await one(`
-    SELECT count(*) AS broken FROM listings l JOIN item_instances i ON i.id = l.instance_id
-    WHERE l.status = 'sold' AND i.owner_id <> l.buyer_id`);
+    SELECT count(*) AS broken
+    FROM (
+      SELECT DISTINCT ON (instance_id) instance_id, buyer_id
+      FROM listings WHERE status = 'sold'
+      ORDER BY instance_id, closed_at DESC, id DESC
+    ) l JOIN item_instances i ON i.id = l.instance_id
+    WHERE i.owner_id IS DISTINCT FROM l.buyer_id`);
   checks.soldOwner = { ok: sold.broken === 0, detail: sold };
 
   return { ok: Object.values(checks).every((c) => c.ok), checks };

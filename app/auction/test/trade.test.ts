@@ -205,6 +205,26 @@ describe("동시성과 중복 요청", () => {
 });
 
 describe("정합성", () => {
+  test("구매자가 수령한 아이템을 재판매하면 마지막 구매자가 소유한다", async () => {
+    const seller = await newPlayer();
+    const reseller = await newPlayer();
+    const buyer = await newPlayer();
+    const listingId = await listOne(seller);
+    assert.equal((await buy(reseller, listingId)).ok, true);
+    const receipt = await call("/v1/claim", { requestId: randomUUID(), playerId: reseller, listingId });
+    assert.equal(receipt.ok, true);
+    const resale = await call("/v1/listings/create", {
+      requestId: randomUUID(),
+      playerId: reseller,
+      instanceId: receipt.items[0],
+      unitPrice: 1_500_000,
+    });
+    assert.equal(resale.ok, true);
+    assert.equal((await buy(buyer, resale.listingId)).ok, true);
+    const result = await audit();
+    assert.deepEqual(result.checks.soldOwner, { ok: true, detail: { broken: 0 } });
+  });
+
   test("모든 테스트가 끝난 뒤 메소 총량과 아이템 위치가 맞는다", async () => {
     const result = await audit();
     assert.ok(result.ok, JSON.stringify(result, null, 2));
