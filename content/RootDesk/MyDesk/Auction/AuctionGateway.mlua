@@ -25,11 +25,25 @@ script AuctionGateway extends Logic
 			return
 		end
 		local result = { ok = false, code = "BAD_REQUEST" }
-		if operation == "search" or operation == "inventory" then
+		local path = nil
+		local mutation = false
+		if operation == "search" or operation == "inventory" or operation == "completed" then
+			path = "/v1/" .. operation
+		elseif operation == "buy" then
+			path = "/v1/listings/buy"
+			mutation = true
+		elseif operation == "claim" then
+			path = "/v1/claim"
+			mutation = true
+		end
+		if path ~= nil then
 			local ok, payload = pcall(function() return _HttpService:JSONDecode(body) end)
 			if ok and type(payload) == "table" then
 				payload.playerId = senderUserId
-				result = self:Post("/v1/" .. operation, payload)
+				if mutation then
+					payload.requestId = _UtilLogic:NewGuid()
+				end
+				result = self:Post(path, payload)
 			end
 		end
 		self:Receive(sequence, result, senderUserId)

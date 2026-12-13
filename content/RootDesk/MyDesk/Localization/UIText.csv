@@ -112,6 +112,15 @@ auction_invEtc,기타,판매 탭 분류. 칸 54px. 근거 item/2430771,기타,Et
 auction_sellReserve,판매 예약,완료 탭의 보조 탭. 영어·스페인어는 칸에 맞게 '판매 중'으로 줄임,판매 예약,Selling,預約販售,预约销售,販売予約,Ventas
 auction_buyReserve,구매 예약,완료 탭의 보조 탭. 영어·스페인어는 칸에 맞게 '구매 중'으로 줄임,구매 예약,Buying,預約購買,预约购买,購入予約,Compras
 auction_receiveAll,모두 받기,버튼. 칸 약 70px,모두 받기,Receive All,全部領取,全部领取,一括受取,Recibir todo
+auction_receive,받기,완료 내역 버튼,받기,Receive,領取,领取,受取,Recibir
+auction_status_sold,판매 완료,완료 내역,판매 완료,Sold,已售出,已售出,売却済み,Vendido
+auction_status_bought,구매 완료,완료 내역,구매 완료,Purchased,已購買,已购买,購入済み,Comprado
+auction_status_cancelled,등록 취소,완료 내역,등록 취소,Canceled,已取消,已取消,出品取消,Cancelado
+auction_status_expired,기간 만료,완료 내역,기간 만료,Expired,已到期,已到期,期限切れ,Caducado
+auction_notice_bought,구매했습니다. 완료 탭에서 받아 주세요.,구매 결과,구매했습니다. 완료 탭에서 받아 주세요.,Purchased. Collect it from the Completed tab.,購買成功。請到完成分頁領取。,购买成功。请到完成标签页领取。,購入しました。完了タブから受け取ってください。,Compra realizada. Recógela en la pestaña de finalizadas.
+auction_notice_claimed,수령했습니다.,수령 결과,수령했습니다.,Received.,已領取。,已领取。,受け取りました。,Recibido.
+auction_notice_NOTHING_TO_CLAIM,받을 내역이 없습니다.,수령 결과,받을 내역이 없습니다.,There is nothing to collect.,沒有可領取的項目。,没有可领取的项目。,受け取れるものがありません。,No hay nada que recoger.
+auction_notice_busy,처리 중입니다.,거래 진행 상태,처리 중입니다.,Processing…,處理中。,处理中。,処理中です。,Procesando…
 auction_colDate,거래 날짜,열 제목,거래 날짜,Date,交易日期,交易日期,取引日,Fecha
 auction_colStatus,상태,열 제목,상태,Status,狀態,状态,状態,Estado
 auction_colAmount,금액,열 제목,금액,Amount,金額,金额,金額,Importe

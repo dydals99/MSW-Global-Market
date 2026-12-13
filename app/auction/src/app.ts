@@ -86,7 +86,12 @@ export function buildApp(apiKey: string, logger: boolean | object = true) {
   );
   post("/v1/listings/buy", (b) => buy(text(b, "requestId"), text(b, "playerId"), int(b, "listingId")));
   post("/v1/listings/cancel", (b) => cancelListing(text(b, "requestId"), text(b, "playerId"), int(b, "listingId")));
-  post("/v1/claim", (b) => claim(text(b, "requestId"), text(b, "playerId"), optionalInt(b, "listingId")));
+  post("/v1/claim", async (b) => {
+    const playerId = text(b, "playerId");
+    const result = await claim(text(b, "requestId"), playerId, optionalInt(b, "listingId"));
+    if (b.includeInventory !== true) return result;
+    return { ...result, inventory: await inventory(playerId) };
+  });
 
   return app;
 }

@@ -20,6 +20,10 @@ script AuctionUI extends Component
 	property table query = {}
 	property integer totalResults = 0
 	property integer searchVersion = 0
+	property table completed = {}
+	property integer donePage = 1
+	property integer doneVersion = 0
+	property boolean trading = false
 	property integer page = 1
 	property string selectedId = ""
 	property table wish = {}
@@ -138,8 +142,7 @@ script AuctionUI extends Component
 		local actions = "Window/PageSearch/Results/Detail/Actions/"
 		self:OnClick(self:Find(actions .. "WishBtn"), function() self:ToggleWish(self.selectedId) end)
 		self:OnClick(self:Find(actions .. "PriceBtn"), function() self:ShowToast("price search") end)
-		-- 구매는 아직 없다.
-		self:OnClick(self:Find(actions .. "BuyBtn"), function() self:ShowToast("buy") end)
+		self:OnClick(self:Find(actions .. "BuyBtn"), function() self:BuySelected() end)
 
 		self:WireFilters()
 		self:WirePager("Window/PageSearch/Results/", function(kind) self:GoPage(kind) end)
@@ -176,9 +179,14 @@ script AuctionUI extends Component
 			local index = i - 1
 			self:OnClick(self:Find("Window/PageDone/" .. name), function() self:SelectDoneSub(index) end)
 		end
-		self:OnClick(self:Find("Window/PageDone/TakeAll"), function() log("[VRF] AuctionUI take-all (no completed trades)") end)
-		self:OnClick(self:Find("Window/PageDone/Refresh"), function() log("[VRF] AuctionUI done refresh") end)
-		self:WirePager("Window/PageDone/", function(kind) end)
+		local done = "Window/PageDone/"
+		self:OnClick(self:Find(done .. "TakeAll"), function() self:ClaimRecord(0) end)
+		self:OnClick(self:Find(done .. "Refresh"), function() self:LoadCompleted() end)
+		self:WirePager(done, function(kind) self:GoDonePage(kind) end)
+		for i = 0, self.pageSize - 1 do
+			local index = i + 1
+			self:OnClick(self:Find(done .. "Record" .. i .. "/Claim"), function() self:ClaimRecord(index) end)
+		end
 
 		self:PlaceColumns()
 		self.texts = {}
@@ -406,6 +414,10 @@ script AuctionUI extends Component
 		for i = 0, self.pageSize - 1 do
 			table.insert(cols, { r .. "Row" .. i .. "/Price", 0.518 })
 			table.insert(cols, { r .. "Row" .. i .. "/Qty", 0.797 })
+			local row = "Window/PageDone/Record" .. i .. "/"
+			for index, name in ipairs({ "Date", "Name", "Status", "Amount", "Claim" }) do
+				table.insert(cols, { row .. name, cols[index + 2][2] })
+			end
 		end
 		for _, c in ipairs(cols) do
 			local e = self:Find(c[1])
@@ -560,6 +572,9 @@ script AuctionUI extends Component
 			if self:Find("Window").Enable then
 				self:RunSearch(true)
 			end
+		elseif key == "done" and self:Find("Window").Enable then
+			self.donePage = 1
+			self:LoadCompleted()
 		end
 		log("[VRF] AuctionUI tab=" .. key)
 	end
@@ -597,8 +612,157 @@ script AuctionUI extends Component
 
 	@ExecSpace("ClientOnly")
 	method void SelectDoneSub(integer index)
-		-- 완료 탭의 완료/판매예약/구매예약. 원작처럼 완료만 켜진 그림이고, 거래 기록은 아직 없다.
-		log("[VRF] AuctionUI done sub=" .. index)
+		-- 예약 버튼은 아직 제공하지 않는다.
+		if index > 0 then
+			self:ShowToast("reservation")
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void LoadCompleted()
+		-- 완료 거래와 수령 가능 상태를 서버에서 읽는다.
+		if self.trading then
+			return
+		end
+		self.doneVersion = self.doneVersion + 1
+		local version = self.doneVersion
+		_AuctionGateway:Request("completed", { playerId = "" }, function(result)
+			if version ~= self.doneVersion or self.tab ~= "done" then
+				return
+			end
+			if result.ok then
+				self.completed = result.records or {}
+				self:RenderCompleted()
+				log("[VRF] AuctionUI completed records=" .. #self.completed)
+			else
+				self:ShowToast(result.code)
+			end
+		end)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void GoDonePage(string kind)
+		-- 받아 둔 완료 내역에서 표시할 쪽을 바꾼다.
+		local last = math.max(1, (#self.completed + self.pageSize - 1) // self.pageSize)
+		if kind == "First" then
+			self.donePage = 1
+		elseif kind == "Prev" then
+			self.donePage = math.max(1, self.donePage - 1)
+		elseif kind == "Next" then
+			self.donePage = math.min(last, self.donePage + 1)
+		else
+			self.donePage = last
+		end
+		self:RenderCompleted()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RenderCompleted()
+		-- 완료 내역과 아직 수령할 수 있는 거래를 채운다.
+		local basePath = "Window/PageDone/"
+		local last = math.max(1, (#self.completed + self.pageSize - 1) // self.pageSize)
+		self.donePage = math.min(self.donePage, last)
+		self:Find(basePath .. "PageText").TextGUIRendererComponent.Text = self.donePage .. " / " .. last
+		self:SetPagerButton(self:Find(basePath .. "First"), self.donePage > 1, self.ruidLast, self.ruidFirstOff, true)
+		self:SetPagerButton(self:Find(basePath .. "Prev"), self.donePage > 1, self.ruidNext, self.ruidPrevOff, true)
+		self:SetPagerButton(self:Find(basePath .. "Next"), self.donePage < last, self.ruidNext, self.ruidNextOff, false)
+		self:SetPagerButton(self:Find(basePath .. "Last"), self.donePage < last, self.ruidLast, self.ruidLastOff, false)
+		self:Find(basePath .. "Empty").Enable = #self.completed == 0
+		local start = (self.donePage - 1) * self.pageSize
+		for i = 1, self.pageSize do
+			local row = self:Find(basePath .. "Record" .. (i - 1))
+			local record = self.completed[start + i]
+			row.Enable = record ~= nil
+			if record ~= nil then
+				local date = DateTime(DateTime(1970, 1, 1).Elapsed + record.closedAt * 1000)
+				local item = _AuctionMarket:FindItem(record.itemId)
+				local itemName = record.itemId
+				if item ~= nil then
+					itemName = _AuctionMarket:NameOf(item, self.lang)
+				end
+				local status = record.status
+				if status == "sold" and record.side == "buy" then
+					status = "bought"
+				end
+				row:GetChildByName("Date").TextGUIRendererComponent.Text = date:ToFormattedString("yyyy-MM-dd HH:mm")
+				row:GetChildByName("Name").TextGUIRendererComponent.Text = itemName
+				row:GetChildByName("Status").TextGUIRendererComponent.Text = self:L("auction_status_" .. status)
+				row:GetChildByName("Amount").TextGUIRendererComponent.Text = self:Comma(record.unitPrice * record.qty)
+				row:GetChildByName("Claim").Enable = record.claimable
+			end
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void BuySelected()
+		-- 선택한 매물을 구매하고 구매할 수 있는 목록에서 뺀다.
+		if self.selectedId == "" then
+			return
+		end
+		local id = self.selectedId
+		self:Trade("buy", { listingId = tonumber(id) }, function(result)
+			self:SetMeso(result.meso)
+			for i, entry in ipairs(self.results) do
+				if entry.id == id then
+					table.remove(self.results, i)
+					self.totalResults = math.max(0, self.totalResults - 1)
+					break
+				end
+			end
+			self:Render()
+			self:ShowToast("bought")
+			log("[VRF] AuctionUI buy id=" .. id .. " paid=" .. tostring(result.paid))
+		end)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ClaimRecord(integer index)
+		-- 완료 내역 한 건 또는 받을 수 있는 모든 내역을 수령한다.
+		local payload = { includeInventory = true }
+		if index > 0 then
+			local record = self.completed[(self.donePage - 1) * self.pageSize + index]
+			if record == nil or not record.claimable then
+				return
+			end
+			payload.listingId = record.id
+		end
+		self:Trade("claim", payload, function(result)
+			self.doneVersion = self.doneVersion + 1
+			for _, record in ipairs(self.completed) do
+				if payload.listingId == nil or payload.listingId == record.id then
+					record.claimable = false
+				end
+			end
+			self:RenderCompleted()
+			local entity = _EntityService:GetEntityByPath("/ui/InventoryGroup/Controller")
+			if isvalid(entity) and entity.InventoryUI ~= nil and result.inventory ~= nil then
+				entity.InventoryUI:ApplyInventory(result.inventory)
+			end
+			local code = "claimed"
+			if result.claimed == 0 then
+				code = "NOTHING_TO_CLAIM"
+			end
+			self:ShowToast(code)
+			log("[VRF] AuctionUI claim count=" .. result.claimed .. " items=" .. #(result.items or {}) .. " meso=" .. result.meso)
+		end)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Trade(string operation, table payload, any callback)
+		-- 응답까지 거래 버튼의 중복 실행을 막는다.
+		if self.trading then
+			self:ShowToast("busy")
+			return
+		end
+		self.trading = true
+		_AuctionGateway:Request(operation, payload, function(result)
+			self.trading = false
+			if result.ok then
+				callback(result)
+			else
+				self:ShowToast(result.code)
+			end
+		end)
 	end
 
 	-- ===== 필터 =====
@@ -1527,6 +1691,12 @@ script AuctionUI extends Component
 	method void ShowToast(string what)
 		-- 창 가운데에 "준비중입니다."를 1.5초 보인다. 다시 누르면 시간을 처음부터 잰다.
 		local toast = self:Find("Window/Toast")
+		local key = "auction_notice_" .. what
+		local message = self:L(key)
+		if message == key or message == "" then
+			message = self:L("auction_preparing")
+		end
+		toast:GetChildByName("Text").TextGUIRendererComponent.Text = message
 		toast.Enable = true
 		if self.toastTimer ~= 0 then
 			_TimerService:ClearTimer(self.toastTimer)

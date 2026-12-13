@@ -488,6 +488,19 @@ fitTop(`${DP}/ColHeader`, 0, 0, 195, 36);
 ["auction_colDate", "auction_itemName", "auction_colStatus", "auction_colAmount", "auction_colAction"].forEach((key, i) => {
   tlabel(`${DP}/ColHeader/Col${i}`, key, TC(0, 6, 170, 24), { size: 14, color: "#b0b0b0" });
 });
+for (let i = 0; i < 6; i++) {
+  const row = `${DP}/Record${i}`;
+  flat(row, { anchor: "stretch-top" }, rgba("#123237", i % 2 === 0 ? 0.5 : 0.25));
+  fitTop(row, 0, 0, 233 + i * 51, 48);
+  label(`${row}/Date`, "", TC(0, 0, 175, 48));
+  label(`${row}/Name`, "", TC(0, 0, 340, 48));
+  label(`${row}/Status`, "", TC(0, 0, 155, 48));
+  label(`${row}/Amount`, "", TC(0, 0, 170, 48));
+  imgBtn(`${row}/Claim`, "receiveAllBlank", TC(0, 9, 102, 29));
+  tlabel(`${row}/Claim/Label`, "auction_receive", TL(3, 0, 96, 29), { size: 14, min: 8 });
+  b.patch(row, { enable: false });
+}
+tlabel(`${DP}/Empty`, "auction_noResult", TC(0, 285, 700, 48), { size: 15 });
 // 보관 안내 두 줄: 청회색 14·13
 const N = `${DP}/Notice`;
 img(N, "storageBlank", { anchor: "stretch-bottom" }, { sliced: true });
@@ -507,8 +520,16 @@ b.patch(TOAST, { enable: false });
 b.script("Controller", "script.AuctionUI", { anchor: "stretch" });
 
 const out = "ui/AuctionGroup.ui";
+// 기존 경로의 식별자를 유지해 Maker 참조와 불필요한 변경을 보존한다.
+if (require("node:fs").existsSync(out)) {
+  const previous = UIBuilder.read(out);
+  const ids = new Map(previous.entities.map(({ path, id }) => [path, id]));
+  b.root_uuid = previous.root_uuid;
+  for (const entity of b.entities) entity.id = ids.get(entity.path) ?? entity.id;
+}
 b.write(out, { lint_verbose: process.argv.includes("-v") });
 console.log("entities", b.listEntities().length);
+if (process.argv.includes("--auction-only")) return;
 
 // ===== 아이템 설명 창 (따로 그룹) =====
 // 위의 도우미(flat, label 등)는 b를 쓰므로 b를 새 그룹으로 바꿔 같은 도우미로 만든다.
