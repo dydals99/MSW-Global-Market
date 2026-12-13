@@ -1,9 +1,48 @@
 @Logic
 script AuctionGateway extends Logic
+	property table callbacks = {}
+	property integer requestNumber = 0
+
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
 		-- 접속한 클라이언트의 입장을 서버에 요청한다.
 		self:Enter()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Request(string operation, table payload, any callback)
+		-- 응답을 시작한 화면의 콜백과 연결한다.
+		self.requestNumber = self.requestNumber + 1
+		local body = _HttpService:JSONEncode(payload)
+		self.callbacks[self.requestNumber] = callback
+		self:Dispatch(operation, body, self.requestNumber)
+	end
+
+	@ExecSpace("Server")
+	method void Dispatch(string operation, string body, integer sequence)
+		-- 허용된 조회만 송신자의 계정으로 실행한다.
+		if not isvalid(_UserService:GetUserEntityByUserId(senderUserId)) then
+			return
+		end
+		local result = { ok = false, code = "BAD_REQUEST" }
+		if operation == "search" or operation == "inventory" then
+			local ok, payload = pcall(function() return _HttpService:JSONDecode(body) end)
+			if ok and type(payload) == "table" then
+				payload.playerId = senderUserId
+				result = self:Post("/v1/" .. operation, payload)
+			end
+		end
+		self:Receive(sequence, result, senderUserId)
+	end
+
+	@ExecSpace("Client")
+	method void Receive(integer sequence, table result)
+		-- 이 요청을 보낸 화면에만 결과를 전달하고 콜백을 정리한다.
+		local callback = self.callbacks[sequence]
+		self.callbacks[sequence] = nil
+		if callback ~= nil then
+			callback(result)
+		end
 	end
 
 	@ExecSpace("Server")

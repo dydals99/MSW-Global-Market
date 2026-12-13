@@ -19,14 +19,12 @@ script InventoryUI extends Component
 	property integer columns = 4
 	property integer visibleRows = 6
 	-- 시작할 때 넣어 두는 시험용 아이템("아이디:개수"를 쉼표로 잇는다). 거래가 생기면 비운다.
-	property string testItems = "item.1302012:1,item.1002094:1,item.2000005:30,item.2000004:50,item.2049100:2"
 
 	property table handlers = {}
 	-- 탭 6개(장비·소비·기타·설치·캐시·치장)의 칸. bag[탭][칸] = { id, qty, listing } 또는 nil
 	-- listing은 경매장 매물의 잠재능력(grade, potential, addGrade, addPotential). 없으면 잠재능력 없는 아이템으로 본다.
 	property table bag = {}
-	property table itemById = {}
-	property boolean indexed = false
+	property integer inventoryVersion = 0
 	property integer tab = 1
 	property integer topRow = 0
 	property number scale = 0
@@ -94,7 +92,6 @@ script InventoryUI extends Component
 		self.texts = {}
 		self:CollectTexts(_EntityService:GetEntityByPath("/ui/InventoryGroup"))
 		self:Localize()
-		self:LoadTestItems()
 		self:ApplyScale()
 		self:PlaceDefault()
 		self:SelectTab(1)
@@ -283,15 +280,7 @@ script InventoryUI extends Component
 	@ExecSpace("ClientOnly")
 	method table FindItem(string id)
 		-- 경매장 아이템 데이터에서 아이디로 찾는다.
-		if not self.indexed then
-			self.indexed = true
-			_AuctionMarket:Load()
-			local items = _AuctionMarket.items
-			for i = 1, #items do
-				self.itemById[items[i].id] = items[i]
-			end
-		end
-		return self.itemById[id]
+		return _AuctionMarket:FindItem(id)
 	end
 
 	@ExecSpace("ClientOnly")
@@ -307,45 +296,47 @@ script InventoryUI extends Component
 	end
 
 	@ExecSpace("ClientOnly")
-	method boolean AddItem(string id, integer qty)
-		-- 알맞은 탭의 첫 빈칸에 넣는다. 소비 아이템은 같은 아이템 칸에 개수를 더한다. 자리가 없으면 false.
-		local item = self:FindItem(id)
-		if item == nil then
-			log_warning("[VRF] InventoryUI unknown item " .. id)
-			return false
-		end
-		local t = self:TabOf(item)
-		local slots = self.bag[t]
-		if t ~= 1 then
-			for i = 1, self.slotCount do
-				if slots[i] ~= nil and slots[i].id == id then
-					slots[i].qty = slots[i].qty + qty
-					self:Refresh()
-					return true
-				end
+	method void LoadInventory()
+		-- 창을 열 때 서버에서 거래 가능한 아이템 인스턴스와 잔액을 읽는다.
+		self.inventoryVersion = self.inventoryVersion + 1
+		local version = self.inventoryVersion
+		_AuctionGateway:Request("inventory", { playerId = "" }, function(result)
+			if version ~= self.inventoryVersion then
+				return
 			end
-		end
-		for i = 1, self.slotCount do
-			if slots[i] == nil then
-				slots[i] = { id = id, qty = qty }
-				self:Refresh()
-				return true
+			if result.ok then
+				self:ApplyInventory(result)
+			else
+				self:ShowToast("inventory")
 			end
-		end
-		return false
+		end)
 	end
 
 	@ExecSpace("ClientOnly")
-	method void LoadTestItems()
-		-- testItems에 적은 시험용 아이템을 넣는다.
-		local added = 0
-		for entry in string.gmatch(self.testItems, "[^,]+") do
-			local id, qty = string.match(entry, "^%s*([^:]+):(%d+)%s*$")
-			if id ~= nil and self:AddItem(id, math.tointeger(tonumber(qty)) or 1) then
-				added = added + 1
+	method void ApplyInventory(table result)
+		-- 서버 스냅샷으로 교체하고 각 인스턴스의 고유 번호와 옵션을 보관한다.
+		local bag = { {}, {}, {}, {}, {}, {} }
+		local count = 0
+		for _, entry in ipairs(result.items or {}) do
+			local item = self:FindItem(entry.itemId)
+			if item ~= nil then
+				table.insert(bag[self:TabOf(item)], {
+					id = entry.itemId, instanceId = entry.id, qty = entry.qty, listing = entry
+				})
+				count = count + 1
 			end
 		end
-		log("[VRF] InventoryUI test items=" .. added)
+		self.bag = bag
+		self.topRow = math.min(self.topRow, self:MaxTopRow())
+		local auction = self:Auction()
+		local meso = tostring(result.meso)
+		if auction ~= nil then
+			meso = auction:Comma(result.meso)
+			auction:SetMeso(result.meso)
+		end
+		self:Find("Window/MesoValue").TextGUIRendererComponent.Text = meso
+		self:Refresh()
+		log("[VRF] InventoryUI server items=" .. count .. " meso=" .. tostring(result.meso))
 	end
 
 	-- ===== 탭·칸·스크롤 =====
@@ -364,7 +355,7 @@ script InventoryUI extends Component
 	@ExecSpace("ClientOnly")
 	method integer MaxTopRow()
 		-- 맨 아래까지 내렸을 때 맨 위 줄 번호
-		local rows = (self.slotCount + self.columns - 1) // self.columns
+		local rows = (math.max(self.slotCount, #self.bag[self.tab]) + self.columns - 1) // self.columns
 		return math.max(0, rows - self.visibleRows)
 	end
 
@@ -394,7 +385,7 @@ script InventoryUI extends Component
 			local index = self.topRow * self.columns + v + 1
 			local icon = slot:GetChildByName("Icon")
 			local count = slot:GetChildByName("Count")
-			slot.Enable = index <= self.slotCount
+			slot.Enable = index <= math.max(self.slotCount, #slots)
 			local entry = slots[index]
 			local item = nil
 			if entry ~= nil then
@@ -579,6 +570,7 @@ script InventoryUI extends Component
 		end
 		self:Find("Window").Enable = true
 		self:Refresh()
+		self:LoadInventory()
 		log("[VRF] InventoryUI open")
 	end
 

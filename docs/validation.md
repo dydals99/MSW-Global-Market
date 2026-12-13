@@ -670,7 +670,8 @@ MSW는 공개한 월드에서 제작자가 지원하지 않은 언어를 자동 
 
 채택 또는 대안, 근거
 ```
-# MSW 경매장 연결 검증
+## MSW 경매장 연결 검증
 
 - 2026-12-13 Maker Play에서 `AuctionGateway`가 서버 전용 `AuctionConfig`로 거래 서버 HTTPS 터널의 `/v1/enter`를 호출했다. Maker 서버 로그는 `[VRF] AuctionGateway enter ok=true created=true meso=100000000000`이었다.
 - 설정 갱신은 `app/relay/write_msw_config.py`, 입장 호출은 `content/RootDesk/MyDesk/Auction/AuctionGateway.mlua`와 `app/auction/src/app.ts`에 있다. 번역과 거래에 별도 터널 주소를 사용해 CSV 두 개 갱신과 Maker Refresh 완료를 확인했다.
+- Maker에서 방어구 검색 1쪽과 2쪽에 각각 6건이 표시됐고 서버가 반환한 전체 매물 수는 4,942건이었다. 인벤토리는 서버에서 인스턴스 5개와 잔액 1,000억 메소를 읽었다. 코드는 `content/RootDesk/MyDesk/Auction/AuctionUI.mlua`, `content/RootDesk/MyDesk/Inventory/InventoryUI.mlua`, `app/auction/src/queries.ts`에 있다.

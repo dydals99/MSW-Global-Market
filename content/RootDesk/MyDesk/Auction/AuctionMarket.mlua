@@ -1,18 +1,13 @@
 @Logic
 script AuctionMarket extends Logic
-	-- 경매장 아이템과 매물을 들고 검색한다.
-	-- 아이템은 ShopItems와 GameTerms에서 읽는다. 매물은 아직 서버 거래가 없어 고정 시드로 만든 시험용 값이다.
 
 	property table items = {}
-	property table sellers = {}
+	property table itemById = {}
 	property boolean loaded = false
-	property integer seed = 2011
-	property integer rngState = 0
-	property integer listingCount = 0
 
 	@ExecSpace("ClientOnly")
 	method void Load()
-		-- 데이터셋을 읽고 매물을 만든다. 여러 번 불러도 한 번만 한다.
+		-- Loads the display catalog once per client.
 		if self.loaded then
 			return
 		end
@@ -32,9 +27,7 @@ script AuctionMarket extends Logic
 		end
 
 		self.items = {}
-		self.rngState = self.seed
-		self.listingCount = 0
-		self:MakeSellers(300)
+		self.itemById = {}
 		for _, row in ipairs(shop:GetAllRow()) do
 			local id = row:GetItem("id")
 			local item = {
@@ -61,12 +54,11 @@ script AuctionMarket extends Logic
 				-- 공식 설명이 없어 직역해 넣은 언어들("ja|es")
 				descTranslated = "|" .. row:GetItem("descTranslated") .. "|",
 			}
-			item.listings = self:MakeListings(item)
-			self.listingCount = self.listingCount + #item.listings
+			self.itemById[id] = item
 			table.insert(self.items, item)
 		end
 		self.loaded = true
-		log(string.format("[VRF] AuctionMarket loaded items=%d listings=%d sellers=%d", #self.items, self.listingCount, #self.sellers))
+		log("[VRF] AuctionMarket loaded items=" .. #self.items)
 	end
 
 	@ExecSpace("ClientOnly")
@@ -86,170 +78,10 @@ script AuctionMarket extends Logic
 	end
 
 	@ExecSpace("ClientOnly")
-	method number Random()
-		-- 0 이상 1 미만. 같은 시드면 언제나 같은 매물이 나온다.
-		self.rngState = (self.rngState * 1103515245 + 12345) % 2147483648
-		return self.rngState / 2147483648
-	end
-
-	@ExecSpace("ClientOnly")
-	method integer PickGrade(table weights)
-		-- weights[i]는 등급 i-1(0=없음, 1=레어 … 4=레전드리)의 누적 확률이다.
-		local r = self:Random()
-		for i, w in ipairs(weights) do
-			if r < w then
-				return i - 1
-			end
-		end
-		return #weights
-	end
-
-	@ExecSpace("ClientOnly")
-	method void MakeSellers(integer count)
-		-- 시험용 판매자 이름을 만든다. 실제 사람이 아니라 낱말을 조합한 이름이다.
-		-- 한국어·영어·번체 이용자가 섞인 월드처럼 보이게 세 언어의 낱말 묶음에서 고르고, 절반은 숫자를 붙인다.
-		local pools = {
-			{ { "푸른", "작은", "빠른", "졸린", "용감한", "하얀", "검은", "달빛", "새벽", "단풍" },
-				{ "버섯", "슬라임", "달팽이", "돼지", "토끼", "전사", "궁수", "도적", "상인", "여행자" } },
-			{ { "Blue", "Tiny", "Swift", "Sleepy", "Brave", "Snow", "Shadow", "Moon", "Lucky", "Maple" },
-				{ "Mushroom", "Slime", "Snail", "Pig", "Bunny", "Knight", "Archer", "Rogue", "Trader", "Wanderer" } },
-			{ { "藍色", "小小", "疾風", "愛睏", "勇敢", "白雪", "暗影", "月光", "幸運", "楓葉" },
-				{ "菇菇", "史萊姆", "蝸牛", "豬豬", "兔兔", "劍士", "弓手", "盜賊", "商人", "旅人" } },
-		}
-		self.sellers = {}
-		local used = {}
-		while #self.sellers < count do
-			local p = pools[1 + math.floor(self:Random() * #pools)]
-			local name = p[1][1 + math.floor(self:Random() * #p[1])] .. p[2][1 + math.floor(self:Random() * #p[2])]
-			if self:Random() < 0.5 then
-				name = name .. tostring(1 + math.floor(self:Random() * 999))
-			end
-			if not used[name] then
-				used[name] = true
-				table.insert(self.sellers, name)
-			end
-		end
-	end
-
-	@ExecSpace("ClientOnly")
-	method table NewListing(number price, integer qty)
-		-- 매물 하나의 공통 칸: 가격, 수량, 판매자, 등록한 지 몇 분 지났는지(0 ~ 7일). 잠재능력은 부르는 쪽에서 채운다.
-		return {
-			price = price, qty = qty,
-			seller = self.sellers[1 + math.floor(self:Random() * #self.sellers)],
-			minutesAgo = math.floor(self:Random() * 7 * 24 * 60),
-			grade = 0, addGrade = 0, potential = {}, addPotential = {},
-		}
-	end
-
-	@ExecSpace("ClientOnly")
-	method table MakeListings(table item)
-		-- 아이템 하나의 매물 목록을 만든다. 장비는 잠재·에디셔널 잠재능력 등급과 옵션 줄을, 소비 아이템은 묶음 수량을 정한다.
-		-- 매물마다 id("아이템id/번호")가 있어 목록 한 줄, 선택, 찜이 매물 단위로 움직인다. 같은 아이템 안에서는 싼 순서다.
-		-- 아이템마다 시세를 먼저 정하고, 판매자마다 그 근처에서 값을 부른다. 매물 수는 아이템마다 크게 다르다(적은 아이템이 많다).
-		local list = {}
-		if item.tab == "consume" then
-			local base = { cube = 1200000, potion = 2500, scroll = 450000, hammer = 1800000 }
-			local stack = { cube = 30, potion = 300, scroll = 10, hammer = 5 }
-			local market = (base[item.type] or 10000) * (0.7 + self:Random() * 0.8)
-			local r = self:Random()
-			local count = 1 + math.floor(r * r * 15)
-			for i = 1, count do
-				local unit = market * (0.85 + self:Random() * 0.35)
-				table.insert(list, self:NewListing(math.floor(unit / 100) * 100, 1 + math.floor(self:Random() * (stack[item.type] or 10))))
-			end
-		elseif self:Random() >= 0.1 then
-			local mult = { [0] = 1, [1] = 1.8, [2] = 5, [3] = 18, [4] = 70 }
-			local level = math.max(item.reqLevel, 10)
-			local market = level * level * 3000 * (0.6 + self:Random() * 1.0)
-			local r = self:Random()
-			local count = 1 + math.floor(r * r * 45)
-			for i = 1, count do
-				local grade = self:PickGrade({ 0.5, 0.82, 0.95, 0.993 })
-				local addGrade = self:PickGrade({ 0.8, 0.95, 0.99, 0.999 })
-				local price = market * (0.8 + self:Random() * 0.5) * mult[grade] * (1 + addGrade * 0.6)
-				local l = self:NewListing(math.floor(price / 1000) * 1000, 1)
-				l.grade = grade
-				l.addGrade = addGrade
-				l.potential = self:MakePotential(item, grade, false)
-				l.addPotential = self:MakePotential(item, addGrade, true)
-				table.insert(list, l)
-			end
-		end
-		table.sort(list, function(x, y) return x.price < y.price end)
-		for i, l in ipairs(list) do
-			l.id = item.id .. "/" .. i
-		end
-		return list
-	end
-
-	@ExecSpace("ClientOnly")
-	method table PotentialPool(table item, boolean bonus)
-		-- 잠재옵션 후보: {능력치, 등급별 값(레어·에픽·유니크·레전드리, 0은 그 등급에 없음), %인지}.
-		-- 원작의 잠재능력 표를 옮긴 것이 아니라, 등급이 오를수록 커지게 정한 시험용 값이다.
-		-- 능력치 이름은 문자열 테이블의 stat_ 키다. 마법사 장비는 공격력 대신 마력을 쓴다.
-		local atk = "attack"
-		if item.job == "magician" then
-			atk = "magicAttack"
-		end
-		local stats = { "str", "dex", "int", "luk" }
-		local pool = {}
-		if item.tab == "weapon" and item.type ~= "shield" then
-			if bonus then
-				table.insert(pool, { atk, { 6, 10, 12, 14 }, false })
-				table.insert(pool, { atk, { 0, 3, 6, 9 }, true })
-				table.insert(pool, { "damage", { 0, 0, 3, 6 }, true })
-			else
-				table.insert(pool, { atk, { 3, 6, 9, 12 }, true })
-				table.insert(pool, { "damage", { 3, 6, 9, 12 }, true })
-				table.insert(pool, { "bossDamage", { 0, 0, 30, 40 }, true })
-				table.insert(pool, { "ignoreDefense", { 0, 0, 30, 35 }, true })
-				table.insert(pool, { "critRate", { 0, 4, 8, 12 }, true })
-			end
-		end
-		for _, s in ipairs(stats) do
-			if bonus then
-				table.insert(pool, { s, { 6, 10, 14, 18 }, false })
-			else
-				table.insert(pool, { s, { 3, 6, 9, 12 }, true })
-			end
-		end
-		if bonus then
-			table.insert(pool, { "maxHp", { 60, 120, 180, 240 }, false })
-		else
-			table.insert(pool, { "maxHp", { 3, 6, 9, 12 }, true })
-			table.insert(pool, { "allStat", { 0, 3, 6, 9 }, true })
-		end
-		return pool
-	end
-
-	@ExecSpace("ClientOnly")
-	method table MakePotential(table item, integer grade, boolean bonus)
-		-- 잠재옵션 줄을 만든다. 2줄(75%) 또는 3줄(25%). 첫 줄은 그 등급, 둘째 줄부터는 70% 확률로 한 등급 아래 값이다.
-		local lines = {}
-		if grade <= 0 then
-			return lines
-		end
-		local pool = self:PotentialPool(item, bonus)
-		local count = 2
-		if self:Random() < 0.25 then
-			count = 3
-		end
-		for i = 1, count do
-			local g = grade
-			if i > 1 and grade > 1 and self:Random() < 0.7 then
-				g = grade - 1
-			end
-			local usable = {}
-			for _, p in ipairs(pool) do
-				if p[2][g] > 0 then
-					table.insert(usable, p)
-				end
-			end
-			local pick = usable[1 + math.floor(self:Random() * #usable)]
-			table.insert(lines, { name = pick[1], value = pick[2][g], percent = pick[3] })
-		end
-		return lines
+	method table FindItem(string id)
+		-- Resolves an item template for search results and inventory.
+		self:Load()
+		return self.itemById[id]
 	end
 
 	@ExecSpace("ClientOnly")
@@ -265,85 +97,4 @@ script AuctionMarket extends Logic
 		return n
 	end
 
-	@ExecSpace("ClientOnly")
-	method boolean MatchItem(table item, table q)
-		-- 매물과 상관없는 조건(분류, 직업, 종류, 레벨, 이름, 기본 능력치)을 본다.
-		if q.tab ~= nil and item.tab ~= q.tab then
-			return false
-		end
-		if q.job ~= nil then
-			if q.job == "common" then
-				if item.job ~= "common" then
-					return false
-				end
-			elseif string.find("|" .. item.job .. "|", "|" .. q.job .. "|", 1, true) == nil then
-				return false
-			end
-		end
-		if q.type ~= nil and item.type ~= q.type then
-			return false
-		end
-		if q.minLevel ~= nil and item.reqLevel < q.minLevel then
-			return false
-		end
-		if q.maxLevel ~= nil and item.reqLevel > q.maxLevel then
-			return false
-		end
-		if q.name ~= nil and q.name ~= "" then
-			local name = string.lower(self:NameOf(item, q.lang))
-			local needle = string.lower(q.name)
-			if q.exact then
-				if name ~= needle then
-					return false
-				end
-			elseif string.find(name, needle, 1, true) == nil then
-				return false
-			end
-		end
-		if q.stats ~= nil and #q.stats > 0 then
-			local hits = 0
-			for _, s in ipairs(q.stats) do
-				for _, o in ipairs(item.options) do
-					if o.name == s.name and o.value >= s.min then
-						hits = hits + 1
-						break
-					end
-				end
-			end
-			if q.statAnd and hits < #q.stats then
-				return false
-			end
-			if not q.statAnd and hits == 0 then
-				return false
-			end
-		end
-		return true
-	end
-
-	@ExecSpace("ClientOnly")
-	method table Search(table q)
-		-- 조건에 맞는 매물을 한 줄씩 돌려준다({item, listing, id, price, qty}). 최근에 등록한 매물이 먼저라 여러 아이템이 섞여 나온다.
-		-- q.ids가 있으면(찜목록) 그 매물 id만 본다.
-		self:Load()
-		local result = {}
-		for _, item in ipairs(self.items) do
-			if self:MatchItem(item, q) then
-				for _, l in ipairs(item.listings) do
-					local ok = (q.ids == nil or q.ids[l.id] == true)
-						and (q.grade == nil or l.grade == q.grade) and (q.addGrade == nil or l.addGrade == q.addGrade)
-						and (q.minPrice == nil or l.price >= q.minPrice) and (q.maxPrice == nil or l.price <= q.maxPrice)
-					if ok then
-						table.insert(result, { item = item, listing = l, id = l.id, price = l.price, qty = l.qty })
-					end
-				end
-			end
-		end
-		table.sort(result, function(a, b)
-			if a.listing.minutesAgo ~= b.listing.minutesAgo then
-				return a.listing.minutesAgo < b.listing.minutesAgo
-			end
-			return a.id < b.id
-		end)
-		return result
-	end
 end
