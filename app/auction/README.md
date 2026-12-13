@@ -104,3 +104,5 @@ npx tsc          # 타입
 node --test      # 통합 테스트 (auction_test DB)
 node src/audit.ts  # 정합성 검사 (개발용 DB)
 ```
+
+두 유저의 거래를 확인하려면 Maker에서 판매를 등록하고 로그의 매물 번호를 `app/auction`에서 실행하는 `node src/verify_msw_buyer.ts 10002`의 인자로 넣는다. 스크립트는 실행할 때마다 별도 구매 계정을 만들고 로컬 거래 API로 구매·수령한다. Maker 판매자 쪽에서 완료 탭을 새로 열거나 갱신한 뒤 대금을 받으면 `node src/audit.ts`로 개발 DB를 검사할 수 있다.

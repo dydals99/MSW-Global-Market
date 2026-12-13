@@ -71,8 +71,20 @@ script AuctionGateway extends Logic
 			playerId = senderUserId,
 			name = player.PlayerComponent.Nickname
 		})
+		if result.ok then
+			self:Entered(result.meso, senderUserId)
+		end
 		log("[VRF] AuctionGateway enter ok=" .. tostring(result.ok)
 			.. " created=" .. tostring(result.created) .. " meso=" .. tostring(result.meso))
+	end
+
+	@ExecSpace("Client")
+	method void Entered(number meso)
+		-- 입장 응답의 잔액을 창을 처음 열기 전부터 보여 준다.
+		local controller = _EntityService:GetEntityByPath("/ui/AuctionGroup/Controller")
+		if isvalid(controller) and controller.AuctionUI ~= nil then
+			controller.AuctionUI:SetMeso(meso)
+		end
 	end
 
 	@ExecSpace("ServerOnly")

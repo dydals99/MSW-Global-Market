@@ -496,7 +496,12 @@ script AuctionUI extends Component
 	@ExecSpace("ClientOnly")
 	method void SetMeso(number amount)
 		-- 서버가 돌려준 현재 잔액을 표시한다.
-		self:Find("Window/Meso/Value").TextGUIRendererComponent.Text = self:Comma(amount)
+		local text = self:Comma(amount)
+		self:Find("Window/Meso/Value").TextGUIRendererComponent.Text = text
+		local inventory = _EntityService:GetEntityByPath("/ui/InventoryGroup/Window/MesoValue")
+		if isvalid(inventory) then
+			inventory.TextGUIRendererComponent.Text = text
+		end
 	end
 
 	@ExecSpace("ClientOnly")
@@ -901,13 +906,16 @@ script AuctionUI extends Component
 					itemName = _AuctionMarket:NameOf(item, self.lang)
 				end
 				local status = record.status
+				local amount = record.unitPrice * record.qty
 				if status == "sold" and record.side == "buy" then
 					status = "bought"
+				elseif status == "sold" then
+					amount = amount - record.fee
 				end
 				row:GetChildByName("Date").TextGUIRendererComponent.Text = date:ToFormattedString("yyyy-MM-dd HH:mm")
 				row:GetChildByName("Name").TextGUIRendererComponent.Text = itemName
 				row:GetChildByName("Status").TextGUIRendererComponent.Text = self:L("auction_status_" .. status)
-				row:GetChildByName("Amount").TextGUIRendererComponent.Text = self:Comma(record.unitPrice * record.qty)
+				row:GetChildByName("Amount").TextGUIRendererComponent.Text = self:Comma(amount)
 				row:GetChildByName("Claim").Enable = record.claimable
 			end
 		end
