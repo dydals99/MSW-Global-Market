@@ -457,14 +457,45 @@ SELL_TABS.forEach(([key, y, h], i) => {
   tlabel(p + "/Label", key, { anchor: "stretch" }, { size: 15, min: 8 });
   fit(p + "/Label", 3, 0, 3, 0);
 });
-imgAt("Window/PageSell/Grid", "invGrid", 78, 165);
-const Z = "Window/PageSell/DropZone";
-img(Z, "dropBlank", { anchor: "stretch-top" }, { sliced: true });
-fitTop(Z, 653, 3, 165, 532);
-// 내려받기 아이콘 아래 안내(회색 17, 두 줄로 접힌다)
-b.empty(`${Z}/Text`, MC(0, -1.5, 300, 123));
-img(`${Z}/Text/Icon`, "dropIcon", TC(0, 0, 56, 61));
-tlabel(`${Z}/Text/Label`, "auction_dropHint", TC(0, 66, 215, 60), { size: 17, color: "#c4c4c4" });
+const SP = "Window/PageSell";
+const BAG = `${SP}/Bag`;
+const SELLING = `${SP}/Selling`;
+img(BAG, "dropBlank", TL(78, 165, 562, 532), { sliced: true });
+img(SELLING, "dropBlank", { anchor: "stretch-top" }, { sliced: true });
+fitTop(SELLING, 653, 3, 165, 532);
+tlabel(`${BAG}/Title`, "auction_pickInventory", TL(12, 8, 540, 33), { size: 16 });
+tlabel(`${SELLING}/Title`, "auction_activeListings", TL(12, 8, 450, 33), { size: 16, align: 3 });
+imgBtn(`${SELLING}/Refresh`, "refresh", TR(16, 12, 29, 27));
+for (const panel of [BAG, SELLING]) {
+  imgBtn(`${panel}/Prev`, "pPrevOff", TC(-63, 363, 26, 20));
+  pageText(`${panel}/PageText`, TC(0, 361, 84, 24));
+  imgBtn(`${panel}/Next`, "pNextOff", TC(63, 363, 26, 20));
+  tlabel(`${panel}/Empty`, "auction_noResult", TC(0, 155, 430, 40), { size: 15 });
+}
+for (let i = 0; i < 6; i++) {
+  const y = 45 + i * 51;
+  const slot = `${BAG}/Item${i}`;
+  imgBtn(slot, "row", { anchor: "stretch-top" }, { sliced: true });
+  fitTop(slot, 12, 12, y, 48);
+  flat(`${slot}/Fill`, { anchor: "stretch" }, rgba("#3dc8ce", 0.25));
+  fit(`${slot}/Fill`, 0, 0, 0, 0);
+  b.sprite(`${slot}/Icon`, { ...TL(12, 5, 38, 38), color: WHITE, preserve_sprite: 1, raycast: false });
+  label(`${slot}/Name`, "", TL(61, 0, 430, 48), { align: 3 });
+  b.patch(slot, { enable: false });
+
+  const listing = `${SELLING}/Listing${i}`;
+  flat(listing, { anchor: "stretch-top" }, rgba("#123237", 0.6));
+  fitTop(listing, 12, 12, y, 48);
+  label(`${listing}/Name`, "", TL(12, 0, 260, 48), { align: 3 });
+  label(`${listing}/Price`, "", TR(116, 0, 155, 48), { align: 5 });
+  imgBtn(`${listing}/Cancel`, "receiveAllBlank", TR(5, 9, 102, 29));
+  tlabel(`${listing}/Cancel/Label`, "auction_cancelListing", TL(3, 0, 96, 29), { size: 14, min: 8 });
+  b.patch(listing, { enable: false });
+}
+tlabel(`${BAG}/PriceLabel`, "auction_unitPrice", TL(14, 411, 220, 32), { size: 15, align: 3 });
+input(`${BAG}/Price`, "nameInput", TL(14, 449, 214, 29));
+imgBtn(`${BAG}/Submit`, "btnBuy", TR(14, 434, 130, 46), { sliced: true });
+tlabel(`${BAG}/Submit/Label`, "auction_listItem", TL(5, 0, 120, 46), { size: 15, min: 8 });
 
 // ===== 완료 페이지 (27번 화면). 페이지 왼쪽 18, 오른쪽 여백 8 =====
 page("PageDone", 18, 8);

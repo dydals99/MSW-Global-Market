@@ -61,6 +61,8 @@ MSW 클라이언트 → MSW 서버 스크립트 → 터널(HTTPS) → auction (N
 
 실패 코드: `SOLD_OUT`(이미 팔렸거나 닫힘), `OWN_LISTING`, `NOT_ENOUGH_MESO`, `NOT_IN_INVENTORY`, `BAD_PRICE`, `NOT_FOUND`, `NOTHING_TO_CLAIM`, `BAD_REQUEST`
 
+Maker는 화면에 필요한 데이터를 한 번에 받을 수 있다. `/v1/search`에 `playerId`와 `includeWishlist: true`를 보내면 찜한 번호도 돌아온다. `/v1/wishlist`에 `page`, `pageSize`를 보내면 판매 중인 찜 매물과 전체 건수를 함께 반환한다. `/v1/selling`, `/v1/listings/create`, `/v1/claim`에 `includeInventory: true`를 보내면 `inventory`에 최신 가방과 잔액이 포함된다. 판매 등록 응답에는 판매 중 목록도 포함된다.
+
 ## 실행
 
 Node.js 24 이상이 필요하다. TypeScript를 빌드 없이 `node`로 바로 실행한다.

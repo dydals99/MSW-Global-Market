@@ -121,6 +121,22 @@ auction_notice_bought,구매했습니다. 완료 탭에서 받아 주세요.,구
 auction_notice_claimed,수령했습니다.,수령 결과,수령했습니다.,Received.,已領取。,已领取。,受け取りました。,Recibido.
 auction_notice_NOTHING_TO_CLAIM,받을 내역이 없습니다.,수령 결과,받을 내역이 없습니다.,There is nothing to collect.,沒有可領取的項目。,没有可领取的项目。,受け取れるものがありません。,No hay nada que recoger.
 auction_notice_busy,처리 중입니다.,거래 진행 상태,처리 중입니다.,Processing…,處理中。,处理中。,処理中です。,Procesando…
+auction_pickInventory,판매할 아이템 선택,판매 탭 제목,판매할 아이템 선택,Select an item to sell,選擇要販售的道具,选择要出售的道具,販売するアイテムを選択,Elige un objeto para vender
+auction_activeListings,판매 중인 매물,판매 탭 제목,판매 중인 매물,Active listings,販售中的商品,出售中的商品,出品中のアイテム,Anuncios activos
+auction_unitPrice,개당 가격,판매 가격 입력,개당 가격,Unit price,單價,单价,単価,Precio unitario
+auction_listItem,판매 등록,판매 탭 버튼,판매 등록,List item,登記販售,登记出售,出品する,Poner en venta
+auction_cancelListing,등록 취소,판매 탭 버튼,등록 취소,Cancel,取消販售,取消出售,出品取消,Cancelar
+auction_notice_pickItem,판매할 아이템을 선택해 주세요.,판매 입력 안내,판매할 아이템을 선택해 주세요.,Select an item to sell.,請選擇要販售的道具。,请选择要出售的道具。,販売するアイテムを選んでください。,Selecciona un objeto para vender.
+auction_notice_listed,판매 등록했습니다.,판매 결과,판매 등록했습니다.,Item listed.,已登記販售。,已登记出售。,出品しました。,Objeto puesto en venta.
+auction_notice_cancelled,등록을 취소했습니다. 완료 탭에서 받아 주세요.,취소 결과,등록을 취소했습니다. 완료 탭에서 받아 주세요.,Listing canceled. Collect the item from the Completed tab.,已取消販售。請到完成分頁領取。,已取消出售。请到完成标签页领取。,出品を取り消しました。完了タブから受け取ってください。,Anuncio cancelado. Recoge el objeto en la pestaña de finalizadas.
+auction_notice_SOLD_OUT,이미 판매됐거나 판매가 끝난 매물입니다.,거래 실패,이미 판매됐거나 판매가 끝난 매물입니다.,This listing is no longer available.,此商品已售出或結束販售。,此商品已售出或结束出售。,売却済みか出品が終了しています。,Este anuncio ya no está disponible.
+auction_notice_NOT_ENOUGH_MESO,메소가 부족합니다.,메소 잔액 부족 안내,메소가 부족합니다.,You do not have enough mesos.,楓幣不足。,金币不足。,メルが足りません。,No tienes suficientes mesos.
+auction_notice_OWN_LISTING,내 매물은 구매할 수 없습니다.,거래 실패,내 매물은 구매할 수 없습니다.,You cannot buy your own listing.,無法購買自己販售的商品。,无法购买自己出售的商品。,自分の出品は購入できません。,No puedes comprar tu propio anuncio.
+auction_notice_NOT_IN_INVENTORY,인벤토리에 없는 아이템입니다.,거래 실패,인벤토리에 없는 아이템입니다.,This item is missing from your inventory.,背包裡沒有此道具。,背包中没有此道具。,インベントリにないアイテムです。,El objeto no está en tu inventario.
+auction_notice_BAD_PRICE,판매 가격을 확인해 주세요.,거래 실패,판매 가격을 확인해 주세요.,Enter a valid sale price.,請確認販售價格。,请确认出售价格。,販売価格を確認してください。,Introduce un precio de venta válido.
+auction_notice_NOT_FOUND,매물을 찾을 수 없습니다.,거래 실패,매물을 찾을 수 없습니다.,This listing could not be found.,找不到此商品。,找不到此商品。,出品が見つかりません。,No se encuentra el anuncio.
+auction_notice_BAD_REQUEST,요청을 처리할 수 없습니다.,거래 실패,요청을 처리할 수 없습니다.,The request could not be processed.,無法處理此請求。,无法处理此请求。,リクエストを処理できません。,No se pudo procesar la solicitud.
+auction_notice_CONNECTION_FAILED,거래 서버에 연결할 수 없습니다.,연결 실패,거래 서버에 연결할 수 없습니다.,Could not connect to the auction server.,無法連線至拍賣伺服器。,无法连接拍卖服务器。,取引サーバーに接続できません。,No se pudo conectar con el servidor de subastas.
 auction_colDate,거래 날짜,열 제목,거래 날짜,Date,交易日期,交易日期,取引日,Fecha
 auction_colStatus,상태,열 제목,상태,Status,狀態,状态,状態,Estado
 auction_colAmount,금액,열 제목,금액,Amount,金額,金额,金額,Importe

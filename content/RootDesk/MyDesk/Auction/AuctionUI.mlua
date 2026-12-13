@@ -24,6 +24,13 @@ script AuctionUI extends Component
 	property integer donePage = 1
 	property integer doneVersion = 0
 	property boolean trading = false
+	property table sellInventory = {}
+	property table selling = {}
+	property integer sellCategory = 0
+	property integer sellBagPage = 1
+	property integer sellingPage = 1
+	property integer sellVersion = 0
+	property integer sellSelection = 0
 	property integer page = 1
 	property string selectedId = ""
 	property table wish = {}
@@ -172,8 +179,9 @@ script AuctionUI extends Component
 		for i = 0, 3 do
 			local cat = self:Find("Window/PageSell/Cat" .. i)
 			local index = i
-			self:OnClick(cat, function() self:SelectSub("Window/PageSell/Cat", 4, index) end)
+			self:OnClick(cat, function() self:SelectSellCategory(index) end)
 		end
+		self:WireSelling()
 		local subs = { "SubDone", "SubSellRes", "SubBuyRes" }
 		for i, name in ipairs(subs) do
 			local index = i - 1
@@ -377,8 +385,14 @@ script AuctionUI extends Component
 		self:PlaceIconLabels()
 		self:RefreshDropLabels()
 		local window = self:Find("Window")
-		if isvalid(window) and window.Enable and (self.tab == "search" or self.tab == "wish") then
-			self:RunSearch(false)
+		if isvalid(window) and window.Enable then
+			if self.tab == "search" or self.tab == "wish" then
+				self:Render()
+			elseif self.tab == "sell" then
+				self:RenderSelling()
+			elseif self.tab == "done" then
+				self:RenderCompleted()
+			end
 		end
 		local tabW = self:TextWidth(self.tabs[1].entity:GetChildByName("Label"))
 		log(string.format("[VRF] AuctionUI localize locale=%s texts=%d missing=%d tabSearchW=%.1f", self.locale, #self.texts, missing, tabW))
@@ -575,8 +589,214 @@ script AuctionUI extends Component
 		elseif key == "done" and self:Find("Window").Enable then
 			self.donePage = 1
 			self:LoadCompleted()
+		elseif key == "sell" and self:Find("Window").Enable then
+			self:LoadSelling()
 		end
 		log("[VRF] AuctionUI tab=" .. key)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void WireSelling()
+		-- 판매용 인벤토리와 등록 매물의 버튼을 연결한다.
+		local sell = "Window/PageSell/"
+		self:OnClick(self:Find(sell .. "Selling/Refresh"), function() self:LoadSelling() end)
+		self:OnClick(self:Find(sell .. "Bag/Submit"), function() self:CreateListing() end)
+		for _, name in ipairs({ "Bag", "Selling" }) do
+			local panel = name
+			self:OnClick(self:Find(sell .. panel .. "/Prev"), function() self:MoveSellPage(panel, -1) end)
+			self:OnClick(self:Find(sell .. panel .. "/Next"), function() self:MoveSellPage(panel, 1) end)
+		end
+		for i = 0, self.pageSize - 1 do
+			local row = i + 1
+			self:OnClick(self:Find(sell .. "Bag/Item" .. i), function() self:SelectSellItem(row) end)
+			self:OnClick(self:Find(sell .. "Selling/Listing" .. i .. "/Cancel"), function() self:CancelListing(row) end)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void LoadSelling()
+		-- 판매 목록과 등록할 수 있는 인벤토리의 현재 상태를 한 번에 읽는다.
+		if self.trading then
+			return
+		end
+		self.sellVersion = self.sellVersion + 1
+		local version = self.sellVersion
+		_AuctionGateway:Request("selling", { includeInventory = true }, function(result)
+			if version ~= self.sellVersion or self.tab ~= "sell" then
+				return
+			end
+			if result.ok then
+				self:ApplySelling(result)
+				log("[VRF] AuctionUI selling listings=" .. #self.selling .. " inventory=" .. #self.sellInventory)
+			else
+				self:ShowToast(result.code)
+			end
+		end)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ApplySelling(table result)
+		-- 판매 창과 일반 인벤토리 양쪽을 동일한 스냅샷으로 갱신한다.
+		self.selling = result.listings or {}
+		self.sellInventory = result.inventory.items or {}
+		self.sellSelection = 0
+		self:ApplyInventory(result.inventory)
+		self:RenderSelling()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ApplyInventory(table snapshot)
+		-- 서버가 돌려준 가방과 잔액을 두 창에 반영한다.
+		self:SetMeso(snapshot.meso)
+		local entity = _EntityService:GetEntityByPath("/ui/InventoryGroup/Controller")
+		if isvalid(entity) and entity.InventoryUI ~= nil then
+			entity.InventoryUI:ApplyInventory(snapshot)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method table SellItems()
+		-- 현재 분류의 인스턴스를 서버가 보낸 순서대로 모은다.
+		local rows = {}
+		for _, entry in ipairs(self.sellInventory) do
+			local item = _AuctionMarket:FindItem(entry.itemId)
+			if item ~= nil then
+				local category = 2
+				if item.tab == "weapon" or item.tab == "armor" then
+					category = 0
+				elseif item.tab == "consume" then
+					category = 1
+				elseif item.tab == "setup" then
+					category = 3
+				end
+				if category == self.sellCategory then
+					table.insert(rows, { item = item, entry = entry })
+				end
+			end
+		end
+		return rows
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SelectSellCategory(integer index)
+		-- 분류를 바꾸면 첫 페이지에서 다시 선택한다.
+		self.sellCategory = index
+		self.sellBagPage = 1
+		self.sellSelection = 0
+		self:SelectSub("Window/PageSell/Cat", 4, index)
+		self:RenderSelling()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SelectSellItem(integer row)
+		-- 화면의 인벤토리 행을 개별 인스턴스로 선택한다.
+		if self.trading then
+			return
+		end
+		local item = self:SellItems()[(self.sellBagPage - 1) * self.pageSize + row]
+		if item ~= nil then
+			self.sellSelection = item.entry.id
+			self:RenderSelling()
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void MoveSellPage(string panel, integer delta)
+		-- 각 목록의 페이지를 독립적으로 이동한다.
+		if panel == "Bag" then
+			self.sellBagPage = self.sellBagPage + delta
+			self.sellSelection = 0
+		else
+			self.sellingPage = self.sellingPage + delta
+		end
+		self:RenderSelling()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RenderSelling()
+		-- 인벤토리 선택과 판매 중인 매물의 현재 페이지를 채운다.
+		local bag = "Window/PageSell/Bag/"
+		local sellingPath = "Window/PageSell/Selling/"
+		local items = self:SellItems()
+		self.sellBagPage = self:RenderSellPager(bag, self.sellBagPage, #items)
+		self.sellingPage = self:RenderSellPager(sellingPath, self.sellingPage, #self.selling)
+		for i = 1, self.pageSize do
+			local item = items[(self.sellBagPage - 1) * self.pageSize + i]
+			local slot = self:Find(bag .. "Item" .. (i - 1))
+			slot.Enable = item ~= nil
+			if item ~= nil then
+				slot:GetChildByName("Icon").SpriteGUIRendererComponent.ImageRUID = self:IconRef(item.item.icon)
+				slot:GetChildByName("Name").TextGUIRendererComponent.Text = _AuctionMarket:NameOf(item.item, self.lang) .. " ×" .. item.entry.qty
+				slot:GetChildByName("Fill").Enable = item.entry.id == self.sellSelection
+			end
+			local listing = self.selling[(self.sellingPage - 1) * self.pageSize + i]
+			local row = self:Find(sellingPath .. "Listing" .. (i - 1))
+			row.Enable = listing ~= nil
+			if listing ~= nil then
+				local template = _AuctionMarket:FindItem(listing.itemId)
+				local label = listing.itemId
+				if template ~= nil then
+					label = _AuctionMarket:NameOf(template, self.lang)
+				end
+				row:GetChildByName("Name").TextGUIRendererComponent.Text = label .. " ×" .. listing.qty
+				row:GetChildByName("Price").TextGUIRendererComponent.Text = self:Comma(listing.unitPrice)
+			end
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method integer RenderSellPager(string path, integer page, integer count)
+		-- 목록이 비거나 줄어든 경우도 유효한 쪽으로 맞춘다.
+		local last = math.max(1, (count + self.pageSize - 1) // self.pageSize)
+		page = math.max(1, math.min(page, last))
+		self:Find(path .. "PageText").TextGUIRendererComponent.Text = page .. " / " .. last
+		self:Find(path .. "Empty").Enable = count == 0
+		self:SetPagerButton(self:Find(path .. "Prev"), page > 1, self.ruidNext, self.ruidPrevOff, true)
+		self:SetPagerButton(self:Find(path .. "Next"), page < last, self.ruidNext, self.ruidNextOff, false)
+		return page
+	end
+
+	@ExecSpace("ClientOnly")
+	method void CreateListing()
+		-- 선택한 아이템 인스턴스를 입력한 개당 가격으로 등록한다.
+		if self.sellSelection == 0 then
+			self:ShowToast("pickItem")
+			return
+		end
+		local input = self:Find("Window/PageSell/Bag/Price").TextGUIRendererInputComponent
+		local price = math.tointeger(tonumber(input.Text))
+		if price == nil or price < 1 or price > 9999999999 then
+			self:ShowToast("BAD_PRICE")
+			return
+		end
+		self:Trade("create", { instanceId = self.sellSelection, unitPrice = price, includeInventory = true }, function(result)
+			self.sellVersion = self.sellVersion + 1
+			input.Text = ""
+			self:ApplySelling(result)
+			self:ShowToast("listed")
+			log("[VRF] AuctionUI create id=" .. tostring(result.listingId) .. " unitPrice=" .. price)
+		end)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void CancelListing(integer row)
+		-- 매물을 닫고 돌려받을 아이템은 완료 탭에 둔다.
+		local listing = self.selling[(self.sellingPage - 1) * self.pageSize + row]
+		if listing == nil then
+			return
+		end
+		self:Trade("cancel", { listingId = listing.id }, function(result)
+			self.sellVersion = self.sellVersion + 1
+			for i, entry in ipairs(self.selling) do
+				if entry.id == listing.id then
+					table.remove(self.selling, i)
+					break
+				end
+			end
+			self:RenderSelling()
+			self:ShowToast("cancelled")
+			log("[VRF] AuctionUI cancel id=" .. tostring(result.listingId))
+		end)
 	end
 
 	@ExecSpace("ClientOnly")
@@ -734,9 +954,8 @@ script AuctionUI extends Component
 				end
 			end
 			self:RenderCompleted()
-			local entity = _EntityService:GetEntityByPath("/ui/InventoryGroup/Controller")
-			if isvalid(entity) and entity.InventoryUI ~= nil and result.inventory ~= nil then
-				entity.InventoryUI:ApplyInventory(result.inventory)
+			if result.inventory ~= nil then
+				self:ApplyInventory(result.inventory)
 			end
 			local code = "claimed"
 			if result.claimed == 0 then
@@ -1080,18 +1299,7 @@ script AuctionUI extends Component
 			self.page = 1
 		end
 		if self.tab == "wish" then
-			local ids = {}
-			for id, _ in pairs(self.wish) do
-				table.insert(ids, tonumber(id))
-			end
-			if #ids == 0 then
-				self.searchVersion = self.searchVersion + 1
-				self.results = {}
-				self.totalResults = 0
-				self:Render()
-				return
-			end
-			self.query = { listingIds = ids }
+			self.query = {}
 		else
 			self.query = self:BuildQuery()
 		end
@@ -1109,16 +1317,23 @@ script AuctionUI extends Component
 		self.results = {}
 		self.selectedId = ""
 		self:Render()
-		_AuctionGateway:Request("search", { query = self.query }, function(result)
+		local operation = "search"
+		local payload = { query = self.query, includeWishlist = true }
+		if tab == "wish" then
+			operation = "wishlist"
+			payload = { page = self.page, pageSize = self.pageSize }
+		end
+		_AuctionGateway:Request(operation, payload, function(result)
 			if version ~= self.searchVersion or tab ~= self.tab then
 				return
 			end
 			if not result.ok then
 				self.totalResults = 0
 				self:Render()
-				self:ShowToast("search")
+				self:ShowToast(result.code)
 				return
 			end
+			self:ApplyWishlist(result.listingIds)
 			self.totalResults = result.total
 			self.page = result.page
 			for _, listing in ipairs(result.listings or {}) do
@@ -1274,21 +1489,33 @@ script AuctionUI extends Component
 
 	@ExecSpace("ClientOnly")
 	method void ToggleWish(string id)
-		-- 매물(id "아이템id/번호")을 찜목록에 넣거나 뺀다(이 접속 동안만 기억한다). 상세 칸의 찜하기 버튼도 이것을 쓴다.
+		-- 서버 찜목록에 매물을 넣거나 빼고 서버가 반환한 목록으로 별을 갱신한다.
 		if id == "" then
 			return
 		end
-		if self.wish[id] then
-			self.wish[id] = nil
-		else
-			self.wish[id] = true
-		end
-		if self.tab == "wish" then
-			self:RunSearch(false)
-		else
+		self:Trade("wishlist/set", { listingId = tonumber(id), on = self.wish[id] ~= true }, function(result)
+			self:ApplyWishlist(result.listingIds)
+			if self.tab == "wish" and not self.wish[id] then
+				for i, entry in ipairs(self.results) do
+					if entry.id == id then
+						table.remove(self.results, i)
+						self.totalResults = math.max(0, self.totalResults - 1)
+						break
+					end
+				end
+			end
 			self:Render()
+			log(string.format("[VRF] AuctionUI wish %s=%s", id, tostring(self.wish[id] == true)))
+		end)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ApplyWishlist(table ids)
+		-- 매물 번호로 별의 선택 상태를 찾을 수 있게 변환한다.
+		self.wish = {}
+		for _, id in ipairs(ids or {}) do
+			self.wish[tostring(id)] = true
 		end
-		log(string.format("[VRF] AuctionUI wish %s=%s", id, tostring(self.wish[id] == true)))
 	end
 
 	@ExecSpace("ClientOnly")
@@ -1707,6 +1934,6 @@ script AuctionUI extends Component
 				toast.Enable = false
 			end
 		end, 1.5)
-		log("[VRF] AuctionUI preparing " .. what)
+		log("[VRF] AuctionUI notice " .. what)
 	end
 end

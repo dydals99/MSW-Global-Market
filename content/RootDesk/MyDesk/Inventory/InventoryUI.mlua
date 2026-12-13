@@ -51,7 +51,7 @@ script InventoryUI extends Component
 
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
-		-- 엔티티를 찾아 이벤트를 연결하고, 시험용 아이템을 넣은 뒤 창을 닫은 상태로 시작한다.
+		-- 버튼과 스크롤을 연결하고 창을 닫은 상태로 시작한다.
 		self.handlers = {}
 		self.bag = {}
 		for i = 1, 6 do
@@ -168,6 +168,13 @@ script InventoryUI extends Component
 	method void ShowToast(string what)
 		-- 창 가운데에 "준비중입니다."를 1.5초 보인다.
 		local toast = self:Find("Window/Toast")
+		local key = "auction_notice_" .. what
+		local tr = self:Tr()
+		local message = tr:GetText(key)
+		if message == nil or message == "" or message == key then
+			message = tr:GetText("auction_preparing")
+		end
+		toast:GetChildByName("Text").TextGUIRendererComponent.Text = message
 		toast.Enable = true
 		if self.toastTimer ~= 0 then
 			_TimerService:ClearTimer(self.toastTimer)
@@ -307,7 +314,7 @@ script InventoryUI extends Component
 			if result.ok then
 				self:ApplyInventory(result)
 			else
-				self:ShowToast("inventory")
+				self:ShowToast(result.code)
 			end
 		end)
 	end
@@ -315,6 +322,7 @@ script InventoryUI extends Component
 	@ExecSpace("ClientOnly")
 	method void ApplyInventory(table result)
 		-- 서버 스냅샷으로 교체하고 각 인스턴스의 고유 번호와 옵션을 보관한다.
+		self.inventoryVersion = self.inventoryVersion + 1
 		local bag = { {}, {}, {}, {}, {}, {} }
 		local count = 0
 		for _, entry in ipairs(result.items or {}) do

@@ -27,10 +27,11 @@ script AuctionGateway extends Logic
 		local result = { ok = false, code = "BAD_REQUEST" }
 		local path = nil
 		local mutation = false
-		if operation == "search" or operation == "inventory" or operation == "completed" then
+		if operation == "search" or operation == "inventory" or operation == "completed"
+			or operation == "selling" or operation == "wishlist" or operation == "wishlist/set" then
 			path = "/v1/" .. operation
-		elseif operation == "buy" then
-			path = "/v1/listings/buy"
+		elseif operation == "buy" or operation == "create" or operation == "cancel" then
+			path = "/v1/listings/" .. operation
 			mutation = true
 		elseif operation == "claim" then
 			path = "/v1/claim"

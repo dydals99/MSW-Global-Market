@@ -676,3 +676,4 @@ MSW는 공개한 월드에서 제작자가 지원하지 않은 언어를 자동 
 - 설정 갱신은 `app/relay/write_msw_config.py`, 입장 호출은 `content/RootDesk/MyDesk/Auction/AuctionGateway.mlua`와 `app/auction/src/app.ts`에 있다. 번역과 거래에 별도 터널 주소를 사용해 CSV 두 개 갱신과 Maker Refresh 완료를 확인했다.
 - Maker에서 방어구 검색 1쪽과 2쪽에 각각 6건이 표시됐고 서버가 반환한 전체 매물 수는 4,942건이었다. 인벤토리는 서버에서 인스턴스 5개와 잔액 1,000억 메소를 읽었다. 코드는 `content/RootDesk/MyDesk/Auction/AuctionUI.mlua`, `content/RootDesk/MyDesk/Inventory/InventoryUI.mlua`, `app/auction/src/queries.ts`에 있다.
 - Maker에서 3010번 매물을 24,833,000 메소에 구매했다. 완료 탭에 1건이 표시됐고 개별 수령으로 인벤토리 인스턴스가 5개에서 6개로 늘었다. 이어 모두 받기를 호출하면 0건이 반환됐다. UI는 `app/ui_build/build_auction.cjs`로 생성했고 수령 응답은 `app/auction/src/app.ts`에서 조립한다.
+- Maker에서 1815번 매물을 찜하자 찜목록에 1건이 표시됐고 다시 눌러 해제했다. 가격 0을 입력하면 `BAD_PRICE`가 표시됐다. 10001번 매물을 개당 123,456 메소로 등록한 뒤 취소했고, 완료 탭의 모두 받기로 인벤토리 인스턴스가 5개에서 6개로 돌아왔다. 가격 오류 안내를 Maker에서 한국어·영어·번체·간체·일본어·스페인어로 확인했다. `app/glossary/check_ui_text.py`는 문자열 189개에서 오류 0개를 보고했다.

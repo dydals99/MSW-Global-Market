@@ -75,15 +75,34 @@ export function buildApp(apiKey: string, logger: boolean | object = true) {
   });
 
   post("/v1/enter", (b) => enter(text(b, "playerId"), text(b, "name", 40)));
-  post("/v1/search", (b) => search((b.query ?? {}) as SearchQuery));
+  post("/v1/search", async (b) => {
+    const result = await search((b.query ?? {}) as SearchQuery);
+    if (b.includeWishlist !== true) return result;
+    return { ...result, listingIds: (await wishIds(text(b, "playerId"))).listingIds };
+  });
   post("/v1/inventory", (b) => inventory(text(b, "playerId")));
-  post("/v1/selling", (b) => mySelling(text(b, "playerId")));
+  post("/v1/selling", async (b) => {
+    const playerId = text(b, "playerId");
+    const result = await mySelling(playerId);
+    if (b.includeInventory !== true) return result;
+    return { ...result, inventory: await inventory(playerId) };
+  });
   post("/v1/completed", (b) => completed(text(b, "playerId")));
-  post("/v1/wishlist", (b) => wishIds(text(b, "playerId")));
+  post("/v1/wishlist", async (b) => {
+    const result = await wishIds(text(b, "playerId"));
+    if (b.page == null) return result;
+    const page = int(b, "page");
+    const pageSize = int(b, "pageSize");
+    return { ...result, ...(await search({ listingIds: result.listingIds, page, pageSize })) };
+  });
   post("/v1/wishlist/set", (b) => setWish(text(b, "playerId"), int(b, "listingId"), b.on === true));
-  post("/v1/listings/create", (b) =>
-    createListing(text(b, "requestId"), text(b, "playerId"), int(b, "instanceId"), int(b, "unitPrice")),
-  );
+  post("/v1/listings/create", async (b) => {
+    const playerId = text(b, "playerId");
+    const result = await createListing(text(b, "requestId"), playerId, int(b, "instanceId"), int(b, "unitPrice"));
+    if (b.includeInventory !== true) return result;
+    const [selling, bag] = await Promise.all([mySelling(playerId), inventory(playerId)]);
+    return { ...result, ...selling, inventory: bag };
+  });
   post("/v1/listings/buy", (b) => buy(text(b, "requestId"), text(b, "playerId"), int(b, "listingId")));
   post("/v1/listings/cancel", (b) => cancelListing(text(b, "requestId"), text(b, "playerId"), int(b, "listingId")));
   post("/v1/claim", async (b) => {
