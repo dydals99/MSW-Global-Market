@@ -1,0 +1,12 @@
+# verify_failure.ts 전용. 별도 프로젝트와 볼륨에서만 중단·재시작한다.
+services:
+  postgres:
+    environment:
+      POSTGRES_DB: auction_failure
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auction -d auction_failure"]
+    ports: !override
+      - "127.0.0.1:15433:5432"
+  redis:
+    ports: !override
+      - "127.0.0.1:16379:6379"

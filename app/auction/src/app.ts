@@ -6,7 +6,7 @@
 // 키가 틀리면 401, 형식이 틀리면 400, 서버 오류는 500이다.
 import { timingSafeEqual } from "node:crypto";
 import Fastify, { type FastifyReply, type FastifyRequest } from "fastify";
-import { pool } from "./db.ts";
+import { monitor, type RedisProbe } from "./monitor.ts";
 import { completed, inventory, mySelling, search, setWish, wishIds, type SearchQuery } from "./queries.ts";
 import { buy, cancelListing, claim, createListing, enter, TradeError } from "./trade.ts";
 
@@ -41,7 +41,7 @@ function sameKey(given: string | undefined, expected: string): boolean {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-export function buildApp(apiKey: string, logger: boolean | object = true, findListings = search) {
+export function buildApp(apiKey: string, logger: boolean | object = true, findListings = search, redis?: RedisProbe) {
   const app = Fastify({ logger, bodyLimit: 16 * 1024 });
 
   app.addHook("onRequest", async (req: FastifyRequest, reply: FastifyReply) => {
@@ -51,8 +51,10 @@ export function buildApp(apiKey: string, logger: boolean | object = true, findLi
     }
   });
 
+  const refused = monitor(app, redis);
   app.setErrorHandler((error, req, reply) => {
     if (error instanceof TradeError) {
+      refused.add(req);
       req.log.info({ code: error.code }, "trade refused");
       return reply.send({ ok: false, code: error.code });
     }
@@ -68,11 +70,6 @@ export function buildApp(apiKey: string, logger: boolean | object = true, findLi
 
   const post = (url: string, handler: (body: Body) => Promise<object>) =>
     app.post(url, async (req) => ({ ok: true, ...(await handler((req.body ?? {}) as Body)) }));
-
-  app.get("/health", async () => {
-    await pool.query("SELECT 1");
-    return { ok: true };
-  });
 
   post("/v1/enter", (b) => enter(text(b, "playerId"), text(b, "name", 40)));
   post("/v1/search", async (b) => {

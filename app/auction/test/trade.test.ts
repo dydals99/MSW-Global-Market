@@ -71,6 +71,47 @@ after(async () => {
   await pool.end();
 });
 
+describe("장애 관측", () => {
+  test("Redis가 응답하지 않아도 DB가 정상이면 검색 가능 상태로 표시한다", async () => {
+    const probe = { status: "ready", ping: async () => "PONG" };
+    const server = buildApp(KEY, false, undefined, probe);
+    try {
+      const health = async () => (await server.inject({ method: "GET", url: "/health" })).json();
+      assert.deepEqual(await health(), { ok: true, status: "healthy", postgres: "up", redis: "up" });
+      probe.ping = async () => {
+        throw new Error("timeout");
+      };
+      assert.deepEqual(await health(), { ok: true, status: "degraded", postgres: "up", redis: "down" });
+      probe.status = "reconnecting";
+      assert.equal((await health()).status, "degraded");
+    } finally {
+      await server.close();
+    }
+  });
+
+  test("인증한 지표 조회에서만 거래 거절, 잘못된 요청, 서버 오류를 구분한다", async () => {
+    const server = buildApp(KEY, false, async () => {
+      throw new Error("unavailable");
+    });
+    try {
+      assert.equal((await server.inject({ method: "GET", url: "/metrics" })).statusCode, 401);
+      const headers = { "x-auction-key": KEY };
+      const send = (url: string, payload: Json) => server.inject({ method: "POST", url, headers, payload });
+      await send("/v1/listings/buy", { playerId: "probe", listingId: -1, requestId: randomUUID() });
+      await send("/v1/listings/buy", {});
+      await send("/v1/search", {});
+      const metrics = (await server.inject({ method: "GET", url: "/metrics", headers })).json();
+      const buy = metrics["/v1/listings/buy"];
+      assert.deepEqual([buy.requests, buy.refused, buy.invalid, buy.errors, buy.errorRate], [2, 1, 1, 0, 0]);
+      const search = metrics["/v1/search"];
+      assert.equal(search.errorRate, 1);
+      assert.ok(search.p95Ms >= 0);
+    } finally {
+      await server.close();
+    }
+  });
+});
+
 describe("입장", () => {
   test("처음 온 유저는 시작 메소와 아이템 5개를 받고, 다시 와도 또 받지 않는다", async () => {
     const id = await newPlayer();
