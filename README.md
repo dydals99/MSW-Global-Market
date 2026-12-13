@@ -48,11 +48,28 @@ flowchart LR
 
 ### 구매 요청이 겹쳐도 한 번만 결제하기
 
-| <sub>실패할 수 있는 상황</sub> | <sub>구현한 처리</sub> |
-| --- | --- |
-| <sub>여러 구매자가 같은 매물을 선택</sub> | <sub>[구매 트랜잭션](app/auction/src/trade.ts)에서 매물 행을 `FOR UPDATE`로 잠근 뒤 판매 상태와 만료 시각을 검사합니다. 잔액이 충분할 때만 구매자의 메소를 차감합니다.</sub> |
-| <sub>결제는 끝났지만 응답이 늦어 재전송</sub> | <sub>요청 ID와 응답, 장부, 소유권을 같은 트랜잭션에 기록합니다. 같은 사용자의 동일 작업이 같은 ID로 다시 오면 저장된 응답을 반환합니다.</sub> |
-| <sub>수령·재판매 과정에서 아이템이 중복되거나 사라짐</sub> | <sub>[아이템 인스턴스](app/auction/migrations/001_init.sql) 한 행의 상태를 `inventory → listed → pending → inventory`로 바꿉니다. [정합성 검사](app/auction/src/audit.ts)가 유저별 장부와 잔액, 아이템 위치, 마지막 구매자와 소유자를 대조합니다.</sub> |
+<table>
+  <thead>
+    <tr>
+      <th width="34%"><sub>실패할 수 있는 상황</sub></th>
+      <th><sub>구현한 처리</sub></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><sub>여러 구매자가 같은 매물을 선택</sub></td>
+      <td><sub><a href="app/auction/src/trade.ts">구매 트랜잭션</a>에서 매물 행을 <code>FOR UPDATE</code>로 잠근 뒤 판매 상태와 만료 시각을 검사합니다. 잔액이 충분할 때만 구매자의 메소를 차감합니다.</sub></td>
+    </tr>
+    <tr>
+      <td><sub>결제는 끝났지만 응답이 늦어 재&#8288;전&#8288;송</sub></td>
+      <td><sub>요청 ID와 응답, 장부, 소유권을 같은 트랜잭션에 기록합니다. 같은 사용자의 동일 작업이 같은 ID로 다시 오면 저장된 응답을 반환합니다.</sub></td>
+    </tr>
+    <tr>
+      <td><sub>수령·재판매 과정에서 아이템이 중복되거나 사라짐</sub></td>
+      <td><sub><a href="app/auction/migrations/001_init.sql">아이템 인스턴스</a> 한 행의 상태를 <code>inventory → listed → pending → inventory</code>로 바꿉니다. <a href="app/auction/src/audit.ts">정합성 검사</a>가 유저별 장부와 잔액, 아이템 위치, 마지막 구매자와 소유자를 대조합니다.</sub></td>
+    </tr>
+  </tbody>
+</table>
 
 Maker에서 첫 구매의 커밋 후 응답만 21초 늦추자 MSW가 **16,001ms 뒤 같은 요청 ID**로 재전송했습니다. 클라이언트는 성공 응답을 받았고 구매 차감 기록은 1건이었습니다. [Maker 로그와 재현 절차](docs/auction-incidents.md#4-구매가-커밋된-뒤-첫-http-응답이-늦어짐)
 
