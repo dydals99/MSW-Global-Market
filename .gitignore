@@ -9,6 +9,10 @@ content/RootDesk/MyDesk/Auction/AuctionConfig.csv
 docs/plan.md
 docs/codex-handoff.md
 
+# 로컬 에이전트 작업 지침
+AGENTS.md
+CLAUDE.md
+
 # MSW MCP 설정 (인증 토큰 포함). 루트에서 세션을 열 때 쓰는 복사본도 함께 막는다
 content/.mcp.json
 /.mcp.json
