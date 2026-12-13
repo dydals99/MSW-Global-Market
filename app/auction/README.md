@@ -89,6 +89,14 @@ Node.js 24 이상이 필요하다. TypeScript를 빌드 없이 `node`로 바로 
 
 ## 검사
 
+Maker 편집 모드에서 번역(8790)과 거래(8791)의 별도 HTTPS 터널 주소를 아래 명령에 넘기면 서버 전용 CSV 두 개를 갱신하고 Refresh한다. 이 저장소의 루트에서 실행한다.
+
+```powershell
+py -3.12 app/relay/write_msw_config.py <번역-HTTPS-주소> --auction-url <거래-HTTPS-주소> --maker-mcp 'C:/Nexon/MapleStory Worlds/MakerMCP/MakerMCP.exe'
+```
+
+WSL Python 3.12를 사용할 때는 `py -3.12`를 `wsl python3`로, 실행 파일 경로의 `C:/`를 `/mnt/c/`로 바꾼다.
+
 ```
 npx tsc          # 타입
 node --test      # 통합 테스트 (auction_test DB)

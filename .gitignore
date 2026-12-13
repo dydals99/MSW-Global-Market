@@ -3,6 +3,7 @@ app/.env
 
 # 중계 서버 주소와 키 (app/relay/write_msw_config.py가 만든다)
 content/RootDesk/MyDesk/Relay/RelayConfig.csv
+content/RootDesk/MyDesk/Auction/AuctionConfig.csv
 
 # 개인 계획 문서
 docs/plan.md

@@ -1,0 +1,47 @@
+@Logic
+script AuctionGateway extends Logic
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		-- 접속한 클라이언트의 입장을 서버에 요청한다.
+		self:Enter()
+	end
+
+	@ExecSpace("Server")
+	method void Enter()
+		-- 플레이어 식별자와 이름은 서버의 사용자 엔티티에서 확인한다.
+		local player = _UserService:GetUserEntityByUserId(senderUserId)
+		if not isvalid(player) or player.PlayerComponent == nil then
+			return
+		end
+		local result = self:Post("/v1/enter", {
+			playerId = senderUserId,
+			name = player.PlayerComponent.Nickname
+		})
+		log("[VRF] AuctionGateway enter ok=" .. tostring(result.ok)
+			.. " created=" .. tostring(result.created) .. " meso=" .. tostring(result.meso))
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Post(string path, table payload)
+		-- 설정과 HTTP 요청을 서버에서 처리하고 연결 실패를 일정한 코드로 돌려준다.
+		local ok, result = pcall(function()
+			local config = _DataService:GetTable("AuctionConfig")
+			local url = config:FindRow("key", "url"):GetItem("value")
+			local key = config:FindRow("key", "apiKey"):GetItem("value")
+			if url == "" or key == "" then
+				return nil
+			end
+			local body = _HttpService:JSONEncode(payload)
+			local response = _HttpService:PostAndWait(url .. path, body,
+				HttpContentType.ApplicationJson, { ["X-Auction-Key"] = key })
+			if response == nil or response == "" then
+				return nil
+			end
+			return _HttpService:JSONDecode(response)
+		end)
+		if not ok or type(result) ~= "table" or type(result.ok) ~= "boolean" then
+			return { ok = false, code = "CONNECTION_FAILED" }
+		end
+		return result
+	end
+end
