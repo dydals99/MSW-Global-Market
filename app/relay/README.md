@@ -3,7 +3,7 @@
 MSW 서버가 채팅 한 줄과 받는 사람들의 언어를 보내면, 용어 사전을 거쳐 Gemma 4 E2B로 번역해 한 번에 돌려준다.
 
 ```
-MSW 클라이언트 → MSW 서버(ChatLogic) → 터널(HTTPS) → relay → Ollama 또는 vLLM
+MSW 클라이언트 → MSW 서버(ChatLogic) → 공유 HTTPS 주소 → 로컬 프록시(8792) → relay(8790) → Ollama 또는 vLLM
 ```
 
 | 파일 | 역할 |
@@ -49,15 +49,8 @@ X-Relay-Key: <RELAY_KEY>
    .venv\Scripts\python -m uvicorn server:app --host 127.0.0.1 --port 8790
    ```
 
-4. 터널을 열고, 나온 주소를 MSW 데이터셋에 쓴다.
-
-   ```
-   cloudflared tunnel --url http://127.0.0.1:8790
-   .venv\Scripts\python write_msw_config.py https://....trycloudflare.com
-   ```
-
-5. Maker에서 Refresh한다. 공개 월드라면 다시 출시한다.
+4. [공유 프록시 실행과 설정 갱신](../auction/README.md#검사) 절에 따라 번역과 거래의 HTTPS 주소를 함께 설정하고 Maker에서 Refresh한다. 공개 월드라면 다시 출시한다.
 
 - `RelayConfig.csv`에는 키가 들어가므로 Git에 올리지 않는다(`.gitignore`).
 - `RelayConfig`는 서버 전용(`serveronly`) 데이터셋이라 클라이언트에 내려가지 않는다.
-- 임시 터널은 켤 때마다 주소가 바뀌므로, 그때마다 4~5를 다시 한다.
+- 공유 주소가 바뀌면 두 CSV를 갱신하고 Maker에서 Refresh한다.

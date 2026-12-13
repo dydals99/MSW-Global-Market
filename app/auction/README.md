@@ -3,7 +3,7 @@
 경매장의 메소와 아이템을 PostgreSQL에 두고, 판매 등록·구매·수령을 트랜잭션으로 처리하는 서버다. MSW 서버 스크립트만 이 서버를 부르고, 클라이언트는 받은 결과를 보여 주기만 한다.
 
 ```
-MSW 클라이언트 → MSW 서버 스크립트 → 터널(HTTPS) → auction (Node.js + TypeScript)
+MSW 클라이언트 → MSW 서버 스크립트 → 공유 HTTPS 주소 → 로컬 프록시(8792) → auction (8791)
                                                      ├ PostgreSQL: 지갑, 아이템 인스턴스, 매물, 거래 기록, 찜
                                                      └ Redis: 검색 캐시
 ```
@@ -91,10 +91,18 @@ Node.js 24 이상이 필요하다. TypeScript를 빌드 없이 `node`로 바로 
 
 ## 검사
 
-Maker 편집 모드에서 번역(8790)과 거래(8791)의 별도 HTTPS 터널 주소를 아래 명령에 넘기면 서버 전용 CSV 두 개를 갱신하고 Refresh한다. 이 저장소의 루트에서 실행한다.
+번역 서버(8790)와 거래 서버(8791)를 실행한 뒤 저장소 루트에서 로컬 프록시를 켠다. 공유 HTTPS 주소의 연결 대상은 이 프록시의 `127.0.0.1:8792`다.
 
 ```powershell
-py -3.12 app/relay/write_msw_config.py <번역-HTTPS-주소> --auction-url <거래-HTTPS-주소> --maker-mcp 'C:/Nexon/MapleStory Worlds/MakerMCP/MakerMCP.exe'
+node app/auction/src/msw_proxy.ts
+```
+
+프록시는 `/translate`를 번역 서버로, `/v1/*`와 `/health`를 거래 서버로 보낸다. `X-Relay-Key`와 `X-Auction-Key`를 각각 받은 값 그대로 전달한다.
+
+Maker 편집 모드에서 공유 HTTPS 주소를 아래 명령에 넘기면 동일한 주소와 각자 키를 서버 전용 CSV 두 개에 쓰고 Refresh한다. 공개 월드에는 다시 출시한 뒤 반영된다.
+
+```powershell
+py -3.12 app/relay/write_msw_config.py "https://proxy.example.com" --maker-mcp 'C:/Nexon/MapleStory Worlds/MakerMCP/MakerMCP.exe'
 ```
 
 WSL Python 3.12를 사용할 때는 `py -3.12`를 `wsl python3`로, 실행 파일 경로의 `C:/`를 `/mnt/c/`로 바꾼다.
