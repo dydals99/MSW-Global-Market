@@ -45,12 +45,18 @@ export class SeedRandom {
 export function makeSellers(rng: SeedRandom, count: number): string[] {
   // 낱말을 조합한 시험용 이름. 한국어·영어·번체 이용자가 섞인 월드처럼 보이게 한다.
   const pools: [string[], string[]][] = [
-    [["푸른", "작은", "빠른", "졸린", "용감한", "하얀", "검은", "달빛", "새벽", "단풍"],
-      ["버섯", "슬라임", "달팽이", "돼지", "토끼", "전사", "궁수", "도적", "상인", "여행자"]],
-    [["Blue", "Tiny", "Swift", "Sleepy", "Brave", "Snow", "Shadow", "Moon", "Lucky", "Maple"],
-      ["Mushroom", "Slime", "Snail", "Pig", "Bunny", "Knight", "Archer", "Rogue", "Trader", "Wanderer"]],
-    [["藍色", "小小", "疾風", "愛睏", "勇敢", "白雪", "暗影", "月光", "幸運", "楓葉"],
-      ["菇菇", "史萊姆", "蝸牛", "豬豬", "兔兔", "劍士", "弓手", "盜賊", "商人", "旅人"]],
+    [
+      ["푸른", "작은", "빠른", "졸린", "용감한", "하얀", "검은", "달빛", "새벽", "단풍"],
+      ["버섯", "슬라임", "달팽이", "돼지", "토끼", "전사", "궁수", "도적", "상인", "여행자"],
+    ],
+    [
+      ["Blue", "Tiny", "Swift", "Sleepy", "Brave", "Snow", "Shadow", "Moon", "Lucky", "Maple"],
+      ["Mushroom", "Slime", "Snail", "Pig", "Bunny", "Knight", "Archer", "Rogue", "Trader", "Wanderer"],
+    ],
+    [
+      ["藍色", "小小", "疾風", "愛睏", "勇敢", "白雪", "暗影", "月光", "幸運", "楓葉"],
+      ["菇菇", "史萊姆", "蝸牛", "豬豬", "兔兔", "劍士", "弓手", "盜賊", "商人", "旅人"],
+    ],
   ];
   const sellers: string[] = [];
   const used = new Set<string>();
@@ -119,7 +125,13 @@ function makePotential(rng: SeedRandom, item: ItemTemplate, grade: number, bonus
   return lines;
 }
 
-function newListing(rng: SeedRandom, sellerCount: number, templateId: string, unitPrice: number, qty: number): SeedListing {
+function newListing(
+  rng: SeedRandom,
+  sellerCount: number,
+  templateId: string,
+  unitPrice: number,
+  qty: number,
+): SeedListing {
   const seller = Math.floor(rng.next() * sellerCount);
   const minutesAgo = Math.floor(rng.next() * 7 * 24 * 60);
   return { templateId, unitPrice, qty, seller, minutesAgo, grade: 0, addGrade: 0, potential: [], addPotential: [] };

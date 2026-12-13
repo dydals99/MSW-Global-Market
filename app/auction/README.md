@@ -17,6 +17,11 @@ MSW 클라이언트 → MSW 서버 스크립트 → 터널(HTTPS) → auction (N
 | `src/catalog.ts` | 아이템 종류를 MSW 데이터셋(`ShopItems.csv`, `GameTerms.csv`)에서 읽는다 |
 | `src/seed_listings.ts` | 시험용 매물 생성기. `AuctionMarket.mlua`를 옮겼고, 첫 바퀴는 게임 안에서 만들던 매물 3,720건과 같다 |
 | `src/seed.ts` | DB를 비우고 아이템 260종, 시드 판매자 300명, 매물 10,000건을 넣는다 |
+| `src/trade.ts` | 메소·아이템이 움직이는 일(입장, 판매 등록, 구매, 등록 취소, 만료, 수령). 모두 한 트랜잭션이다 |
+| `src/queries.ts` | 읽기 전용 조회(검색, 가방, 판매 중, 완료 탭, 찜목록) |
+| `src/app.ts`, `src/server.ts` | HTTP API(Fastify). 1분마다 기간이 지난 매물을 닫는다 |
+| `src/audit.ts` | 정합성 검사. 메소 총량, 유저별 장부, 아이템 위치를 DB 전체에서 따진다 |
+| `test/trade.test.ts` | 통합 테스트. 실제 PostgreSQL에 `auction_test` DB를 만들어 쓴다 |
 
 ## 데이터 설계
 
@@ -25,6 +30,36 @@ MSW 클라이언트 → MSW 서버 스크립트 → 터널(HTTPS) → auction (N
 - **메소가 움직일 때마다 `meso_ledger`에 한 줄을 남긴다.** 총량 검사가 이 표로 메소의 출처를 따진다.
 - **같은 요청은 한 번만 처리한다(`processed_requests`).** MSW는 16초 안에 응답이 없으면 같은 요청을 다시 보낸다. 요청 id를 거래와 같은 트랜잭션에 저장해, 거래가 되면 기록도 반드시 남는다.
 - 검색용 인덱스는 아직 넣지 않았다. 11-auction-search에서 전후를 잰다.
+
+## 거래 규칙
+
+- **잠그는 순서는 언제나 매물 → 유저다.** 순서가 같으면 두 거래가 서로를 기다리며 멈추는 일(교착)이 생기지 않는다. 같은 매물에 구매가 몰리면 매물 행 잠금에서 줄을 서고, 먼저 잠근 한 명만 `active`를 본다.
+- **메소는 `meso + delta >= 0`일 때만 바꾼다.** 조건을 UPDATE 한 번에 걸어, 잔액을 읽고 빼는 사이에 다른 요청이 끼어들 틈이 없다.
+- **요청 id는 트랜잭션 맨 앞에 넣는다.** 같은 요청이 동시에 두 번 오면 두 번째는 첫 번째가 끝날 때까지 기다렸다가 그 응답을 돌려받는다. 첫 번째가 실패해 되돌려지면 두 번째가 처음부터 처리한다. 실패한 요청은 기록하지 않는다.
+- 구매하면 매물 하나를 통째로 산다(개당 가격 × 수량). 수수료는 판매 대금의 5%다.
+- 판 아이템, 산 아이템, 취소·만료된 아이템은 곧바로 가방에 들어가지 않고 완료 탭에서 수령한다(`pending`).
+- 처음 들어온 유저는 메소 1,000억과 시험용 아이템 5개(`InventoryUI.testItems`와 같다)를 받는다.
+
+## API
+
+모두 `POST`, JSON 본문이고 헤더에 `X-Auction-Key: <AUCTION_KEY>`를 붙인다. 상태 확인만 `GET /health`다.
+
+성공하면 `{"ok": true, ...}`, 유저에게 보여 줄 실패는 `{"ok": false, "code": "SOLD_OUT"}`를 **200으로** 보낸다. MSW 스크립트는 상태 코드를 알 수 없고, 401을 받았을 때 빈 문자열만 돌아왔다([08-public-http](../../docs/validation.md#08-public-http-공개-월드에서-내-pc-중계-서버까지-http-왕복)). 키가 틀리면 401, 형식이 틀리면 400이다.
+
+| 경로 | 본문 | 응답 |
+| --- | --- | --- |
+| `/v1/enter` | `playerId`, `name` | `created`, `meso` |
+| `/v1/search` | `query`: `tab`, `job`, `type`, `minLevel`, `maxLevel`, `name`, `exact`, `grade`, `addGrade`, `minPrice`, `maxPrice`, `stats`, `statAnd`, `listingIds`, `page`, `pageSize` | `total`, `listings` (최근 등록순) |
+| `/v1/inventory` | `playerId` | `meso`, `items` |
+| `/v1/selling` | `playerId` | `listings` |
+| `/v1/completed` | `playerId` | `records` (`side`: sell·buy, `claimable`) |
+| `/v1/wishlist`, `/v1/wishlist/set` | `playerId` (+ `listingId`, `on`) | `listingIds` |
+| `/v1/listings/create` | `requestId`, `playerId`, `instanceId`, `unitPrice` | `listingId` |
+| `/v1/listings/buy` | `requestId`, `playerId`, `listingId` | `paid`, `meso` |
+| `/v1/listings/cancel` | `requestId`, `playerId`, `listingId` | `listingId` |
+| `/v1/claim` | `requestId`, `playerId`, `listingId`(없으면 모두) | `claimed`, `meso`, `items` |
+
+실패 코드: `SOLD_OUT`(이미 팔렸거나 닫힘), `OWN_LISTING`, `NOT_ENOUGH_MESO`, `NOT_IN_INVENTORY`, `BAD_PRICE`, `NOT_FOUND`, `NOTHING_TO_CLAIM`, `BAD_REQUEST`
 
 ## 실행
 
@@ -35,8 +70,10 @@ Node.js 24 이상이 필요하다. TypeScript를 빌드 없이 `node`로 바로 
 
    ```
    npm install
-   wsl docker compose --env-file ../.env up -d --wait
+   npm run db
    ```
+
+   `npm run db`는 창을 붙잡고 실행한다. WSL은 붙어 있는 프로세스가 없으면 곧 꺼지고 컨테이너도 함께 내려가므로, 개발하는 동안 이 창을 켜 둔다. 끄면 DB도 내려간다.
 
 3. 스키마와 시드 데이터를 넣는다. 매물 수를 주면 그만큼 만든다(기본 10,000).
 
@@ -44,3 +81,16 @@ Node.js 24 이상이 필요하다. TypeScript를 빌드 없이 `node`로 바로 
    node src/migrate.ts
    node src/seed.ts
    ```
+4. 서버를 켠다(`127.0.0.1:8791`).
+
+   ```
+   node src/server.ts
+   ```
+
+## 검사
+
+```
+npx tsc          # 타입
+node --test      # 통합 테스트 (auction_test DB)
+node src/audit.ts  # 정합성 검사 (개발용 DB)
+```

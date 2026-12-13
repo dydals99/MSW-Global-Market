@@ -6,8 +6,12 @@
     "node": ">=24"
   },
   "scripts": {
+    "db": "wsl docker compose --env-file ../.env up",
     "migrate": "node src/migrate.ts",
     "seed": "node src/seed.ts",
+    "start": "node src/server.ts",
+    "audit": "node src/audit.ts",
+    "test": "node --test",
     "typecheck": "tsc"
   },
   "dependencies": {
@@ -19,6 +23,7 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
+    "prettier": "^3.10.2",
     "typescript": "^7.0.2"
   }
 }

@@ -27,10 +27,13 @@ function required(name: string): string {
   return value;
 }
 
+// 같은 PostgreSQL 안의 다른 DB 주소. 테스트는 auction_test를 쓴다(AUCTION_DB_NAME).
+export function databaseUrlFor(name: string): string {
+  return `postgres://auction:${encodeURIComponent(required("AUCTION_DB_PASSWORD"))}@127.0.0.1:5433/${name}`;
+}
+
 export const config = {
-  databaseUrl:
-    env.AUCTION_DATABASE_URL ??
-    `postgres://auction:${encodeURIComponent(required("AUCTION_DB_PASSWORD"))}@127.0.0.1:5433/auction`,
+  databaseUrl: env.AUCTION_DATABASE_URL ?? databaseUrlFor(env.AUCTION_DB_NAME ?? "auction"),
   redisUrl: env.AUCTION_REDIS_URL ?? "redis://127.0.0.1:6379",
   get apiKey(): string {
     return required("AUCTION_KEY");

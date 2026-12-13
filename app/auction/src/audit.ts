@@ -1,0 +1,61 @@
+// 정합성 검사. 메소와 아이템이 새거나 복사되지 않았는지 DB 전체를 따진다.
+// node src/audit.ts
+import { pool } from "./db.ts";
+
+export type AuditResult = { ok: boolean; checks: Record<string, { ok: boolean; detail: unknown }> };
+
+export async function audit(): Promise<AuditResult> {
+  const checks: AuditResult["checks"] = {};
+  const one = async (sql: string) => (await pool.query(sql)).rows[0];
+
+  // 1. 메소 총량: 지급한 메소 = 유저 잔액 + 수수료 + 판매자가 아직 받지 않은 대금
+  const m = await one(`
+    SELECT (SELECT coalesce(sum(delta), 0)::bigint FROM meso_ledger WHERE reason = 'grant') AS granted,
+           (SELECT coalesce(sum(meso), 0)::bigint FROM players) AS balances,
+           (SELECT coalesce(sum(fee), 0)::bigint FROM listings WHERE status = 'sold') AS fees,
+           (SELECT coalesce(sum(unit_price * qty - fee), 0)::bigint FROM listings
+              WHERE status = 'sold' AND seller_claimed_at IS NULL) AS unclaimed`);
+  checks.mesoTotal = { ok: m.granted === m.balances + m.fees + m.unclaimed, detail: m };
+
+  // 2. 유저마다 장부의 합과 잔액이 같다
+  const ledger = await pool.query(`
+    SELECT p.id, p.meso, coalesce(sum(g.delta), 0)::bigint AS ledger
+    FROM players p LEFT JOIN meso_ledger g ON g.player_id = p.id
+    GROUP BY p.id HAVING p.meso <> coalesce(sum(g.delta), 0)`);
+  checks.mesoLedger = { ok: ledger.rowCount === 0, detail: ledger.rows.slice(0, 5) };
+
+  // 3. 경매장에 올라간 아이템(listed)은 열린 매물이 정확히 하나 있고, 판매자가 주인이다
+  const listed = await one(`
+    SELECT count(*) FILTER (WHERE l.id IS NULL OR l.seller_id <> i.owner_id) AS broken, count(*) AS total
+    FROM item_instances i
+    LEFT JOIN listings l ON l.instance_id = i.id AND l.status = 'active'
+    WHERE i.location = 'listed'`);
+  const orphan = await one(`
+    SELECT count(*) AS n FROM listings l JOIN item_instances i ON i.id = l.instance_id
+    WHERE l.status = 'active' AND i.location <> 'listed'`);
+  checks.listedItems = { ok: listed.broken === 0 && orphan.n === 0, detail: { ...listed, activeNotListed: orphan.n } };
+
+  // 4. 수령 대기(pending) 아이템은 그 주인이 아직 받지 않은 닫힌 매물에서 왔다
+  const pending = await one(`
+    SELECT count(*) AS total, count(*) FILTER (WHERE NOT EXISTS (
+      SELECT 1 FROM listings l WHERE l.instance_id = i.id AND l.status <> 'active' AND (
+        l.status = 'sold' AND l.buyer_id = i.owner_id AND l.buyer_claimed_at IS NULL
+        OR l.status IN ('cancelled', 'expired') AND l.seller_id = i.owner_id AND l.seller_claimed_at IS NULL))) AS broken
+    FROM item_instances i WHERE i.location = 'pending'`);
+  checks.pendingItems = { ok: pending.broken === 0, detail: pending };
+
+  // 5. 팔린 매물의 아이템은 구매자 것이다
+  const sold = await one(`
+    SELECT count(*) AS broken FROM listings l JOIN item_instances i ON i.id = l.instance_id
+    WHERE l.status = 'sold' AND i.owner_id <> l.buyer_id`);
+  checks.soldOwner = { ok: sold.broken === 0, detail: sold };
+
+  return { ok: Object.values(checks).every((c) => c.ok), checks };
+}
+
+if (import.meta.main) {
+  const result = await audit();
+  console.log(JSON.stringify(result, null, 2));
+  await pool.end();
+  process.exitCode = result.ok ? 0 : 1;
+}
