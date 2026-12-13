@@ -6,11 +6,11 @@
 
 | 검증한 상황 | 결과 | 근거 |
 | --- | --- | --- |
-| 테스트 계정 100개로 같은 매물에 동시 구매 요청 | **1건 결제**, 99건 `SOLD_OUT` | [동시 구매와 장부 대조](docs/validation.md#10-auction-consistency-동시-구매와-재요청-정합성) |
-| 매물 10만 건에서 같은 조건으로 반복 검색 | **p95 1.50~2.28ms** · Redis 적중 시 첫 페이지 | [SQL·인덱스·캐시 비교](docs/validation.md#11-auction-search-검색-인덱스와-redis-캐시) |
+| 테스트 계정 100개로 같은 매물에 동시 구매 요청 | **1건 결제**, 99건 `SOLD_OUT` | [동시 구매와 장부 대조](docs/validation/10-auction-consistency.md) |
+| 매물 10만 건에서 같은 조건으로 반복 검색 | **p95 1.50~2.28ms** · Redis 적중 시 첫 페이지 | [SQL·인덱스·캐시 비교](docs/validation/11-auction-search.md) |
 | 구매 16건 중 8건이 처리 중일 때 서버 강제 종료 | 재시작 후 16건 모두 재전송해 **중복 차감 0건** | [종료 시점과 복구 기록](docs/auction-incidents.md#3-구매-처리-중-거래-서버-강제-종료) |
 
-위 수치는 로컬 HTTP와 PostgreSQL에서 측정했습니다. 게임 조작은 [Maker Play](docs/validation.md#msw-경매장-연결-검증)에서, 두 언어 간 채팅은 [출시한 공개 월드](docs/validation.md#09-chat-relay-공개-월드에서-두-언어로-채팅-번역)에서 확인했습니다.
+위 수치는 로컬 HTTP와 PostgreSQL에서 측정했습니다. 게임 조작은 [Maker Play](docs/validation/msw-auction.md)에서, 두 언어 간 채팅은 [출시한 공개 월드](docs/validation/09-chat-relay.md)에서 확인했습니다. [기능별 검증 바로가기](#기능별-검증-기록)
 
 ## 스파타를 Kopis로 검색하면
 
@@ -18,7 +18,7 @@
 
 경매장과 채팅은 [같은 용어 사전](docs/glossary.md)을 읽습니다. [거래 서버](app/auction/src/catalog.ts)는 아이템 종류 ID를 키로 하는 `Map`에 언어별 이름을 모읍니다. 매물에는 종류 ID와 개별 아이템 ID를 함께 저장해 이름이 같아도 잠재능력과 소유자를 구분합니다.
 
-개발 DB에서 다섯 이름으로 각각 [완전 일치 검색](app/auction/src/queries.ts)을 실행했습니다. 모두 `item.1302056`의 매물 89건이 나왔고 첫 페이지 6건의 번호와 순서도 일치했습니다.
+개발 DB에서 다섯 이름으로 각각 [완전 일치 검색](app/auction/src/queries.ts)을 실행했습니다. 모두 `item.1302056`의 매물 89건이 나왔고 [첫 페이지 6건의 번호와 순서](docs/validation/msw-auction.md#다섯-언어로-같은-매물-찾기)도 일치했습니다.
 
 - **아이템 선정** · 2011년 빅뱅 이후 레전드 업데이트 시기를 기준으로 국내 등장 여부와 교환 가능 여부를 확인해 [무기 119종, 방어구 130종, 소비 11종](docs/shop-data.md)을 골랐습니다. 같은 이름의 주문서도 ID별로 교환 조건을 확인했습니다.
 - **언어 범위** · 화면 안내는 한국어·영어·번체·간체·일본어·스페인어 6개 언어, 아이템 이름 검색은 위 5개 언어, 채팅 번역은 한국어·영어·번체·간체 4개 언어를 지원합니다.
@@ -44,7 +44,7 @@ flowchart LR
     T <--> L["게임 용어 사전<br/>Gemma 4 E2B"]
 ```
 
-[클라이언트의 외부 POST](docs/validation.md#01-http-msw에서-외부-서버로-http-post)는 실행 권한 오류로 실패했습니다. MSW 서버에서는 [연속 요청 실험](docs/validation.md#08-public-http-공개-월드에서-내-pc-중계-서버까지-http-왕복) 중 121번째 호출이 차단됐습니다. [AuctionGateway](content/RootDesk/MyDesk/Auction/AuctionGateway.mlua)가 RPC 송신자의 ID를 확인하고 서버 전용 키로 API를 호출합니다. 판매 등록 응답에 최신 가방과 판매 목록을 함께 실어 추가 호출을 줄였습니다.
+[클라이언트의 외부 POST](docs/validation/01-http.md)는 실행 권한 오류로 실패했습니다. MSW 서버에서는 [연속 요청 실험](docs/validation/08-public-http.md) 중 121번째 호출이 차단됐습니다. [AuctionGateway](content/RootDesk/MyDesk/Auction/AuctionGateway.mlua)가 RPC 송신자의 ID를 확인하고 서버 전용 키로 API를 호출합니다. 판매 등록 응답에 최신 가방과 판매 목록을 함께 실어 추가 호출을 줄였습니다.
 
 ### 구매 요청이 겹쳐도 한 번만 결제하기
 
@@ -60,7 +60,7 @@ Maker에서 첫 구매의 커밋 후 응답만 21초 늦추자 MSW가 **16,001ms
 
 매물 10만 건에서 Redis를 끄고 기존 SQL과 변경한 SQL에 신규 인덱스가 있는 경우와 없는 경우를 각각 비교했습니다. 한국어 부분 검색 p95는 기존 22.82ms에서 SQL만 바꾸면 22.14ms, 인덱스 3개만 추가하면 5.13ms였습니다.
 
-- [인덱스를 하나씩 제거해 비교](app/auction/src/verify_search_indexes.ts)했습니다. 최신순 인덱스를 빼면 전체 최신 매물 조회가 14.55ms에서 31.33ms로 느려졌습니다. [쓰기 처리량 감소](docs/validation.md#후속-검증--sql과-인덱스-효과를-분리한-이유)를 감수하고 상품별·최신순 인덱스를 유지했습니다. 아이템 260종에서 효과가 일관되지 않은 이름 검색용 GIN은 제거했습니다.
+- [인덱스를 하나씩 제거해 비교](app/auction/src/verify_search_indexes.ts)했습니다. 최신순 인덱스를 빼면 전체 최신 매물 조회가 14.55ms에서 31.33ms로 느려졌습니다. [쓰기 처리량 감소](docs/validation/11-auction-search.md#매물-쓰기-비용)를 감수하고 상품별·최신순 인덱스를 유지했습니다. 아이템 260종에서 효과가 일관되지 않은 이름 검색용 GIN은 제거했습니다.
 - [검색 캐시](app/auction/src/search_cache.ts)의 무효화 버전을 한 행에서 갱신하자 혼합 거래 5,000건의 p95가 23ms에서 61ms로 늘었습니다. 매물 번호를 기준으로 [갱신 대상을 32개로 분산](app/auction/migrations/002_search_indexes.sql)한 뒤 23ms로 돌아왔습니다.
 
 ### 장애를 재현하고 복구 확인하기
@@ -73,7 +73,7 @@ Redis만 중단하면 [상태 확인 API](app/auction/src/monitor.ts)가 `degrad
 
 [ChatLogic](content/RootDesk/MyDesk/UI/Chat/ChatLogic.mlua)은 같은 언어를 쓰는 사람에게 원문을 먼저 보내고, 번역이 필요한 언어를 모아 한 번에 요청합니다. [번역 중계 서버](app/relay/glossary.py)는 긴 용어부터 찾아 아이템명과 메소 단위를 처리합니다. 번역이 실패하면 원문을 보여 줍니다.
 
-공개 월드에서 한국어 PC와 간체 중국어 모바일로 18줄을 주고받았습니다. 17줄은 모델을 거쳤고 1줄은 사전만으로 처리했습니다. 모델을 거친 요청의 중계 서버 처리 시간은 176~389ms였습니다. [대화 기록](docs/validation.md#09-chat-relay-공개-월드에서-두-언어로-채팅-번역)에는 ‘헤네시스’가 지역 명칭인 ‘射手村’으로 연결된 사례와 직업명·말투가 어색했던 사례를 함께 남겼습니다.
+공개 월드에서 한국어 PC와 간체 중국어 모바일로 18줄을 주고받았습니다. 17줄은 모델을 거쳤고 1줄은 사전만으로 처리했습니다. 모델을 거친 요청의 중계 서버 처리 시간은 176~389ms였습니다. [대화 기록](docs/validation/09-chat-relay.md)에는 ‘헤네시스’가 지역 명칭인 ‘射手村’으로 연결된 사례와 직업명·말투가 어색했던 사례를 함께 남겼습니다.
 
 ## AI 페어 프로그래밍과 개발 도구
 
@@ -81,9 +81,18 @@ Claude Code와 Codex를 사용해 구현과 테스트 초안을 작성하고, �
 
 - **코드 리뷰와 Git** · 판매 기능을 연결하면서 기존 판매창이 달라진 것을 확인해 8×7 격자와 드래그 동작을 복원했습니다(`d150776`). 첫 검색 최적화(`9dafe00`)에서는 SQL과 인덱스를 함께 바꿔 각각의 효과를 알 수 없었습니다. 검증 도구가 Git에서 변경 전 SQL을 직접 읽도록 만들어 같은 데이터로 비교했고, 불필요한 인덱스를 제거했습니다(`5718a0b`).
 - **반복 작업 자동화** · [경매장 UI 빌더](app/ui_build/build_auction.cjs)로 화면을 재생성하고 [Python 검사 도구](app/glossary)로 용어·아이템·다국어 안내를 근거 데이터와 대조합니다. [장애 검증 스크립트](app/auction/src/verify_failure.ts)는 별도 컨테이너 생성부터 장애 주입, 재시작, 장부 대조와 정리까지 수행합니다.
-- **모델 선택** · Claude가 작성한 문장 28개를 각각 세 언어로 번역하고 모델명을 가린 채 Claude로 평가했습니다. [방식별 84건 비교](docs/validation.md#05-vllm-실제-사전과-새-문장으로-번역-모델-정하기)에서 MADLAD-400 3B는 48건, Gemma 4 E2B는 vLLM에서 68건, Ollama에서 72건이 통과했습니다. 공개 월드 테스트에는 Ollama를 사용했습니다.
+- **모델 선택** · Claude가 작성한 문장 28개를 각각 세 언어로 번역하고 모델명을 가린 채 Claude로 평가했습니다. [방식별 84건 비교](docs/validation/05-vllm.md)에서 MADLAD-400 3B는 48건, Gemma 4 E2B는 vLLM에서 68건, Ollama에서 72건이 통과했습니다. 공개 월드 테스트에는 Ollama를 사용했습니다.
 
-## 실행과 검증
+## 기능별 검증 기록
+
+| 분야 | 실험과 결과 |
+| --- | --- |
+| 경매장과 거래 서버 | [Maker 경매장 연동](docs/validation/msw-auction.md) · [동시 구매와 중복 요청](docs/validation/10-auction-consistency.md) · [검색 인덱스와 Redis](docs/validation/11-auction-search.md) · [장애 대응과 복구](docs/validation/12-auction-failure.md) |
+| MSW 통신 | [Maker HTTP 호출](docs/validation/01-http.md) · [공개 월드 호출 제한과 재전송](docs/validation/08-public-http.md) |
+| 다국어 화면과 채팅 | [다국어 UI와 자동 번역](docs/validation/06-autotranslate.md) · [한국어 줄임말과 게임 용어](docs/validation/07-ko-slang.md) · [공개 월드 채팅](docs/validation/09-chat-relay.md) |
+| 번역 모델 선택 | [번역 모델 기초 비교](docs/validation/02-translate.md) · [용어집 적용 효과](docs/validation/03-glossary.md) · [Gemma와 MADLAD 비교](docs/validation/04-gemma4.md) · [실제 사전과 추론 환경 비교](docs/validation/05-vllm.md) |
+
+## 로컬에서 거래 검증하기
 
 [거래 서버 설정](app/auction/README.md#실행)과 [번역 중계 서버 설정](app/relay/README.md)을 분리했습니다. 거래 검증은 Maker나 번역 모델 없이 실행할 수 있습니다. Node.js 24와 WSL Docker를 준비하고 `app/.env`에 거래 서버 설정을 넣은 뒤 아래 순서로 실행합니다.
 

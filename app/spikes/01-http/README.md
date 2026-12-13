@@ -1,6 +1,6 @@
 # 01-http: MSW에서 외부 서버로 HTTP POST
 
-MSW 스크립트가 외부 서버와 통신할 수 있는지, 왕복에 얼마나 걸리는지 확인한다. 결과는 [docs/validation.md](../../../docs/validation.md)에 기록한다.
+MSW 스크립트가 외부 서버와 통신할 수 있는지, 왕복에 얼마나 걸리는지 확인한다. 결과는 [검증 기록](../../../docs/validation/01-http.md)에 기록한다.
 
 | 위치 | 역할 |
 | --- | --- |

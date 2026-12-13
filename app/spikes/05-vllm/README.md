@@ -1,6 +1,6 @@
 # 05-vllm: 실제 사전과 새 문장으로 번역 모델 정하기
 
-MADLAD-400 3B, Gemma 4 E2B(Ollama), Gemma 4 E2B(vLLM)를 한국어·번체·간체·영어로 비교한다. 결과와 결론은 [docs/validation.md](../../../docs/validation.md)에 있다.
+MADLAD-400 3B, Gemma 4 E2B(Ollama), Gemma 4 E2B(vLLM)를 한국어·번체·간체·영어로 비교한다. 결과와 결론은 [검증 기록](../../../docs/validation/05-vllm.md)에 있다.
 
 | 파일 | 역할 |
 | --- | --- |

@@ -1,6 +1,6 @@
 # 04-gemma4: Gemma 4 E2B로 채팅 번역
 
-Gemma 4 E2B를 [03-glossary](../03-glossary/README.md)와 같은 문장, 같은 용어집으로 재서 MADLAD-400 3B와 비교한다. 결과와 결론은 [docs/validation.md](../../../docs/validation.md)에 있다.
+Gemma 4 E2B를 [03-glossary](../03-glossary/README.md)와 같은 문장, 같은 용어집으로 재서 MADLAD-400 3B와 비교한다. 결과와 결론은 [검증 기록](../../../docs/validation/04-gemma4.md)에 있다.
 
 | 파일 | 역할 |
 | --- | --- |

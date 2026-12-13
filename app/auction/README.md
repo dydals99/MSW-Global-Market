@@ -44,7 +44,7 @@ MSW 클라이언트 → MSW 서버 스크립트 → 터널(HTTPS) → auction (N
 
 모두 `POST`, JSON 본문이고 헤더에 `X-Auction-Key: <AUCTION_KEY>`를 붙인다. 상태 확인만 `GET /health`다.
 
-성공하면 `{"ok": true, ...}`, 유저에게 보여 줄 실패는 `{"ok": false, "code": "SOLD_OUT"}`를 **200으로** 보낸다. MSW 스크립트는 상태 코드를 알 수 없고, 401을 받았을 때 빈 문자열만 돌아왔다([08-public-http](../../docs/validation.md#08-public-http-공개-월드에서-내-pc-중계-서버까지-http-왕복)). 키가 틀리면 401, 형식이 틀리면 400이다.
+성공하면 `{"ok": true, ...}`, 유저에게 보여 줄 실패는 `{"ok": false, "code": "SOLD_OUT"}`를 **200으로** 보낸다. MSW 스크립트는 상태 코드를 알 수 없고, 401을 받았을 때 빈 문자열만 돌아왔다([08-public-http](../../docs/validation/08-public-http.md)). 키가 틀리면 401, 형식이 틀리면 400이다.
 
 | 경로 | 본문 | 응답 |
 | --- | --- | --- |
