@@ -1,6 +1,6 @@
 # MSW_PJ
 
-메이플스토리 월드(MSW) 포트폴리오 프로젝트. 다국어 유저가 같은 월드에서 UI 깨짐 없이 거래하고 대화하는 모습을 보여준다. 단계별 계획은 `docs/plan.md`에 있다(개인 문서라 Git에는 올리지 않는다).
+메이플스토리 월드(MSW) 포트폴리오 프로젝트. 다국어 유저가 같은 월드에서 거래하고 대화하는 모습을 보여준다. 2026-12-13부터 경매장 거래 서버(Node.js + PostgreSQL + Redis)에 집중한다. 단계별 계획은 `docs/plan.md`에 있다(개인 문서라 Git에는 올리지 않는다).
 
 ## 폴더 구조
 
@@ -13,12 +13,15 @@
 | `app/glossary/` | 데이터 검사. 용어 사전을 고치면 `check.py`, `check_shop.py`, `check_ui_text.py`를, 경매장 아이템 데이터를 고치면 `check_shop.py`를, 문자열 테이블을 고치면 `check_ui_text.py`를 실행한다 |
 | `app/ui_build/` | `.ui`를 만드는 UIBuilder 스크립트 (Node.js). 경매장 UI는 Maker에서 고치지 않고 `build_auction.cjs`를 고쳐 다시 만든다 |
 | `app/relay/` | 번역 중계 서버 (FastAPI + vLLM) |
+| `app/auction/` | 경매장 거래 서버 (Node.js + TypeScript, PostgreSQL, Redis). 메소와 아이템의 원본 |
 | `app/agent/` | UI 검사 에이전트 |
 | `app/spikes/` | 기술 검증 코드. `NN-이름` 폴더 하나가 검증 하나 |
 | `docs/validation.md` | 검증별 목적, 방법, 결과, 결론 |
 | `docs/glossary.md`, `docs/ui-text.md`, `docs/shop-data.md` | 용어 사전, 문자열 테이블, 경매장 아이템 데이터의 기준, 출처, 확인 방법 |
 
 채팅 번역 흐름: MSW 클라이언트 → MSW 서버 스크립트 → `app/relay` → 번역 모델 → MSW 서버 → 각 클라이언트
+
+경매장 흐름: MSW 클라이언트 → MSW 서버 스크립트 → `app/auction` → PostgreSQL·Redis → MSW 서버 → 클라이언트
 
 ## content 규칙
 
@@ -29,6 +32,7 @@
 ## app 규칙
 
 - Python 3.12를 쓴다. 파일과 함수는 `snake_case`, 클래스는 `PascalCase`로 쓴다.
+- `app/auction`만 Node.js 24 + TypeScript로 쓴다. 빌드 없이 `node`로 실행하므로 타입만 지우면 되는 문법만 쓴다(`enum`, 생성자 매개변수 속성 금지). 파일은 `snake_case`, 함수와 변수는 `camelCase`, 타입은 `PascalCase`로 쓰고, 고친 뒤 `npx tsc`로 타입을 검사한다.
 - MSW와 주고받는 JSON 키는 `camelCase`로 쓴다.
 - 비밀 값은 `app/.env`에만 둔다. 코드, 로그, 문서에 적지 않는다.
 - 검증 코드는 가능한 한 작게 유지하고, `relay`와 `agent`에서 `spikes`를 import하지 않는다.

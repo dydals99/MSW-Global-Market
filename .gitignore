@@ -19,3 +19,6 @@ __pycache__/
 # Codex용 MSW 스킬·훅 (config.toml에 MSW MCP 인증 토큰이 들어 있다)
 content/.agents/
 content/.codex/
+
+# Node.js 패키지
+node_modules/

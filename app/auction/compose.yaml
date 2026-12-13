@@ -1,0 +1,34 @@
+# 거래 서버가 쓰는 PostgreSQL과 Redis.
+# docker compose --env-file ../.env up -d --wait
+# 비밀번호는 app/.env의 AUCTION_DB_PASSWORD를 쓴다. 포트는 이 PC 안에서만 연다.
+name: auction
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: auction
+      POSTGRES_PASSWORD: ${AUCTION_DB_PASSWORD:?app/.env에 AUCTION_DB_PASSWORD가 없다}
+      POSTGRES_DB: auction
+    ports:
+      - "127.0.0.1:5433:5432"  # 이 PC의 5432는 Windows에 설치된 PostgreSQL이 쓴다
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auction -d auction"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:
