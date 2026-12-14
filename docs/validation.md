@@ -15,6 +15,7 @@
 | [13 · 부분 판매와 재고](validation/13-stack-trades.md) | 100개에 100명이 3개씩 요청했을 때 33건만 결제되고 1개가 남았다. |
 | [14 · MSW DataStorage와 외부 거래 API](validation/14-auction-storage.md) | 같은 매물에 8개 요청을 보냈다. 두 경로 모두 6건을 처리하고 2건은 잔량 부족으로 거절했다. |
 | [15 · 같은 경매장 UI에서 두 저장 방식 비교](validation/15-auction-parity.md) | 지갑을 공유하는 동시 주문과 재시작 후 재요청을 검증했다. 각 경로에서 13건이 체결되고 장부 40건이 기록됐다. |
+| [16 · DataStorage의 트랜잭션과 동시 변경](validation/16-datastorage-isolation.md) | 단일 키 조건부 갱신은 오래된 값을 거절했다. 두 키를 함께 저장할 때는 이전 버전명을 다시 써도 최신 값이 변경됐다. |
 
 ## MSW 통신
 
