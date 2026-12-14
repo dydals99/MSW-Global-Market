@@ -22,6 +22,7 @@ MSW 클라이언트 → MSW 서버 스크립트 → 공유 HTTPS 주소 → 로�
 | `src/app.ts`, `src/server.ts` | HTTP API(Fastify). 1분마다 기간이 지난 매물을 닫는다 |
 | `src/audit.ts` | 정합성 검사. 메소 총량, 유저별 장부, 아이템 위치를 DB 전체에서 따진다 |
 | `test/trade.test.ts` | 실행마다 새 PostgreSQL 테스트 DB를 만들고 종료할 때 정리한다 |
+| `src/verify_instances.ts` | 두 API 프로세스와 임시 DB에서 [거래 중단과 재요청](../../docs/validation/19-auction-shared.md)을 검증한다. `node src/verify_instances.ts`로 실행한다. |
 
 ## 데이터 설계
 

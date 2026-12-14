@@ -1,0 +1,263 @@
+@Logic
+script AuctionSharedStorage extends Logic
+	-- Maker 실험용. 공통 메모리가 없는 실행 공간들이 저장소의 조건부 쓰기로 구매를 확정한다.
+	-- 16개 키는 각 그룹의 마지막 커밋을 가리킨다. 0은 빈 기록, !id는 확정 대기 상태다.
+	@ExecSpace("ServerOnly")
+	method any Store()
+		return _DataStorageService:GetGlobalDataStorage("AuctionSharedV3")
+	end
+
+	@ExecSpace("ServerOnly")
+	method any Info(string market, string suffix)
+		return DataStorageKeyInfo(market..suffix,"",market)
+	end
+
+	@ExecSpace("ServerOnly")
+	method string NewMarket()
+		if not Environment:IsMakerPlay() then return "" end
+		local market = "v3".._UtilLogic:NewGuid()
+		local rows = {}
+		for i=1,16 do rows[self:Info(market,"s"..i)] = "0" end
+		if self:Store():TransactSetByInfoAndWait(rows) ~= 0 then return "" end
+		return market
+	end
+
+	@ExecSpace("ServerOnly")
+	method integer Bucket(string value)
+		local hash = 0
+		for i=1,#value do hash = (hash*31 + string.byte(value,i)) % 16 end
+		return hash+1
+	end
+
+	@ExecSpace("ServerOnly")
+	method boolean Replace(string market, string key, string expected, string value)
+		local rc = self:Store():UpdateByInfoAndWait(self:Info(market,key),expected,value)
+		if rc ~= 0 and rc ~= 2000000 then error("auction CAS "..rc) end
+		return rc == 0
+	end
+
+	@ExecSpace("ServerOnly")
+	method string Fetch(string market, string id)
+		local rc, raw = self:Store():GetAndWait(market..id)
+		if rc ~= 0 or not raw then error("auction missing record") end
+		return raw
+	end
+
+	@ExecSpace("ServerOnly")
+	method void Release(string market, string id, table prev, boolean committed)
+		for slot,old in pairs(prev) do
+			self:Replace(market,slot,"!"..id,committed and id or old)
+		end
+	end
+
+	@ExecSpace("ServerOnly")
+	method void Recover(string market, string id)
+		-- 소유자가 멈췄다면 거래 자체를 먼저 취소한다. 늦게 돌아온 소유자는 더 이상 확정할 수 없다.
+		local raw = self:Fetch(market,id)
+		local status = string.sub(raw,1,1)
+		local body = string.sub(raw,2)
+		local tx = _HttpService:JSONDecode(body)
+		if status == "P" then
+			if DateTime.UtcNow.Elapsed < tx.untilMs then return end
+			if not self:Replace(market,id,raw,"X"..body) then return end
+			status = "X"
+		end
+		if status ~= "C" and status ~= "X" then error("auction status") end
+		self:Release(market,id,tx.prev,status=="C")
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Batch(string market, table keys)
+		local rc,pages = self:Store():BatchGetAndWait(keys)
+		if rc ~= 0 then error("auction batch read") end
+		local values = {}
+		while true do
+			for _,row in pairs(pages:GetCurrentPageDatas()) do
+				values[string.sub(row.KeyInfo.Key,#market+1)] = row.Value
+			end
+			if pages.IsLastPage then break end
+			if pages:LoadNextPageAndWait() ~= 0 then error("auction batch page") end
+			pages:MoveToNextPageAndWait()
+		end
+		return values
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Heads(string market)
+		local keys = {}
+		for i=1,16 do keys[i] = market.."s"..i end
+		local values = self:Batch(market,keys)
+		local busy = {}
+		for _,v in pairs(values) do
+			if string.sub(v,1,1) == "!" then busy[string.sub(v,2)] = true end
+		end
+		for i=1,16 do if not values["s"..i] then error("auction market missing") end end
+		if next(busy) then
+			for id,_ in pairs(busy) do self:Recover(market,id) end
+			return {}
+		end
+		return values
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Snapshot(string market)
+		-- 일괄 조회 자체의 격리 수준을 가정하지 않는다. 진행 중인 거래가 없고 두 번 연속 같은 버전일 때 읽는다.
+		local old = {}
+		for attempt=1,100 do
+			local heads = self:Heads(market)
+			local same = next(heads) ~= nil
+			for k,v in pairs(heads) do
+				if old[k] ~= v then same = false end
+			end
+			if same then return heads end
+			old = heads
+			if not next(heads) then wait(0.03) end
+		end
+		error("auction read contention")
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Apply(table ctx, table tx)
+		local e = tx.event
+		-- 재생 순서가 바뀔 수 있는 독립 거래에 다른 사용자의 만료 시각을 적용하지 않는다.
+		for _,l in ipairs(ctx.state.listings) do
+			if (l.sellerId == e.playerId or l.id == e.listingId) and l.status == "active" and l.expiresAt <= e.at then
+				l.status = "expired"
+				l.closedAt = l.expiresAt
+			end
+		end
+		-- 한 명 입장 시 최대 5개 지급. 동시에 다른 그룹에서 발급한 번호와 겹치지 않게 한다.
+		ctx.serial = tx.seq*8
+		ctx.lastId = tx.seq-1
+		local work = _AuctionSplitStorage:Stage(ctx,e)
+		local result = _AuctionTrades:Apply(work,e)
+		if result.ok and not result.replayed then
+			local data = {playerId=e.playerId,claims={}}
+			if e.op=="claim" then
+				for _,l in ipairs(work.listings) do table.insert(data.claims,l.id) end
+			end
+			if e.requestId then data.request = work.requests[e.requestId] end
+			_AuctionSplitStorage:Publish(ctx,work,e,data)
+		end
+		return result
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Read(string market, table cache)
+		local heads = self:Snapshot(market)
+		local pending,seen,records = {},{},{}
+		for _,id in pairs(heads) do table.insert(pending,id) end
+		while #pending > 0 do
+			local layer, keys = {}, {}
+			while #pending > 0 and #keys < 16 do
+				local id = table.remove(pending)
+				if id ~= "0" and not seen[id] then
+					seen[id] = true
+					table.insert(layer,id)
+					if not cache[id] then table.insert(keys,market..id) end
+				end
+			end
+			local rows = {}
+			if #keys > 0 then rows = self:Batch(market,keys) end
+			for _,id in ipairs(layer) do
+				if not cache[id] then
+					local raw = rows[id]
+					if not raw then error("auction history missing") end
+					if string.sub(raw,1,1) ~= "C" then error("uncommitted auction record") end
+					cache[id] = _HttpService:JSONDecode(string.sub(raw,2))
+				end
+				local tx = cache[id]
+				table.insert(records,tx)
+				for _,previous in pairs(tx.prev) do table.insert(pending,previous) end
+			end
+		end
+		table.sort(records,function(a,b) return a.seq < b.seq end)
+		local ctx = {state=_AuctionTrades:NewState(),byId={},heads=heads,clock=0,at=0}
+		for _,tx in ipairs(records) do
+			local result = self:Apply(ctx,tx)
+			if not result.ok or result.replayed then error("auction replay mismatch") end
+			ctx.clock = math.max(ctx.clock,tx.seq//16)
+			ctx.at = math.max(ctx.at,tx.event.at)
+		end
+		return ctx
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Plan(table ctx, table e)
+		local owner = self:Bucket("u"..e.playerId)
+		local slots = {[owner]=true}
+		local l = ctx.byId[e.listingId]
+		if l then slots[self:Bucket("u"..l.sellerId)] = true end
+		if e.requestId then slots[self:Bucket("r"..e.requestId)] = true end
+		local prev = {}
+		for i,_ in pairs(slots) do prev["s"..i] = ctx.heads["s"..i] end
+		e.at = math.max(ctx.at,_AuctionStorage:Now())
+		return {seq=(ctx.clock+1)*16+owner-1,event=e,prev=prev,untilMs=DateTime.UtcNow.Elapsed+2000}
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Prepare(string market, table tx)
+		-- 요청 ID는 중복 결제 확인에, 새 GUID는 이번 확정 시도에만 사용한다.
+		local id = "t".._UtilLogic:NewGuid()
+		local body = _HttpService:JSONEncode(tx)
+		local rc = self:Store():SetByInfoAndWait(self:Info(market,id),"P"..body)
+		if rc ~= 0 then error("auction prepare") end
+		for i=1,16 do
+			local slot = "s"..i
+			if tx.prev[slot] and not self:Replace(market,slot,tx.prev[slot],"!"..id) then
+				self:Replace(market,id,"P"..body,"X"..body)
+				self:Release(market,id,tx.prev,false)
+				return {}
+			end
+		end
+		return {id=id,body=body}
+	end
+
+	@ExecSpace("ServerOnly")
+	method boolean Confirm(string market, table pending)
+		-- 이 CAS가 한 거래의 유일한 확정 시점이다. 중단 복구의 P→X와 동시에 성공할 수 없다.
+		return self:Replace(market,pending.id,"P"..pending.body,"C"..pending.body)
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Execute(string market, string path, table p, table cache)
+		local failure = {ok=false,code="CONNECTION_FAILED"}
+		if not Environment:IsMakerPlay() or not string.match(market,"^v3%x+$") or #market~=34 then return failure end
+		_AuctionMarket:Load()
+		if not _AuctionMarket.loaded then return failure end
+		for attempt=1,12 do
+			local ctx = self:Read(market,cache)
+			local e = _AuctionStorage:Command(path,p,_AuctionStorage:Now())
+			if e.op == "invalid" then return {ok=false,code="BAD_REQUEST"} end
+			if not e.op then
+				_AuctionTrades:Expire(ctx.state,_AuctionStorage:Now())
+				return _AuctionViews:Response(ctx.state,path,p,{ok=true})
+			end
+			local old = ctx.state.users[e.playerId]
+			local tx = self:Plan(ctx,e)
+			local result = self:Apply(ctx,tx)
+			local unchanged = (e.op=="enter" and old and old.name==e.name)
+				or (e.op=="wish" and old and #old.wishes==#ctx.state.users[e.playerId].wishes)
+			if not result.ok or result.replayed or unchanged then
+				return _AuctionViews:Response(ctx.state,path,p,result)
+			end
+			local prepared = self:Prepare(market,tx)
+			if prepared.id then
+				local committed = self:Confirm(market,prepared)
+				self:Release(market,prepared.id,tx.prev,committed)
+				if committed then
+					cache[prepared.id] = tx
+					log("[VRF] Shared commit "..e.op.." attempt="..attempt)
+					return _AuctionViews:Response(ctx.state,path,p,result)
+				end
+			end
+		end
+		return failure
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Request(string market, string path, table p)
+		if not self._T.cache then self._T.cache = {} end
+		return self:Execute(market,path,p,self._T.cache)
+	end
+end

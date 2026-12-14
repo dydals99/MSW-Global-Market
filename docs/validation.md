@@ -18,6 +18,7 @@
 | [16 · DataStorage의 트랜잭션과 동시 변경](validation/16-datastorage-isolation.md) | 단일 키 조건부 갱신은 오래된 값을 거절했다. 두 키를 함께 저장할 때는 이전 버전명을 다시 써도 최신 값이 변경됐다. |
 | [17 · DataStorage V2와 PostgreSQL](validation/17-auction-split-storage.md) | 지갑과 매물을 분리한 V2에서 독립 주문 두 건이 대기 없이 진행됐다. 두 방식 모두 체결 13건과 장부 40건이 일치했다. |
 | [18 · 독립된 두 메모리 상태에서 V2 이중 판매 재현](validation/18-auction-stale.md) | 한 장비에 결제가 두 번 성공했다. 두 지갑에서 2억 메소가 빠졌지만 장부에는 1억 메소만 남았다. |
+| [19 · DataStorage V3와 PostgreSQL의 거래 복구](validation/19-auction-shared.md) | 독립된 캐시 두 개와 거래 API 두 프로세스에서 확정 전후의 중단을 시험했다. 경로별로 체결 5건과 장부 14건이 일치했다. |
 
 ## MSW 통신
 

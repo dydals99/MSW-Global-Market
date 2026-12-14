@@ -102,7 +102,9 @@ Claude Code와 Codex를 사용해 구현과 테스트 초안을 작성하고, �
 
 ## 기능별 검증 기록
 
-[소비 아이템의 분할 판매와 수령](docs/validation/13-stack-trades.md)을 구현한 뒤 외부 서버를 계속 운영할 이유가 있는지 확인했습니다. [MSW DataStorage의 동시 변경 방식](docs/validation/16-datastorage-isolation.md)을 조사하고 지갑과 매물을 별도 키로 분리했습니다. [같은 경매장 화면에서 V2와 PostgreSQL을 비교](docs/validation/17-auction-split-storage.md)한 결과, 단일 Maker 서버에서 두 방식 모두 잔액 초과와 중복 결제를 막았습니다. 여러 서버가 거래할 때 DB에서 동시 변경을 제어하고 장부를 대조할 수 있도록 PostgreSQL을 기본값으로 유지했습니다.
+[소비 아이템의 분할 판매와 수령](docs/validation/13-stack-trades.md)을 구현한 뒤 외부 서버를 계속 운영할 이유가 있는지 확인했습니다. [MSW DataStorage의 동시 변경 방식](docs/validation/16-datastorage-isolation.md)을 조사하고 지갑과 매물을 별도 키로 분리했습니다. [같은 경매장 화면에서 V2와 PostgreSQL을 비교](docs/validation/17-auction-split-storage.md)한 결과, 단일 Maker 서버에서 두 방식 모두 잔액 초과와 중복 결제를 막았습니다.
+
+이후 [서로 다른 메모리 상태에 같은 매물을 남겨 두고](docs/validation/18-auction-stale.md) 주문하자 장비 한 개에 2억 메소가 차감됐지만 장부에는 1억만 기록됐습니다. [DataStorage V3와 PostgreSQL의 복구 실험](docs/validation/19-auction-shared.md)에서는 두 방식 모두 중복 결제를 막았습니다. PostgreSQL에서는 거래 서버 프로세스 두 개로 실험하고, 한쪽을 커밋 직전과 직후에 각각 종료했습니다. 거래 확정과 중단 복구를 DB 트랜잭션으로 처리할 수 있어 외부 서버를 기본값으로 유지했습니다.
 
 | <sub>분야</sub> | <sub>실험과 결과</sub> |
 | --- | --- |

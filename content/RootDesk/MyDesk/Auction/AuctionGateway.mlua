@@ -95,6 +95,9 @@ script AuctionGateway extends Logic
 		local ok, result = pcall(function()
 			if self.storageKey ~= "" then
 				if not Environment:IsMakerPlay() then return nil end
+				if string.sub(self.storageKey, 1, 2) == "v3" then
+					return _AuctionSharedStorage:Request(self.storageKey, path, payload)
+				end
 				if string.sub(self.storageKey, 1, 2) == "v2" then
 					return _AuctionSplitStorage:Request(self.storageKey, path, payload)
 				end
