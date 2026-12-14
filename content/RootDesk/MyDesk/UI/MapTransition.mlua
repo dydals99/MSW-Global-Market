@@ -1,0 +1,11 @@
+@Logic
+script MapTransition extends Logic
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		-- 맵 교체는 엔진에 맡기고 도착 화면을 조금 더 천천히 밝힌다.
+		_ScreenTransitionService:SetFadeOutTime(0.35)
+		_ScreenTransitionService:SetFadeInTime(0.5)
+		_ScreenTransitionService:SetFadeInOutEnable(true)
+		log("[VRF] MapTransition enabled")
+	end
+end
