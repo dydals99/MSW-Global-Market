@@ -4,6 +4,7 @@ local config = _DataService:GetTable("AuctionConfig")
 if config:FindRow("key","url"):GetItem("value") ~= "http://127.0.0.1:18792" then return end
 local gateway = _AuctionGateway
 local storage = _AuctionStorage
+local split = false
 if gateway.storageKey ~= "" then return end
 local key = ""
 local mode = "PG"
@@ -12,11 +13,32 @@ local function check(value, label)
     if not value then error(label) end
 end
 
+local function cleanSplit()
+    local keys = {}
+    for k,_ in pairs(storage:Rows(key)) do
+        check(string.sub(k,1,#key) == key,"isolated key")
+        table.insert(keys,k)
+    end
+    local ds = storage:Store()
+    local code = 0
+    for first=1,#keys,100 do
+        local part = {}
+        for i=first,math.min(first+99,#keys) do table.insert(part,keys[i]) end
+        code = ds:BatchDeleteAndWait(part)
+        check(code==0,"cleanup batch")
+    end
+    local remaining = storage:Rows(key)
+    log("[Parity] cleanup=" .. code .. " keys=" .. #keys)
+    check(code == 0 and next(remaining)==nil,"cleanup")
+    if storage._T.markets then storage._T.markets[key]=nil end
+end
+
 local function clean()
     if done then return end
     done = true
     gateway.storageKey = ""
     if key ~= "" then
+        if split then return cleanSplit() end
         local ds = storage:Store()
         local rc, raw = ds:GetAndWait(key)
         check(rc == 0 and raw, "cleanup read")
@@ -76,6 +98,16 @@ local function expire()
     -- 두 시험 시장에서 이 매물 하나만 7일이 지난 상태로 만든다.
     if mode == "PG" then
         call("expiry","test/expire")
+    elseif split then
+        local ds = storage:Store()
+        local info = DataStorageKeyInfo(key.."l"..id,"",key)
+        local rc, raw = ds:GetAndWait(info.Key)
+        check(rc==0,"expiry read")
+        local l = _HttpService:JSONDecode(raw)
+        check(l.sellerId=="expiry","expiry target")
+        l.expiresAt = l.expiresAt - 604801
+        check(ds:SetByInfoAndWait(info,_HttpService:JSONEncode(l))==0,"expiry clock")
+        storage._T.markets[key]=nil
     else
         local ds = storage:Store()
         local rc, raw = ds:GetAndWait(key)
@@ -120,6 +152,7 @@ local function common()
     local retry = {listingId=id,qty=5}
     -- 버린 응답의 요청 ID로 재시도한다. MSW 메모리 캐시도 비운다.
     call("b","listings/buy",retry)
+    if split and mode=="DS" then storage._T.markets[key]=nil end
     storage._T.archive = nil
     storage._T.view = nil
     local again = call("b","listings/buy",retry)
@@ -210,6 +243,13 @@ local function market(finish)
         list("market",seller.items[3],1,120+10*i)
     end
     local q = {tab="consume",name="Power Elixir",minPrice=130,maxPrice=200,pageSize=6,page=1}
+    if split and mode=="DS" then
+        storage._T.markets[key]=nil
+        local before=DateTime.UtcNow.Elapsed
+        local restored=call("b","search",{query=q})
+        check(restored.total==8 and #restored.listings==6,"restore and search")
+        log("[Parity] V2 restoreAndSearchMs="..(DateTime.UtcNow.Elapsed-before))
+    end
     local times = {}
     for i=0,10 do
         local start = DateTime.UtcNow.Elapsed
@@ -235,6 +275,7 @@ local function market(finish)
             call("r1","listings/buy",last)
             storage._T.archive=nil
             storage._T.view=nil
+            if split and mode=="DS" then storage._T.markets[key]=nil end
             check(call("r1","listings/buy",last).replayed,"final retry")
             local units=0
             for i=1,8 do units=units+claim("r"..i).inventory.items[3].qty-30 end
@@ -250,11 +291,16 @@ end
 local function verifyLedger()
     storage._T.archive=nil
     storage._T.view=nil
-    local rc,raw=storage:Store():GetAndWait(key)
-    check(rc==0,"restart")
-    local pages=storage:ReadPages(raw)
-    check(#pages>1,"archived pages")
-    local state=storage:Restore(pages,storage:Now())
+    local state=nil
+    if split then
+        state=storage:Load(key).state
+    else
+        local rc,raw=storage:Store():GetAndWait(key)
+        check(rc==0,"restart")
+        local pages=storage:ReadPages(raw)
+        check(#pages>1,"archived pages")
+        state=storage:Restore(pages,storage:Now())
+    end
     local balances={}
     for _,entry in ipairs(state.ledger) do
         local id=entry.playerId
@@ -326,6 +372,11 @@ end
 _TimerService:SetTimerOnce(function()
     run(function()
         local mark=call("s","test/checkpoint")
+        split=mark.split
+        if split then
+            storage=_AuctionSplitStorage
+            log("[Parity] V2")
+        end
         if mark.marketKey=="" then
             local first=mark.dsFirst and "DS" or "PG"
             local second=mark.dsFirst and "PG" or "DS"

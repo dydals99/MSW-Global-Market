@@ -102,7 +102,7 @@ Claude Code와 Codex를 사용해 구현과 테스트 초안을 작성하고, �
 
 ## 기능별 검증 기록
 
-[소비 아이템의 분할 판매와 수령](docs/validation/13-stack-trades.md)을 구현한 뒤, 외부 거래 서버가 꼭 필요한지 확인했습니다. [첫 실험](docs/validation/14-auction-storage.md)은 한 매물 안에서만 지갑을 사용했습니다. 이후 Maker의 [같은 경매장 화면에 두 저장 방식을 연결](docs/validation/15-auction-parity.md)하고 여러 매물이 하나의 지갑을 공유할 때의 결제와 재접속 후 중복 요청을 비교했습니다.
+[소비 아이템의 분할 판매와 수령](docs/validation/13-stack-trades.md)을 구현한 뒤 외부 서버를 계속 운영할 이유가 있는지 확인했습니다. [MSW DataStorage의 동시 변경 방식](docs/validation/16-datastorage-isolation.md)을 조사하고 지갑과 매물을 별도 키로 분리했습니다. [같은 경매장 화면에서 V2와 PostgreSQL을 비교](docs/validation/17-auction-split-storage.md)한 결과, 단일 Maker 서버에서 두 방식 모두 잔액 초과와 중복 결제를 막았습니다. 여러 서버가 거래할 때 DB에서 동시 변경을 제어하고 장부를 대조할 수 있도록 PostgreSQL을 기본값으로 유지했습니다.
 
 | <sub>분야</sub> | <sub>실험과 결과</sub> |
 | --- | --- |

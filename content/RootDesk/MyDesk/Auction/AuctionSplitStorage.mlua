@@ -1,0 +1,272 @@
+@Logic
+script AuctionSplitStorage extends Logic
+	-- Maker의 서버 실행 공간 하나가 한 시장을 소유한다. 잠금은 다른 인스턴스에 전파되지 않는다.
+	@ExecSpace("ServerOnly")
+	method any Store()
+		return _DataStorageService:GetGlobalDataStorage("AuctionSplitV2")
+	end
+
+	@ExecSpace("ServerOnly")
+	method string NewMarket()
+		if not Environment:IsMakerPlay() then return "" end
+		local key = "v2" .. _UtilLogic:NewGuid()
+		local code = self:Store():SetByInfoAndWait(DataStorageKeyInfo(key,"",key),"2")
+		if code ~= 0 then return "" end
+		return key
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Rows(string key)
+		local rc, pages = self:Store():GetPagesAndWait(key)
+		if rc ~= 0 then error("auction page read") end
+		local rows = {}
+		while true do
+			for _, row in pairs(pages:GetCurrentPageDatas()) do
+				local id = row.KeyInfo.Key
+				if string.sub(id,1,#key) ~= key then error("auction market mismatch") end
+				rows[id] = row.Value
+			end
+			if pages.IsLastPage then break end
+			if pages:LoadNextPageAndWait() ~= 0 then error("auction pagination") end
+			pages:MoveToNextPageAndWait()
+		end
+		return rows
+	end
+
+	@ExecSpace("ServerOnly")
+	method void MarkClaims(table ctx, table tx)
+		for _, id in ipairs(tx.claims or {}) do
+			local l = ctx.byId[id]
+			if l.sellerId == tx.playerId then
+				l.sellerClaimed = true
+			elseif l.buyerId == tx.playerId then
+				l.buyerClaimed = true
+			else
+				error("auction claim owner")
+			end
+		end
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Load(string key)
+		local rows = self:Rows(key)
+		if rows[key] ~= "2" then error("missing auction market") end
+		local state = _AuctionTrades:NewState()
+		local ctx = {key=key, state=state, byId={}, locks={}, serial=0, lastId=0, seq=0, active=0}
+		local history = {}
+		local restoreItem = function(item)
+			item.potential = item.potential or {}
+			item.addPotential = item.addPotential or {}
+			ctx.serial = math.max(ctx.serial,item.id)
+		end
+		for name, raw in pairs(rows) do
+			local kind = string.sub(name,#key+1,#key+1)
+			local id = string.sub(name,#key+2)
+			if kind == "u" then
+				local user = _HttpService:JSONDecode(raw)
+				user.items = user.items or {}
+				user.wishes = user.wishes or {}
+				for _, item in ipairs(user.items) do restoreItem(item) end
+				state.users[id] = user
+			elseif kind == "l" then
+				local l = _HttpService:JSONDecode(raw)
+				restoreItem(l.item)
+				ctx.lastId = math.max(ctx.lastId,l.id)
+				ctx.byId[l.id] = l
+				table.insert(state.listings,l)
+			elseif kind == "t" then
+				table.insert(history,_HttpService:JSONDecode(raw))
+			end
+		end
+		table.sort(state.listings,function(a,b) return a.id < b.id end)
+		table.sort(history,function(a,b) return a.seq < b.seq end)
+		for _, tx in ipairs(history) do
+			ctx.seq = tx.seq
+			if tx.requestId then
+				local old = tx.request
+				if old.op == "claim" then old.result.items = old.result.items or {} end
+				state.requests[tx.requestId] = old
+			end
+			self:MarkClaims(ctx,tx)
+			for _, entry in ipairs(tx.ledger or {}) do table.insert(state.ledger,entry) end
+		end
+		_AuctionTrades:Expire(state,_AuctionStorage:Now())
+		log("[VRF] Split loaded listings=" .. #state.listings .. " ledger=" .. #state.ledger)
+		return ctx
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Context(string key)
+		if not self._T.markets then self._T.markets = {} end
+		local markets = self._T.markets
+		-- 첫 조회가 다른 요청과 겹쳐도 동일한 잠금 표를 사용한다.
+		while markets[key] and markets[key].loading do wait(0.01) end
+		if not markets[key] then
+			markets[key] = {loading=true}
+			local ok, value = pcall(function() return self:Load(key) end)
+			if not ok then
+				markets[key] = nil
+				error(value)
+			end
+			markets[key] = value
+		end
+		return markets[key]
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Copy(table src, boolean compact)
+		-- JSONEncode가 빈 배열과 빈 객체를 구분할 수 없어 저장할 때 빈 필드는 뺀다.
+		local out = {}
+		for k,v in pairs(src) do
+			if type(v) == "table" then
+				if not compact or next(v) ~= nil then out[k] = self:Copy(v,compact) end
+			else
+				out[k] = v
+			end
+		end
+		return out
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Stage(table ctx, table e)
+		-- 대기 중인 거래의 변경이 조회에 보이지 않도록 관련 데이터만 복제한다.
+		local work = _AuctionTrades:NewState()
+		work.serial = ctx.serial
+		work.freshId = ctx.lastId + 1
+		local user = ctx.state.users[e.playerId]
+		if user then work.users[e.playerId] = self:Copy(user,false) end
+		if e.requestId then work.requests[e.requestId] = ctx.state.requests[e.requestId] end
+		if e.op == "claim" then
+			for _, l in ipairs(ctx.state.listings) do
+				if l.status ~= "active" and (not e.listingId or l.id == e.listingId)
+					and ((l.sellerId == e.playerId and not l.sellerClaimed)
+					or (l.buyerId == e.playerId and not l.buyerClaimed)) then
+					table.insert(work.listings,self:Copy(l,false))
+				end
+			end
+		elseif e.listingId and ctx.byId[e.listingId] then
+			work.listings[e.listingId] = self:Copy(ctx.byId[e.listingId],false)
+		end
+		return work
+	end
+
+	@ExecSpace("ServerOnly")
+	method void Publish(table ctx, table work, table e, table tx)
+		local state = ctx.state
+		if e.op == "claim" then
+			-- 양쪽이 동시에 수령해도 각자의 수령 표시만 합친다.
+			self:MarkClaims(ctx,tx)
+		elseif e.op ~= "wish" then
+			for id,l in pairs(work.listings) do
+				local old = ctx.byId[id]
+				if old then
+					for k,v in pairs(l) do old[k] = v end
+				else
+					ctx.byId[id] = l
+					local index = #state.listings + 1
+					while index > 1 and state.listings[index-1].id > id do index = index-1 end
+					table.insert(state.listings,index,l)
+				end
+			end
+		end
+		state.users[e.playerId] = work.users[e.playerId]
+		if e.requestId then state.requests[e.requestId] = tx.request end
+		for _, entry in ipairs(work.ledger) do table.insert(state.ledger,entry) end
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Commit(table ctx, table e)
+		e.at = _AuctionStorage:Now()
+		_AuctionTrades:Expire(ctx.state,e.at)
+		local work = self:Stage(ctx,e)
+		local before = ctx.state.users[e.playerId]
+		local result = _AuctionTrades:Apply(work,e)
+		if not result.ok or result.replayed then return result end
+		local user = work.users[e.playerId]
+		if e.op == "enter" and before and user.name == before.name then return result end
+		if e.op == "wish" and #before.wishes == #user.wishes then return result end
+
+		-- 저장 요청에서 양보하기 전에 인스턴스, 매물 및 장부 순번을 예약한다.
+		ctx.serial = work.serial
+		ctx.seq = ctx.seq + 1
+		local tx = {seq=ctx.seq,playerId=e.playerId,ledger=work.ledger,claims={}}
+		local changes = {}
+		local put = function(suffix,value)
+			local raw = _HttpService:JSONEncode(self:Copy(value,true))
+			local info = DataStorageKeyInfo(ctx.key..suffix,"",ctx.key)
+			changes[info] = raw
+		end
+		if e.op ~= "cancel" then put("u"..e.playerId,user) end
+		if e.op == "claim" then
+			for _, l in ipairs(work.listings) do table.insert(tx.claims,l.id) end
+		elseif e.op ~= "wish" then
+			for id,l in pairs(work.listings) do
+				ctx.lastId = math.max(ctx.lastId,id)
+				put("l"..id,l)
+			end
+		end
+		if e.requestId then
+			tx.requestId = e.requestId
+			tx.request = work.requests[e.requestId]
+		end
+		if e.requestId or #work.ledger > 0 then put("t"..ctx.seq,tx) end
+
+		-- 지갑, 매물, 체결, 요청 결과와 장부를 한 번에 확정한다.
+		local rc = self:Store():TransactSetByInfoAndWait(changes)
+		if rc ~= 0 then error("auction transaction "..tostring(rc)) end
+		self:Publish(ctx,work,e,tx)
+		return self:Copy(result,false)
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Request(string key, string path, table p)
+		local failure = {ok=false,code="CONNECTION_FAILED"}
+		if not Environment:IsMakerPlay() or not string.match(key,"^v2%x+$") or #key ~= 34 then return failure end
+		_AuctionMarket:Load()
+		if not _AuctionMarket.loaded then return failure end
+		local ctx = self:Context(key)
+		if ctx.failed then return failure end
+		local e = _AuctionStorage:Command(path,p,_AuctionStorage:Now())
+		if e.op == "invalid" then return {ok=false,code="BAD_REQUEST"} end
+		if not e.op then
+			_AuctionTrades:Expire(ctx.state,_AuctionStorage:Now())
+			return _AuctionViews:Response(ctx.state,path,p,{ok=true})
+		end
+
+		local keys = {"u"..e.playerId}
+		if e.requestId then table.insert(keys,"r"..e.requestId) end
+		if e.op == "buy" or e.op == "cancel" then table.insert(keys,"l"..tostring(math.tointeger(e.listingId))) end
+		local busy = function()
+			for _, k in ipairs(keys) do
+				if ctx.locks[k] then return true end
+			end
+			return false
+		end
+		-- 검사와 획득 사이에 실행을 양보하지 않는다. 한 개만 잡고 기다리지 않는다.
+		local waited = false
+		local deadline = DateTime.UtcNow.Elapsed + 10000
+		while busy() do
+			if DateTime.UtcNow.Elapsed >= deadline then return failure end
+			waited = true
+			wait(0.01)
+		end
+		if ctx.failed then return failure end
+		for _, k in ipairs(keys) do ctx.locks[k] = true end
+		ctx.active = ctx.active + 1
+		local concurrent = ctx.active
+		local ok, result = pcall(function() return self:Commit(ctx,e) end)
+		ctx.active = ctx.active - 1
+		for _, k in ipairs(keys) do ctx.locks[k] = nil end
+		if not ok then
+			-- 응답을 받지 못한 저장의 성공 여부를 추측하지 않는다. 진행 중인 쓰기 종료 후 다시 로드한다.
+			ctx.failed = true
+			log_warning("[VRF] Split failed "..tostring(result))
+		end
+		if ctx.failed and ctx.active == 0 then self._T.markets[key] = nil end
+		if not ok then return failure end
+		if e.op == "buy" then
+			log("[VRF] Split buy waited="..tostring(waited).." active="..concurrent.." ok="..tostring(result.ok))
+		end
+		return _AuctionViews:Response(ctx.state,path,p,result)
+	end
+end

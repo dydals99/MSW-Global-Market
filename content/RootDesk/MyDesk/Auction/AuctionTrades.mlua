@@ -80,7 +80,7 @@ script AuctionTrades extends Logic
 					slot.qty = slot.qty - qty
 					listed = self:NewItem(state, slot.itemId, qty)
 				end
-				local id = #state.listings + 1
+				local id = state.freshId or (#state.listings + 1)
 				state.listings[id] = { id=id, sellerId=e.playerId, item=listed, qty=qty, split=0,
 					unitPrice=e.unitPrice, listedAt=e.at, expiresAt=e.at+604800, status="active", fee=0 }
 				return {ok=true, listingId=id, qty=qty}
@@ -106,9 +106,9 @@ script AuctionTrades extends Logic
 			l.qty = remaining
 			l.item.qty = remaining
 			l.split = l.split + qty
-			sale = {id=#state.listings+1, sellerId=l.sellerId, item=self:NewItem(state,l.item.itemId,qty),
+			sale = {id=state.freshId or (#state.listings+1), sellerId=l.sellerId, item=self:NewItem(state,l.item.itemId,qty),
 				qty=qty, unitPrice=l.unitPrice, source=l.id}
-			table.insert(state.listings, sale)
+			state.listings[sale.id] = sale
 		end
 		sale.status = "sold"
 		sale.closedAt = e.at

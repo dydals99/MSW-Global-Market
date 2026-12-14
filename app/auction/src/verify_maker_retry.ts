@@ -50,10 +50,16 @@ try {
         app.post("/v1/test/checkpoint", async (req) => {
           const body = req.body as { marketKey?: string };
           if (body.marketKey !== undefined) {
-            if (marketKey || !/^[a-f0-9]{32}$/i.test(body.marketKey)) return { ok: false };
+            const valid = process.argv.includes("--v2") ? /^v2[a-f0-9]{32}$/i : /^[a-f0-9]{32}$/i;
+            if (marketKey || !valid.test(body.marketKey)) return { ok: false };
             marketKey = body.marketKey;
           }
-          return { ok: true, marketKey, dsFirst: process.argv.includes("--ds-first") };
+          return {
+            ok: true,
+            marketKey,
+            dsFirst: process.argv.includes("--ds-first"),
+            split: process.argv.includes("--v2"),
+          };
         });
         app.post("/v1/test/expire", async () => {
           await pool.query(

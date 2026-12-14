@@ -1,5 +1,7 @@
 # 하나의 경매장 UI에서 MSW DataStorage와 외부 API 비교
 
+이 기록은 시장 전체의 쓰기 순서를 한 키로 관리한 V1 실험이다. [API 보장 범위](16-datastorage-isolation.md)를 확인한 뒤 [키를 분리한 V2와 PostgreSQL 비교](17-auction-split-storage.md)를 진행했다.
+
 2026-12-14 · Maker Play · [한 매물만 다룬 첫 실험](14-auction-storage.md) · [공통 시나리오](../../app/spikes/14-auction-parity/compare.lua)
 
 ## 외부 거래 서버를 계속 운영할 이유가 있을까?
