@@ -1,6 +1,6 @@
 # 기능별 검증 기록
 
-[프로젝트 소개](../README.md) · [장애 보고서](auction-incidents.md) · [통합 테스트 15개](auction-incidents.md#통합-테스트-15개) · [정합성 검사 5개](auction-incidents.md#정합성-검사-5개)
+[프로젝트 소개](../README.md) · [장애 보고서](auction-incidents.md) · [통합 테스트 25개와 정합성 검사 7개](validation/13-stack-trades.md)
 
 각 문서에는 실험 당시의 조건과 판단을 남겼습니다. 모델 선택 과정은 02~05, 공개 월드에서의 사용 결과는 09에서 확인할 수 있습니다.
 
@@ -12,6 +12,8 @@
 | <a name="10-auction-consistency-동시-구매와-재요청-정합성"></a>[10 · 동시 구매와 중복 요청](validation/10-auction-consistency.md) | 같은 매물에 구매 100건이 몰렸을 때 한 건만 결제됐다. 혼합 거래 5,000건 후 정합성 검사도 통과했다. |
 | <a name="후속-검증--sql과-인덱스-효과를-분리한-이유"></a><a name="11-auction-search-검색-인덱스와-redis-캐시"></a>[11 · 검색 인덱스와 Redis](validation/11-auction-search.md) | 매물 인덱스 2개를 유지하고 이름 GIN을 제거했다. 매물 10만 건에서 캐시 적중 시 검색 p95는 1.50~2.28ms였다. |
 | <a name="12-auction-failure-거래-서버-장애와-복구"></a>[12 · 장애 대응과 복구](validation/12-auction-failure.md) | PostgreSQL·Redis 중단, 구매 중 서버 종료, Maker 재전송을 재현했다. 네 실험 모두 복구 후 정합성 검사를 통과했다. |
+| [13 · 부분 판매와 재고](validation/13-stack-trades.md) | 100개에 100명이 3개씩 요청했을 때 33건만 결제되고 1개가 남았다. |
+| [14 · MSW DataStorage와 외부 거래 API](validation/14-auction-storage.md) | 같은 매물에 8개 요청을 보냈다. 두 경로 모두 6건을 처리하고 2건은 잔량 부족으로 거절했다. |
 
 ## MSW 통신
 

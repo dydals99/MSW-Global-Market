@@ -29,7 +29,7 @@
 2. 구매자는 이름·직업·레벨·능력치로 매물을 검색하고 찜하거나 구매합니다. 서버가 매물의 단가와 수량으로 결제액을 계산합니다.
 3. 구매자는 완료 탭에서 아이템을, 판매자는 수수료 5%를 뺀 대금을 받습니다. 취소하거나 기간이 지난 매물도 완료 탭에서 돌려받습니다.
 
-Maker에서 판매자가 소비 아이템 30개를 개당 10만 메소에 등록했습니다. [별도 플레이어의 구매 스크립트](app/auction/src/verify_msw_buyer.ts)가 300만 메소를 지불하고 30개를 수령했습니다. 판매자의 완료 탭과 실제 잔액 증가분은 모두 **285만 메소**였습니다.
+Maker에서 파워 엘릭서 30개 중 20개를 개당 10만 메소에 등록했습니다. [두 API 구매자](app/auction/src/verify_msw_buyer.ts)가 5개와 3개를 사자 판매자에게 12개가 남았습니다. 판매를 취소하고 완료 탭에서 대금 **76만 메소**와 남은 아이템을 받은 뒤 [가방에 22개가 있는지 확인](docs/validation/13-stack-trades.md)했습니다.
 
 ## 클라이언트와 서버의 역할
 
@@ -66,7 +66,7 @@ flowchart LR
     </tr>
     <tr>
       <td><sub>수령·재판매 과정에서 아이템이 중복되거나 사라짐</sub></td>
-      <td><sub><a href="app/auction/migrations/001_init.sql">아이템 인스턴스</a> 한 행의 상태를 <code>inventory → listed → pending → inventory</code>로 바꿉니다. <a href="app/auction/src/audit.ts">정합성 검사</a>가 유저별 장부와 잔액, 아이템 위치, 마지막 구매자와 소유자를 대조합니다.</sub></td>
+      <td><sub>장비는 고유 ID를 유지합니다. 소비 아이템은 <a href="app/auction/migrations/004_stack_trades.sql">부분 구매마다 수령 기록</a>을 분리하고 가방에서 다시 합칩니다. <a href="app/auction/src/audit.ts">정합성 검사</a>로 종류별 총수량과 판매 잔량, 수수료를 대조합니다.</sub></td>
     </tr>
   </tbody>
 </table>
@@ -102,6 +102,8 @@ Claude Code와 Codex를 사용해 구현과 테스트 초안을 작성하고, �
 
 ## 기능별 검증 기록
 
+최근 검증에서는 [소비 아이템의 분할 판매와 수령](docs/validation/13-stack-trades.md)을 구현하고, [MSW DataStorage와 외부 거래 API](docs/validation/14-auction-storage.md)에 같은 매물의 구매 요청을 보내 결과를 비교했습니다.
+
 | <sub>분야</sub> | <sub>실험과 결과</sub> |
 | --- | --- |
 | <sub>경매장과 거래 서버</sub> | <sub>[Maker 경매장 연동](docs/validation/msw-auction.md) · [동시 구매와 중복 요청](docs/validation/10-auction-consistency.md) · [검색 인덱스와 Redis](docs/validation/11-auction-search.md) · [장애 대응과 복구](docs/validation/12-auction-failure.md)</sub> |
@@ -128,7 +130,7 @@ node --test
 node src/verify_consistency.ts
 ```
 
-[통합 테스트 15개](docs/auction-incidents.md#통합-테스트-15개)와 [정합성 검사 5개](docs/auction-incidents.md#정합성-검사-5개)가 통과했습니다. 장애 대응 코드를 추가한 뒤 혼합 거래 5,000건을 다시 실행해 모두 성공했고 p95는 23ms였습니다. [전체 기술 검증 기록](docs/validation.md)에서 실험별 환경과 측정 방법을 확인할 수 있습니다.
+[통합 테스트 25개와 정합성 검사 7개](docs/validation/13-stack-trades.md)가 통과했습니다. 부분 거래 도입 후 혼합 거래 5,000건은 모두 성공했고 p95는 25ms였습니다. [전체 기술 검증 기록](docs/validation.md)에서 실험별 환경과 측정 방법을 확인할 수 있습니다.
 
 [검색 SQL과 인덱스 비교](docs/validation/11-auction-search.md)도 같은 창에서 `node src/verify_search_indexes.ts 10000`으로 실행할 수 있습니다. 별도 DB에 매물 1만 건을 만들어 검색 결과와 쓰기 비용을 비교하고 종료 시 DB를 삭제합니다.
 

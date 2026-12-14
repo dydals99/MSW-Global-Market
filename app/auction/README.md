@@ -21,22 +21,23 @@ MSW 클라이언트 → MSW 서버 스크립트 → 공유 HTTPS 주소 → 로�
 | `src/queries.ts` | 읽기 전용 조회(검색, 가방, 판매 중, 완료 탭, 찜목록) |
 | `src/app.ts`, `src/server.ts` | HTTP API(Fastify). 1분마다 기간이 지난 매물을 닫는다 |
 | `src/audit.ts` | 정합성 검사. 메소 총량, 유저별 장부, 아이템 위치를 DB 전체에서 따진다 |
-| `test/trade.test.ts` | 통합 테스트. 실제 PostgreSQL에 `auction_test` DB를 만들어 쓴다 |
+| `test/trade.test.ts` | 실행마다 새 PostgreSQL 테스트 DB를 만들고 종료할 때 정리한다 |
 
 ## 데이터 설계
 
-- **메소와 아이템의 원본은 이 DB다.** MSW 서버는 유저마다 따로 돌고 재시작될 수 있어, 여러 지역 유저가 같은 시장을 쓰려면 밖에 원본이 하나 있어야 한다.
-- **아이템마다 고유 id가 있다(`item_instances`).** 경매장에 올리고, 팔리고, 수령하는 동안 같은 행의 `owner_id`와 `location`(`inventory` → `listed` → `pending` → `inventory`)만 바뀐다. 아이템이 복사되거나 사라지면 행 수로 바로 드러난다.
+- **메소와 아이템의 원본은 PostgreSQL에 둔다.** 여러 매물에서 공유하는 지갑과 소유권을 트랜잭션으로 갱신하고 장부를 SQL로 대조한다. [MSW DataStorage와 비교](../../docs/validation/14-auction-storage.md)에서 확인한 범위를 따로 기록했다.
+- **장비는 개별 ID, 소비는 수량으로 추적한다.** 소비 아이템은 분할하거나 합칠 수 있어 `item_supply`의 지급 합계와 인스턴스 총수량을 종류별로 대조한다. 흡수된 행은 수량 0의 `merged`로 남긴다.
 - **메소가 움직일 때마다 `meso_ledger`에 한 줄을 남긴다.** 총량 검사가 이 표로 메소의 출처를 따진다.
 - **같은 요청은 한 번만 처리한다(`processed_requests`).** MSW는 16초 안에 응답이 없으면 같은 요청을 다시 보낸다. 요청 id를 거래와 같은 트랜잭션에 저장해, 거래가 되면 기록도 반드시 남는다.
-- 검색용 인덱스는 아직 넣지 않았다. 11-auction-search에서 전후를 잰다.
+- [검색 비용 검증](../../docs/validation/11-auction-search.md) 후 판매 중인 매물의 부분 인덱스 2개를 유지했다.
 
 ## 거래 규칙
 
 - **잠그는 순서는 언제나 매물 → 유저다.** 순서가 같으면 두 거래가 서로를 기다리며 멈추는 일(교착)이 생기지 않는다. 같은 매물에 구매가 몰리면 매물 행 잠금에서 줄을 서고, 먼저 잠근 한 명만 `active`를 본다.
 - **메소는 `meso + delta >= 0`일 때만 바꾼다.** 조건을 UPDATE 한 번에 걸어, 잔액을 읽고 빼는 사이에 다른 요청이 끼어들 틈이 없다.
 - **요청 id는 트랜잭션 맨 앞에 넣는다.** 같은 요청이 동시에 두 번 오면 두 번째는 첫 번째가 끝날 때까지 기다렸다가 그 응답을 돌려받는다. 첫 번째가 실패해 되돌려지면 두 번째가 처음부터 처리한다. 실패한 요청은 기록하지 않는다.
-- 구매하면 매물 하나를 통째로 산다(개당 가격 × 수량). 수수료는 판매 대금의 5%다.
+- 장비는 1개씩, 소비 아이템은 한 칸의 일부 또는 전체를 등록하고 구매한다. 수량 생략 시 기존처럼 전량을 사용한다. 주문량이 남은 수량보다 크면 거절한다.
+- 부분 구매는 원래 매물에 잔량을 남기고 체결별 완료 행을 추가한다. 수령할 때는 완료 행 번호(`receiptId`)를 `listingId`로 전송한다. 수수료는 누적 판매액의 5%에서 이전 수수료를 뺀다. [거래 예시와 검증](../../docs/validation/13-stack-trades.md)
 - 판 아이템, 산 아이템, 취소·만료된 아이템은 곧바로 가방에 들어가지 않고 완료 탭에서 수령한다(`pending`).
 - 처음 들어온 유저는 메소 1,000억과 시험용 아이템 5개(`InventoryUI.testItems`와 같다)를 받는다.
 
@@ -54,12 +55,12 @@ MSW 클라이언트 → MSW 서버 스크립트 → 공유 HTTPS 주소 → 로�
 | `/v1/selling` | `playerId` | `listings` |
 | `/v1/completed` | `playerId` | `records` (`side`: sell·buy, `claimable`) |
 | `/v1/wishlist`, `/v1/wishlist/set` | `playerId` (+ `listingId`, `on`) | `listingIds` |
-| `/v1/listings/create` | `requestId`, `playerId`, `instanceId`, `unitPrice` | `listingId` |
-| `/v1/listings/buy` | `requestId`, `playerId`, `listingId` | `paid`, `meso` |
+| `/v1/listings/create` | `requestId`, `playerId`, `instanceId`, `unitPrice`, 선택 `qty` | `listingId`, `qty` |
+| `/v1/listings/buy` | `requestId`, `playerId`, `listingId`, 선택 `qty` | `listingId`, `receiptId`, `qty`, `remaining`, `paid`, `meso` |
 | `/v1/listings/cancel` | `requestId`, `playerId`, `listingId` | `listingId` |
 | `/v1/claim` | `requestId`, `playerId`, `listingId`(없으면 모두) | `claimed`, `meso`, `items` |
 
-실패 코드: `SOLD_OUT`(이미 팔렸거나 닫힘), `OWN_LISTING`, `NOT_ENOUGH_MESO`, `NOT_IN_INVENTORY`, `BAD_PRICE`, `NOT_FOUND`, `NOTHING_TO_CLAIM`, `BAD_REQUEST`
+수량 범위를 벗어나면 `BAD_QTY`, 잔량이 모자라면 `NOT_ENOUGH_QTY`를 반환한다. 그 밖의 실패 코드로 `SOLD_OUT`(이미 팔렸거나 닫힘), `OWN_LISTING`, `NOT_ENOUGH_MESO`, `NOT_IN_INVENTORY`, `BAD_PRICE`, `NOT_FOUND`, `NOTHING_TO_CLAIM`, `BAD_REQUEST`가 있다.
 
 Maker는 화면에 필요한 데이터를 한 번에 받을 수 있다. `/v1/search`에 `playerId`와 `includeWishlist: true`를 보내면 찜한 번호도 돌아온다. `/v1/wishlist`에 `page`, `pageSize`를 보내면 판매 중인 찜 매물과 전체 건수를 함께 반환한다. `/v1/selling`, `/v1/listings/create`, `/v1/claim`에 `includeInventory: true`를 보내면 `inventory`에 최신 가방과 잔액이 포함된다. 판매 등록 응답에는 판매 중 목록도 포함된다.
 
@@ -77,7 +78,7 @@ Node.js 24 이상이 필요하다. TypeScript를 빌드 없이 `node`로 바로 
 
    `npm run db`는 창을 붙잡고 실행한다. WSL은 붙어 있는 프로세스가 없으면 곧 꺼지고 컨테이너도 함께 내려가므로, 개발하는 동안 이 창을 켜 둔다. 끄면 DB도 내려간다.
 
-3. 스키마와 시드 데이터를 넣는다. 매물 수를 주면 그만큼 만든다(기본 10,000).
+3. 기존 DB는 `node src/migrate.ts`만 실행한다. 아래 두 번째 명령은 **기존 데이터를 초기화**하므로 새 DB에 시험 매물을 만들 때만 사용한다.
 
    ```
    node src/migrate.ts
@@ -109,7 +110,7 @@ WSL Python 3.12를 사용할 때는 `py -3.12`를 `wsl python3`로, 실행 파�
 
 ```
 npx tsc          # 타입
-node --test      # 통합 테스트 (auction_test DB)
+node --test      # 통합 테스트 (실행마다 별도 DB)
 node src/audit.ts  # 정합성 검사 (개발용 DB)
 ```
 
