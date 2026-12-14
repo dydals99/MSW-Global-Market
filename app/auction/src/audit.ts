@@ -26,7 +26,7 @@ export async function audit(): Promise<AuditResult> {
 
   // 3. 경매장에 올라간 아이템(listed)은 열린 매물이 정확히 하나 있고, 판매자가 주인이다
   const listed = await one(`
-    SELECT count(*) FILTER (WHERE l.id IS NULL OR l.seller_id <> i.owner_id) AS broken, count(*) AS total
+    SELECT count(*) FILTER (WHERE l.id IS NULL OR l.seller_id <> i.owner_id OR l.qty<>i.qty OR l.template_id<>i.template_id) AS broken, count(*) AS total
     FROM item_instances i
     LEFT JOIN listings l ON l.instance_id = i.id AND l.status = 'active'
     WHERE i.location = 'listed'`);
@@ -38,7 +38,7 @@ export async function audit(): Promise<AuditResult> {
   // 4. 수령 대기(pending) 아이템은 그 주인이 아직 받지 않은 닫힌 매물에서 왔다
   const pending = await one(`
     SELECT count(*) AS total, count(*) FILTER (WHERE NOT EXISTS (
-      SELECT 1 FROM listings l WHERE l.instance_id = i.id AND l.status <> 'active' AND (
+      SELECT 1 FROM listings l WHERE l.instance_id = i.id AND l.qty=i.qty AND l.template_id=i.template_id AND l.status <> 'active' AND (
         l.status = 'sold' AND l.buyer_id = i.owner_id AND l.buyer_claimed_at IS NULL
         OR l.status IN ('cancelled', 'expired') AND l.seller_id = i.owner_id AND l.seller_claimed_at IS NULL))) AS broken
     FROM item_instances i WHERE i.location = 'pending'`);
@@ -54,6 +54,21 @@ export async function audit(): Promise<AuditResult> {
     ) l JOIN item_instances i ON i.id = l.instance_id
     WHERE i.owner_id IS DISTINCT FROM l.buyer_id`);
   checks.soldOwner = { ok: sold.broken === 0, detail: sold };
+
+  // 분할과 합산으로 행 수가 달라져도 종류별 지급량과 현재 총량은 같아야 한다.
+  const supply =
+    await pool.query(`WITH issued AS (SELECT template_id,sum(qty) AS n FROM item_supply GROUP BY template_id),
+    actual AS (SELECT template_id,sum(qty) AS n FROM item_instances GROUP BY template_id)
+    SELECT template_id,issued.n AS issued,actual.n AS actual FROM issued FULL JOIN actual USING(template_id)
+    WHERE issued.n IS DISTINCT FROM actual.n`);
+  checks.itemSupply = { ok: supply.rowCount === 0, detail: supply.rows.slice(0, 5) };
+  const split = await one(`WITH parts AS (
+    SELECT source_listing_id,sum(qty) qty,sum(fee) fee FROM listings WHERE source_listing_id IS NOT NULL GROUP BY source_listing_id)
+    SELECT count(*) AS broken FROM listings l LEFT JOIN parts p ON p.source_listing_id=l.id
+    WHERE l.source_listing_id IS NULL AND (l.split_qty<>coalesce(p.qty,0)
+      OR (l.split_qty>0 AND coalesce(p.fee,0)+coalesce(l.fee,0) <>
+        (l.split_qty + CASE WHEN l.status='sold' THEN l.qty ELSE 0 END)::bigint*l.unit_price/20))`);
+  checks.splitSales = { ok: split.broken === 0, detail: split };
 
   return { ok: Object.values(checks).every((c) => c.ok), checks };
 }

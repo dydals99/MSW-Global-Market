@@ -97,6 +97,8 @@ type Reply = {
   replayed?: boolean;
   total: number;
   claimed: number;
+  receiptId: number;
+  remaining: number;
 };
 async function post(path: string, body: object, expected = 200) {
   const res = await fetch(base + "/v1/" + path, {
@@ -254,6 +256,61 @@ async function crash() {
   await check(16);
 }
 
+async function partialCrash() {
+  const playerId = "partial-seller";
+  await post("enter", { playerId, name: "partial" });
+  const instanceId = (
+    await pool.query("SELECT id FROM item_instances WHERE owner_id=$1 AND template_id='item.2000005'", [playerId])
+  ).rows[0].id;
+  const created = (await post("listings/create", {
+    playerId,
+    instanceId,
+    qty: 20,
+    unitPrice: 110,
+    requestId: randomUUID(),
+  })) as Reply & { listingId: number };
+  const listingId = created.listingId;
+  const query = { query: { listingIds: [listingId] } };
+  async function stock() {
+    const found = (await post("search", query)) as Reply & { listings: { qty: number }[] };
+    return found.listings[0].qty;
+  }
+  assert.equal(await stock(), 20);
+  const first = { ...order(1), listingId, qty: 5 };
+  const second = { ...order(2), listingId, qty: 3 };
+  const sold = await post(buyPath, first);
+  assert.equal(await stock(), 15);
+  const lock = await block([listingId]);
+  const pending = Promise.allSettled([post(buyPath, second)]);
+  try {
+    await until(
+      async () =>
+        (
+          await pool.query(`SELECT 1 FROM pg_stat_activity WHERE datname=current_database()
+      AND wait_event_type='Lock' AND query LIKE 'UPDATE item_instances SET qty=qty-%'`)
+        ).rowCount === 1,
+    );
+    await kill();
+    const [result] = await pending;
+    assert.equal(result.status, "rejected");
+  } finally {
+    await lock.end();
+  }
+  await start();
+  assert.equal(await stock(), 15);
+  const replay = await post(buyPath, first);
+  assert.equal(replay.replayed, true);
+  assert.equal(replay.receiptId, sold.receiptId);
+  assert.equal((await post(buyPath, second)).remaining, 12);
+  assert.equal(await stock(), 12);
+  const counts = await pool.query(
+    `SELECT count(*) n,sum(qty) qty,sum(fee)::bigint fee FROM listings WHERE source_listing_id=$1`,
+    [listingId],
+  );
+  assert.deepEqual(counts.rows[0], { n: 2, qty: 8, fee: 44 });
+  await verify("partial crash");
+}
+
 console.log(project);
 try {
   compose("up", "-d", "--pull", "never", "--wait");
@@ -266,6 +323,7 @@ try {
   await redisOutage();
   await postgresOutage();
   await crash();
+  await partialCrash();
 } finally {
   await kill();
   await pool.end();

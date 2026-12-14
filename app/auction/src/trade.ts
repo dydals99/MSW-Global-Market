@@ -85,8 +85,10 @@ export async function enter(playerId: string, name: string) {
     if (created.rowCount === 1) {
       await changeMeso(db, playerId, rules.startingMeso, "grant", null);
       await db.query(
-        `INSERT INTO item_instances (template_id, owner_id, qty, location)
-         SELECT t, $1, q, 'inventory' FROM unnest($2::text[], $3::int[]) AS u(t, q)`,
+        `WITH granted AS (INSERT INTO item_instances (template_id, owner_id, qty, location)
+         SELECT t, $1, q, 'inventory' FROM unnest($2::text[], $3::int[]) AS u(t, q)
+         RETURNING template_id, qty)
+         INSERT INTO item_supply SELECT * FROM granted`,
         [playerId, STARTER_ITEMS.map((s) => s[0]), STARTER_ITEMS.map((s) => s[1])],
       );
     } else {
@@ -97,35 +99,61 @@ export async function enter(playerId: string, name: string) {
   });
 }
 
-export function createListing(requestId: string, playerId: string, instanceId: number, unitPrice: number) {
+function quantity(requested: number | null, available: number, max: number) {
+  const qty = requested ?? available;
+  if (!Number.isSafeInteger(qty) || qty < 1 || qty > max || available > max) throw new TradeError("BAD_QTY");
+  if (qty > available) throw new TradeError("NOT_ENOUGH_QTY");
+  return qty;
+}
+
+export function createListing(
+  requestId: string,
+  playerId: string,
+  instanceId: number,
+  unitPrice: number,
+  requested: number | null = null,
+) {
   return once(requestId, playerId, "createListing", async (db) => {
     if (!Number.isSafeInteger(unitPrice) || unitPrice <= 0 || unitPrice > rules.maxPrice) {
       throw new TradeError("BAD_PRICE");
     }
     const item = await db.query(
-      `SELECT template_id, qty, grade, add_grade FROM item_instances
-       WHERE id = $1 AND owner_id = $2 AND location = 'inventory' FOR UPDATE`,
+      `SELECT i.template_id, i.qty, i.grade, i.add_grade, t.max_stack FROM item_instances i
+       JOIN item_templates t ON t.id=i.template_id
+       WHERE i.id = $1 AND owner_id = $2 AND location = 'inventory' FOR UPDATE OF i`,
       [instanceId, playerId],
     );
     if (item.rowCount === 0) {
       throw new TradeError("NOT_IN_INVENTORY");
     }
     const i = item.rows[0];
-    await db.query("UPDATE item_instances SET location = 'listed' WHERE id = $1", [instanceId]);
+    const qty = quantity(requested, i.qty, i.max_stack);
+    let listedId = instanceId;
+    if (qty === i.qty) {
+      await db.query("UPDATE item_instances SET location = 'listed' WHERE id = $1", [instanceId]);
+    } else {
+      await db.query("UPDATE item_instances SET qty=qty-$2 WHERE id=$1", [instanceId, qty]);
+      const split = await db.query(
+        "INSERT INTO item_instances(template_id,owner_id,qty,location) VALUES($1,$2,$3,'listed') RETURNING id",
+        [i.template_id, playerId, qty],
+      );
+      listedId = split.rows[0].id;
+    }
     const l = await db.query(
       `INSERT INTO listings (instance_id, seller_id, template_id, unit_price, qty, grade, add_grade, expires_at)
        VALUES ($1, $2, $3, $4, $5, $6, $7, now() + make_interval(days => $8)) RETURNING id`,
-      [instanceId, playerId, i.template_id, unitPrice, i.qty, i.grade, i.add_grade, rules.listingDays],
+      [listedId, playerId, i.template_id, unitPrice, qty, i.grade, i.add_grade, rules.listingDays],
     );
-    return { listingId: l.rows[0].id as number };
+    return { listingId: l.rows[0].id as number, qty };
   });
 }
 
-export function buy(requestId: string, playerId: string, listingId: number) {
-  // 같은 매물에 구매가 몰리면 매물 행 잠금에서 줄을 서고, 먼저 잠근 한 명만 active를 본다.
+export function buy(requestId: string, playerId: string, listingId: number, requested: number | null = null) {
+  // 매물 행을 잠근 뒤 앞선 거래가 남긴 잔량과 상태로 구매 여부를 판단한다.
   return once(requestId, playerId, "buy", async (db) => {
     const r = await db.query(
-      "SELECT seller_id, instance_id, unit_price, qty, status, expires_at > now() AS open FROM listings WHERE id = $1 FOR UPDATE",
+      `SELECT l.*, t.max_stack, l.expires_at > clock_timestamp() AS open
+       FROM listings l JOIN item_templates t ON t.id=l.template_id WHERE l.id=$1 FOR UPDATE OF l`,
       [listingId],
     );
     const l = r.rows[0];
@@ -135,9 +163,28 @@ export function buy(requestId: string, playerId: string, listingId: number) {
     if (l.seller_id === playerId) {
       throw new TradeError("OWN_LISTING");
     }
-    const total = l.unit_price * l.qty;
+    const qty = quantity(requested, l.qty, l.max_stack);
+    const total = l.unit_price * qty;
+    // 정수 메소 단위로 누적 수수료 차액만 부과한다.
+    const cumulativeFee = (n: number) => Math.floor((l.unit_price * n * Math.round(rules.feeRate * 100)) / 100);
+    const fee = cumulativeFee(l.split_qty + qty) - cumulativeFee(l.split_qty);
+    if (qty < l.qty) {
+      // 일부만 팔리면 판매 중인 매물 번호는 그대로 두고 체결별 수령 번호를 발급한다.
+      const receipt = await db.query(
+        `WITH part AS (
+        INSERT INTO item_instances(template_id,owner_id,qty,location) VALUES($1,$2,$3,'pending') RETURNING id)
+        INSERT INTO listings(instance_id,seller_id,template_id,unit_price,qty,grade,add_grade,expires_at,
+          status,buyer_id,fee,closed_at,source_listing_id)
+        SELECT id,$4,$1,$5,$3,0,0,$6,'sold',$2,$7,now(),$8 FROM part RETURNING id`,
+        [l.template_id, playerId, qty, l.seller_id, l.unit_price, l.expires_at, fee, listingId],
+      );
+      const receiptId = receipt.rows[0].id as number;
+      const meso = await changeMeso(db, playerId, -total, "buy", receiptId);
+      await db.query("UPDATE listings SET qty=qty-$2,split_qty=split_qty+$2 WHERE id=$1", [listingId, qty]);
+      await db.query("UPDATE item_instances SET qty=qty-$2 WHERE id=$1", [l.instance_id, qty]);
+      return { listingId, receiptId, qty, remaining: l.qty - qty, paid: total, meso };
+    }
     const meso = await changeMeso(db, playerId, -total, "buy", listingId);
-    const fee = Math.floor(total * rules.feeRate);
     await db.query("UPDATE listings SET status = 'sold', buyer_id = $2, fee = $3, closed_at = now() WHERE id = $1", [
       listingId,
       playerId,
@@ -148,7 +195,7 @@ export function buy(requestId: string, playerId: string, listingId: number) {
       l.instance_id,
       playerId,
     ]);
-    return { listingId, paid: total, meso };
+    return { listingId, receiptId: listingId, qty, remaining: 0, paid: total, meso };
   });
 }
 
@@ -183,6 +230,38 @@ export async function expireDue() {
   });
 }
 
+// 같은 유저의 수령은 직렬화한다. 먼저 기존 칸을 채우고 남은 양만 원래 행으로 돌려준다.
+async function receiveItem(db: Db, playerId: string, id: number) {
+  const {
+    rows: [item],
+  } = await db.query(
+    `SELECT i.qty,i.template_id,t.max_stack FROM item_instances i
+    JOIN item_templates t ON t.id=i.template_id
+    WHERE i.id=$1 AND i.owner_id=$2 AND i.location='pending' FOR UPDATE OF i`,
+    [id, playerId],
+  );
+  if (!item) throw new TradeError("NOTHING_TO_CLAIM");
+  let left = item.qty;
+  const ids: number[] = [];
+  if (item.max_stack > 1) {
+    const bag = await db.query(
+      `SELECT id,qty FROM item_instances WHERE owner_id=$1 AND template_id=$2
+       AND location='inventory' AND qty<$3 ORDER BY id FOR UPDATE`,
+      [playerId, item.template_id, item.max_stack],
+    );
+    for (const slot of bag.rows) {
+      const add = Math.min(left, item.max_stack - slot.qty);
+      await db.query("UPDATE item_instances SET qty=qty+$2 WHERE id=$1", [slot.id, add]);
+      ids.push(slot.id);
+      left -= add;
+      if (!left) break;
+    }
+  }
+  await db.query("UPDATE item_instances SET qty=$2,location=$3 WHERE id=$1", [id, left, left ? "inventory" : "merged"]);
+  if (left) ids.push(id);
+  return ids;
+}
+
 export function claim(requestId: string, playerId: string, listingId: number | null) {
   // 완료 탭의 수령. listingId가 없으면 받을 수 있는 것을 모두 받는다.
   //  판매자: 팔린 매물은 대금(수수료를 뺀 값), 취소·만료된 매물은 아이템
@@ -196,6 +275,7 @@ export function claim(requestId: string, playerId: string, listingId: number | n
        ORDER BY id FOR UPDATE`,
       [playerId, listingId],
     );
+    if (r.rows.length) await db.query("SELECT id FROM players WHERE id=$1 FOR NO KEY UPDATE", [playerId]);
     let meso = 0;
     const items: number[] = [];
     for (const l of r.rows) {
@@ -205,19 +285,17 @@ export function claim(requestId: string, playerId: string, listingId: number | n
           await changeMeso(db, playerId, proceeds, "proceeds", l.id);
           meso += proceeds;
         } else {
-          await db.query("UPDATE item_instances SET location = 'inventory' WHERE id = $1", [l.instance_id]);
-          items.push(l.instance_id);
+          items.push(...(await receiveItem(db, playerId, l.instance_id)));
         }
         await db.query("UPDATE listings SET seller_claimed_at = now() WHERE id = $1", [l.id]);
       } else {
-        await db.query("UPDATE item_instances SET location = 'inventory' WHERE id = $1", [l.instance_id]);
-        items.push(l.instance_id);
+        items.push(...(await receiveItem(db, playerId, l.instance_id)));
         await db.query("UPDATE listings SET buyer_claimed_at = now() WHERE id = $1", [l.id]);
       }
     }
     if (listingId !== null && r.rowCount === 0) {
       throw new TradeError("NOTHING_TO_CLAIM");
     }
-    return { claimed: r.rowCount ?? 0, meso, items };
+    return { claimed: r.rowCount ?? 0, meso, items: [...new Set(items)] };
   });
 }

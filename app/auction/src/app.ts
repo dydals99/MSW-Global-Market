@@ -95,12 +95,20 @@ export function buildApp(apiKey: string, logger: boolean | object = true, findLi
   post("/v1/wishlist/set", (b) => setWish(text(b, "playerId"), int(b, "listingId"), b.on === true));
   post("/v1/listings/create", async (b) => {
     const playerId = text(b, "playerId");
-    const result = await createListing(text(b, "requestId"), playerId, int(b, "instanceId"), int(b, "unitPrice"));
+    const result = await createListing(
+      text(b, "requestId"),
+      playerId,
+      int(b, "instanceId"),
+      int(b, "unitPrice"),
+      optionalInt(b, "qty"),
+    );
     if (b.includeInventory !== true) return result;
     const [selling, bag] = await Promise.all([mySelling(playerId), inventory(playerId)]);
     return { ...result, ...selling, inventory: bag };
   });
-  post("/v1/listings/buy", (b) => buy(text(b, "requestId"), text(b, "playerId"), int(b, "listingId")));
+  post("/v1/listings/buy", (b) =>
+    buy(text(b, "requestId"), text(b, "playerId"), int(b, "listingId"), optionalInt(b, "qty")),
+  );
   post("/v1/listings/cancel", (b) => cancelListing(text(b, "requestId"), text(b, "playerId"), int(b, "listingId")));
   post("/v1/claim", async (b) => {
     const playerId = text(b, "playerId");

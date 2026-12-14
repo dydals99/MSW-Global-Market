@@ -1,20 +1,17 @@
-// 거래 API 통합 테스트. 실제 PostgreSQL에 auction_test DB를 만들어 쓰고, 개발용 DB(auction)는 건드리지 않는다.
+// 실행마다 새 DB에서 실제 마이그레이션과 거래 API를 검증한다.
 // node --test
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { after, before, describe, test } from "node:test";
 import pg from "pg";
 
-process.env.AUCTION_DB_NAME = "auction_test";
-const { databaseUrlFor, rules } = await import("../src/config.ts");
+const dbName = "auction_test_" + randomUUID().replaceAll("-", "");
+const { config, databaseUrlFor, rules } = await import("../src/config.ts");
+config.databaseUrl = databaseUrlFor(dbName);
 
-// DB가 없으면 만든다
 const admin = new pg.Client({ connectionString: databaseUrlFor("auction") });
 await admin.connect();
-if ((await admin.query("SELECT 1 FROM pg_database WHERE datname = 'auction_test'")).rowCount === 0) {
-  await admin.query("CREATE DATABASE auction_test");
-}
-await admin.end();
+await admin.query("CREATE DATABASE " + dbName);
 
 const { pool } = await import("../src/db.ts");
 const { migrate } = await import("../src/migrate.ts");
@@ -69,6 +66,11 @@ before(async () => {
 after(async () => {
   await app.close();
   await pool.end();
+  try {
+    await admin.query("DROP DATABASE " + dbName);
+  } finally {
+    await admin.end();
+  }
 });
 
 describe("장애 관측", () => {
@@ -263,6 +265,147 @@ describe("동시성과 중복 요청", () => {
     await buy(await newPlayer(), listingId, requestId);
     assert.equal((await buy(await newPlayer(), listingId, requestId)).code, "BAD_REQUEST");
   });
+});
+
+describe("묶음 거래", () => {
+  const potion = "item.2000005";
+  const slots = async (playerId: string) =>
+    (await call("/v1/inventory", { playerId })).items.filter((i: Json) => i.itemId === potion).map((i: Json) => i.qty);
+  const register = async (playerId: string, qty: number, unitPrice = 110, itemId = potion) =>
+    call("/v1/listings/create", {
+      playerId,
+      instanceId: (await firstItem(playerId, itemId)).id,
+      qty,
+      unitPrice,
+      requestId: randomUUID(),
+    });
+  const purchase = (playerId: string, listingId: number, qty: number, requestId = randomUUID()) =>
+    call("/v1/listings/buy", { playerId, listingId, qty, requestId });
+  const receive = (playerId: string, listingId?: number) =>
+    call("/v1/claim", { playerId, listingId, requestId: randomUUID() });
+  async function stock(seller: string, amount: number) {
+    const item = await firstItem(seller, potion);
+    await pool.query("UPDATE item_instances SET qty=$2 WHERE id=$1", [item.id, amount]);
+    await pool.query("INSERT INTO item_supply VALUES ($1,$2)", [potion, amount - item.qty]);
+  }
+  test("장비 복수 수량과 소비 초과 수량은 서버와 DB에서 거절한다", async () => {
+    const s = await newPlayer(),
+      b = await newPlayer();
+    for (const id of ["item.1302012", "item.1002094"]) {
+      assert.equal((await register(s, 2, 110, id)).code, "BAD_QTY");
+      const item = await firstItem(s, id);
+      await assert.rejects(pool.query("UPDATE item_instances SET qty=2 WHERE id=$1", [item.id]), { code: "23514" });
+      const l = await listOne(s, id);
+      await assert.rejects(pool.query("UPDATE listings SET qty=2 WHERE id=$1", [l]), { code: "23514" });
+      assert.equal((await purchase(b, l, 2)).code, "BAD_QTY");
+    }
+    assert.equal((await register(s, 31)).code, "NOT_ENOUGH_QTY");
+    assert.equal((await register(s, 0)).code, "BAD_QTY");
+    assert.equal((await register(s, 1.1)).status, 400);
+    const { listingId } = await register(s, 5);
+    assert.equal((await purchase(b, listingId, -1)).code, "BAD_QTY");
+    assert.equal((await purchase(b, listingId, 6)).code, "NOT_ENOUGH_QTY");
+    assert.equal(await meso(b), rules.startingMeso);
+  });
+  test("20개 등록, 5개와 3개 체결, 판매 중 정산, 취소 후 12개만 반환", async () => {
+    const s = await newPlayer(),
+      a = await newPlayer(),
+      b = await newPlayer();
+    const { listingId } = await register(s, 20, 100000);
+    assert.deepEqual(await slots(s), [10]);
+    const request = randomUUID();
+    const [first, retry] = await Promise.all([purchase(a, listingId, 5, request), purchase(a, listingId, 5, request)]);
+    assert.equal(first.receiptId, retry.receiptId);
+    assert.equal(first.remaining, 15);
+    assert.equal((await receive(s, first.receiptId)).meso, 475000);
+    const second = await purchase(b, listingId, 3);
+    assert.equal((await call("/v1/search", { query: { listingIds: [listingId] } })).listings[0].qty, 12);
+    assert.equal((await receive(b, first.receiptId)).code, "NOTHING_TO_CLAIM");
+    await receive(a, first.receiptId);
+    await receive(b, second.receiptId);
+    assert.deepEqual(await slots(a), [35]);
+    assert.deepEqual(await slots(b), [33]);
+    assert.equal((await call("/v1/listings/cancel", { playerId: s, listingId, requestId: randomUUID() })).ok, true);
+    assert.equal((await receive(s)).meso, 285000);
+    assert.deepEqual(await slots(s), [22]);
+    assert.equal((await receive(s)).claimed, 0);
+    assert.equal(await meso(s), rules.startingMeso + 760000);
+  });
+  test("누적 수수료와 가방 칸 상한, 동시 수령을 보존한다", async () => {
+    const s = await newPlayer(),
+      b = await newPlayer();
+    await stock(b, 299);
+    const { listingId } = await register(s, 2);
+    const a = await purchase(b, listingId, 1),
+      z = await purchase(b, listingId, 1);
+    assert.equal(z.remaining, 0);
+    assert.equal((await receive(s)).meso, 209);
+    await Promise.all([receive(b, a.receiptId), receive(b, z.receiptId)]);
+    assert.deepEqual((await slots(b)).sort(), [1, 300]);
+  });
+  test("부분 판매 후 만료하면 남은 수량과 대금만 받는다", async () => {
+    const s = await newPlayer(),
+      b = await newPlayer();
+    const { listingId } = await register(s, 30);
+    await purchase(b, listingId, 3);
+    await pool.query("UPDATE listings SET expires_at=now() WHERE id=$1", [listingId]);
+    const { expireDue } = await import("../src/trade.ts");
+    await expireDue();
+    assert.equal((await receive(s)).meso, 314);
+    assert.deepEqual(await slots(s), [27]);
+  });
+  test("구매와 취소가 겹쳐도 구매한 수량과 반환 수량은 일치한다", async () => {
+    const s = await newPlayer(),
+      b = await newPlayer();
+    const { listingId } = await register(s, 20);
+    await purchase(b, listingId, 2);
+    const [order, cancel] = await Promise.all([
+      purchase(b, listingId, 3),
+      call("/v1/listings/cancel", { playerId: s, listingId, requestId: randomUUID() }),
+    ]);
+    assert.equal(cancel.ok, true);
+    if (!order.ok) assert.equal(order.code, "SOLD_OUT");
+    const sold = order.ok ? 5 : 2;
+    assert.equal((await receive(s)).meso, 110 * sold - Math.floor((110 * sold) / 20));
+    await receive(b);
+    assert.deepEqual(await slots(s), [30 - sold]);
+    assert.deepEqual(await slots(b), [30 + sold]);
+  });
+  test("한 번의 수령이 기존 칸 상한을 넘으면 남은 수량으로 새 칸을 만든다", async () => {
+    const s = await newPlayer(),
+      b = await newPlayer();
+    await stock(b, 297);
+    const { listingId } = await register(s, 10);
+    await purchase(b, listingId, 10);
+    const received = await receive(b, listingId);
+    assert.equal(received.items.length, 2);
+    assert.deepEqual(await slots(b), [300, 7]);
+  });
+  test("잔액 부족으로 부분 구매가 실패하면 매물 잔량과 수령 기록을 되돌린다", async () => {
+    const s = await newPlayer(),
+      b = await newPlayer();
+    const { listingId } = await register(s, 20, rules.maxPrice);
+    assert.equal((await purchase(b, listingId, 11)).code, "NOT_ENOUGH_MESO");
+    assert.equal((await call("/v1/selling", { playerId: s })).listings[0].qty, 20);
+    assert.equal((await receive(b)).claimed, 0);
+    assert.equal((await receive(s)).claimed, 0);
+  });
+  for (const amount of [1, 3, 0])
+    test("재고 100개 동시 구매 100명, 요청 수량 " + (amount || "혼합"), async () => {
+      const s = await newPlayer();
+      await stock(s, 100);
+      const { listingId } = await register(s, 100);
+      const buyers = await Promise.all(Array.from({ length: 100 }, () => newPlayer()));
+      const results = await Promise.all(buyers.map((b, i) => purchase(b, listingId, amount || 1 + (i % 7))));
+      const sales = results.filter((r) => r.ok);
+      assert.ok(results.every((r) => r.ok || ["NOT_ENOUGH_QTY", "SOLD_OUT"].includes(r.code)));
+      if (amount) assert.equal(sales.length, Math.floor(100 / amount));
+      const sold = sales.reduce((sum, r) => sum + r.qty, 0);
+      const remaining = (await call("/v1/selling", { playerId: s })).listings[0]?.qty ?? 0;
+      assert.equal(sold + remaining, 100);
+      assert.equal((await receive(s)).meso, sold * 110 - Math.floor((sold * 110) / 20));
+      console.log({ amount, success: sales.length, sold, remaining });
+    });
 });
 
 describe("정합성", () => {

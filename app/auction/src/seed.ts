@@ -30,7 +30,7 @@ export async function seed(target: number) {
 
   await transaction(async (db) => {
     await db.query(
-      "TRUNCATE players, item_templates, item_names, item_instances, listings, meso_ledger, wishlist, processed_requests RESTART IDENTITY CASCADE",
+      "TRUNCATE players, item_templates, item_names, item_instances, item_supply, listings, meso_ledger, wishlist, processed_requests RESTART IDENTITY CASCADE",
     );
 
     await db.query(
@@ -97,6 +97,7 @@ export async function seed(target: number) {
         ],
       );
     }
+    await db.query("INSERT INTO item_supply SELECT template_id, sum(qty) FROM item_instances GROUP BY template_id");
   });
 
   return pool

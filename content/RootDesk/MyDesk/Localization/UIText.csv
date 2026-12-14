@@ -134,6 +134,9 @@ auction_notice_NOT_ENOUGH_MESO,메소가 부족합니다.,메소 잔액 부족 �
 auction_notice_OWN_LISTING,내 매물은 구매할 수 없습니다.,거래 실패,내 매물은 구매할 수 없습니다.,You cannot buy your own listing.,無法購買自己販售的商品。,无法购买自己出售的商品。,自分の出品は購入できません。,No puedes comprar tu propio anuncio.
 auction_notice_NOT_IN_INVENTORY,인벤토리에 없는 아이템입니다.,거래 실패,인벤토리에 없는 아이템입니다.,This item is missing from your inventory.,背包裡沒有此道具。,背包中没有此道具。,インベントリにないアイテムです。,El objeto no está en tu inventario.
 auction_notice_BAD_PRICE,판매 가격을 확인해 주세요.,거래 실패,판매 가격을 확인해 주세요.,Enter a valid sale price.,請確認販售價格。,请确认出售价格。,販売価格を確認してください。,Introduce un precio de venta válido.
+auction_notice_BAD_QTY,수량은 1 이상의 정수로 입력해 주세요.,거래 실패,수량은 1 이상의 정수로 입력해 주세요.,Enter a positive whole number.,請輸入正整數。,请输入正整数。,数量は正の整数で入力してください。,Introduce un número entero positivo.
+auction_notice_NOT_ENOUGH_QTY,남은 수량이 부족합니다.,거래 실패,남은 수량이 부족합니다.,Not enough items left.,剩餘數量不足。,剩余数量不足。,残りの数量が足りません。,No hay suficientes unidades.
+auction_totalPrice,총액,거래 금액,총액,Total,總額,总价,合計,Total
 auction_notice_NOT_FOUND,매물을 찾을 수 없습니다.,거래 실패,매물을 찾을 수 없습니다.,This listing could not be found.,找不到此商品。,找不到此商品。,出品が見つかりません。,No se encuentra el anuncio.
 auction_notice_BAD_REQUEST,요청을 처리할 수 없습니다.,거래 실패,요청을 처리할 수 없습니다.,The request could not be processed.,無法處理此請求。,无法处理此请求。,リクエストを処理できません。,No se pudo procesar la solicitud.
 auction_notice_CONNECTION_FAILED,거래 서버에 연결할 수 없습니다.,연결 실패,거래 서버에 연결할 수 없습니다.,Could not connect to the auction server.,無法連線至拍賣伺服器。,无法连接拍卖服务器。,取引サーバーに接続できません。,No se pudo conectar con el servidor de subastas.

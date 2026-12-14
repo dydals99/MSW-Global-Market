@@ -401,6 +401,12 @@ tlabel(`${D}/EmptyState/Line2`, "auction_selectHint", MC(0, 13, 600, 24), { size
 // 아이템 이름과 설명은 줄의 아이콘에 마우스를 올리면 나오는 설명 창(Tip)에 보인다.
 b.empty(`${D}/Actions`, { anchor: "stretch" });
 fit(`${D}/Actions`, 0, 0, 0, 0);
+const BUY_QTY = `${D}/Actions/Quantity`;
+b.empty(BUY_QTY, TL(16, 12, 414, 62));
+tlabel(`${BUY_QTY}/Label`, "auction_colQty", TL(0, 0, 66, 62), { size: 16, align: 3 });
+input(`${BUY_QTY}/Input`, "rangeInput", TL(70, 16, 99, 29));
+label(`${BUY_QTY}/Total`, "", TL(183, 0, 231, 62), { size: 16, align: 3, color: "#e8f43b", bold: true });
+b.patch(BUY_QTY, { enable: false });
 [["WishBtn", "btnWish", "auction_btnWish", 294], ["PriceBtn", "btnPriceSearch", "auction_btnPriceSearch", 152],
   ["BuyBtn", "btnBuy", "auction_btnBuy", 11]].forEach(([name, key, text, r]) => {
   const p = `${D}/Actions/${name}`;
@@ -496,11 +502,14 @@ for (let i = 0; i < 6; i++) {
   tlabel(`${listing}/Cancel/Label`, "auction_cancelListing", TL(3, 0, 96, 29), { size: 14, min: 8 });
   b.patch(listing, { enable: false });
 }
-b.empty(PRICE, MC(0, 0, 350, 145));
-label(`${PRICE}/ItemName`, "", TC(0, 0, 350, 35), { size: 18 });
-tlabel(`${PRICE}/PriceLabel`, "auction_unitPrice", TL(12, 44, 220, 32), { size: 15, align: 3 });
-input(`${PRICE}/Price`, "nameInput", TL(12, 83, 185, 29));
-imgBtn(`${PRICE}/Submit`, "btnBuy", TR(12, 75, 130, 46), { sliced: true });
+b.empty(PRICE, MC(0, 0, 420, 208));
+label(`${PRICE}/ItemName`, "", TC(0, 0, 420, 35), { size: 18 });
+tlabel(`${PRICE}/PriceLabel`, "auction_unitPrice", TL(23, 53, 166, 29), { size: 15, align: 3 });
+input(`${PRICE}/Price`, "nameInput", TR(23, 53, 185, 29));
+tlabel(`${PRICE}/QtyLabel`, "auction_colQty", TL(23, 92, 166, 29), { size: 15, align: 3 });
+input(`${PRICE}/Qty`, "nameInput", TR(23, 92, 185, 29));
+label(`${PRICE}/Total`, "", TL(23, 143, 224, 46), { size: 16, align: 3, color: "#e8f43b", bold: true });
+imgBtn(`${PRICE}/Submit`, "btnBuy", TR(23, 143, 130, 46), { sliced: true });
 tlabel(`${PRICE}/Submit/Label`, "auction_listItem", TL(5, 0, 120, 46), { size: 15, min: 8 });
 imgBtn(`${Z}/ShowSelling`, "receiveAllBlank", TR(12, 487, 165, 29), { sliced: true });
 tlabel(`${Z}/ShowSelling/Label`, "auction_activeListings", TL(3, 0, 159, 29), { size: 14, min: 8 });

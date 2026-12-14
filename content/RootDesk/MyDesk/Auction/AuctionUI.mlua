@@ -31,6 +31,9 @@ script AuctionUI extends Component
 	property integer sellingPage = 1
 	property integer sellVersion = 0
 	property integer sellSelection = 0
+	property integer sellAvailable = 0
+	property string formPath = "Window/PageSell/DropZone/PriceForm/"
+	property string quantityPath = "Window/PageSearch/Results/Detail/Actions/Quantity/"
 	property integer sellGridSize = 56
 	property boolean showSelling = false
 	property any sellTouchDown = nil
@@ -188,6 +191,11 @@ script AuctionUI extends Component
 			self:OnClick(cat, function() self:SelectSellCategory(index) end)
 		end
 		self:WireSelling()
+		for _, path in ipairs({ self.formPath .. "Price", self.formPath .. "Qty", self.quantityPath .. "Input" }) do
+			local field = self:Find(path)
+			local conn = field:ConnectEvent(TextInputValueChangeEvent, function(event) self:RenderTotal() end)
+			table.insert(self.handlers, { entity = field, event = TextInputValueChangeEvent, conn = conn })
+		end
 		local subs = { "SubDone", "SubSellRes", "SubBuyRes" }
 		for i, name in ipairs(subs) do
 			local index = i - 1
@@ -778,6 +786,8 @@ script AuctionUI extends Component
 		local item = self:SellItems()[(self.sellBagPage - 1) * self.sellGridSize + row]
 		if item ~= nil then
 			self.sellSelection = item.entry.id
+			self.sellAvailable = item.entry.qty
+			self:Find(self.formPath .. "Qty").TextGUIRendererInputComponent.Text = tostring(item.entry.qty)
 			self.showSelling = false
 			self:Find("Window/PageSell/DropZone/PriceForm/Price").TextGUIRendererInputComponent.Text = ""
 			self:RenderSelling()
@@ -824,6 +834,9 @@ script AuctionUI extends Component
 		self:Find(drop .. "Text").Enable = not self.showSelling and selected == nil
 		self:Find(drop .. "PriceForm").Enable = not self.showSelling and selected ~= nil
 		if selected ~= nil then
+			self:Find(self.formPath .. "QtyLabel").Enable = selected.item.tab == "consume"
+			self:Find(self.formPath .. "Qty").Enable = selected.item.tab == "consume"
+			self:RenderTotal()
 			self:Find(drop .. "PriceForm/ItemName").TextGUIRendererComponent.Text =
 				_AuctionMarket:NameOf(selected.item, self.lang) .. " ×" .. selected.entry.qty
 		end
@@ -858,6 +871,43 @@ script AuctionUI extends Component
 	end
 
 	@ExecSpace("ClientOnly")
+	method integer ReadQuantity(string path)
+		local value = self:Find(path).TextGUIRendererInputComponent.Text
+		if string.match(value, "^%d+$") == nil then
+			return 0
+		end
+		return math.tointeger(tonumber(value)) or 0
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RenderTotal()
+		local path = self.formPath
+		local price = 0
+		local qty = 0
+		local maximum = 0
+		if self.tab == "sell" then
+			price = self:ReadQuantity(path .. "Price")
+			qty = self:ReadQuantity(path .. "Qty")
+			maximum = self.sellAvailable
+		else
+			path = self.quantityPath
+			qty = self:ReadQuantity(path .. "Input")
+			for _, entry in ipairs(self.results) do
+				if entry.id == self.selectedId then
+					price = entry.price
+					maximum = entry.qty
+					break
+				end
+			end
+		end
+		local amount = "-"
+		if qty > 0 and qty <= maximum and price > 0 and price <= 9999999999 then
+			amount = self:Comma(price * qty)
+		end
+		self:Find(path .. "Total").TextGUIRendererComponent.Text = self:L("auction_totalPrice") .. "  " .. amount
+	end
+
+	@ExecSpace("ClientOnly")
 	method void CreateListing()
 		-- 선택한 아이템 인스턴스를 입력한 개당 가격으로 등록한다.
 		if self.sellSelection == 0 then
@@ -865,17 +915,22 @@ script AuctionUI extends Component
 			return
 		end
 		local input = self:Find("Window/PageSell/DropZone/PriceForm/Price").TextGUIRendererInputComponent
-		local price = math.tointeger(tonumber(input.Text))
+		local price = self:ReadQuantity(self.formPath .. "Price")
 		if price == nil or price < 1 or price > 9999999999 then
 			self:ShowToast("BAD_PRICE")
 			return
 		end
-		self:Trade("create", { instanceId = self.sellSelection, unitPrice = price, includeInventory = true }, function(result)
+		local qty = self:ReadQuantity(self.formPath .. "Qty")
+		if qty < 1 or qty > self.sellAvailable then
+			self:ShowToast(qty < 1 and "BAD_QTY" or "NOT_ENOUGH_QTY")
+			return
+		end
+		self:Trade("create", { instanceId = self.sellSelection, unitPrice = price, qty = qty, includeInventory = true }, function(result)
 			self.sellVersion = self.sellVersion + 1
 			input.Text = ""
 			self:ApplySelling(result)
 			self:ShowToast("listed")
-			log("[VRF] AuctionUI create id=" .. tostring(result.listingId) .. " unitPrice=" .. price)
+			log("[VRF] AuctionUI create id=" .. tostring(result.listingId) .. " unitPrice=" .. price .. " qty=" .. qty)
 		end)
 	end
 
@@ -1009,9 +1064,15 @@ script AuctionUI extends Component
 					amount = amount - record.fee
 				end
 				row:GetChildByName("Date").TextGUIRendererComponent.Text = date:ToFormattedString("yyyy-MM-dd HH:mm")
+				if item ~= nil and item.tab == "consume" then
+					itemName = itemName .. " ×" .. record.qty
+				end
 				row:GetChildByName("Name").TextGUIRendererComponent.Text = itemName
 				row:GetChildByName("Status").TextGUIRendererComponent.Text = self:L("auction_status_" .. status)
 				row:GetChildByName("Amount").TextGUIRendererComponent.Text = self:Comma(amount)
+				if record.status ~= "sold" then
+					row:GetChildByName("Amount").TextGUIRendererComponent.Text = "-"
+				end
 				row:GetChildByName("Claim").Enable = record.claimable
 			end
 		end
@@ -1019,23 +1080,49 @@ script AuctionUI extends Component
 
 	@ExecSpace("ClientOnly")
 	method void BuySelected()
-		-- 선택한 매물을 구매하고 구매할 수 있는 목록에서 뺀다.
+		-- 소비는 입력 수량만 사고 서버가 확인한 잔량을 반영한다.
 		if self.selectedId == "" then
 			return
 		end
 		local id = self.selectedId
-		self:Trade("buy", { listingId = tonumber(id) }, function(result)
+		local qty = 0
+		for _, entry in ipairs(self.results) do
+			if entry.id == id then
+				qty = 1
+				if entry.item.tab == "consume" then
+					qty = self:ReadQuantity(self.quantityPath .. "Input")
+				end
+				if qty > entry.qty then
+					self:ShowToast("NOT_ENOUGH_QTY")
+					return
+				end
+				break
+			end
+		end
+		if qty < 1 then
+			self:ShowToast("BAD_QTY")
+			return
+		end
+		self:Trade("buy", { listingId = tonumber(id), qty = qty }, function(result)
 			self:SetMeso(result.meso)
 			for i, entry in ipairs(self.results) do
 				if entry.id == id then
-					table.remove(self.results, i)
-					self.totalResults = math.max(0, self.totalResults - 1)
+					if result.remaining > 0 then
+						entry.qty = result.remaining
+						entry.listing.qty = result.remaining
+						if self.selectedId == id then
+							self:Find(self.quantityPath .. "Input").TextGUIRendererInputComponent.Text = "1"
+						end
+					else
+						table.remove(self.results, i)
+						self.totalResults = math.max(0, self.totalResults - 1)
+					end
 					break
 				end
 			end
 			self:Render()
 			self:ShowToast("bought")
-			log("[VRF] AuctionUI buy id=" .. id .. " paid=" .. tostring(result.paid))
+			log("[VRF] AuctionUI buy id=" .. id .. " paid=" .. tostring(result.paid) .. " qty=" .. qty .. " left=" .. result.remaining)
 		end)
 	end
 
@@ -1578,6 +1665,7 @@ script AuctionUI extends Component
 			return
 		end
 		self.selectedId = entry.id
+		self:Find(self.quantityPath .. "Input").TextGUIRendererInputComponent.Text = "1"
 		self:Render()
 		log("[VRF] AuctionUI select " .. entry.id)
 	end
@@ -1627,14 +1715,20 @@ script AuctionUI extends Component
 		-- 고른 아이템이 있으면 찜하기·시세검색·구매하기 버튼을, 없으면 안내 문구를 보인다.
 		local d = "Window/PageSearch/Results/Detail/"
 		local found = false
+		local consume = false
 		for _, e in ipairs(self.results) do
 			if e.id == self.selectedId then
 				found = true
+				consume = e.item.tab == "consume"
 				break
 			end
 		end
 		self:Find(d .. "EmptyState").Enable = not found
 		self:Find(d .. "Actions").Enable = found
+		self:Find(d .. "Actions/Quantity").Enable = consume
+		if consume then
+			self:RenderTotal()
+		end
 	end
 
 	-- ===== 아이템 설명 창 =====
