@@ -55,7 +55,25 @@ const RU = {
   container: ["00000001b4003300aeea7896dbbf1d48", 933, 648],
   sellCatOn: ["00000001b40033004931726fe96f5ede", 54, 39],
   sellCatOff: ["00000001b4003300a05209900ab256e0", 54, 40],
-  invGrid: ["00000001b4003300fe9d90cadb4ef79d", 562, 487],
+  // 판매 탭 인벤토리: 원작 8열 7행 그림에서 칸을 지우고 10열 5행으로 다시 붙인 바탕(compose_sell_grid.py)과
+  // 빈 칸 한 개. 바탕은 9-slice(왼·위 13, 오른 26, 아래 17)이고 둘 다 Bilinear다.
+  sellGridBg: ["00000001b700330030f24b3976523503", 694, 355],
+  sellSlot: ["00000001b70033000c0a595bb2aaf48e", 60, 60],
+  // 판매 탭 등록 칸(1.6배)과 판매 목록(1.25배). 800x600 원작 화면 조각을 compose_sell_parts.py로 키웠다. 모두 Bilinear.
+  sellPreviewSlot: ["00000001b7003300bd65c2c7b3598ad9", 131, 131],
+  sellPriceBox: ["00000001b7003300f472f5b51b2589c9", 162, 27], // 9-slice 3
+  sellNoticeBox: ["00000001b7003300e9f04053f588346d", 211, 53], // 9-slice 4
+  sellRegisterBtn: ["00000001b700330024fa33c1358a4ec7", 165, 54], // 9-slice 6, 글자 없음
+  sellingHeaderBar: ["00000001b700330077d92760c3ff056c", 961, 25], // 9-slice 좌우 8, 위아래 4
+  sellingRow: ["00000001b70033008b924433b95d2afe", 961, 51], // 9-slice 좌우 8, 위아래 4
+  sellingSlot: ["00000001b7003300c27459cd9bd453f9", 41, 41],
+  sellingDelete: ["00000001b70033008eedc5e3f4a0a819", 24, 24],
+  sellingTitleMarker: ["00000001b7003300a46874a9fee29d03", 5, 18],
+  sellingSelectedBar: ["00000001b7003300fff5462e8214adab", 20, 9],
+  sellingFirst: ["00000001b700330055bed28991627937", 21, 18],
+  sellingPrev: ["00000001b70033005e8c1561744db775", 21, 18],
+  sellingNext: ["00000001b700330001f0a1232211089e", 21, 18],
+  sellingLast: ["00000001b700330033544fbfbad19555", 21, 18],
   dropBlank: ["00000001b4003300cc3de529d082028b", 608, 532],
   pNextOff: ["00000001b400330063ea00035632a877", 26, 19],
   pLastOff: ["00000001b4003300f14906685dbfe022", 26, 19],
@@ -463,60 +481,99 @@ SELL_TABS.forEach(([key, y, h], i) => {
   tlabel(p + "/Label", key, { anchor: "stretch" }, { size: 15, min: 8 });
   fit(p + "/Label", 3, 0, 3, 0);
 });
+// 위: 인벤토리(10열 5행) | 드래그 앤 드롭 구간(같은 높이). 아래: 판매 중인 아이템 목록(창 너비, 3줄씩).
+// 인벤토리 칸은 원작 칸 간격 66, 칸 60, 바탕 여백 14에 맞춘다. 아이콘(40)은 칸 가운데에 둔다.
+// 아이템을 드롭 구간에 끌어 놓거나 두 번 누르면 드롭 구간이 등록 칸(PriceForm)으로 바뀐다.
 const SP = "Window/PageSell";
 const BAG = `${SP}/Grid`;
 const Z = `${SP}/DropZone`;
-const SELLING = `${Z}/Selling`;
+const SELLING = `${SP}/Selling`;
 const PRICE = `${Z}/PriceForm`;
-imgAt(BAG, "invGrid", 78, 165);
-img(Z, "dropBlank", { anchor: "stretch-top" }, { sliced: true });
-fitTop(Z, 653, 3, 165, 532);
-b.empty(`${Z}/Text`, MC(0, -1.5, 300, 123));
-img(`${Z}/Text/Icon`, "dropIcon", TC(0, 0, 56, 61));
-tlabel(`${Z}/Text/Label`, "auction_dropHint", TC(0, 66, 215, 60), { size: 17, color: "#c4c4c4" });
-b.empty(SELLING, { anchor: "stretch" });
-fit(SELLING, 0, 0, 0, 0);
-tlabel(`${SELLING}/Title`, "auction_activeListings", TL(12, 8, 430, 33), { size: 16, align: 3 });
-imgBtn(`${SELLING}/Refresh`, "refresh", TR(16, 12, 29, 27));
-for (const [panel, y] of [[BAG, 495], [SELLING, 363]]) {
-  imgBtn(`${panel}/Prev`, "pPrevOff", TC(-63, y + 2, 26, 20));
-  pageText(`${panel}/PageText`, TC(0, y, 84, 24));
-  imgBtn(`${panel}/Next`, "pNextOff", TC(63, y + 2, 26, 20));
+const SELL_COLS = 10, SELL_ROWS = 5, PITCH = 66;
+const [, BAG_W, BAG_H] = RU.sellGridBg;
+const SELL_TOP = 165, BAG_X = 78, PAGE_R = 3; // PAGE_R: 창 오른쪽 여백(원래 드롭 구간과 같다)
+img(BAG, "sellGridBg", TL(BAG_X, SELL_TOP, BAG_W, BAG_H), { sliced: true });
+for (let i = 0; i < SELL_COLS * SELL_ROWS; i++) {
+  img(`${BAG}/Slot${i}`, "sellSlot", TL(14 + (i % SELL_COLS) * PITCH, 14 + Math.floor(i / SELL_COLS) * PITCH, 60, 60));
 }
-tlabel(`${SELLING}/Empty`, "auction_noResult", TC(0, 155, 430, 40), { size: 15 });
-for (let i = 0; i < 56; i++) {
+for (let i = 0; i < SELL_COLS * SELL_ROWS; i++) {
   const slot = `${BAG}/Item${i}`;
-  b.sprite(slot, { ...TL(24 + (i % 8) * 66, 22 + Math.floor(i / 8) * 66, 40, 40),
+  b.sprite(slot, { ...TL(24 + (i % SELL_COLS) * PITCH, 24 + Math.floor(i / SELL_COLS) * PITCH, 40, 40),
     color: WHITE, preserve_sprite: 1, raycast: false });
   flat(`${slot}/Fill`, { anchor: "stretch" }, rgba("#3dc8ce", 0.25));
   b.patch(slot, { enable: false });
 }
-for (let i = 0; i < 6; i++) {
-  const y = 45 + i * 51;
-  const listing = `${SELLING}/Listing${i}`;
-  flat(listing, { anchor: "stretch-top" }, rgba("#123237", 0.6));
-  fitTop(listing, 12, 12, y, 48);
-  label(`${listing}/Name`, "", TL(12, 0, 260, 48), { align: 3 });
-  label(`${listing}/Price`, "", TR(116, 0, 155, 48), { align: 5 });
-  imgBtn(`${listing}/Cancel`, "receiveAllBlank", TR(5, 9, 102, 29));
-  tlabel(`${listing}/Cancel/Label`, "auction_cancelListing", TL(3, 0, 96, 29), { size: 14, min: 8 });
-  b.patch(listing, { enable: false });
-}
-b.empty(PRICE, MC(0, 0, 420, 208));
-label(`${PRICE}/ItemName`, "", TC(0, 0, 420, 35), { size: 18 });
-tlabel(`${PRICE}/PriceLabel`, "auction_unitPrice", TL(23, 53, 166, 29), { size: 15, align: 3 });
-input(`${PRICE}/Price`, "nameInput", TR(23, 53, 185, 29));
-tlabel(`${PRICE}/QtyLabel`, "auction_colQty", TL(23, 92, 166, 29), { size: 15, align: 3 });
-input(`${PRICE}/Qty`, "nameInput", TR(23, 92, 185, 29));
-label(`${PRICE}/Total`, "", TL(23, 143, 224, 46), { size: 16, align: 3, color: "#e8f43b", bold: true });
-imgBtn(`${PRICE}/Submit`, "btnBuy", TR(23, 143, 130, 46), { sliced: true });
-tlabel(`${PRICE}/Submit/Label`, "auction_listItem", TL(5, 0, 120, 46), { size: 15, min: 8 });
-imgBtn(`${Z}/ShowSelling`, "receiveAllBlank", TR(12, 487, 165, 29), { sliced: true });
-tlabel(`${Z}/ShowSelling/Label`, "auction_activeListings", TL(3, 0, 159, 29), { size: 14, min: 8 });
-imgBtn(`${SELLING}/Back`, "receiveAllBlank", TR(12, 487, 165, 29), { sliced: true });
-tlabel(`${SELLING}/Back/Label`, "auction_listItem", TL(3, 0, 159, 29), { size: 14, min: 8 });
-b.patch(SELLING, { enable: false });
+imgBtn(`${BAG}/Prev`, "pPrevOff", TC(-63, BAG_H + 10, 26, 20));
+pageText(`${BAG}/PageText`, TC(0, BAG_H + 8, 84, 24));
+imgBtn(`${BAG}/Next`, "pNextOff", TC(63, BAG_H + 10, 26, 20));
+// 드롭 구간: 인벤토리 오른쪽 13 떨어진 곳부터 창 오른쪽까지, 높이는 인벤토리와 같다.
+const DROP_X = BAG_X + BAG_W + 13;
+const DROP_W = WIN_W - DROP_X - PAGE_R;
+img(Z, "dropBlank", { anchor: "stretch-top" }, { sliced: true });
+fitTop(Z, DROP_X, PAGE_R, SELL_TOP, BAG_H);
+b.empty(`${Z}/Text`, MC(0, -1.5, 300, 123));
+img(`${Z}/Text/Icon`, "dropIcon", TC(0, 0, 56, 61));
+tlabel(`${Z}/Text/Label`, "auction_dropHint", TC(0, 66, 215, 60), { size: 17, color: "#c4c4c4" });
+
+// 등록 칸: 원작 등록 화면(800x600 화면의 257x173 칸)의 위치를 1.6배 해서 드롭 구간 가운데에 둔다.
+// 원작의 등록시간(24/48시간)과 보증금은 넣지 않는다(등록 기간 7일, 보증금 없음. docs/auction-trade-rules.md).
+// 그 자리에 소비 아이템만 수량 줄을 보인다.
+const FK = 1.6;
+const FX = (DROP_W - 246 * FK) / 2 - 6 * FK, FY = (BAG_H - 165 * FK) / 2 - 7 * FK;
+const FR = (x, y, w, h) => TL(FX + x * FK, FY + y * FK, w * FK, h * FK);
+img(PRICE, "doneContainer", { anchor: "stretch" }, { sliced: true, raycast: true }); // 점선 드롭 그림을 가린다
+fit(PRICE, 0, 0, 0, 0);
+img(`${PRICE}/Slot`, "sellPreviewSlot", FR(6, 7, 82, 82));
+b.sprite(`${PRICE}/Slot/Icon`, { ...MC(0, 0, 80, 80), color: WHITE, preserve_sprite: 1, raycast: false });
+label(`${PRICE}/ItemName`, "", FR(99, 8, 153, 18), { size: 19, color: "#f5c518", bold: true, align: 3 });
+b.patchComponent(`${PRICE}/ItemName`, "MOD.Core.TextGUIRendererComponent", { BestFit: true, MinSize: 11, MaxSize: 19 });
+shadow(`${PRICE}/ItemName`, "#000000");
+// "( 가격 19억 9999만 9999 메소 )". 소비 아이템은 총액. AuctionUI.mlua의 RenderTotal이 채운다.
+label(`${PRICE}/Total`, "", FR(92, 33, 160, 14), { size: 14, color: "#b4b4b4", bold: true, align: 5 });
+b.patchComponent(`${PRICE}/Total`, "MOD.Core.TextGUIRendererComponent", { BestFit: true, MinSize: 9, MaxSize: 14 });
+tlabel(`${PRICE}/PriceLabel`, "auction_price", FR(99, 57, 48, 17), { size: 16, align: 3, min: 9 });
+input(`${PRICE}/Price`, "sellPriceBox", FR(148, 57, 101, 17));
+tlabel(`${PRICE}/QtyLabel`, "auction_colQty", FR(99, 79, 48, 17), { size: 16, align: 3, min: 9 });
+input(`${PRICE}/Qty`, "sellPriceBox", FR(148, 79, 101, 17));
+img(`${PRICE}/Notice`, "sellNoticeBox", FR(6, 138, 132, 33), { sliced: true });
+tlabel(`${PRICE}/Notice/Line1`, "auction_listPeriod", TL(9, 4, 132 * FK - 14, 22), { size: 13, color: "#a8a8a8", align: 3, min: 8 });
+tlabel(`${PRICE}/Notice/Line2`, "auction_feeInfo", TL(9, 27, 132 * FK - 14, 22), { size: 13, color: "#a8a8a8", align: 3, min: 8 });
+imgBtn(`${PRICE}/Submit`, "sellRegisterBtn", FR(144, 138, 103, 34), { sliced: true });
+tlabel(`${PRICE}/Submit/Label`, "auction_listItem", { anchor: "stretch" }, { size: 20, min: 9, shadow: "#3d5200" });
+fit(`${PRICE}/Submit/Label`, 6, 0, 6, 0);
 b.patch(PRICE, { enable: false });
+
+// 판매 중인 아이템: 원작 목록 화면을 세로 1.25배로 키우고 가로는 창 너비(왼쪽 14, 오른쪽 5)로 늘린다.
+// 열 가운데는 원작 줄 너비(769) 기준 비율이다: 이름 140, 가격 465, 남은 시간 645.
+const LIST_X = 14, LIST_TOP = SELL_TOP + BAG_H + 38, LIST_W = WIN_W - LIST_X - 5;
+const LCOL = (rx) => Math.round(rx * LIST_W / 769);
+b.empty(SELLING, TL(LIST_X, LIST_TOP, LIST_W, 225));
+img(`${SELLING}/Marker`, "sellingTitleMarker", TL(0, 7, 5, 18));
+tlabel(`${SELLING}/Title`, "auction_activeListings", TL(12, 0, 400, 32), { size: 16, align: 3 });
+[["First", "sellingFirst", -88], ["Prev", "sellingPrev", -64], ["Next", "sellingNext", 64], ["Last", "sellingLast", 88]]
+  .forEach(([name, key, cx]) => imgBtn(`${SELLING}/${name}`, key, TC(cx, 7, 21, 18)));
+pageText(`${SELLING}/PageText`, TC(0, 4, 84, 24));
+img(`${SELLING}/SelectedBar`, "sellingSelectedBar", TR(194, 12, 20, 9));
+tlabel(`${SELLING}/SelectedLabel`, "auction_selectedItems", TR(40, 0, 148, 32), { size: 13, color: "#a8a8a8", align: 3, min: 8 });
+imgBtn(`${SELLING}/Refresh`, "refresh", TR(0, 3, 29, 27));
+img(`${SELLING}/Header`, "sellingHeaderBar", TL(0, 32, LIST_W, 25), { sliced: true });
+[["auction_itemName", 140, 300], ["auction_price", 465, 300], ["auction_colTimeLeft", 645, 220]].forEach(([key, rx, w], i) => {
+  tlabel(`${SELLING}/Header/Col${i}`, key, TL(LCOL(rx) - w / 2, 0, w, 25), { size: 14, color: "#c8c8c8", min: 8 });
+});
+for (let i = 0; i < 3; i++) {
+  const row = `${SELLING}/Listing${i}`;
+  img(row, "sellingRow", TL(0, 62 + i * 55, LIST_W, 51), { sliced: true });
+  img(`${row}/Slot`, "sellingSlot", TL(5, 5, 41, 41));
+  b.sprite(`${row}/Slot/Icon`, { ...MC(0, 0, 32, 32), color: WHITE, preserve_sprite: 1, raycast: false });
+  label(`${row}/Name`, "", TL(LCOL(72), 0, LCOL(330) - LCOL(72), 51), { size: 15, align: 3 });
+  // 가격 두 줄: 숫자와 (단위 표기). 단위 표기가 없는 언어는 AuctionUI.mlua가 숫자를 가운데로 내린다.
+  label(`${row}/Price`, "", TL(LCOL(465) - 150, 4, 300, 24), { size: 15 });
+  label(`${row}/PriceUnit`, "", TL(LCOL(465) - 150, 26, 300, 20), { size: 13, color: "#b4b4b4" });
+  label(`${row}/Time`, "", TL(LCOL(645) - 110, 0, 220, 51), { size: 15 });
+  imgBtn(`${row}/Cancel`, "sellingDelete", TR(23, 13.5, 24, 24));
+  b.patch(row, { enable: false });
+}
+tlabel(`${SELLING}/Empty`, "auction_noResult", TC(0, 120, 430, 40), { size: 15 });
 
 // ===== 완료 페이지 (27번 화면). 페이지 왼쪽 18, 오른쪽 여백 8 =====
 page("PageDone", 18, 8);

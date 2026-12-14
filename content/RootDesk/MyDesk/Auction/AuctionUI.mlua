@@ -34,12 +34,17 @@ script AuctionUI extends Component
 	property integer sellAvailable = 0
 	property string formPath = "Window/PageSell/DropZone/PriceForm/"
 	property string quantityPath = "Window/PageSearch/Results/Detail/Actions/Quantity/"
-	property integer sellGridSize = 56
-	property boolean showSelling = false
+	property integer sellGridSize = 50
 	property any sellTouchDown = nil
 	property any sellTouchUp = nil
 	property integer sellTouchId = -1
 	property integer sellDragRow = 0
+	property integer sellingPageSize = 3
+	property integer sellTapRow = 0
+	property number sellTapAt = 0
+	property number doubleTapMs = 400
+	property Color pagerOff = Color(1, 1, 1, 0.35)
+	property Color pagerOn = Color(1, 1, 1, 1)
 	property integer page = 1
 	property string selectedId = ""
 	property table wish = {}
@@ -615,7 +620,6 @@ script AuctionUI extends Component
 			self.donePage = 1
 			self:LoadCompleted()
 		elseif key == "sell" and self:Find("Window").Enable then
-			self.showSelling = false
 			self.sellSelection = 0
 			self:RenderSelling()
 			self:LoadSelling()
@@ -627,31 +631,21 @@ script AuctionUI extends Component
 	method void WireSelling()
 		-- 판매용 인벤토리와 등록 매물의 버튼을 연결한다.
 		local sell = "Window/PageSell/"
-		local drop = sell .. "DropZone/"
-		self:OnClick(self:Find(drop .. "Selling/Refresh"), function() self:LoadSelling() end)
-		self:OnClick(self:Find(drop .. "PriceForm/Submit"), function() self:CreateListing() end)
-		self:OnClick(self:Find(drop .. "ShowSelling"), function() self:SetSellingVisible(true) end)
-		self:OnClick(self:Find(drop .. "Selling/Back"), function() self:SetSellingVisible(false) end)
-		for _, name in ipairs({ "Grid", "DropZone/Selling" }) do
+		self:OnClick(self:Find(sell .. "Selling/Refresh"), function() self:LoadSelling() end)
+		self:OnClick(self:Find(self.formPath .. "Submit"), function() self:CreateListing() end)
+		for _, name in ipairs({ "Grid", "Selling" }) do
 			local panel = name
 			self:OnClick(self:Find(sell .. panel .. "/Prev"), function() self:MoveSellPage(panel, -1) end)
 			self:OnClick(self:Find(sell .. panel .. "/Next"), function() self:MoveSellPage(panel, 1) end)
 		end
+		-- 판매 중 목록만 처음/끝 버튼이 있다. 큰 값으로 옮기고 RenderSellPager가 범위로 맞춘다.
+		self:OnClick(self:Find(sell .. "Selling/First"), function() self:MoveSellPage("Selling", -100000) end)
+		self:OnClick(self:Find(sell .. "Selling/Last"), function() self:MoveSellPage("Selling", 100000) end)
 		self.sellTouchDown = _InputService:ConnectEvent(ScreenTouchEvent, self.BeginSellDrag)
 		self.sellTouchUp = _InputService:ConnectEvent(ScreenTouchReleaseEvent, self.EndSellDrag)
-		for i = 0, self.pageSize - 1 do
+		for i = 0, self.sellingPageSize - 1 do
 			local row = i + 1
-			self:OnClick(self:Find(drop .. "Selling/Listing" .. i .. "/Cancel"), function() self:CancelListing(row) end)
-		end
-	end
-
-	@ExecSpace("ClientOnly")
-	method void SetSellingVisible(boolean visible)
-		-- 드롭 영역 안에서 판매 중 목록을 열고 닫는다.
-		self.showSelling = visible
-		self:RenderSelling()
-		if visible then
-			self:LoadSelling()
+			self:OnClick(self:Find(sell .. "Selling/Listing" .. i .. "/Cancel"), function() self:CancelListing(row) end)
 		end
 	end
 
@@ -666,11 +660,30 @@ script AuctionUI extends Component
 		for index = 1, count do
 			local slot = self:Find("Window/PageSell/Grid/Item" .. (index - 1)).UITransformComponent
 			if self:ContainsSellPoint(slot, event.TouchPoint) then
+				if self:IsDoubleTap(index) then
+					self:SelectSellItem(index)
+					log("[VRF] AuctionUI sale double-click row=" .. index .. " instance=" .. self.sellSelection)
+					return
+				end
 				self.sellDragRow = index
 				self.sellTouchId = event.TouchId
 				return
 			end
 		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean IsDoubleTap(integer index)
+		-- 같은 칸을 짧은 간격으로 두 번 누르면 더블클릭으로 본다. 아니면 이번 누름을 기억한다.
+		local now = DateTime.UtcNow.Elapsed
+		local twice = self.sellTapRow == index and now - self.sellTapAt <= self.doubleTapMs
+		if twice then
+			self.sellTapRow = 0
+		else
+			self.sellTapRow = index
+			self.sellTapAt = now
+		end
+		return twice
 	end
 
 	@ExecSpace("ClientOnly")
@@ -788,7 +801,6 @@ script AuctionUI extends Component
 			self.sellSelection = item.entry.id
 			self.sellAvailable = item.entry.qty
 			self:Find(self.formPath .. "Qty").TextGUIRendererInputComponent.Text = tostring(item.entry.qty)
-			self.showSelling = false
 			self:Find("Window/PageSell/DropZone/PriceForm/Price").TextGUIRendererInputComponent.Text = ""
 			self:RenderSelling()
 		end
@@ -811,13 +823,11 @@ script AuctionUI extends Component
 		-- 인벤토리 선택과 판매 중인 매물의 현재 페이지를 채운다.
 		local bag = "Window/PageSell/Grid/"
 		local drop = "Window/PageSell/DropZone/"
-		local sellingPath = drop .. "Selling/"
+		local sellingPath = "Window/PageSell/Selling/"
 		local items = self:SellItems()
 		self.sellBagPage = self:RenderSellPager(bag, self.sellBagPage, #items, self.sellGridSize)
-		self.sellingPage = self:RenderSellPager(sellingPath, self.sellingPage, #self.selling, self.pageSize)
+		self.sellingPage = self:RenderSellingPager(sellingPath, self.sellingPage, #self.selling)
 		self:Find(sellingPath .. "Empty").Enable = #self.selling == 0
-		self:Find(drop .. "Selling").Enable = self.showSelling
-		self:Find(drop .. "ShowSelling").Enable = not self.showSelling
 		local selected = nil
 		for i = 1, self.sellGridSize do
 			local item = items[(self.sellBagPage - 1) * self.sellGridSize + i]
@@ -831,29 +841,130 @@ script AuctionUI extends Component
 				end
 			end
 		end
-		self:Find(drop .. "Text").Enable = not self.showSelling and selected == nil
-		self:Find(drop .. "PriceForm").Enable = not self.showSelling and selected ~= nil
+		self:Find(drop .. "Text").Enable = selected == nil
+		self:Find(drop .. "PriceForm").Enable = selected ~= nil
 		if selected ~= nil then
-			self:Find(self.formPath .. "QtyLabel").Enable = selected.item.tab == "consume"
-			self:Find(self.formPath .. "Qty").Enable = selected.item.tab == "consume"
+			local consume = selected.item.tab == "consume"
+			self:Find(self.formPath .. "QtyLabel").Enable = consume
+			self:Find(self.formPath .. "Qty").Enable = consume
+			self:Find(self.formPath .. "Slot/Icon").SpriteGUIRendererComponent.ImageRUID = self:IconRef(selected.item.icon)
+			self:Find(self.formPath .. "ItemName").TextGUIRendererComponent.Text =
+				self:WithQty(_AuctionMarket:NameOf(selected.item, self.lang), selected.entry.qty)
 			self:RenderTotal()
-			self:Find(drop .. "PriceForm/ItemName").TextGUIRendererComponent.Text =
-				_AuctionMarket:NameOf(selected.item, self.lang) .. " ×" .. selected.entry.qty
 		end
-		for i = 1, self.pageSize do
-			local listing = self.selling[(self.sellingPage - 1) * self.pageSize + i]
+		local now = self:EpochNow()
+		local shown = 0
+		for i = 1, self.sellingPageSize do
+			local listing = self.selling[(self.sellingPage - 1) * self.sellingPageSize + i]
 			local row = self:Find(sellingPath .. "Listing" .. (i - 1))
 			row.Enable = listing ~= nil
 			if listing ~= nil then
-				local template = _AuctionMarket:FindItem(listing.itemId)
-				local label = listing.itemId
-				if template ~= nil then
-					label = _AuctionMarket:NameOf(template, self.lang)
-				end
-				row:GetChildByName("Name").TextGUIRendererComponent.Text = label .. " ×" .. listing.qty
-				row:GetChildByName("Price").TextGUIRendererComponent.Text = self:Comma(listing.unitPrice)
+				shown = shown + 1
+				self:RenderListingRow(row, listing, now)
 			end
 		end
+		log("[VRF] AuctionUI selling render page=" .. self.sellingPage .. " rows=" .. shown .. " form=" .. tostring(selected ~= nil))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RenderListingRow(Entity row, table listing, number now)
+		-- 판매 중 한 줄: 아이콘, 이름, 개당 가격과 단위 표기, 남은 시간.
+		local template = _AuctionMarket:FindItem(listing.itemId)
+		local label = listing.itemId
+		local icon = row:GetChildByName("Slot"):GetChildByName("Icon")
+		icon.Enable = template ~= nil
+		if template ~= nil then
+			label = _AuctionMarket:NameOf(template, self.lang)
+			icon.SpriteGUIRendererComponent.ImageRUID = self:IconRef(template.icon)
+		end
+		row:GetChildByName("Name").TextGUIRendererComponent.Text = self:WithQty(label, listing.qty)
+		local price = row:GetChildByName("Price")
+		price.TextGUIRendererComponent.Text = self:Comma(listing.unitPrice)
+		local unit = self:UnitText(listing.unitPrice)
+		local unitRow = row:GetChildByName("PriceUnit")
+		unitRow.Enable = unit ~= ""
+		unitRow.TextGUIRendererComponent.Text = "( " .. unit .. " )"
+		-- 단위 줄이 없는 언어는 가격을 줄 가운데로 내린다. 처음 위치를 기억해 두고 거기서 옮긴다.
+		local t = price.UITransformComponent
+		local key = row.Name
+		if self._T.priceY == nil then
+			self._T.priceY = {}
+		end
+		if self._T.priceY[key] == nil then
+			self._T.priceY[key] = t.anchoredPosition.y
+		end
+		local offset = 0
+		if unit == "" then
+			offset = -9.5
+		end
+		t.anchoredPosition = Vector2(t.anchoredPosition.x, self._T.priceY[key] + offset)
+		row:GetChildByName("Time").TextGUIRendererComponent.Text = self:TimeLeft(listing.expiresAt, now)
+	end
+
+	@ExecSpace("ClientOnly")
+	method string WithQty(string name, integer qty)
+		-- 여러 개일 때만 이름 뒤에 개수를 붙인다.
+		if qty ~= nil and qty > 1 then
+			return name .. " ×" .. qty
+		end
+		return name
+	end
+
+	@ExecSpace("ClientOnly")
+	method number EpochNow()
+		-- 서버의 expiresAt과 같은 1970년 기준 초.
+		return math.floor((DateTime.UtcNow.Elapsed - DateTime(1970, 1, 1).Elapsed) / 1000)
+	end
+
+	@ExecSpace("ClientOnly")
+	method string TimeLeft(any expiresAt, number now)
+		-- 남은 시간을 "6일 23시간" 또는 "5시간 12분"처럼 보인다.
+		if type(expiresAt) ~= "number" then
+			return "-"
+		end
+		local left = math.max(0, math.floor(expiresAt - now))
+		local days = left // 86400
+		local hours = (left % 86400) // 3600
+		local minutes = (left % 3600) // 60
+		if days >= 1 then
+			return self:Format2(self:L("auction_timeDH"), days, hours)
+		end
+		return self:Format2(self:L("auction_timeHM"), hours, minutes)
+	end
+
+	@ExecSpace("ClientOnly")
+	method string Format2(string template, any a, any b)
+		-- {0}, {1} 자리를 채운다. %가 들어가도 gsub 치환 문자로 읽지 않게 함수로 넣는다.
+		local out = (string.gsub(template, "{0}", function() return tostring(a) end))
+		out = (string.gsub(out, "{1}", function() return tostring(b) end))
+		return out
+	end
+
+	@ExecSpace("ClientOnly")
+	method string UnitText(number amount)
+		-- 한·중·일은 "19억 9999만 9999"처럼 만 단위로 읽어 준다. 다른 언어는 빈 글자.
+		local units = {
+			ko = { "억", "만" }, zhTw = { "億", "萬" }, zhCn = { "亿", "万" }, ja = { "億", "万" },
+		}
+		local u = units[self.lang]
+		if u == nil then
+			return ""
+		end
+		local n = math.floor(amount)
+		local high = n // 100000000
+		local mid = (n % 100000000) // 10000
+		local low = n % 10000
+		local parts = {}
+		if high > 0 then
+			table.insert(parts, high .. u[1])
+		end
+		if mid > 0 then
+			table.insert(parts, mid .. u[2])
+		end
+		if low > 0 or #parts == 0 then
+			table.insert(parts, tostring(low))
+		end
+		return table.concat(parts, " ")
 	end
 
 	@ExecSpace("ClientOnly")
@@ -867,6 +978,22 @@ script AuctionUI extends Component
 		self:Find(path .. "Next").Enable = last > 1
 		self:SetPagerButton(self:Find(path .. "Prev"), page > 1, self.ruidNext, self.ruidPrevOff, true)
 		self:SetPagerButton(self:Find(path .. "Next"), page < last, self.ruidNext, self.ruidNextOff, false)
+		return page
+	end
+
+	@ExecSpace("ClientOnly")
+	method integer RenderSellingPager(string path, integer page, integer count)
+		-- 판매 중 목록의 쪽 표시. 그림은 그대로 두고, 넘길 쪽이 없는 버튼만 흐리게 한다.
+		local last = math.max(1, (count + self.sellingPageSize - 1) // self.sellingPageSize)
+		page = math.max(1, math.min(page, last))
+		self:Find(path .. "PageText").TextGUIRendererComponent.Text = page .. " / " .. last
+		local states = { First = page > 1, Prev = page > 1, Next = page < last, Last = page < last }
+		for name, on in pairs(states) do
+			local e = self:Find(path .. name)
+			if isvalid(e) then
+				e.SpriteGUIRendererComponent.Color = on and self.pagerOn or self.pagerOff
+			end
+		end
 		return page
 	end
 
@@ -900,8 +1027,29 @@ script AuctionUI extends Component
 				end
 			end
 		end
+		local valid = qty > 0 and qty <= maximum and price > 0 and price <= 9999999999
+		if self.tab == "sell" then
+			-- 등록 창: 소비 아이템은 총액, 그 밖에는 가격을 "( 가격 1억 메소 )"처럼 읽어 준다.
+			local text = ""
+			if valid then
+				local consume = self:Find(path .. "Qty").Enable
+				local value = price
+				local key = "auction_priceInfo"
+				if consume then
+					value = price * qty
+					key = "auction_totalInfo"
+				end
+				local unit = self:UnitText(value)
+				if unit == "" then
+					unit = self:Comma(value)
+				end
+				text = self:Format2(self:L(key), unit, "")
+			end
+			self:Find(path .. "Total").TextGUIRendererComponent.Text = text
+			return
+		end
 		local amount = "-"
-		if qty > 0 and qty <= maximum and price > 0 and price <= 9999999999 then
+		if valid then
 			amount = self:Comma(price * qty)
 		end
 		self:Find(path .. "Total").TextGUIRendererComponent.Text = self:L("auction_totalPrice") .. "  " .. amount
@@ -937,7 +1085,7 @@ script AuctionUI extends Component
 	@ExecSpace("ClientOnly")
 	method void CancelListing(integer row)
 		-- 매물을 닫고 돌려받을 아이템은 완료 탭에 둔다.
-		local listing = self.selling[(self.sellingPage - 1) * self.pageSize + row]
+		local listing = self.selling[(self.sellingPage - 1) * self.sellingPageSize + row]
 		if listing == nil then
 			return
 		end

@@ -126,6 +126,14 @@ auction_activeListings,판매 중인 매물,판매 탭 제목,판매 중인 매�
 auction_unitPrice,개당 가격,판매 가격 입력,개당 가격,Unit price,單價,单价,単価,Precio unitario
 auction_listItem,판매 등록,판매 탭 버튼,판매 등록,List item,登記販售,登记出售,出品する,Poner en venta
 auction_cancelListing,등록 취소,판매 탭 버튼,등록 취소,Cancel,取消販售,取消出售,出品取消,Cancelar
+auction_price,가격,판매 등록 칸 라벨과 판매 목록 열 제목,가격,Price,價格,价格,価格,Precio
+auction_colTimeLeft,남은 시간,판매 목록 열 제목,남은 시간,Time Left,剩餘時間,剩余时间,残り時間,Tiempo restante
+auction_priceInfo,( 가격 {0} 메소 ),"판매 등록 칸. 입력한 개당 가격을 읽기 쉽게 보임. {0}은 한중일은 억·만 단위, 그 밖은 쉼표",( 가격 {0} 메소 ),( Price: {0} mesos ),( 價格 {0} 楓幣 ),( 价格 {0} 金币 ),( 価格 {0} メル ),( Precio: {0} mesos )
+auction_totalInfo,( 총액 {0} 메소 ),판매 등록 칸. 소비 아이템은 개당 가격 × 수량,( 총액 {0} 메소 ),( Total: {0} mesos ),( 總額 {0} 楓幣 ),( 总价 {0} 金币 ),( 合計 {0} メル ),( Total: {0} mesos )
+auction_listPeriod,등록 기간 : 7일,판매 등록 칸 안내 첫 줄. 서버 설정 listingDays,등록 기간 : 7일,Listing period: 7 days,登記期間：7天,登记期限：7天,出品期間：7日,Duración: 7 días
+auction_feeInfo,판매 수수료 : 거래 성사액의 5%,판매 등록 칸 안내 둘째 줄. 서버 설정 feeRate,판매 수수료 : 거래 성사액의 5%,Sales fee: 5% of the sale,販售手續費：成交金額的5%,出售手续费：成交金额的5%,販売手数料：取引成立額の5%,Comisión: 5% de la venta
+auction_timeDH,{0}일 {1}시간,판매 목록 남은 시간(하루 이상),{0}일 {1}시간,{0}d {1}h,{0}天 {1}小時,{0}天 {1}小时,{0}日 {1}時間,{0} d {1} h
+auction_timeHM,{0}시간 {1}분,판매 목록 남은 시간(하루 미만),{0}시간 {1}분,{0}h {1}m,{0}小時 {1}分,{0}小时 {1}分,{0}時間 {1}分,{0} h {1} min
 auction_notice_pickItem,판매할 아이템을 선택해 주세요.,판매 입력 안내,판매할 아이템을 선택해 주세요.,Select an item to sell.,請選擇要販售的道具。,请选择要出售的道具。,販売するアイテムを選んでください。,Selecciona un objeto para vender.
 auction_notice_listed,판매 등록했습니다.,판매 결과,판매 등록했습니다.,Item listed.,已登記販售。,已登记出售。,出品しました。,Objeto puesto en venta.
 auction_notice_cancelled,등록을 취소했습니다. 완료 탭에서 받아 주세요.,취소 결과,등록을 취소했습니다. 완료 탭에서 받아 주세요.,Listing canceled. Collect the item from the Completed tab.,已取消販售。請到完成分頁領取。,已取消出售。请到完成标签页领取。,出品を取り消しました。完了タブから受け取ってください。,Anuncio cancelado. Recoge el objeto en la pestaña de finalizadas.
