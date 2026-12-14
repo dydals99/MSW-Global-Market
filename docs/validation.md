@@ -17,6 +17,7 @@
 | [15 · 같은 경매장 UI에서 두 저장 방식 비교](validation/15-auction-parity.md) | 지갑을 공유하는 동시 주문과 재시작 후 재요청을 검증했다. 각 경로에서 13건이 체결되고 장부 40건이 기록됐다. |
 | [16 · DataStorage의 트랜잭션과 동시 변경](validation/16-datastorage-isolation.md) | 단일 키 조건부 갱신은 오래된 값을 거절했다. 두 키를 함께 저장할 때는 이전 버전명을 다시 써도 최신 값이 변경됐다. |
 | [17 · DataStorage V2와 PostgreSQL](validation/17-auction-split-storage.md) | 지갑과 매물을 분리한 V2에서 독립 주문 두 건이 대기 없이 진행됐다. 두 방식 모두 체결 13건과 장부 40건이 일치했다. |
+| [18 · 독립된 두 메모리 상태에서 V2 이중 판매 재현](validation/18-auction-stale.md) | 한 장비에 결제가 두 번 성공했다. 두 지갑에서 2억 메소가 빠졌지만 장부에는 1억 메소만 남았다. |
 
 ## MSW 통신
 
