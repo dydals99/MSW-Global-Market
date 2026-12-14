@@ -1,0 +1,24 @@
+@Component
+script AuctionNPC extends Component
+	property number lastTapAt = 0
+
+	@ExecSpace("ClientOnly")
+	@EventSender("Self")
+	handler HandleTouchEvent(TouchEvent event)
+		local controller = _EntityService:GetEntityByPath("/ui/AuctionGroup/Controller")
+		if not isvalid(controller) then
+			return
+		end
+		local auction = controller.AuctionUI
+		local now = DateTime.UtcNow.Elapsed
+		if self.lastTapAt == 0 or now - self.lastTapAt > auction.doubleTapMs then
+			self.lastTapAt = now
+			return
+		end
+		self.lastTapAt = 0
+		if not auction:Find("Window").Enable then
+			log("[VRF] AuctionNPC double tap")
+			auction:Open()
+		end
+	end
+end

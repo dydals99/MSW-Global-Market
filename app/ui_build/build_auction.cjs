@@ -221,11 +221,6 @@ function dropdown(p, key, x, y, text) {
   label(p + "/Value", text, TL(7, 0, w - 36, h), { size: u(13), bold: true, align: 3, overflow: 1 });
 }
 
-// ---------- 열기 버튼(창이 닫혀 있을 때만 보인다) ----------
-imgBtn("OpenBtn", "tabOn", { anchor: "middle-right", pos: [-24, 160], rect_size: [200, 62] }, { sliced: true });
-tlabel("OpenBtn/Label", "auction_title", { anchor: "stretch" }, { size: 24 });
-fit("OpenBtn/Label", 8, 0, 8, 0);
-
 // ---------- 창 ----------
 img("Window", "bgTex", MC(0, 0, WIN_W, WIN_H), { tiled: true, raycast: true });
 // 얇은 테두리: 창 바로 바깥에 밝은 선 1px(Edge), 그 바깥에 검은 선 1px(Outline). 창 안쪽은 가리지 않는다.

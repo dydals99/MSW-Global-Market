@@ -8699,7 +8699,7 @@
       {
         "id": "611a9343-d57b-4fec-8545-3ae184f308fe",
         "path": "/maps/FreeMarket/MapObject_26",
-        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.PortalComponent",
         "jsonString": {
           "name": "MapObject_26",
           "path": "/maps/FreeMarket/MapObject_26",
@@ -8750,6 +8750,22 @@
               "SpriteRUID": "3b69098fb20a4baba4de52a2c9663bc3",
               "StartFrameIndex": 0,
               "Enable": true
+            },
+            {
+              "Enable": true,
+              "IsLegacy": false,
+              "BoxSize": {
+                "x": 0.88,
+                "y": 1.2
+              },
+              "BoxOffset": {
+                "x": 0.0,
+                "y": -0.12
+              },
+              "PortalEntityRef": {
+                "EntityId": "f32a1dbc-52dc-4850-8e79-0545f667ed25"
+              },
+              "@type": "MOD.Core.PortalComponent"
             }
           ],
           "@version": 1
@@ -9869,115 +9885,9 @@
         }
       },
       {
-        "id": "b265da77-5a71-4632-a671-84626bc1c4de",
-        "path": "/maps/FreeMarket/npc-615",
-        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.RigidbodyComponent,MOD.Core.StateComponent,MOD.Core.ChatBalloonComponent,MOD.Core.StateAnimationComponent,MOD.Core.NameTagComponent",
-        "jsonString": {
-          "name": "npc-615",
-          "path": "/maps/FreeMarket/npc-615",
-          "nameEditable": true,
-          "enable": true,
-          "visible": true,
-          "localize": false,
-          "displayOrder": 58,
-          "pathConstraints": "///",
-          "revision": 1,
-          "origin": {
-            "type": "Model",
-            "entry_id": "StaticNPC",
-            "sub_entity_id": null,
-            "root_entity_id": null,
-            "replaced_model_id": null
-          },
-          "modelId": "staticnpc",
-          "@components": [
-            {
-              "@type": "MOD.Core.TransformComponent",
-              "Rotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-              },
-              "Position": {
-                "x": -8.464402,
-                "y": 1.83500016,
-                "z": 999.937
-              },
-              "QuaternionRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0,
-                "w": 1.0
-              },
-              "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "ZRotation": 0.0,
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.SpriteRendererComponent",
-              "ActionSheet": {},
-              "EndFrameIndex": 0,
-              "FlipX": false,
-              "RenderSetting": 1,
-              "SortingLayer": "MapLayer7",
-              "SpriteRUID": "4d9e4a1ef71c48ed905428948f08ae03",
-              "StartFrameIndex": 0,
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.RigidbodyComponent",
-              "MoveVelocity": {
-                "x": 0.0,
-                "y": 0.0
-              },
-              "RealMoveVelocity": {
-                "x": 0.0,
-                "y": 0.0
-              },
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.StateComponent",
-              "IsLegacy": false,
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.ChatBalloonComponent",
-              "ChatBalloonRUID": {
-                "DataId": "7b6bd117bd0446a5bacec8ea6831c997"
-              },
-              "ChatModeEnabled": false,
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.StateAnimationComponent",
-              "ActionSheet": {
-                "say": "a3cd8341dddd4141a44ad9b67457e691",
-                "eye": "2e874029212142b0aea4e587a011e9ff",
-                "stand": "4d9e4a1ef71c48ed905428948f08ae03"
-              },
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.NameTagComponent",
-              "Name": "npc-615",
-              "NameTagRUID": {
-                "DataId": "9bf18287398c44699c20fc5123d1a1ae"
-              },
-              "Enable": true
-            }
-          ],
-          "@version": 1
-        }
-      },
-      {
         "id": "0b240ba6-b1ad-49f5-ae3a-f6c7469db129",
         "path": "/maps/FreeMarket/npc-5610",
-        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.RigidbodyComponent,MOD.Core.StateComponent,MOD.Core.ChatBalloonComponent,MOD.Core.StateAnimationComponent,MOD.Core.NameTagComponent",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.RigidbodyComponent,MOD.Core.StateComponent,MOD.Core.ChatBalloonComponent,MOD.Core.StateAnimationComponent,MOD.Core.NameTagComponent,MOD.Core.TouchReceiveComponent,script.AuctionNPC",
         "jsonString": {
           "name": "npc-5610",
           "path": "/maps/FreeMarket/npc-5610",
@@ -9985,7 +9895,7 @@
           "enable": true,
           "visible": true,
           "localize": false,
-          "displayOrder": 59,
+          "displayOrder": 58,
           "pathConstraints": "///",
           "revision": 1,
           "origin": {
@@ -10022,6 +9932,7 @@
               "@type": "MOD.Core.SpriteRendererComponent",
               "ActionSheet": {},
               "EndFrameIndex": 0,
+              "FlipX": true,
               "RenderSetting": 1,
               "SortingLayer": "MapLayer7",
               "SpriteRUID": "90ad4c5590ca4512b376acb3c8ceadc0",
@@ -10064,11 +9975,21 @@
             },
             {
               "@type": "MOD.Core.NameTagComponent",
-              "Name": "npc-5610",
+              "Name": "에그리치\n경매장-NPC",
               "NameTagRUID": {
                 "DataId": "9bf18287398c44699c20fc5123d1a1ae"
               },
               "Enable": true
+            },
+            {
+              "Enable": true,
+              "AutoFitToSize": true,
+              "RelayEventToBehind": false,
+              "@type": "MOD.Core.TouchReceiveComponent"
+            },
+            {
+              "Enable": true,
+              "@type": "script.AuctionNPC"
             }
           ],
           "@version": 1

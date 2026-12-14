@@ -168,7 +168,6 @@ script AuctionUI extends Component
 		self:WireFilters()
 		self:WirePager("Window/PageSearch/Results/", function(kind) self:GoPage(kind) end)
 		self:OnClick(self:Find("Window/PageSearch/Results/Refresh"), function() self:RunSearch(true) end)
-		self:OnClick(self:Find("OpenBtn"), function() self:Open() end)
 		self:OnClick(self:Find("Window/ExitBtn"), function() self:Close() end)
 		local bar = self:Find("Window/DragBar")
 		local downConn = bar:ConnectEvent(UITouchDownEvent, function(event) self:BeginDrag(event.TouchPoint) end)
@@ -533,7 +532,6 @@ script AuctionUI extends Component
 	method void Open()
 		-- 창을 열고 지금 조건으로 검색한다.
 		self:Find("Window").Enable = true
-		self:Find("OpenBtn").Enable = false
 		local player = _UserService.LocalPlayer
 		local nickname = ""
 		if isvalid(player) then
@@ -546,11 +544,18 @@ script AuctionUI extends Component
 
 	@ExecSpace("ClientOnly")
 	method void Close()
-		-- 창을 닫고 열기 버튼을 보인다.
+		-- 창과 함께 열린 메뉴와 설명을 닫는다.
 		self:CloseDrop()
 		self:HideTip()
 		self:Find("Window").Enable = false
-		self:Find("OpenBtn").Enable = true
+	end
+
+	@ExecSpace("ClientOnly")
+	@EventSender("LocalPlayer")
+	handler HandleMapChanged(EntityMapChangedEvent event)
+		if self:Find("Window").Enable then
+			self:Close()
+		end
 	end
 
 	-- ===== 창 옮기기 =====
