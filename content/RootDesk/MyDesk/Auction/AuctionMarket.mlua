@@ -5,9 +5,8 @@ script AuctionMarket extends Logic
 	property table itemById = {}
 	property boolean loaded = false
 
-	@ExecSpace("ClientOnly")
 	method void Load()
-		-- Loads the display catalog once per client.
+		-- 클라이언트 표시와 서버의 DataStorage 검색에서 같은 원본을 사용한다.
 		if self.loaded then
 			return
 		end
@@ -61,7 +60,6 @@ script AuctionMarket extends Logic
 		log("[VRF] AuctionMarket loaded items=" .. #self.items)
 	end
 
-	@ExecSpace("ClientOnly")
 	method table ParseOptions(string text)
 		-- "attack:83|str:5"를 {{name="attack", value=83}, ...}로 바꾼다.
 		local list = {}

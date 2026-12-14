@@ -1,5 +1,7 @@
 # MSW DataStorage와 외부 거래 API 비교
 
+이 문서는 한 매물에 시험 지갑을 넣은 첫 실험이다. 이후 [공통 경매장 화면에서 공유 지갑과 수령, 재시작까지 검증한 기록](15-auction-parity.md)을 추가했다.
+
 2026-12-14 · Maker Play 단일 월드 인스턴스 · [비교 코드](../../app/spikes/13-auction-storage/compare.lua) · [격리 서버](../../app/auction/src/verify_maker_retry.ts)
 
 처음에는 Node.js와 PostgreSQL로 거래 정합성과 장애 복구를 검증하려고 거래 서버를 분리했다. 이후 MSW의 저장 기능으로 같은 매물의 부분 구매를 처리할 때 어떤 차이가 생기는지 확인했다. MSW는 [월드 인스턴스 사이에 저장소를 공유](https://maplestoryworlds-creators.nexon.com/ko/docs/?postId=984)하고 [여러 키를 원자적으로 저장하는 기능](https://maplestoryworlds-creators.nexon.com/ko/docs/?postId=692)도 제공한다.

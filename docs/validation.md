@@ -14,6 +14,7 @@
 | <a name="12-auction-failure-거래-서버-장애와-복구"></a>[12 · 장애 대응과 복구](validation/12-auction-failure.md) | PostgreSQL·Redis 중단, 구매 중 서버 종료, Maker 재전송을 재현했다. 네 실험 모두 복구 후 정합성 검사를 통과했다. |
 | [13 · 부분 판매와 재고](validation/13-stack-trades.md) | 100개에 100명이 3개씩 요청했을 때 33건만 결제되고 1개가 남았다. |
 | [14 · MSW DataStorage와 외부 거래 API](validation/14-auction-storage.md) | 같은 매물에 8개 요청을 보냈다. 두 경로 모두 6건을 처리하고 2건은 잔량 부족으로 거절했다. |
+| [15 · 같은 경매장 UI에서 두 저장 방식 비교](validation/15-auction-parity.md) | 지갑을 공유하는 동시 주문과 재시작 후 재요청을 검증했다. 각 경로에서 13건이 체결되고 장부 40건이 기록됐다. |
 
 ## MSW 통신
 

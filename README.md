@@ -102,7 +102,7 @@ Claude Code와 Codex를 사용해 구현과 테스트 초안을 작성하고, �
 
 ## 기능별 검증 기록
 
-최근 검증에서는 [소비 아이템의 분할 판매와 수령](docs/validation/13-stack-trades.md)을 구현하고, [MSW DataStorage와 외부 거래 API](docs/validation/14-auction-storage.md)에 같은 매물의 구매 요청을 보내 결과를 비교했습니다.
+[소비 아이템의 분할 판매와 수령](docs/validation/13-stack-trades.md)을 구현한 뒤, 외부 거래 서버가 꼭 필요한지 확인했습니다. [첫 실험](docs/validation/14-auction-storage.md)은 한 매물 안에서만 지갑을 사용했습니다. 이후 Maker의 [같은 경매장 화면에 두 저장 방식을 연결](docs/validation/15-auction-parity.md)하고 여러 매물이 하나의 지갑을 공유할 때의 결제와 재접속 후 중복 요청을 비교했습니다.
 
 | <sub>분야</sub> | <sub>실험과 결과</sub> |
 | --- | --- |

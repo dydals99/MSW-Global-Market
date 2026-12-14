@@ -1,0 +1,169 @@
+@Logic
+script AuctionStorage extends Logic
+	-- Maker 비교용 저장소. 사용자, 가방, 매물, 중복 요청의 변경을 한 번의 조건부 쓰기로 확정한다.
+	@ExecSpace("ServerOnly")
+	method any Store()
+		return _DataStorageService:GetGlobalDataStorage("AuctionJournalV1")
+	end
+
+	@ExecSpace("ServerOnly")
+	method string NewMarket()
+		-- 새 GUID에만 초기화한다. 기존 시장의 조회 실패를 초기화로 처리하지 않는다.
+		if not Environment:IsMakerPlay() then return "" end
+		local key = _UtilLogic:NewGuid()
+		-- 빈 Lua 테이블의 배열 여부를 JSONEncode가 결정할 수 없다.
+		local code = self:Store():SetAndWait(key,'{"version":1,"events":[]}')
+		if code ~= 0 then return "" end
+		return key
+	end
+
+	@ExecSpace("ServerOnly")
+	method integer Now()
+		return math.floor((DateTime.UtcNow.Elapsed - DateTime(1970,1,1).Elapsed) / 1000)
+	end
+
+	@ExecSpace("ServerOnly")
+	method table ReadPages(string raw)
+		-- 이전 페이지는 생성 뒤 바뀌지 않는다. 캐시가 없어도 저장소에서 순서대로 복구한다.
+		local pages = {}
+		if self._T.archive == nil then self._T.archive = {} end
+		local page = _HttpService:JSONDecode(raw)
+		while page ~= nil do
+			if page.version ~= 1 or type(page.events) ~= "table" then error("auction journal format") end
+			table.insert(pages,page)
+			if not page.previous then break end
+			local key = page.previous
+			local cached = self._T.archive[key]
+			if not cached then
+				local rc, saved = self:Store():GetAndWait(key)
+				if rc ~= 0 or not saved then error("missing auction history") end
+				cached = _HttpService:JSONDecode(saved)
+				self._T.archive[key] = cached
+			end
+			page = cached
+		end
+		return pages
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Restore(table pages, integer now)
+		local state = _AuctionTrades:NewState()
+		for i=#pages,1,-1 do
+			for _, e in ipairs(pages[i].events) do
+				-- 만료로 반환된 아이템의 수령 시점도 과거 기록대로 재현한다.
+				if e.op == "claim" then _AuctionTrades:Expire(state,e.at) end
+				local applied = _AuctionTrades:Apply(state,e)
+				if not applied.ok or applied.replayed then error("auction history mismatch") end
+			end
+		end
+		_AuctionTrades:Expire(state,now)
+		return state
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Command(string path, table p, integer now)
+		local ops = {["/v1/enter"]="enter", ["/v1/wishlist/set"]="wish", ["/v1/claim"]="claim",
+			["/v1/listings/create"]="create", ["/v1/listings/buy"]="buy", ["/v1/listings/cancel"]="cancel"}
+		local op = ops[path]
+		if op == nil then return {} end
+		local e = {op=op, at=now, playerId=p.playerId}
+		local bad = {op="invalid"}
+		if type(e.playerId) ~= "string" or e.playerId == "" or #e.playerId > 64 then return bad end
+		if op == "enter" then
+			if type(p.name) ~= "string" or p.name == "" or #p.name > 160 then return bad end
+			e.name = p.name
+			return e
+		end
+		local integerValue = function(n)
+			return type(n) == "number" and math.tointeger(n) ~= nil and math.abs(n) <= 9007199254740991
+		end
+		if op ~= "create" and (op ~= "claim" or p.listingId ~= nil) then
+			if not integerValue(p.listingId) then return bad end
+			e.listingId = p.listingId
+		end
+		if op == "wish" then
+			e.on = p.on == true
+			return e
+		end
+		if type(p.requestId) ~= "string" or p.requestId == "" or #p.requestId > 64 then return bad end
+		e.requestId = p.requestId
+		if op == "create" then
+			if not integerValue(p.instanceId) or not integerValue(p.unitPrice) then return bad end
+			e.instanceId = p.instanceId
+			e.unitPrice = p.unitPrice
+		end
+		if op == "create" or op == "buy" then
+			if p.qty ~= nil and not integerValue(p.qty) then return bad end
+			e.qty = p.qty
+		end
+		return e
+	end
+
+	@ExecSpace("ServerOnly")
+	method integer Append(string key, string raw, table page, table e)
+		local ds = self:Store()
+		-- 같은 원본으로 경쟁한 쓰기들은 같은 보관 키에 같은 바이트만 쓴다.
+		-- 교체 전 중단되면 기존 페이지가 여전히 원본이다.
+		if #raw >= 3200 then
+			local previous = "page-" .. page.revision
+			local code = ds:SetAndWait(previous,raw)
+			if code ~= 0 then return code end
+			self._T.archive[previous] = page
+			page = {version=1, previous=previous, events={}}
+		end
+		page.revision = _UtilLogic:NewGuid()
+		table.insert(page.events,e)
+		local updated = _HttpService:JSONEncode(page)
+		if #updated > 4000 then error("auction journal page overflow") end
+		local rc = ds:UpdateAndWait(key,raw,updated)
+		return rc
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Request(string key, string path, table p)
+		local failed = {ok=false,code="CONNECTION_FAILED"}
+		if not Environment:IsMakerPlay() or key == "" then return failed end
+		_AuctionMarket:Load()
+		if not _AuctionMarket.loaded then return failed end
+		local ds = self:Store()
+		for attempt=1,12 do
+			local code, raw = ds:GetAndWait(key)
+			if code ~= 0 or not raw then return failed end
+			local e = self:Command(path,p,self:Now())
+			if e.op == "invalid" then return {ok=false,code="BAD_REQUEST"} end
+			-- 조회도 최신 원본을 읽는다. 동일한 버전일 때만 조립한 읽기 전용 상태를 재사용한다.
+			local cache = self._T.view
+			if e.op == nil and cache and cache.key == key and cache.raw == raw then
+				_AuctionTrades:Expire(cache.state,self:Now())
+				return _AuctionViews:Response(cache.state,path,p,{ok=true})
+			end
+			local pages = self:ReadPages(raw)
+			local now = self:Now()
+			local state = self:Restore(pages,now)
+			if e.op == nil then
+				self._T.view = {key=key,raw=raw,state=state}
+			else
+				e.at = now
+			end
+			local result = {ok=true}
+			local write = e.op ~= nil
+			if write then
+				local user = state.users[p.playerId]
+				if e.op == "enter" and user and user.name == e.name then write = false end
+				local count = user and #user.wishes or 0
+				result = _AuctionTrades:Apply(state,e)
+				if e.op == "wish" and user and count == #user.wishes then write = false end
+			end
+			if not write or not result.ok or result.replayed then
+				return _AuctionViews:Response(state,path,p,result)
+			end
+			local rc = self:Append(key,raw,pages[1],e)
+			if rc == 0 then
+				log("[VRF] AuctionStorage commit " .. e.op .. " attempt=" .. attempt)
+				return _AuctionViews:Response(state,path,p,result)
+			end
+			if rc ~= 2000000 then return failed end
+		end
+		return failed
+	end
+end

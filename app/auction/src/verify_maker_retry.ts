@@ -8,8 +8,9 @@ import { config, databaseUrlFor } from "./config.ts";
 
 const key = randomUUID();
 const compare = process.argv.includes("--storage");
+const parity = process.argv.includes("--parity");
 const flow = process.argv.includes("--flow");
-const port = compare || flow ? 18792 : 18793;
+const port = parity || compare || flow ? 18792 : 18793;
 const dbName = "auction_d_" + randomUUID().replaceAll("-", "");
 const admin = new pg.Client({ connectionString: databaseUrlFor("auction") });
 const files = ["Auction", "Relay"].map((area) => {
@@ -40,11 +41,36 @@ try {
     const app = buildApp(key, false);
     try {
       await migrate();
-      await seed(compare || flow ? 10000 : 10);
+      await seed(parity ? 0 : compare || flow ? 10000 : 10);
+      let finished = false;
+      if (parity) {
+        // 이 격리 서버에만 등록한다. 인증은 앱의 기존 onRequest 훅에서 처리한다.
+        const { expireDue } = await import("./trade.ts");
+        let marketKey = "";
+        app.post("/v1/test/checkpoint", async (req) => {
+          const body = req.body as { marketKey?: string };
+          if (body.marketKey !== undefined) {
+            if (marketKey || !/^[a-f0-9]{32}$/i.test(body.marketKey)) return { ok: false };
+            marketKey = body.marketKey;
+          }
+          return { ok: true, marketKey, dsFirst: process.argv.includes("--ds-first") };
+        });
+        app.post("/v1/test/expire", async () => {
+          await pool.query(
+            "UPDATE listings SET expires_at=now()-interval '1 second' WHERE status='active' AND seller_id='expiry'",
+          );
+          return { ok: (await expireDue()) === 1 };
+        });
+        app.post("/v1/test/finish", async () => {
+          if (!marketKey) return { ok: false };
+          finished = true;
+          return { ok: true };
+        });
+      }
       await pool.query("UPDATE listings SET expires_at=now()+interval '1 day', unit_price=1000 WHERE id=1");
       const attempts: { time: number; requestId: string; replayed: boolean }[] = [];
       app.addHook("onSend", async (req, reply, payload) => {
-        if (compare || flow || req.url !== "/v1/listings/buy" || reply.statusCode !== 200) return payload;
+        if (port !== 18793 || req.url !== "/v1/listings/buy" || reply.statusCode !== 200) return payload;
         const result = JSON.parse(String(payload));
         if (!result.ok) return payload;
         const { requestId } = req.body as { requestId: string };
@@ -61,7 +87,18 @@ try {
         stopped = true;
       });
       for (const f of files) writeFileSync(f.path, f.temporary);
-      if (flow) {
+      if (parity) {
+        console.log("Maker 거래 비교 준비. 빈 매물로 시작합니다.");
+        const deadline = Date.now() + 360000;
+        while (!stopped && !finished && Date.now() < deadline) await sleep(250);
+        assert.ok(finished, "비교 미완료");
+        const result = await audit();
+        assert.ok(result.ok, JSON.stringify(result));
+        const { rows } = await pool.query(`SELECT count(*) sales, sum(qty) units, sum(qty*unit_price)::bigint paid,
+          sum(fee)::bigint fee, (SELECT count(*) FROM meso_ledger) ledger FROM listings WHERE status='sold'`);
+        assert.deepEqual(rows[0], { sales: 13, units: 37, paid: 54000806520, fee: 2700040325, ledger: 40 });
+        console.log("parity", rows[0], "checks", Object.keys(result.checks).length);
+      } else if (flow) {
         console.log("Maker 부분 판매 테스트 준비. 잔량과 대금을 수령하면 종료합니다.");
         const deadline = Date.now() + 240000;
         let settled = false;

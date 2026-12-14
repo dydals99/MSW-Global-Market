@@ -1,0 +1,120 @@
+@Logic
+script AuctionViews extends Logic
+	@ExecSpace("ServerOnly")
+	method boolean Matches(table l, table q, table allowed)
+		if l.status ~= "active" or (q.listingIds and not allowed[l.id]) then return false end
+		local slot = l.item
+		local item = _AuctionMarket.itemById[slot.itemId]
+		if q.tab and q.tab ~= "" and q.tab ~= item.tab then return false end
+		if q.type and q.type ~= "" and q.type ~= item.type then return false end
+		if q.job == "common" and item.job ~= "common" then return false end
+		if q.job and q.job ~= "" and not string.find("|"..item.job.."|","|"..q.job.."|",1,true) then return false end
+		if q.minLevel and item.reqLevel < q.minLevel or q.maxLevel and item.reqLevel > q.maxLevel then return false end
+		if q.minPrice and l.unitPrice < q.minPrice or q.maxPrice and l.unitPrice > q.maxPrice then return false end
+		if q.grade and slot.grade ~= q.grade or q.addGrade and slot.addGrade ~= q.addGrade then return false end
+		if q.name and q.name ~= "" then
+			local name = string.lower(q.name)
+			local hit = false
+			for _, label in pairs(item.names) do
+				local value = string.lower(label)
+				if value == name or (not q.exact and string.find(value,name,1,true)) then hit = true end
+			end
+			if not hit then return false end
+		end
+		if q.stats and #q.stats > 0 then
+			local count = 0
+			for _, stat in ipairs(q.stats) do
+				for _, option in ipairs(item.options) do
+					if option.name == stat.name and option.value >= stat.min then
+						count = count + 1
+						break
+					end
+				end
+			end
+			if count == 0 or (q.statAnd and count < #q.stats) then return false end
+		end
+		return true
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Row(table state, table l)
+		local item = l.item
+		return {id=l.id, itemId=item.itemId, qty=l.qty, unitPrice=l.unitPrice, seller=state.users[l.sellerId].name,
+			grade=item.grade, addGrade=item.addGrade, potential=item.potential,
+			addPotential=item.addPotential, listedAt=l.listedAt}
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Search(table state, table q)
+		local page = math.max(q.page or 1,1)
+		local size = math.min(100,math.max(q.pageSize or 6,1))
+		local skip = (page-1)*size
+		local result = {ok=true, page=page, pageSize=size, total=0, listings={}}
+		local allowed = {}
+		for _, id in ipairs(q.listingIds or {}) do allowed[id]=true end
+		for i=#state.listings,1,-1 do
+			local l = state.listings[i]
+			if self:Matches(l,q,allowed) then
+				result.total = result.total + 1
+				if result.total > skip and #result.listings < size then
+					table.insert(result.listings,self:Row(state,l))
+				end
+			end
+		end
+		return result
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Completed(table state, string playerId)
+		local records = {}
+		for _, l in ipairs(state.listings) do
+			local sell = l.sellerId == playerId
+			if l.status ~= "active" and (sell or l.buyerId == playerId) then
+				table.insert(records,{id=l.id,itemId=l.item.itemId,unitPrice=l.unitPrice,qty=l.qty,
+					status=l.status,fee=l.fee,side=sell and "sell" or "buy",closedAt=l.closedAt,
+					claimable=(sell and not l.sellerClaimed) or (not sell and not l.buyerClaimed)})
+			end
+		end
+		table.sort(records,function(a,b)
+			if a.closedAt == b.closedAt then return a.id > b.id end
+			return a.closedAt > b.closedAt
+		end)
+		while #records > 100 do table.remove(records) end
+		return {ok=true, records=records}
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Response(table state, string path, table p, table result)
+		local user = state.users[p.playerId]
+		if path == "/v1/search" then
+			local page = self:Search(state,p.query or {})
+			if p.includeWishlist then page.listingIds = user and user.wishes or {} end
+			return page
+		end
+		if not result.ok then return result end
+		if user == nil then return {ok=false,code="NOT_FOUND"} end
+		if path == "/v1/completed" then return self:Completed(state,p.playerId) end
+		if path == "/v1/wishlist" then
+			if p.page or p.pageSize then
+				result = self:Search(state,{listingIds=user.wishes,page=p.page,pageSize=p.pageSize})
+			end
+			result.listingIds = user.wishes
+		end
+		if path == "/v1/inventory" then return {ok=true,meso=user.meso,items=user.items} end
+		if path == "/v1/selling" or (path == "/v1/listings/create" and p.includeInventory) then
+			result.listings = {}
+			for i=#state.listings,1,-1 do
+				local l = state.listings[i]
+				if l.sellerId == p.playerId and l.status == "active" then
+					local row = self:Row(state,l)
+					row.expiresAt = l.expiresAt
+					table.insert(result.listings,row)
+				end
+			end
+		end
+		if p.includeInventory and (path == "/v1/claim" or result.listings ~= nil) then
+			result.inventory = {meso=user.meso,items=user.items}
+		end
+		return result
+	end
+end

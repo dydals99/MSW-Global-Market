@@ -2,6 +2,8 @@
 script AuctionGateway extends Logic
 	property table callbacks = {}
 	property integer requestNumber = 0
+	-- Maker 서버에서만 선택한다. 빈 값은 기존 외부 API이고 실패 시 교차 재시도하지 않는다.
+	property string storageKey = ""
 
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
@@ -74,7 +76,7 @@ script AuctionGateway extends Logic
 		if result.ok then
 			self:Entered(result.meso, senderUserId)
 		end
-		log("[VRF] AuctionGateway enter ok=" .. tostring(result.ok)
+		log("[VRF] AuctionGateway enter ok=" .. tostring(result.ok) .. " localStore=" .. tostring(self.storageKey ~= "")
 			.. " created=" .. tostring(result.created) .. " meso=" .. tostring(result.meso))
 	end
 
@@ -91,6 +93,10 @@ script AuctionGateway extends Logic
 	method table Post(string path, table payload)
 		-- 설정과 HTTP 요청을 서버에서 처리하고 연결 실패를 일정한 코드로 돌려준다.
 		local ok, result = pcall(function()
+			if self.storageKey ~= "" then
+				if not Environment:IsMakerPlay() then return nil end
+				return _AuctionStorage:Request(self.storageKey, path, payload)
+			end
 			local config = _DataService:GetTable("AuctionConfig")
 			local url = config:FindRow("key", "url"):GetItem("value")
 			local key = config:FindRow("key", "apiKey"):GetItem("value")

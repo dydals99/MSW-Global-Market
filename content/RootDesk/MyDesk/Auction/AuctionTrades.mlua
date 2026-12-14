@@ -1,0 +1,219 @@
+@Logic
+script AuctionTrades extends Logic
+	-- 이 로직은 I/O 없이 저장된 순서와 시각으로 동일한 지갑, 매물, 수령 기록을 재구성한다.
+	@ExecSpace("ServerOnly")
+	method table NewState()
+		return { users = {}, listings = {}, requests = {}, ledger = {}, serial = 0 }
+	end
+
+	@ExecSpace("ServerOnly")
+	method integer Capacity(string itemId)
+		local item = _AuctionMarket.itemById[itemId]
+		if item.tab ~= "consume" then return 1 end
+		if item.type == "potion" then return 300 end
+		if item.type == "cube" then return 30 end
+		if item.type == "hammer" then return 5 end
+		return 10
+	end
+
+	@ExecSpace("ServerOnly")
+	method table NewItem(table state, string itemId, integer qty)
+		state.serial = state.serial + 1
+		return { id = state.serial, itemId = itemId, qty = qty, grade = 0, addGrade = 0,
+			potential = {}, addPotential = {} }
+	end
+
+	@ExecSpace("ServerOnly")
+	method void Change(table state, string userId, integer delta, string reason, integer listingId)
+		local player = state.users[userId]
+		player.meso = player.meso + delta
+		table.insert(state.ledger, { playerId = userId, delta = delta, balance = player.meso,
+			reason = reason, listingId = listingId })
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Enter(table state, table e)
+		local user = state.users[e.playerId]
+		local created = user == nil
+		if created then
+			user = { items = {}, meso = 0, wishes = {} }
+			state.users[e.playerId] = user
+			self:Change(state, e.playerId, 100000000000, "grant", 0)
+			for _, pair in ipairs({{"item.1302012",1},{"item.1002094",1},{"item.2000005",30},
+				{"item.2000004",50},{"item.2049100",2}}) do
+				table.insert(user.items, self:NewItem(state, pair[1], pair[2]))
+			end
+		end
+		user.name = e.name
+		return { ok = true, created = created, meso = user.meso }
+	end
+
+	@ExecSpace("ServerOnly")
+	method void Expire(table state, integer now)
+		for _, l in ipairs(state.listings) do
+			if l.status == "active" and l.expiresAt <= now then
+				l.status = "expired"
+				l.closedAt = l.expiresAt
+			end
+		end
+	end
+
+	@ExecSpace("ServerOnly")
+	method string QuantityError(table slot, number qty)
+		if qty < 1 or qty > self:Capacity(slot.itemId) or math.tointeger(qty) == nil then return "BAD_QTY" end
+		if qty > slot.qty then return "NOT_ENOUGH_QTY" end
+		return ""
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Create(table state, table user, table e)
+		if e.unitPrice < 1 or e.unitPrice > 9999999999 then return {ok=false, code="BAD_PRICE"} end
+		for i, slot in ipairs(user.items) do
+			if slot.id == e.instanceId then
+				local qty = e.qty or slot.qty
+				local problem = self:QuantityError(slot, qty)
+				if problem ~= "" then return {ok=false, code=problem} end
+				local listed = slot
+				if qty == slot.qty then
+					table.remove(user.items, i)
+				else
+					slot.qty = slot.qty - qty
+					listed = self:NewItem(state, slot.itemId, qty)
+				end
+				local id = #state.listings + 1
+				state.listings[id] = { id=id, sellerId=e.playerId, item=listed, qty=qty, split=0,
+					unitPrice=e.unitPrice, listedAt=e.at, expiresAt=e.at+604800, status="active", fee=0 }
+				return {ok=true, listingId=id, qty=qty}
+			end
+		end
+		return {ok=false, code="NOT_IN_INVENTORY"}
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Buy(table state, table user, table e)
+		local l = state.listings[e.listingId]
+		if l == nil or l.status ~= "active" then return {ok=false, code="SOLD_OUT"} end
+		if l.sellerId == e.playerId then return {ok=false, code="OWN_LISTING"} end
+		local qty = e.qty or l.qty
+		local problem = self:QuantityError(l.item, qty)
+		if problem ~= "" then return {ok=false, code=problem} end
+		local total = l.unitPrice * qty
+		if user.meso < total then return {ok=false, code="NOT_ENOUGH_MESO"} end
+		local fee = ((l.split + qty) * l.unitPrice) // 20 - (l.split * l.unitPrice) // 20
+		local remaining = l.qty - qty
+		local sale = l
+		if remaining > 0 then
+			l.qty = remaining
+			l.item.qty = remaining
+			l.split = l.split + qty
+			sale = {id=#state.listings+1, sellerId=l.sellerId, item=self:NewItem(state,l.item.itemId,qty),
+				qty=qty, unitPrice=l.unitPrice, source=l.id}
+			table.insert(state.listings, sale)
+		end
+		sale.status = "sold"
+		sale.closedAt = e.at
+		sale.buyerId = e.playerId
+		sale.fee = fee
+		self:Change(state, e.playerId, -total, "buy", sale.id)
+		return {ok=true, listingId=l.id, receiptId=sale.id, qty=qty, remaining=remaining, paid=total, meso=user.meso}
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Cancel(table state, table e)
+		local l = state.listings[e.listingId]
+		if l == nil or l.sellerId ~= e.playerId then return {ok=false, code="NOT_FOUND"} end
+		if l.status ~= "active" then return {ok=false, code="SOLD_OUT"} end
+		l.status = "cancelled"
+		l.closedAt = e.at
+		return {ok=true, listingId=l.id}
+	end
+
+	@ExecSpace("ServerOnly")
+	method void Receive(table user, table item, table ids, table seen)
+		-- 인스턴스를 재판매해도 과거 거래 수량은 바뀌지 않는다.
+		local cap = self:Capacity(item.itemId)
+		local left = item.qty
+		local mark = function(id)
+			if not seen[id] then
+				seen[id] = true
+				table.insert(ids,id)
+			end
+		end
+		for _, slot in ipairs(user.items) do
+			if slot.itemId == item.itemId and slot.qty < cap and left > 0 then
+				local add = math.min(left, cap - slot.qty)
+				slot.qty = slot.qty + add
+				left = left - add
+				mark(slot.id)
+			end
+		end
+		if left > 0 then
+			local copy = {}
+			for k,v in pairs(item) do copy[k] = v end
+			copy.qty = left
+			table.insert(user.items,copy)
+			table.sort(user.items,function(a,b) return a.id < b.id end)
+			mark(copy.id)
+		end
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Claim(table state, table user, table e)
+		local result = {ok=true, claimed=0, meso=0, items={}}
+		local seen = {}
+		for _, l in ipairs(state.listings) do
+			if l.status ~= "active" and (e.listingId == nil or l.id == e.listingId) then
+				local seller = l.sellerId == e.playerId and not l.sellerClaimed
+				local buyer = l.buyerId == e.playerId and not l.buyerClaimed
+				if seller or buyer then
+					if seller then l.sellerClaimed = true else l.buyerClaimed = true end
+					result.claimed = result.claimed + 1
+					if seller and l.status == "sold" then
+						local net = l.qty * l.unitPrice - l.fee
+						self:Change(state, e.playerId, net, "proceeds", l.id)
+						result.meso = result.meso + net
+					else
+						self:Receive(user, l.item, result.items, seen)
+					end
+				end
+			end
+		end
+		if e.listingId ~= nil and result.claimed == 0 then return {ok=false,code="NOTHING_TO_CLAIM"} end
+		return result
+	end
+
+	@ExecSpace("ServerOnly")
+	method table Apply(table state, table e)
+		local user = state.users[e.playerId]
+		if e.op == "enter" then return self:Enter(state,e) end
+		if user == nil then return {ok=false,code="NOT_FOUND"} end
+		if e.op == "wish" then
+			if state.listings[e.listingId] ~= nil then
+				for i,id in ipairs(user.wishes) do
+					if id == e.listingId then
+						if not e.on then table.remove(user.wishes,i) end
+						return {ok=true,listingIds=user.wishes}
+					end
+				end
+				if e.on then table.insert(user.wishes,e.listingId) end
+			end
+			return {ok=true,listingIds=user.wishes}
+		end
+		local prev = state.requests[e.requestId]
+		if prev ~= nil then
+			if prev.op ~= e.op or prev.playerId ~= e.playerId then return {ok=false,code="BAD_REQUEST"} end
+			local copy = {replayed=true}
+			for k,v in pairs(prev.result) do copy[k]=v end
+			return copy
+		end
+		local result = {ok=false,code="BAD_REQUEST"}
+		if e.op == "create" then result = self:Create(state,user,e)
+		elseif e.op == "buy" then result = self:Buy(state,user,e)
+		elseif e.op == "cancel" then result = self:Cancel(state,e)
+		elseif e.op == "claim" then result = self:Claim(state,user,e) end
+		if result.ok then
+			state.requests[e.requestId] = {op=e.op,playerId=e.playerId,result=result}
+		end
+		return result
+	end
+end
