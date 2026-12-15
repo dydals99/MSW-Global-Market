@@ -6,7 +6,8 @@ import { once } from "node:events";
 import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
-import { config, databaseUrlFor } from "./config.ts";
+import { config, databaseUrlFor, rules } from "./config.ts";
+import { supervise } from "./supervise.ts";
 
 const project = "auction-d-" + randomUUID();
 const dir = fileURLToPath(new URL("../", import.meta.url));
@@ -43,6 +44,11 @@ const { audit } = await import("./audit.ts");
 pool.on("error", () => console.log("검증용 DB 유휴 연결 종료"));
 
 let server: ChildProcess | undefined;
+const automatic = process.argv.includes("--auto");
+const control = new AbortController();
+let watching: Promise<void> | undefined;
+let ready: ChildProcess | undefined;
+let crashTime = 0;
 async function until(check: () => Promise<boolean>) {
   const start = Date.now();
   while (!(await check())) {
@@ -60,7 +66,7 @@ async function health(status: string) {
   });
   console.log("health", data);
 }
-async function start() {
+function launch() {
   const child = spawn(process.execPath, ["src/server.ts"], {
     cwd: dir,
     windowsHide: true,
@@ -74,19 +80,33 @@ async function start() {
     stdio: ["ignore", "pipe", "inherit"],
   });
   server = child;
-  let ready = false;
   child.stdout.on("data", (buf) => {
-    if (buf.toString().includes("Server listening")) ready = true;
+    if (buf.toString().includes("Server listening")) ready = child;
   });
+  return child;
+}
+async function start() {
+  if (automatic) {
+    watching = supervise("auction", launch, control.signal);
+  } else launch();
+  await waitHealthy();
+}
+async function waitHealthy() {
   await until(async () => {
-    assert.equal(child.exitCode, null);
-    return ready;
+    return !!server && ready === server && server.exitCode === null && !server.signalCode;
   });
   await health("healthy");
+}
+async function resume() {
+  if (!automatic) return start();
+  // 복구를 기다린다. 새 프로세스를 실행할 권한은 감시 루프에만 있다.
+  await waitHealthy();
+  console.log("kill to healthy (ms)", Math.round(performance.now() - crashTime));
 }
 async function kill() {
   if (server && server.exitCode === null && !server.signalCode) {
     const exited = once(server, "exit");
+    crashTime = performance.now();
     server.kill("SIGKILL");
     await exited;
   }
@@ -232,7 +252,7 @@ async function crash() {
   } finally {
     await lock.end();
   }
-  await start();
+  await resume();
   async function check(expected: number) {
     const counts = (
       await pool.query(
@@ -296,7 +316,7 @@ async function partialCrash() {
   } finally {
     await lock.end();
   }
-  await start();
+  await resume();
   assert.equal(await stock(), 15);
   const replay = await post(buyPath, first);
   assert.equal(replay.replayed, true);
@@ -309,6 +329,40 @@ async function partialCrash() {
   );
   assert.deepEqual(counts.rows[0], { n: 2, qty: 8, fee: 44 });
   await verify("partial crash");
+  if (automatic) {
+    // 첫 구매자는 수령하고 두 번째 구매자는 수령을 미룬 채 재접속한다.
+    const claimAll = (id: string) => post("claim", { playerId: id, requestId: randomUUID() });
+    // buyer-1과 buyer-2는 이 모드에서 다른 구매에 참여하지 않는다.
+    assert.equal((await claimAll(first.playerId)).claimed, 1);
+    assert.equal((await claimAll(playerId)).claimed, 2);
+    await kill();
+    await resume();
+    async function reenter(id: string, change: number, qty: number) {
+      const entry = (await post("enter", { playerId: id, name: "return" })) as Reply & {
+        created: boolean;
+        meso: number;
+      };
+      assert.equal(entry.created, false);
+      assert.equal(entry.meso, rules.startingMeso + change);
+      const bag = (await post("inventory", { playerId: id })) as Reply & {
+        meso: number;
+        items: { itemId: string; qty: number }[];
+      };
+      assert.equal(bag.meso, entry.meso);
+      const count = bag.items.filter((i) => i.itemId === "item.2000005").reduce((n, i) => n + i.qty, 0);
+      assert.equal(count, qty);
+      console.log("reentry", id, entry.meso, count);
+    }
+    await reenter(playerId, 836, 10);
+    await reenter(first.playerId, -550, 35);
+    await reenter(second.playerId, -330, 30);
+    assert.equal(await stock(), 12);
+    assert.equal((await claimAll(playerId)).claimed, 0);
+    assert.equal((await claimAll(first.playerId)).claimed, 0);
+    assert.equal((await claimAll(second.playerId)).claimed, 1);
+    await reenter(second.playerId, -330, 33);
+    await verify("reentry");
+  }
 }
 
 console.log(project);
@@ -320,12 +374,16 @@ try {
   await pool.query("UPDATE listings SET expires_at=now()+interval '1 day',unit_price=1000");
   await start();
   for (let i = 1; i <= 18; i++) await post("enter", { playerId: order(i).playerId, name: "buyer" });
-  await redisOutage();
-  await postgresOutage();
+  if (!automatic) {
+    await redisOutage();
+    await postgresOutage();
+  }
   await crash();
   await partialCrash();
 } finally {
-  await kill();
+  control.abort();
+  if (watching) await watching;
+  else await kill();
   await pool.end();
   compose("down", "-v");
 }

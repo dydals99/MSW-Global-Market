@@ -40,7 +40,7 @@ MSW 클라이언트 → MSW 서버 스크립트 → 공유 HTTPS 주소 → 로�
 - 장비는 1개씩, 소비 아이템은 한 칸의 일부 또는 전체를 등록하고 구매한다. 수량 생략 시 기존처럼 전량을 사용한다. 주문량이 남은 수량보다 크면 거절한다.
 - 부분 구매는 원래 매물에 잔량을 남기고 체결별 완료 행을 추가한다. 수령할 때는 완료 행 번호(`receiptId`)를 `listingId`로 전송한다. 수수료는 누적 판매액의 5%에서 이전 수수료를 뺀다. [거래 예시와 검증](../../docs/validation/13-stack-trades.md)
 - 판 아이템, 산 아이템, 취소·만료된 아이템은 곧바로 가방에 들어가지 않고 완료 탭에서 수령한다(`pending`).
-- 처음 들어온 유저는 메소 1,000억과 시험용 아이템 5개(`InventoryUI.testItems`와 같다)를 받는다.
+- 처음 들어온 유저는 5억 메소와 레드 카타나·브론즈 플레닛 각 1개, 파워 엘릭서 30개, 엘릭서 50개, 혼돈의 주문서 60% 2개를 받는다. 기존 계정은 재접속해도 잔액과 아이템이 초기화되지 않는다.
 
 ## API
 
@@ -66,6 +66,8 @@ MSW 클라이언트 → MSW 서버 스크립트 → 공유 HTTPS 주소 → 로�
 Maker는 화면에 필요한 데이터를 한 번에 받을 수 있다. `/v1/search`에 `playerId`와 `includeWishlist: true`를 보내면 찜한 번호도 돌아온다. `/v1/wishlist`에 `page`, `pageSize`를 보내면 판매 중인 찜 매물과 전체 건수를 함께 반환한다. `/v1/selling`, `/v1/listings/create`, `/v1/claim`에 `includeInventory: true`를 보내면 `inventory`에 최신 가방과 잔액이 포함된다. 판매 등록 응답에는 판매 중 목록도 포함된다.
 
 ## 실행
+
+기존 공개 월드를 다시 켤 때는 [운영 방법](../../docs/server-operations.md)을 따른다. [자동 재시작과 재접속 검증](../../docs/validation/20-auto-restart.md)은 별도 DB에서 실행한다.
 
 Node.js 24 이상이 필요하다. TypeScript를 빌드 없이 `node`로 바로 실행한다.
 

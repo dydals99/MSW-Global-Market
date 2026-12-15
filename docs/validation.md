@@ -1,6 +1,6 @@
 # 기능별 검증 기록
 
-[프로젝트 소개](../README.md) · [장애 보고서](auction-incidents.md) · [통합 테스트 25개와 정합성 검사 7개](validation/13-stack-trades.md)
+[프로젝트 소개](../README.md) · [장애 보고서](auction-incidents.md) · [서버 운영 방법](server-operations.md)
 
 각 문서에는 실험 당시의 조건과 판단을 남겼습니다. 모델 선택 과정은 02~05, 공개 월드에서의 사용 결과는 09에서 확인할 수 있습니다.
 
@@ -19,6 +19,7 @@
 | [17 · DataStorage V2와 PostgreSQL](validation/17-auction-split-storage.md) | 지갑과 매물을 분리한 V2에서 독립 주문 두 건이 대기 없이 진행됐다. 두 방식 모두 체결 13건과 장부 40건이 일치했다. |
 | [18 · 독립된 두 메모리 상태에서 V2 이중 판매 재현](validation/18-auction-stale.md) | 한 장비에 결제가 두 번 성공했다. 두 지갑에서 2억 메소가 빠졌지만 장부에는 1억 메소만 남았다. |
 | [19 · DataStorage V3와 PostgreSQL의 거래 복구](validation/19-auction-shared.md) | 독립된 캐시 두 개와 거래 API 두 프로세스에서 확정 전후의 중단을 시험했다. 경로별로 체결 5건과 장부 14건이 일치했다. |
+| [20 · 자동 재시작과 재접속 후 자산 확인](validation/20-auto-restart.md) | 로컬 거래 서버 강제 종료 후 1,351ms 만에 정상 응답했다. 동일 주문 16건을 재전송해 중복 차감 0건을 확인하고 재입장 후 잔액과 아이템을 대조했다. |
 
 ## MSW 통신
 
