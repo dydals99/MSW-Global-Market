@@ -9975,11 +9975,11 @@
             },
             {
               "@type": "MOD.Core.NameTagComponent",
-              "Name": "에그리치\n경매장-NPC",
+              "Name": "",
               "NameTagRUID": {
                 "DataId": "9bf18287398c44699c20fc5123d1a1ae"
               },
-              "Enable": true
+              "Enable": false
             },
             {
               "Enable": true,

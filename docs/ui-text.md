@@ -14,13 +14,21 @@
 
 | 파일 | 내용 |
 | --- | --- |
-| [UIText.csv](../content/RootDesk/MyDesk/Localization/UIText.csv) | 문자열 164개. MSW 번역 데이터셋. 경매장 화면 글자 105개(`auction_`, `job_`, `type_`, `tip_`, `speed_`)와 인벤토리 글자 7개(`inv_`)를 포함한다 |
+| [UIText.csv](../content/RootDesk/MyDesk/Localization/UIText.csv) | 문자열 202개. MSW 번역 데이터셋. 경매장 관련 글자 143개(`auction_`, `job_`, `type_`, `tip_`, `speed_`)와 인벤토리 글자 7개(`inv_`)를 포함한다 |
 | [evidence_ui_text.json](../app/glossary/evidence_ui_text.json) | 게임 표기의 근거: 지역별 아이템 이름과 해당 설명 일부 |
 | [check_ui_text.py](../app/glossary/check_ui_text.py) | 빈칸, 자리 표시, 용어를 검사 |
 
 - **키**는 `화면_이름` 형식이다. 능력치, 등급, 탭은 상점 데이터의 값을 그대로 붙인다(`stat_attack`, `grade_rare`, `tab_weapon`). 스크립트가 값만으로 이름을 찾을 수 있다.
 - **`Note`** 열에는 쓰이는 곳, 길이 주의, 근거를 적는다.
 - **자리 표시** `{0}`, `{1}`은 언어마다 순서가 달라도 된다. 구매 확인 문구는 한국어에서 아이템 이름이 먼저 나오고 중국어에서는 가격이 먼저 나온다.
+
+## 자유시장 에그리치 이름표
+
+기존 자유시장 맵에는 두 줄 모두 한국어로 저장돼 있었다. `NameTagComponent.Name`은 동기화 대상이므로 공유 이름표를 끄고 [AuctionNPC](../content/RootDesk/MyDesk/Auction/AuctionNPC.mlua)가 클라이언트에서만 NPC의 자식 엔티티를 만든다. 첫 줄은 `auction_npcName`, 둘째 줄은 `auction_npcRole`이다. 언어가 바뀌면 같은 이름표의 글자만 갱신한다.
+
+NPC 9030300의 이름은 [한국](https://maplestory.io/api/KMS/389/npc/9030300/name), [글로벌](https://maplestory.io/api/GMS/270/npc/9030300/name), [대만](https://maplestory.io/api/TWMS/256/npc/9030300/name), [중국](https://maplestory.io/api/CMS/202/npc/9030300/name), [일본](https://maplestory.io/api/JMS/444/npc/9030300/name) 데이터로 확인했다. 스페인어는 글로벌 이름을 썼다. 역할은 월드에서 쓰는 짧은 안내 문구다.
+
+Maker Play에서 한 클라이언트로 여섯 언어를 차례로 적용해 이름표 값을 읽었다. 번체는 ‘艾格利其 / 拍賣場管理員’, 간체는 ‘艾格里奇 / 拍卖行管理员’로 구분됐다. 서버에는 로컬 이름표가 없었고 헤네시스 시장을 거쳐 자유시장으로 돌아온 뒤 클라이언트에는 한 개만 남았다.
 
 ## 경매장 화면
 

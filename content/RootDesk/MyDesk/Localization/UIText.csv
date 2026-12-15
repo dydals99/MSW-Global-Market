@@ -51,6 +51,8 @@ chat_showOriginal,원문 보기,작은 버튼,원문 보기,Show Original,查看
 chat_showTranslation,번역 보기,작은 버튼,번역 보기,Show Translation,查看翻譯,查看翻译,翻訳を表示,Ver traducción
 chat_translating,번역 중…,상태 표시,번역 중…,Translating…,翻譯中…,翻译中…,翻訳中…,Traduciendo…
 chat_translateFailed,번역하지 못해 원문을 표시합니다.,오류 안내,번역하지 못해 원문을 표시합니다.,Translation failed. Showing the original.,翻譯失敗，顯示原文。,翻译失败，显示原文。,翻訳できなかったため、原文を表示します。,No se pudo traducir. Se muestra el original.
+auction_npcName,에그리치,자유시장 NPC 9030300. 스페인어는 글로벌 이름 사용,에그리치,Eggrich,艾格利其,艾格里奇,エッグリーチ,Eggrich
+auction_npcRole,경매장-NPC,자유시장 이름표 두 번째 줄,경매장-NPC,Auctioneer,拍賣場管理員,拍卖行管理员,オークション管理人,Subastador
 auction_title,메이플 옥션,경매장 로고 왼쪽. 근거 item/5830000(스페인어는 칸에 맞게 줄임),메이플 옥션,Maple Auction,楓之谷拍賣,冒险岛竞拍,メイプルオークション,Subasta
 auction_exit,나가기,경매장 닫기 버튼. 칸 약 80px,나가기,Exit,離開,离开,退出,Salir
 auction_quickSearch,빠른 검색,머리말 라벨,빠른 검색,Quick Search,快速搜尋,快速搜索,クイック検索,Búsqueda rápida

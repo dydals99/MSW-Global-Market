@@ -1,6 +1,52 @@
 @Component
 script AuctionNPC extends Component
 	property number lastTapAt = 0
+	property string shownLocale = ""
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		-- NameTagComponent.Name은 동기화되므로 NPC 아래에 이 클라이언트만의 이름표를 둔다.
+		local label = _SpawnService:SpawnByModelId("mapempty", "AuctionNameTag", Vector3(0, 0, 0), self.Entity)
+		if not isvalid(label) then
+			log_warning("[VRF] AuctionNPC name tag spawn failed")
+			return
+		end
+		label:AddComponent(NameTagComponent)
+		self._T.label = label
+		self:RefreshLabel(_LocalizationService.CurrentLocaleId)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RefreshLabel(string locale)
+		-- 이름과 역할을 같은 언어로 읽고 기존 두 줄 배치를 유지한다.
+		local translator = _LocalizationService:GetTranslatorForLocale(locale) or _LocalizationService:GetTranslatorForLocale("en")
+		local npcName = translator:GetText("auction_npcName")
+		local role = translator:GetText("auction_npcRole")
+		if npcName == nil or npcName == "" or role == nil or role == "" then
+			local fallback = _LocalizationService:GetTranslatorForLocale("en")
+			npcName = fallback:GetText("auction_npcName")
+			role = fallback:GetText("auction_npcRole")
+		end
+		self._T.label.NameTagComponent.Name = npcName .. "\n" .. role
+		self.shownLocale = locale
+		log("[VRF] AuctionNPC label " .. self.shownLocale .. " " .. npcName .. " / " .. role)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		-- 같은 맵에서 언어를 변경해도 이름표 엔티티는 재사용한다.
+		if self.shownLocale ~= _LocalizationService.CurrentLocaleId and isvalid(self._T.label) then
+			self:RefreshLabel(_LocalizationService.CurrentLocaleId)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnEndPlay()
+		-- 자유시장을 떠날 때 로컬 이름표를 정리한다.
+		if isvalid(self._T.label) then
+			self._T.label:Destroy()
+		end
+	end
 
 	@ExecSpace("ClientOnly")
 	@EventSender("Self")
