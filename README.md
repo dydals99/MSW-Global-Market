@@ -2,7 +2,9 @@
 
 메이플스토리 월드(MSW)에서 서로 다른 언어를 쓰는 플레이어가 대화하고 거래할 수 있게 만든 개인 프로젝트입니다. **상대의 말은 내 언어로 읽고, 같은 매물은 각자 익숙한 이름으로 검색합니다.**
 
-**[▶ 플레이 시연 영상 보기 · 1분 45초](https://youtu.be/lFMEwJnMU1A)**
+**[공개 월드에서 플레이](https://old-maplestoryworlds.nexon.com/ko/play/977c9ca3881f41058633eeac71188c64/)** · **[▶ 플레이 시연 영상 보기 · 1분 45초](https://youtu.be/lFMEwJnMU1A)** · [포트폴리오 PDF](docs/MSW-Portfolio.pdf)
+
+처음 입장하면 **5억 메소와 장비 2종, 소비 아이템 3종**을 받습니다. 헤네시스 시장에서 포털을 타고 자유시장으로 이동해 **에그리치**에게 말을 걸어 보세요. 판매 탭에서 파워 엘릭서를 끌어 놓으면 30개 중 원하는 수량만 등록할 수 있습니다. 같은 계정으로 다시 들어오면 잔액과 가방, 판매 중인 매물과 미수령 내역이 그대로 이어집니다.
 
 [![같은 캐릭터의 안내가 왼쪽에는 한국어로, 오른쪽에는 중국어 번체로 표시되는 두 PC의 플레이 화면](docs/images/chat-demo.jpg)](https://youtu.be/lFMEwJnMU1A)
 
@@ -34,7 +36,7 @@
 | <sub>같은 언어 사용자에게 원문 우선 전달</sub> | <sub>세 문장 모두 발신자 채팅창에 **51~67ms** 만에 표시</sub> | <sub>[Maker Play](docs/validation/09-chat-relay.md#같은-언어-유저에게-원문-먼저-보내기-추가-측정)</sub> |
 | <sub>같은 장비를 5개 언어로 검색</sub> | <sub>모두 **89건** 조회, 첫 페이지 6건의 매물 번호와 순서 일치</sub> | <sub>[개발 DB](docs/validation/msw-auction.md#다섯-언어로-같은-매물-찾기)</sub> |
 | <sub>장비 한 개에 동시 구매 요청 100건</sub> | <sub>**1건 결제**, 99건 `SOLD_OUT`</sub> | <sub>[로컬 HTTP](docs/validation/10-auction-consistency.md)</sub> |
-| <sub>구매 16건 처리 중 거래 서버 강제 종료</sub> | <sub>재시작 후 16건 모두 재전송해 **중복 차감 0건**</sub> | <sub>[로컬 장애 실험](docs/auction-incidents.md#3-구매-처리-중-거래-서버-강제-종료)</sub> |
+| <sub>구매 16건 처리 중 거래 서버 강제 종료</sub> | <sub>종료 요청부터 자동 재시작과 상태 API 정상 응답까지 **1.351초**. 16건 재전송 후 **중복 차감 0건**</sub> | <sub>[로컬 실험 1회](docs/validation/20-auto-restart.md)</sub> |
 
 공개 월드에서 번역문이 화면에 뜨기까지의 전체 시간은 측정하지 않았습니다.
 
@@ -160,6 +162,12 @@ Maker Play에서 구매를 커밋한 뒤 첫 응답만 21초 늦추자 **16,001m
 - **Redis 중단** · [상태 확인 API](app/auction/src/monitor.ts)가 `degraded`를 반환하고 PostgreSQL로 검색해 구매와 수령을 유지했습니다. 검색 p95는 중단 전 1.80ms, 중단 중 4.90ms, 복구 후 1.73ms였습니다.
 - **거래 서버 강제 종료** · 구매 16건 처리 중 서버를 종료했습니다. 재시작 직후 판매·차감·처리 기록이 각각 8건이었고, 기존 ID로 16건을 모두 재전송하자 미완료 8건만 추가됐습니다.
 
+### 서버가 다시 켜지면 내 거래는 어떻게 될까?
+
+종료된 서비스를 다시 켜는 [감시 프로그램](app/auction/src/supervise.ts)을 만들고, [별도 로컬 실험](docs/validation/20-auto-restart.md)에서 구매 16건 중 8건이 확정된 시점에 거래 서버를 종료했습니다. 종료 요청부터 새 서버가 정상 상태를 반환하기까지 1,351ms가 걸렸습니다. 같은 ID로 다시 보낸 주문 중 이미 결제된 8건은 저장된 결과를 돌려받았습니다.
+
+부분 구매 후에는 판매자와 구매자 한 명만 수령한 상태에서 서버를 다시 종료했습니다. 재접속한 판매자에게 **판매 대금 836메소와 매물 잔량 12개**가 남았습니다. 이미 수령한 구매자의 가방에는 파워 엘릭서 35개가 있었고, 다른 구매자는 미수령 3개를 받아 30개에서 33개가 됐습니다. [신규 지급과 서버 운영 방법](docs/server-operations.md)
+
 ### 검색 캐시를 넣자 거래가 느려진 이유
 
 매물 10만 건에서 [SQL과 인덱스 효과를 분리해 비교](docs/validation/11-auction-search.md)했습니다. 최신순 인덱스를 빼면 전체 최신 매물 조회 p95가 14.55ms에서 31.33ms로 늘었습니다. 상품별·최신순 인덱스는 유지하고 효과가 일정하지 않은 이름 검색용 GIN은 제거했습니다. Redis 적중 시 첫 페이지 **검색 p95는 1.50~2.28ms**였습니다.
@@ -183,12 +191,12 @@ Claude Code와 Codex로 구현과 테스트 초안을 작성하고, 직접 플�
 | <sub>MSW 통신</sub> | <sub>[Maker HTTP 호출](docs/validation/01-http.md) · [공개 월드 호출 제한과 재전송](docs/validation/08-public-http.md)</sub> |
 | <sub>다국어 화면과 채팅</sub> | <sub>[UI와 자동 번역](docs/validation/06-autotranslate.md) · [줄임말과 게임 용어](docs/validation/07-ko-slang.md) · [말풍선과 공개 월드 채팅](docs/validation/09-chat-relay.md)</sub> |
 | <sub>번역 모델 선택</sub> | <sub>[기초 비교](docs/validation/02-translate.md) · [용어집 적용](docs/validation/03-glossary.md) · [Gemma와 MADLAD](docs/validation/04-gemma4.md) · [실제 사전과 추론 환경](docs/validation/05-vllm.md)</sub> |
-| <sub>경매장과 거래 서버</sub> | <sub>[Maker 연동](docs/validation/msw-auction.md) · [동시 구매](docs/validation/10-auction-consistency.md) · [검색과 캐시](docs/validation/11-auction-search.md) · [장애 복구](docs/validation/12-auction-failure.md) · [부분 판매와 수령](docs/validation/13-stack-trades.md)</sub> |
+| <sub>경매장과 거래 서버</sub> | <sub>[Maker 연동](docs/validation/msw-auction.md) · [동시 구매](docs/validation/10-auction-consistency.md) · [검색과 캐시](docs/validation/11-auction-search.md) · [장애 복구](docs/validation/12-auction-failure.md) · [부분 판매와 수령](docs/validation/13-stack-trades.md) · [자동 재시작과 재접속](docs/validation/20-auto-restart.md)</sub> |
 | <sub>저장 방식 비교</sub> | <sub>[예비 실험](docs/validation/14-auction-storage.md) · [V1](docs/validation/15-auction-parity.md) · [동시 변경](docs/validation/16-datastorage-isolation.md) · [V2](docs/validation/17-auction-split-storage.md) · [이중 판매 재현](docs/validation/18-auction-stale.md) · [V3와 PostgreSQL](docs/validation/19-auction-shared.md)</sub> |
 
 ## 로컬에서 거래 검증하기
 
-Maker나 번역 모델 없이 거래 서버만 검증할 수 있습니다. [부분 거래 추가 후 통합 테스트 25개와 정합성 검사 7개](docs/validation/13-stack-trades.md)를 통과했습니다.
+Maker나 번역 모델 없이 거래 서버만 검증할 수 있습니다. 신규 지급과 감시 프로그램을 포함한 테스트 29개와 [거래 정합성 검사 7개](docs/validation/20-auto-restart.md)를 통과했습니다.
 
 <details>
 <summary>Windows에서 거래 테스트와 검색 비교 실행하기</summary>
