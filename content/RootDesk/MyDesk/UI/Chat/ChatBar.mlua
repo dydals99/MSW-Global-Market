@@ -88,6 +88,12 @@ script ChatBar extends Component
 	end
 
 	@ExecSpace("ClientOnly")
+	method void IgnoreEnter()
+		-- Called when another input field ends with Enter, so the same press does not open the chat input.
+		self.sinceSubmit = 0
+	end
+
+	@ExecSpace("ClientOnly")
 	method void OnSubmit(TextInputSubmitEvent event)
 		-- Sends the typed line to the server relay and clears the field.
 		self.sinceSubmit = 0

@@ -37,6 +37,8 @@ script InventoryUI extends Component
 	property number footerFontMax = 11
 	property integer toastTimer = 0
 	property any keyHandler = nil
+	-- 채팅 입력이 끝난 뒤 지난 시간(초)
+	property number sinceChat = 99
 	property any scrollHandler = nil
 	-- 창 옮기기와 스크롤 손잡이 끌기
 	property Vector2 dragFrom = Vector2(0, 0)
@@ -129,6 +131,11 @@ script InventoryUI extends Component
 			self:Localize()
 		end
 		self:ApplyScale()
+		if isvalid(self.chatInput) and self.chatInput.IsFocused then
+			self.sinceChat = 0
+		else
+			self.sinceChat = self.sinceChat + delta
+		end
 	end
 
 	-- ===== 공통 =====
@@ -602,7 +609,11 @@ script InventoryUI extends Component
 
 	@ExecSpace("ClientOnly")
 	method void OnKeyDown(KeyDownEvent event)
-		-- I 키로 열고 닫는다(원작 단축키). 채팅을 입력하는 중에는 무시한다.
+		-- I 키로 열고 닫고(원작 단축키), ESC로 위에 있는 창부터 닫는다. 채팅을 입력하는 중에는 무시한다.
+		if event.key == KeyboardKey.Escape then
+			self:CloseTopWindow()
+			return
+		end
 		if event.key ~= KeyboardKey.I then
 			return
 		end
@@ -610,6 +621,25 @@ script InventoryUI extends Component
 			return
 		end
 		self:Toggle()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void CloseTopWindow()
+		-- 인벤토리가 경매장보다 위에 그려지므로 인벤토리, 경매장 순서로 한 번에 하나씩 닫는다.
+		-- 채팅 입력을 취소한 ESC는 입력이 끝난 직후 여기로도 들어오므로 무시한다.
+		if self.sinceChat < 0.2 then
+			return
+		end
+		if self:IsOpen() then
+			self:Close()
+			log("[VRF] InventoryUI escape close")
+			return
+		end
+		local auction = self:Auction()
+		if auction ~= nil and auction:Find("Window").Enable then
+			auction:PressEscape()
+			log("[VRF] AuctionUI escape open=" .. tostring(auction:Find("Window").Enable))
+		end
 	end
 
 	-- ===== 배율과 위치 =====
