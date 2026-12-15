@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
 import pg from "pg";
-import { config, databaseUrlFor } from "./config.ts";
+import { config, databaseUrlFor, rules } from "./config.ts";
 
 const key = randomUUID();
 const compare = process.argv.includes("--storage");
@@ -33,6 +33,7 @@ try {
   await admin.query("CREATE DATABASE " + dbName);
   try {
     config.databaseUrl = databaseUrlFor(dbName);
+    if (parity || compare) rules.startingMeso = 100_000_000_000; // DataStorage 실험과 같은 지갑
     const { pool } = await import("./db.ts");
     const { migrate } = await import("./migrate.ts");
     const { seed } = await import("./seed.ts");

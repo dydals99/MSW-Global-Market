@@ -115,6 +115,26 @@ describe("장애 관측", () => {
 });
 
 describe("입장", () => {
+  test("동일 계정의 동시 입장 10건에도 시작 장부와 판매용 아이템은 한 번만 생성한다", async () => {
+    const playerId = randomUUID();
+    const results = await Promise.all(Array.from({ length: 10 }, () => call("/v1/enter", { playerId, name: "new" })));
+    assert.equal(results.filter((r) => r.created).length, 1);
+    assert.ok(results.every((r) => r.ok && r.meso === 500_000_000));
+    const grants = await pool.query("SELECT delta FROM meso_ledger WHERE player_id=$1 AND reason='grant'", [playerId]);
+    assert.deepEqual(grants.rows, [{ delta: 500_000_000 }]);
+    const inv = await call("/v1/inventory", { playerId });
+    assert.equal(inv.items.length, 5);
+    assert.deepEqual(Object.fromEntries(inv.items.map((i: Json) => [i.itemId, i.qty])), {
+      "item.1302012": 1,
+      "item.1002094": 1,
+      "item.2000005": 30,
+      "item.2000004": 50,
+      "item.2049100": 2,
+    });
+    for (const item of inv.items) await listOne(playerId, item.itemId);
+    assert.equal((await call("/v1/inventory", { playerId })).items.length, 0);
+  });
+
   test("처음 온 유저는 시작 메소와 아이템 5개를 받고, 다시 와도 또 받지 않는다", async () => {
     const id = await newPlayer();
     const again = await call("/v1/enter", { playerId: id, name: "renamed" });

@@ -45,6 +45,6 @@ export const config = {
 export const rules = {
   listingDays: 7, // 매물이 경매장에 남아 있는 기간
   feeRate: 0.05, // 팔렸을 때 판매 대금에서 떼는 수수료
-  startingMeso: 100_000_000_000, // 처음 들어온 유저에게 주는 메소(시연용)
+  startingMeso: 500_000_000, // 첫 입장에만 지급. 기존 잔액은 장부에 보존한다.
   maxPrice: 9_999_999_999, // 개당 가격 상한
 };

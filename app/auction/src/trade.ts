@@ -17,7 +17,7 @@ export class TradeError extends Error {
   }
 }
 
-// 처음 들어온 유저에게 주는 시험용 아이템(InventoryUI.testItems와 같다)
+// 장비 2종, 물약 2종과 주문서. 첫 입장부터 단품과 묶음 판매를 모두 할 수 있다.
 const STARTER_ITEMS: [string, number][] = [
   ["item.1302012", 1],
   ["item.1002094", 1],

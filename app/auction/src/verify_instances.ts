@@ -5,7 +5,7 @@ import { randomUUID } from "node:crypto";
 import { once } from "node:events";
 import { setTimeout as sleep } from "node:timers/promises";
 import pg from "pg";
-import { config, databaseUrlFor } from "./config.ts";
+import { config, databaseUrlFor, rules } from "./config.ts";
 
 const worker = process.argv[2] === "--worker";
 const key = worker ? config.apiKey : randomUUID();
@@ -15,6 +15,7 @@ const live = new Set<ChildProcess>();
 
 if (worker) {
   assert.ok(process.send && [a, b].includes(config.port) && /\/auction_multi_[a-f0-9]{32}$/.test(config.databaseUrl));
+  rules.startingMeso = 100_000_000_000; // 검증 19에서 540억 주문 두 건을 비교한 지갑
   process.once("disconnect", () => process.exit(1));
   const { buildApp } = await import("./app.ts");
   const app = buildApp(key, false);
